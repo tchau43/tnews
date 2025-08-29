@@ -72,7 +72,7 @@ const TextField = forwardRef<any, TextFieldProps>(
     const onLayout = (e: LayoutChangeEvent) => {
       onLayoutProp?.(e);
     };
-    const placeholderTimer = useRef<number>();
+    const placeholderTimer = useRef<number>(null);
 
     const displayedValue =
       mask && value
@@ -102,18 +102,19 @@ const TextField = forwardRef<any, TextFieldProps>(
     return (
       <Box
         mb={16}
+        gap={6}
         opacity={disabled ? 0.7 : 1}
         style={[styles.inputContainerStyle, containerStyle]}
       >
         <Box flexDirection={'row'} alignItems="center">
           <Text
-            color={
-              labelColor ? labelColor : disabled ? colors.gray : colors.text
-            }
+            fontSize={14}
+            fontWeight="medium"
+            color={labelColor ? labelColor : colors.text}
           >
             {label}
             {isOptional && (
-              <Text color={disabled ? colors.gray : colors.text}>
+              <Text color={labelColor ? labelColor : colors.text}>
                 {' (optional)'}
               </Text>
             )}
@@ -126,15 +127,20 @@ const TextField = forwardRef<any, TextFieldProps>(
             </Box>
           )}
         </Box>
+
         <Box
           flexDirection={'row'}
           alignItems={'center'}
           justifyContent={'space-between'}
           w={'100%'}
+          h={48}
           mb={12}
+          paddingX={12}
+          paddingY={8}
+          gap={8}
           style={[
             styles.containerInput,
-            !!error && { borderColor: colors.error },
+            { borderColor: !!error ? colors.error : colors.border },
             innerInputWrapper,
           ]}
         >
@@ -149,7 +155,9 @@ const TextField = forwardRef<any, TextFieldProps>(
             ref={ref}
             autoCorrect={false}
             selectionColor={props?.selectionColor}
-            placeholderTextColor={props?.placeholderTextColor}
+            placeholderTextColor={
+              props?.placeholderTextColor || colors.placeholder
+            }
             value={displayedValue}
             placeholder={placeholder}
             onLayout={onLayout}
@@ -159,7 +167,7 @@ const TextField = forwardRef<any, TextFieldProps>(
             onBlur={onBlur}
             style={[
               styles.inputText,
-              { color: disabled ? colors.gray : colors.text },
+              { color: disabled ? colors.text : colors.text },
               inputStyle,
               inputErrorStyle,
             ]}
@@ -189,11 +197,8 @@ const styles = StyleSheet.create({
   inputText: {
     flex: 1,
     fontSize: 16,
-    lineHeight: 24,
     fontFamily: getFontFamily(),
     paddingHorizontal: 0, // fix padding in android input
-    minHeight: 36,
-    padding: 8,
   },
   inputStyleError: {
     fontSize: 16,

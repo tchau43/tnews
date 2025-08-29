@@ -6,10 +6,13 @@ import Button from '@/components/common/Button';
 import Spinner from '@/components/common/Button/Spinner';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '@react-navigation/native';
 
 export default function HomeScreen() {
-  const [value, setValue] = useState('Value');
+  const { colors } = useTheme();
   const { t } = useTranslation();
+
+  const [value, setValue] = useState('Value');
 
   return (
     <Box flex={1} gap={8} padding={8}>
@@ -21,14 +24,13 @@ export default function HomeScreen() {
         }}
       />
       <TextField
-        label={'Test'}
-        error={'Test error'}
-        hint={'Hint'}
-        left={<Ionicons size={20} name="home" style={{ padding: 8 }} />}
+        label="Email"
+        placeholder="Your email"
+        left={<Ionicons size={20} name="home" color={colors.text} />}
         value={value}
-        onChange={() => {}}
+        onChangeText={setValue}
       />
-      <Spinner color="#000" />
+      <Spinner color={colors.text} />
       <Button
         text={'Custom'}
         variant="custom"
@@ -40,7 +42,7 @@ export default function HomeScreen() {
       </Button>
       <Button
         text="Icon"
-        icon={<Ionicons size={20} name="home" />}
+        icon={<Ionicons size={20} name="home" color={colors.text} />}
         onPress={() => {
           console.log('Press Icon Button');
         }}
@@ -54,7 +56,6 @@ export default function HomeScreen() {
         }}
         size="default"
         rounded
-        contentStyle={{ backgroundColor: 'red' }}
       />
       <Button
         text="Primary Medium"

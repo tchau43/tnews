@@ -53,7 +53,7 @@ function Button({
   loading,
   mini,
   size = 'default',
-  rounded,
+  rounded = true,
   elevated,
   icon,
   iconAfter,

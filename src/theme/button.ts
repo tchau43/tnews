@@ -14,14 +14,11 @@ export default (colors: ColorType) => ({
   },
   colors: {
     primary: {
-      border: colors.primary,
-      borderHighlight: colors.onPrimary,
-      borderDisabled: colors.primaryVariant,
       background: colors.primary,
-      backgroundHighlight: colors.onPrimary,
+      backgroundHighlight: colors.primaryVariant,
       backgroundDisabled: colors.primaryVariant,
       label: colors.onPrimary,
-      labelHighlight: colors.primary,
+      labelHighlight: colors.onPrimary,
       labelDisabled: colors.onPrimary,
     },
     secondary: {
@@ -42,7 +39,7 @@ export default (colors: ColorType) => ({
       background: colors.palette.whiteTransparent,
       backgroundHighlight: colors.onPrimary,
       backgroundDisabled: colors.palette.whiteTransparent,
-      label: colors.onBackground,
+      label: colors.text,
       labelHighlight: colors.primary,
       labelDisabled: colors.onPrimary,
     },

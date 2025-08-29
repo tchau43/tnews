@@ -2,6 +2,8 @@ export const fonts = {
   NunitoSans: {
     Regular: 'NunitoSans-Regular',
     Italic: 'NunitoSans-Italic',
+    Medium: 'NunitoSans-Medium',
+    MediumItalic: 'NunitoSans-MediumItalic',
     SemiBold: 'NunitoSans-SemiBold',
     SemiBoldItalic: 'NunitoSans-SemiBoldItalic',
     Bold: 'NunitoSans-Bold',

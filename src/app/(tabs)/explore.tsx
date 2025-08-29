@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next';
 
 export default function TabTwoScreen() {
   const { t } = useTranslation();
-  
+
   return (
     <Box flex={1}>
-      <Text>{t('explore.title')}</Text>
+      <Text>Explore</Text>
     </Box>
   );
 }

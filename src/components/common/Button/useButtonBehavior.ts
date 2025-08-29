@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { GestureResponderEvent } from 'react-native';
-import { Platform } from 'react-native';
 import {
   cancelAnimation,
-  Extrapolation,
   interpolate,
   interpolateColor,
   runOnJS,
@@ -15,14 +13,6 @@ import {
 import type { ButtonVariant } from './types';
 import { useTheme } from '@react-navigation/native';
 import useLatest from '@/hooks/useLatest';
-
-const iOSShadowOutputRange = {
-  shadowOpacity: [0, 0.18, 0.2, 0.22, 0.23],
-  height: [0, 1, 1, 1, 2],
-  shadowRadius: [0, 1, 1.41, 2.22, 2.62],
-};
-const shadowColor = '#000';
-const elevationLevel = [0, 1, 2, 3, 4];
 
 const useButtonBehavior = ({
   loading,
@@ -109,66 +99,14 @@ const useButtonBehavior = ({
     onPressOutAction?.(event);
   };
 
-  const isAndroid = Platform.OS === 'android';
-
   // animated style
   const buttonAnimatedStyle = useAnimatedStyle(() => {
-    if (isAndroid) {
-      return {
-        elevation: interpolate(elevation.value, elevationLevel, elevationLevel),
-        backgroundColor: interpolateColor(
-          progress.value,
-          [-1, 0, 1],
-          [
-            colors.backgroundDisabled,
-            colors.background,
-            colors.backgroundHighlight,
-          ]
-        ),
-        borderColor: interpolateColor(
-          progress.value,
-          [-1, 0, 1],
-          [colors.borderDisabled, colors.border, colors.borderHighlight]
-        ),
-        borderWidth: variant === 'primary' ? 0 : 2,
-      };
-    }
     return {
-      shadowColor,
-      shadowOpacity: interpolate(
-        elevation.value,
-        elevationLevel,
-        iOSShadowOutputRange.shadowOpacity,
-        Extrapolation.CLAMP
-      ),
-      shadowOffset: {
-        width: 0,
-        height: interpolate(
-          elevation.value,
-          elevationLevel,
-          iOSShadowOutputRange.height
-        ),
-      },
-      shadowRadius: interpolate(
-        elevation.value,
-        elevationLevel,
-        iOSShadowOutputRange.shadowRadius
-      ),
       backgroundColor: interpolateColor(
         progress.value,
         [-1, 0, 1],
-        [
-          colors.backgroundDisabled,
-          colors.background,
-          colors.backgroundHighlight,
-        ]
+        [colors.background, colors.background, colors.backgroundHighlight]
       ),
-      borderColor: interpolateColor(
-        progress.value,
-        [-1, 0, 1],
-        [colors.borderDisabled, colors.border, colors.borderHighlight]
-      ),
-      borderWidth: variant === 'primary' ? 0 : 2,
     };
   });
 

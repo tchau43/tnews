@@ -31,28 +31,44 @@ export default function RootLayout() {
     <Suspense fallback={<SplashFallback />}>
       {/* Load fonts in suspense */}
       <AsyncFont
-        src={require('../assets/fonts/NunitoSans-Regular.ttf')}
-        fontFamily="NunitoSans-Regular"
+        src={require('../assets/fonts/Inter-Light.ttf')}
+        fontFamily="Inter-Light"
       />
       <AsyncFont
-        src={require('../assets/fonts/NunitoSans-Bold.ttf')}
-        fontFamily="NunitoSans-Bold"
+        src={require('../assets/fonts/Inter-LightItalic.ttf')}
+        fontFamily="Inter-LightItalic"
       />
       <AsyncFont
-        src={require('../assets/fonts/NunitoSans-SemiBold.ttf')}
-        fontFamily="NunitoSans-SemiBold"
+        src={require('../assets/fonts/Inter-Regular.ttf')}
+        fontFamily="Inter-Regular"
       />
       <AsyncFont
-        src={require('../assets/fonts/NunitoSans-Italic.ttf')}
-        fontFamily="NunitoSans-Italic"
+        src={require('../assets/fonts/Inter-Italic.ttf')}
+        fontFamily="Inter-Italic"
       />
       <AsyncFont
-        src={require('../assets/fonts/NunitoSans-BoldItalic.ttf')}
-        fontFamily="NunitoSans-BoldItalic"
+        src={require('../assets/fonts/Inter-Medium.ttf')}
+        fontFamily="Inter-Medium"
       />
       <AsyncFont
-        src={require('../assets/fonts/NunitoSans-SemiBoldItalic.ttf')}
-        fontFamily="NunitoSans-SemiBoldItalic"
+        src={require('../assets/fonts/Inter-MediumItalic.ttf')}
+        fontFamily="Inter-MediumItalic"
+      />
+      <AsyncFont
+        src={require('../assets/fonts/Inter-SemiBold.ttf')}
+        fontFamily="Inter-SemiBold"
+      />
+      <AsyncFont
+        src={require('../assets/fonts/Inter-SemiBoldItalic.ttf')}
+        fontFamily="Inter-SemiBoldItalic"
+      />
+      <AsyncFont
+        src={require('../assets/fonts/Inter-Bold.ttf')}
+        fontFamily="Inter-Bold"
+      />
+      <AsyncFont
+        src={require('../assets/fonts/Inter-BoldItalic.ttf')}
+        fontFamily="Inter-BoldItalic"
       />
       <QueryClientProvider client={queryClient}>
         <ThemeProvider value={colorScheme === 'dark' ? darkTheme : lightTheme}>

@@ -4,7 +4,7 @@ import { Text as RNText } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { fonts } from '@/theme/fonts';
 
-export type FontWeight = 'normal' | 'semibold' | 'bold';
+export type FontWeight = 'normal' | 'medium' | 'semibold' | 'bold';
 
 export interface TextProps extends RNTextProps {
   fontSize?: number;
@@ -22,6 +22,8 @@ export const getFontFamily = (
   switch (fontWeight) {
     case 'normal':
       return italic ? fonts.NunitoSans.Italic : fonts.NunitoSans.Regular;
+    case 'medium':
+      return italic ? fonts.NunitoSans.MediumItalic : fonts.NunitoSans.Medium;
     case 'semibold':
       return italic
         ? fonts.NunitoSans.SemiBoldItalic
