@@ -38,7 +38,7 @@ export default function HomeScreen() {
           console.log('Press Custom Button');
         }}
       >
-        <Text>Custom Text</Text>
+        <Text style={{color: 'yellow'}}>Custom Text</Text>
       </Button>
       <Button
         text="Icon"
