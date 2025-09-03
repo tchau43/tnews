@@ -1,0 +1,43 @@
+import { FC } from 'react';
+import VerifiedBadgeIcon from '@/assets/icons/VerifiedBadgeIcon';
+import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
+import { colors } from '@/theme/colors';
+import { Image, StyleSheet } from 'react-native';
+
+type SuggestedCreatorItemProps = {
+  name: string;
+  avatar: string;
+  username: string;
+};
+
+const SuggestedCreatorItem: FC<SuggestedCreatorItemProps> = ({
+  name,
+  avatar,
+  username,
+}) => {
+  return (
+    <Box alignItems="center">
+      <Image source={{ uri: avatar }} style={styles.creatorAvatar} />
+
+      <Box flexDirection="row" gap={2} alignItems="center" mt={4}>
+        <Text>{name}</Text>
+        <VerifiedBadgeIcon />
+      </Box>
+
+      <Text fontSize={12} color={colors.greyscale[400]}>
+        @{username}
+      </Text>
+    </Box>
+  );
+};
+
+const styles = StyleSheet.create({
+  creatorAvatar: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+  },
+});
+
+export default SuggestedCreatorItem;

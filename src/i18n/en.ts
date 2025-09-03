@@ -1,3 +1,5 @@
+import { explore } from '@/features/explore/translations/explore.en';
+
 const en = {
   common: {
     appName: '',
@@ -14,6 +16,7 @@ const en = {
     next: 'Next',
     submit: 'Submit',
   },
+  explore,
 };
 
 export default en;
