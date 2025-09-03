@@ -1,8 +1,8 @@
-import React from "react";
-import {Box} from "@/components/common/Layout/Box";
-import {Text} from '@/components/common/Text/Text'
-import {TouchableOpacity, StyleSheet} from "react-native";
-import {FontAwesome} from "@expo/vector-icons";
+import React from 'react';
+import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
+import { TouchableOpacity, StyleSheet } from 'react-native';
+import { FontAwesome } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
 
 type HeaderProps = {
@@ -13,12 +13,12 @@ type HeaderProps = {
 };
 
 export const HeaderHome: React.FC<HeaderProps> = ({
-                                                      greeting = "Good Morning!",
+                                                      greeting = 'Good Morning!',
                                                       name,
                                                       onPressNotification,
                                                       hasNotification = false,
                                                   }) => {
-    const {colors} = useTheme()
+    const { colors } = useTheme();
     return (
         <Box
             flexDirection={'row'}
@@ -48,8 +48,7 @@ export const HeaderHome: React.FC<HeaderProps> = ({
                 onPress={onPressNotification}
                 activeOpacity={0.7}
             >
-                {/*<Bell color="black" size={22}/>*/}
-                <FontAwesome name="bell" size={22} color="black"/>
+                <FontAwesome name="bell" size={22} color={colors.text}/>
                 {hasNotification && <Box style={styles.badge}/>}
             </TouchableOpacity>
         </Box>
@@ -57,35 +56,17 @@ export const HeaderHome: React.FC<HeaderProps> = ({
 };
 
 const styles = StyleSheet.create({
-    container: {
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-        backgroundColor: "#F9FAFB",
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
-    },
-    greeting: {
-        fontSize: 16,
-        fontWeight: "600",
-        color: "#111827",
-    },
-    name: {
-        fontSize: 13,
-        color: "#6B7280",
-        marginTop: 2,
-    },
     iconWrapper: {
-        position: "relative",
+        position: 'relative',
         padding: 6,
     },
     badge: {
-        position: "absolute",
+        position: 'absolute',
         right: 4,
         top: 4,
         width: 8,
         height: 8,
         borderRadius: 4,
-        backgroundColor: "#EF4444", // đỏ
+        backgroundColor: '#EF4444',
     },
 });

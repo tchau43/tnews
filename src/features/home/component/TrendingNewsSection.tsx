@@ -1,12 +1,12 @@
-import React from "react";
+import React from 'react';
 import {
-    Text,
     Image,
     StyleSheet,
     FlatList,
     Pressable,
-} from "react-native";
-import {Box} from "@/components/common/Layout/Box";
+} from 'react-native';
+import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
 
 type TrendingItem = {
     id: string;
@@ -27,7 +27,7 @@ type Props = {
 };
 
 export function TrendingNewsSection({
-                                        title = "Trending News",
+                                        title = 'Trending News',
                                         data,
                                         onPressItem,
                                         onPressSeeAll,
@@ -47,7 +47,7 @@ export function TrendingNewsSection({
                 data={data}
                 keyExtractor={(it) => it.id}
                 scrollEnabled={false}
-                ItemSeparatorComponent={() => <Box style={{ height: 10 }} />}
+                ItemSeparatorComponent={() => <Box style={{ height: 10 }}/>}
                 renderItem={({ item }) => (
                     <Pressable
                         onPress={() => onPressItem?.(item)}
@@ -56,14 +56,14 @@ export function TrendingNewsSection({
 
                         <Box style={styles.rankBox}>
                             <Text style={styles.rankText}>
-                                {item.rank.toString().padStart(2, "0")}
+                                {item.rank.toString().padStart(2, '0')}
                             </Text>
                         </Box>
 
                         {/* Card */}
                         <Box style={styles.card}>
                             <Box style={styles.topRow}>
-                                <Image source={{ uri: item.authorAvatar }} style={styles.avatar} />
+                                <Image source={{ uri: item.authorAvatar }} style={styles.avatar}/>
                                 <Text style={styles.author} numberOfLines={1}>
                                     {item.author}
                                 </Text>
@@ -75,7 +75,7 @@ export function TrendingNewsSection({
 
                             <Box style={styles.metaRow}>
                                 <Text style={styles.meta}>{item.timeText}</Text>
-                                <Box style={styles.dot} />
+                                <Box style={styles.dot}/>
                                 <Text style={styles.meta}>{item.category}</Text>
                             </Box>
                         </Box>
@@ -93,39 +93,39 @@ const styles = StyleSheet.create({
     },
     header: {
         marginBottom: 8,
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
     },
     headerTitle: {
         fontSize: 18,
-        fontWeight: "700",
-        color: "#111827",
+        fontWeight: '700',
+        color: '#111827',
     },
     seeAll: {
         fontSize: 14,
-        color: "#3B82F6",
-        fontWeight: "600",
+        color: '#3B82F6',
+        fontWeight: '600',
     },
 
     row: {
-        flexDirection: "row",
+        flexDirection: 'row',
         backgroundColor: '#FFFFFF',
         borderRadius: 20,
-        alignItems: "stretch",
+        alignItems: 'stretch',
         gap: 10,
     },
     rankBox: {
         width: 42,
         borderRadius: 12,
         paddingTop: 12,
-        alignItems: "center",
-        justifyContent: "start",
+        alignItems: 'center',
+        justifyContent: 'start',
     },
     rankText: {
         fontSize: 18,
-        fontWeight: "700",
-        color: "#9AA4B2",
+        fontWeight: '700',
+        color: '#9AA4B2',
     },
 
     card: {
@@ -134,8 +134,8 @@ const styles = StyleSheet.create({
 
     },
     topRow: {
-        flexDirection: "row",
-        alignItems: "center",
+        flexDirection: 'row',
+        alignItems: 'center',
         marginBottom: 6,
         gap: 8,
     },
@@ -143,34 +143,34 @@ const styles = StyleSheet.create({
         width: 20,
         height: 20,
         borderRadius: 10,
-        backgroundColor: "#E5E7EB",
+        backgroundColor: '#E5E7EB',
     },
     author: {
         flex: 1,
         fontSize: 12,
-        color: "#6B7280",
-        fontWeight: "600",
+        color: '#6B7280',
+        fontWeight: '600',
     },
     title: {
         fontSize: 14,
         lineHeight: 18,
-        color: "#111827",
-        fontWeight: "600",
+        color: '#111827',
+        fontWeight: '600',
         marginBottom: 8,
     },
     metaRow: {
-        flexDirection: "row",
-        alignItems: "center",
+        flexDirection: 'row',
+        alignItems: 'center',
     },
     meta: {
         fontSize: 12,
-        color: "#6B7280",
+        color: '#6B7280',
     },
     dot: {
         width: 4,
         height: 4,
         borderRadius: 2,
-        backgroundColor: "#9CA3AF",
+        backgroundColor: '#9CA3AF',
         marginHorizontal: 6,
     },
 });
