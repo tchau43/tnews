@@ -65,14 +65,6 @@ const styles = StyleSheet.create({
         justifyContent: "center",
 
     },
-    chipInactive: {
-        // backgroundColor: colors.palette.greyscale[0],
-        backgroundColor: '#FFFFFF'
-    },
-    chipActive: {
-        backgroundColor: "#77CBFF",
-        borderColor: "#77CBFF",
-    },
     label: {
         fontSize: 14,
 

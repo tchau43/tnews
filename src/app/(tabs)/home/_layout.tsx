@@ -10,7 +10,7 @@ export default function HomeLayout() {
                 animationDuration: 300,
             }}
         >
-            <Stack.Screen name="index" />
+            <Stack.Screen name="index"/>
         </Stack>
     );
 }
