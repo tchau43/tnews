@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         paddingTop: 12,
         alignItems: 'center',
-        justifyContent: 'start',
+        justifyContent: 'flex-start',
     },
     rankText: {
         fontSize: 18,

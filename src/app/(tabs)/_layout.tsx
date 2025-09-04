@@ -10,12 +10,12 @@ export default function TabLayout() {
 
     return (
         <Tabs
+            initialRouteName="home"
             screenOptions={{
                 headerShown: false,
                 tabBarActiveTintColor: colors.primary,
                 tabBarStyle: Platform.select({
                     ios: {
-                        // Use a transparent background on iOS to show the blur effect
                         position: 'absolute',
                     },
                     default: {},
@@ -26,8 +26,12 @@ export default function TabLayout() {
                 name="home"
                 options={{
                     title: 'Home',
-                    tabBarIcon: ({ color }) => (
-                        <Ionicons size={28} name="home" color={color}/>
+                    tabBarIcon: ({ color, focused }) => (
+                        <Ionicons
+                            size={28}
+                            name={focused ? 'home' : 'home-outline'}
+                            color={color}
+                        />
                     ),
                 }}
             />

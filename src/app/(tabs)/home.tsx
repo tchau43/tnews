@@ -1,9 +1,8 @@
+import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
-import { Text } from '@/components/common/Text/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HeaderHome } from '@/features/home/component/HeaderHome';
 import TextField from '@/components/common/TextField/TextField';
-import Input from '@/components/common/TextField/Input';
 import { AntDesign } from '@expo/vector-icons';
 import { useState } from 'react';
 import { HomeTopic } from '@/features/home/component/HomeTopic';
@@ -94,7 +93,7 @@ const HomeScreen = () => {
         <Box flex={1}
              paddingTop={top}
              paddingX={16}
-             backgroundColor={colors.palette.greyscale[25]}
+             backgroundColor={colors.background}
         >
             <HeaderHome
                 name="Polina Shemanova"
@@ -106,7 +105,7 @@ const HomeScreen = () => {
                 placeholder="Search"
                 left={() => <AntDesign name="search1" size={24} color="black"/>}
                 innerInputWrapper={{
-                    backgroundColor: colors.palette.white,
+                    backgroundColor: colors.surface,
                     borderRadius: 50,
                     borderWidth: 0,
                     height: 60,

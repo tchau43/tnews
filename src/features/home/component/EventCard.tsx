@@ -1,13 +1,14 @@
 import React from 'react';
-import { ImageBackground, Pressable, StyleSheet, Text } from 'react-native';
+import { ImageBackground, Pressable, StyleSheet } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
 
 type Props = {
     imageUrl: string;
     category: string;
     title: string;
-    timeText: string;       // ví dụ: "Just Now"
-    readTimeText: string;   // ví dụ: "5 mins read"
+    timeText: string;
+    readTimeText: string;
     onPress?: () => void;
     style?: any;
 };
