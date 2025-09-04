@@ -3,14 +3,14 @@ import { Text } from '@/components/common/Text/Text';
 import { BorderRadius } from '@/theme/borderRadius';
 import { colors } from '@/theme/colors';
 import { FontSize } from '@/theme/fonts';
-import type { FC } from 'react';
+import React, { type FC } from 'react';
 
 type TrendingTopicItemProps = {
   title: string;
 };
 
 const TrendingTopicItem: FC<TrendingTopicItemProps> = ({ title }) => {
-  const normalizedTitle = title.startsWith('#') ? title.slice(1) : title;
+  const normalizedTitle = title.replace(/^#\s*/, '').trim();
 
   return (
     <Box
@@ -31,4 +31,4 @@ const TrendingTopicItem: FC<TrendingTopicItemProps> = ({ title }) => {
   );
 };
 
-export default TrendingTopicItem;
+export default React.memo(TrendingTopicItem);
