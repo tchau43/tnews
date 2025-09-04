@@ -8,6 +8,7 @@ import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { style } from '@/theme/style';
 import { useDeviceStore } from '@/store/deviceStore';
+import { set } from 'lodash';
 
 export default function Onboarding1() {
   const router = useRouter();
@@ -52,7 +53,10 @@ export default function Onboarding1() {
 
         <TouchableOpacity
           style={{ position: 'absolute', top: 40, right: 30 }}
-          onPress={() => router.replace('/get-started')}
+          onPress={() => {
+            router.replace('/get-started');
+            setHasSeenOnboarding(true);
+          }}
         >
           <Text fontSize={14} color={colors.primary}>
             Skip

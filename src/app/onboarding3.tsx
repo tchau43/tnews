@@ -52,7 +52,10 @@ export default function Onboarding3() {
 
         <TouchableOpacity
           style={{ position: 'absolute', top: 40, right: 30 }}
-          onPress={() => router.replace('/get-started')}
+          onPress={() => {
+            router.replace('/get-started');
+            setHasSeenOnboarding(true);
+          }}
         >
           <Text fontSize={14} color={colors.primary}>
             Skip
@@ -92,7 +95,7 @@ export default function Onboarding3() {
           text="Continue"
           variant="primary"
           onPress={() => {
-            router.push('/get-started');
+            router.replace('/get-started');
             setHasSeenOnboarding(true);
           }}
           rounded

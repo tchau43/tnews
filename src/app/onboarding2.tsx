@@ -51,7 +51,10 @@ export default function Onboarding2() {
 
         <TouchableOpacity
           style={{ position: 'absolute', top: 40, right: 30 }}
-          onPress={() => router.replace('/get-started')}
+          onPress={() => {
+            router.replace('/get-started');
+            setHasSeenOnboarding(true);
+          }}
         >
           <Text fontSize={14} color={colors.primary}>
             Skip
