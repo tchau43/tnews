@@ -1,15 +1,21 @@
+import React from 'react';
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { colors } from '@/theme/colors';
-import { TopicItemProps } from '@/types/topic';
+import type { TopicItemProps } from '@/types/topic';
 import { useTranslation } from 'react-i18next';
 import { Text } from 'react-native';
 
-export default function TopicItem({ name, postNum }: TopicItemProps) {
+export default function TopicItem({
+  name,
+  postNum,
+  isFollowed,
+  onFollow,
+}: TopicItemProps) {
   const { t } = useTranslation('topic');
 
   const capitalizeFirstLetter = (str: string): string =>
-    str.charAt(0).toUpperCase() + str.slice(1);
+    str ? str[0].toUpperCase() + str.slice(1) : '';
 
   return (
     <Box mt={18} mx={10} flexDirection="row" justifyContent="space-between">
@@ -23,7 +29,9 @@ export default function TopicItem({ name, postNum }: TopicItemProps) {
           alignItems="center"
           mr={10}
         >
-          <Text style={{ fontSize: 24, color: colors.greyscale[200] }}>#</Text>
+          <Text style={{ fontSize: 24, color: colors.greyscale[200] }}>
+            {(name?.[0] ?? '#').toUpperCase()}
+          </Text>
         </Box>
 
         <Box>
@@ -35,14 +43,11 @@ export default function TopicItem({ name, postNum }: TopicItemProps) {
           </Text>
         </Box>
       </Box>
-      <Box></Box>
       <Button
-        text={`${t('follow')}`}
+        text={t(isFollowed ? 'following' : 'follow')}
         size="small"
         style={{ width: '20%' }}
-        onPress={() => {
-          console.log('Press Follow');
-        }}
+        onPress={() => onFollow?.()}
       />
     </Box>
   );

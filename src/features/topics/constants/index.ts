@@ -1,4 +1,4 @@
-import { TopicItemProps } from '@/types/topic';
+import type { TopicItemProps } from '@/types/topic';
 
 export const MOCK_TOPICS: TopicItemProps[] = [
   {

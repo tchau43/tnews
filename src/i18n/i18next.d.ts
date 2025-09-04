@@ -2,10 +2,10 @@
 import 'i18next';
 // import all namespaces (for the default language, only)
 import type en from './en';
-import type topic from '@/./features/topics/translation/topic.en';
 
-type TopicKey = keyof typeof topic;
 type Translation<Key> = Record<Key, string>;
+type TopicKey =
+  keyof typeof import('@/features/topics/translation/topic.en').topic;
 
 declare module 'i18next' {
   export interface CustomTypeOptions {
