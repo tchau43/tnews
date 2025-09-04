@@ -10,6 +10,7 @@ export default function ExploreLayout() {
       }}
     >
       <Stack.Screen name="index" />
+      <Stack.Screen name="search" />
     </Stack>
   );
 }

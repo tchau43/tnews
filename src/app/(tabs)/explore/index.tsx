@@ -1,4 +1,3 @@
-import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import SuggestedCreatorItem from '@/features/explore/components/SuggestedCreatorItem';
@@ -8,6 +7,7 @@ import { colors } from '@/theme/colors';
 import { FontSize } from '@/theme/fonts';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, SafeAreaView, ScrollView, TextInput } from 'react-native';
@@ -20,8 +20,18 @@ const ExploreScreen = () => {
   const { colors: themeColors } = useTheme();
 
   const inputRef = useRef<TextInput>(null);
+  const router = useRouter();
 
   const { data: suggestedCreators } = useSuggestedCreators();
+
+  const handleSearch = () => {
+    if (!searchText) return;
+
+    router.push({
+      pathname: '/explore/search',
+      params: { searchText: searchText },
+    });
+  };
 
   return (
     <SafeAreaView>
@@ -37,7 +47,6 @@ const ExploreScreen = () => {
           px={16}
           py={14}
           marginTop={20}
-          //   backgroundColor={'red'}
         >
           <Ionicons name="search" size={24} />
           <TextInput
@@ -50,6 +59,7 @@ const ExploreScreen = () => {
             placeholder={t('searchPlaceholder')}
             value={searchText}
             onChangeText={setSearchText}
+            onSubmitEditing={handleSearch}
           />
         </Box>
 
