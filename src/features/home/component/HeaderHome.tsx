@@ -1,77 +1,62 @@
 import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import { TouchableOpacity, StyleSheet } from 'react-native';
-import { FontAwesome } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
+import NotificationIcon from '@/assets/icons/NotificationIcon';
 import { useRouter } from 'expo-router';
 
 type HeaderProps = {
-    greeting?: string;
-    name: string;
-    onPressNotification?: () => void;
-    hasNotification?: boolean;
+  greeting?: string;
+  name: string;
+  onPressNotification?: () => void;
+  hasNotification?: boolean;
 };
 
 export const HeaderHome: React.FC<HeaderProps> = ({
-                                                      greeting = 'Good Morning!',
-                                                      name,
-                                                      hasNotification = false,
+                                                    greeting = 'Good Morning!',
+                                                    name,
+                                                    onPressNotification,
+                                                    hasNotification = false,
                                                   }) => {
-    const router = useRouter()
-    const { colors } = useTheme();
-
-    const onPressNotification = () => {
-        router.push('/notification')
-    }
-    return (
-        <Box
-            flexDirection={'row'}
-            justifyContent={'space-between'}
-            alignItems={'center'}
-            paddingTop={10}
-        >
-            <Box>
-                <Text
-                    fontFamily="Inter"
-                    fontSize={20}
-                    style={{
-                        fontWeight: 700
-                    }}
-                >{greeting}</Text>
-                <Text
-                    fontFamily={'Regular'}
-                    fontSize={14}
-                    style={{
-                        fontWeight: 400
-                    }}
-                >{name}</Text>
-            </Box>
-
-            <TouchableOpacity
-                style={styles.iconWrapper}
-                onPress={onPressNotification}
-                activeOpacity={0.7}
-            >
-                <FontAwesome name="bell" size={22} color={colors.text}/>
-                {hasNotification && <Box style={styles.badge}/>}
-            </TouchableOpacity>
-        </Box>
-    );
+  const { colors } = useTheme();
+  return (
+    <Box
+      flexDirection='row'
+      justifyContent='space-between'
+      alignItems='center'
+      paddingTop={10}
+    >
+      <Box>
+        <Text fontSize={20} fontWeight='semibold' color={colors.text}>
+          {greeting}
+        </Text>
+        <Text fontSize={14} fontWeight='normal'>
+          {name}
+        </Text>
+      </Box>
+      <Box
+        onPress={onPressNotification}
+        accessibilityRole='button'
+        accessibilityLabel='Notifications'
+        accessibilityHint='Opens notifications'
+        position='relative'
+        p={10}
+        backgroundColor={colors.card}
+        borderRadius={50}
+      >
+        <NotificationIcon color={colors.text} size={25} />
+        {hasNotification && (
+          <Box
+            backgroundColor={colors.error}
+            height={10}
+            width={10}
+            position='absolute'
+            top={8}
+            right={5}
+            borderRadius={10}
+          />
+        )}
+      </Box>
+    </Box>
+  );
 };
-
-const styles = StyleSheet.create({
-    iconWrapper: {
-        position: 'relative',
-        padding: 6,
-    },
-    badge: {
-        position: 'absolute',
-        right: 4,
-        top: 4,
-        width: 8,
-        height: 8,
-        borderRadius: 4,
-        backgroundColor: '#EF4444',
-    },
-});
