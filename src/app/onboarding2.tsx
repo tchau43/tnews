@@ -7,63 +7,57 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { style } from '@/theme/style';
-// import { images } from '@/assets/images';
+import { useDeviceStore } from '@/store/deviceStore';
 
 export default function Onboarding2() {
   const router = useRouter();
   const { colors } = useTheme();
+  const { setHasSeenOnboarding } = useDeviceStore();
 
   return (
     <SafeAreaView style={style.container}>
-        {/* Top bar: Skip + progress */}
       <Box
         style={{
           flexDirection: 'row',
           alignItems: 'center',
-          paddingHorizontal: 20,
-          marginTop: 50,
+          paddingHorizontal: 24,
+          marginTop: 60,
         }}
       >
-        {/* Progress bars */}
-        <Box style={{ flex: 1, flexDirection: 'row', marginRight: 10 }}>
+        <Box flex={1} flexDirection="row" style={{ marginRight: 3 }}>
           <Box
-            style={{
-              flex: 1,
-              height: 4,
-              borderRadius: 2,
-              backgroundColor: colors.placeholder, // active
-              marginHorizontal: 2,
-            }}
+            flex={1}
+            height={4}
+            borderRadius={2}
+            backgroundColor={colors.placeholder}
+            style={{ marginHorizontal: 2 }}
+          />
+
+          <Box
+            flex={1}
+            height={4}
+            borderRadius={2}
+            backgroundColor={colors.primary}
+            style={{ marginHorizontal: 2 }}
           />
           <Box
-            style={{
-              flex: 1,
-              height: 4,
-              borderRadius: 2,
-              backgroundColor: colors.primary, // inactive
-              marginHorizontal: 2,
-            }}
-          />
-          <Box
-            style={{
-              flex: 1,
-              height: 4,
-              borderRadius: 2,
-              backgroundColor: colors.placeholder, // inactive
-              marginHorizontal: 2,
-            }}
+            flex={1}
+            height={4}
+            borderRadius={2}
+            backgroundColor={colors.placeholder}
+            style={{ marginHorizontal: 2 }}
           />
         </Box>
-        {/* Skip button */}
-      <TouchableOpacity
-        style={{ position: 'absolute', top: 40, right: 20 }}
-        onPress={() => router.replace('/get-started')}
-      >
-        <Text fontSize={14} color={colors.primary}>
-          Skip
-        </Text>
-      </TouchableOpacity>
-        </Box>
+
+        <TouchableOpacity
+          style={{ position: 'absolute', top: 40, right: 30 }}
+          onPress={() => router.replace('/get-started')}
+        >
+          <Text fontSize={14} color={colors.primary}>
+            Skip
+          </Text>
+        </TouchableOpacity>
+      </Box>
       <Box flex={1} justifyContent="center" alignItems="center" px={20}>
         <Image
           source={require('../assets/images/obd2.png')}
@@ -73,7 +67,7 @@ export default function Onboarding2() {
 
         <Text
           fontSize={22}
-        //   fontFamily="CrimsonPro"
+          fontWeight="bold"
           color={colors.text}
           align="center"
           style={{ marginTop: 30 }}
@@ -91,12 +85,15 @@ export default function Onboarding2() {
           eiusmod tempor incididunt ut labore et dolore magna aliqua.
         </Text>
       </Box>
-       
-      <Box mb={40} px={20}>
+
+      <Box mb={60} px={20}>
         <Button
           text="Continue"
           variant="primary"
-          onPress={() => router.push('/onboarding3')}
+          onPress={() => {
+            router.push('/onboarding3');
+            setHasSeenOnboarding(true);
+          }}
           rounded
           textStyle={{
             color: colors.background,

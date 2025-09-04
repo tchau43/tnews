@@ -1,19 +1,18 @@
 /* eslint-disable react-native/no-inline-styles */
 /* eslint-disable react-native/no-color-literals */
 import React from 'react';
-import { ImageBackground, SafeAreaView, View } from 'react-native';
+import { ImageBackground, SafeAreaView } from 'react-native';
 import { useTheme } from '@react-navigation/native';
-// import { useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
-// import { useDeviceStore } from '@/store/deviceStore';
-// import { images } from '@/assets/images';
+import { useDeviceStore } from '@/store/deviceStore';
 
 export default function GetStarted() {
-//   const router = useRouter();
+  const router = useRouter();
   const { colors } = useTheme();
-//   const { setHasSeenOnboarding } = useDeviceStore();
+  const { setHasSeenOnboarding } = useDeviceStore();
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
@@ -23,13 +22,11 @@ export default function GetStarted() {
         resizeMode="cover"
       />
 
-      <View
+      <Box backgroundColor={colors.background} 
         style={{
-          backgroundColor: '#fff',
           borderTopLeftRadius: 24,
           borderTopRightRadius: 24,
-          paddingHorizontal: 24,
-          paddingTop: 60,
+          paddingTop: 40,
           paddingBottom: 60,
           marginTop: -20,
         }}
@@ -57,8 +54,8 @@ export default function GetStarted() {
           text="Sign In"
           variant="primary"
            onPress={() => {
-            // setHasSeenOnboarding(true);
-            // router.replace("/login");
+            setHasSeenOnboarding(true);
+            router.push('/(auth)/login');
           }}
           rounded
           textStyle={{
@@ -84,14 +81,13 @@ export default function GetStarted() {
           }}
         />
       </Box>
-        {/* Create account link */}
         <Box mb={20} px={20}>
         <Button
           text="Maybe later"
           variant={'secondary'}
            onPress={() => {
-            // setHasSeenOnboarding(true);
-            // router.replace("/login");
+            setHasSeenOnboarding(true);
+            router.replace('/(tabs)');
           }}
           rounded
           textStyle={{
@@ -101,9 +97,7 @@ export default function GetStarted() {
           }}
         />
       </Box>
-
-        
-      </View>
+      </Box>
     </SafeAreaView>
   );
 }
