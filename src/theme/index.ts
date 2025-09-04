@@ -9,7 +9,7 @@ export const lightColors = {
   primaryVariant3: colors.blue[200],
 
   // background
-  background: colors.greyscale[0],
+  background: colors.greyscale[25],
   surface: colors.greyscale[25],
   error: colors.error[100],
 

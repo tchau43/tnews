@@ -7,6 +7,7 @@ import {
 } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import TrendingCard from '@/features/home/component/TrendingCard';
 
 type TrendingItem = {
     id: string;
@@ -49,37 +50,8 @@ export function TrendingNewsSection({
                 scrollEnabled={false}
                 ItemSeparatorComponent={() => <Box style={{ height: 10 }}/>}
                 renderItem={({ item }) => (
-                    <Pressable
-                        onPress={() => onPressItem?.(item)}
-                        style={({ pressed }) => [styles.row, pressed && { opacity: 0.9 }]}
-                    >
 
-                        <Box style={styles.rankBox}>
-                            <Text style={styles.rankText}>
-                                {item.rank.toString().padStart(2, '0')}
-                            </Text>
-                        </Box>
-
-                        {/* Card */}
-                        <Box style={styles.card}>
-                            <Box style={styles.topRow}>
-                                <Image source={{ uri: item.authorAvatar }} style={styles.avatar}/>
-                                <Text style={styles.author} numberOfLines={1}>
-                                    {item.author}
-                                </Text>
-                            </Box>
-
-                            <Text style={styles.title} numberOfLines={2}>
-                                {item.title}
-                            </Text>
-
-                            <Box style={styles.metaRow}>
-                                <Text style={styles.meta}>{item.timeText}</Text>
-                                <Box style={styles.dot}/>
-                                <Text style={styles.meta}>{item.category}</Text>
-                            </Box>
-                        </Box>
-                    </Pressable>
+                    <TrendingCard item={item}/>
                 )}
             />
         </Box>

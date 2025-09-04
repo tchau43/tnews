@@ -12,6 +12,7 @@ import { RecentNewsSection } from '@/features/home/component/RecentNews';
 import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSection';
 import { ScrollView } from 'react-native';
 import { useTheme } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 
 
 const categories = [
@@ -87,6 +88,7 @@ const trending = [
 ];
 
 const HomeScreen = () => {
+    const router = useRouter()
     const { top } = useSafeAreaInsets();
     const [selected, setSelected] = useState('all');
     const { colors } = useTheme();
@@ -100,7 +102,6 @@ const HomeScreen = () => {
                 name="Polina Shemanova"
                 greeting="Good Morning!"
                 hasNotification={true}
-                onPressNotification={() => console.log('Notification pressed')}
             />
             <TextField
                 placeholder="Search"
@@ -137,7 +138,7 @@ const HomeScreen = () => {
                 <TrendingNewsSection
                     data={trending}
                     onPressItem={(it) => console.log('open', it.id)}
-                    onPressSeeAll={() => console.log('see all')}
+                    onPressSeeAll={() => router.push('/trending')}
                 />
             </ScrollView>
 

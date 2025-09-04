@@ -4,6 +4,7 @@ import { Text } from '@/components/common/Text/Text';
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 
 type HeaderProps = {
     greeting?: string;
@@ -15,10 +16,14 @@ type HeaderProps = {
 export const HeaderHome: React.FC<HeaderProps> = ({
                                                       greeting = 'Good Morning!',
                                                       name,
-                                                      onPressNotification,
                                                       hasNotification = false,
                                                   }) => {
+    const router = useRouter()
     const { colors } = useTheme();
+
+    const onPressNotification = () => {
+        router.push('/notification')
+    }
     return (
         <Box
             flexDirection={'row'}

@@ -5,9 +5,10 @@ import {
     StyleSheet,
     FlatList,
     Pressable,
-    Platform,
-} from "react-native";
+    Platform, TouchableOpacity,
+} from 'react-native';
 import {Box} from "@/components/common/Layout/Box";
+import { useRouter } from 'expo-router';
 
 type NewsItem = {
     id: string;
@@ -37,9 +38,9 @@ export function RecentNewsSection({
             {/* Header */}
             <Box style={styles.header}>
                 <Text style={styles.headerTitle}>{title}</Text>
-                <Pressable onPress={onPressSeeAll} hitSlop={8}>
+                <TouchableOpacity onPress={onPressSeeAll} >
                     <Text style={styles.seeAll}>See All</Text>
-                </Pressable>
+                </TouchableOpacity>
             </Box>
 
             {/* List */}
