@@ -32,22 +32,14 @@ export const Item: React.FC<ItemProps> = ({
       disabled={!onPress && !href}
     >
       <Box style={styles.itemIcon}>
-        <Feather
-          name={icon as any}
-          size={20}
-          color={colors.palette.greyscale[400]}
-        />
+        <Feather name={icon as any} size={20} color={colors.textSecondary} />
       </Box>
       <Text fontSize={FontSize.LARGE} style={{ flex: 1 }}>
         {label}
       </Text>
       {rightExtra}
       {navigable ? (
-        <Feather
-          name="chevron-right"
-          size={20}
-          color={colors.palette.greyscale[400]}
-        />
+        <Feather name="chevron-right" size={20} color={colors.textSecondary} />
       ) : null}
     </TouchableOpacity>
   );

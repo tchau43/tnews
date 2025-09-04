@@ -16,15 +16,12 @@ export const LogoutButton: React.FC<LogoutButtonProps> = ({ onPress }) => {
   return (
     <Box mt={16} alignItems="center" justifyContent="center" px={16} pb={16}>
       <TouchableOpacity
-        style={[
-          styles.logoutButton,
-          { borderColor: colors.palette.error[100] },
-        ]}
+        style={[styles.logoutButton, { borderColor: colors.error }]}
         onPress={onPress}
       >
         <Box flexDirection="row" alignItems="center" gap={8}>
-          <Feather name="log-out" size={20} color={colors.palette.error[100]} />
-          <Text fontSize={FontSize.LARGE} color={colors.palette.error[100]}>
+          <Feather name="log-out" size={20} color={colors.error} />
+          <Text fontSize={FontSize.LARGE} color={colors.error}>
             Logout
           </Text>
         </Box>

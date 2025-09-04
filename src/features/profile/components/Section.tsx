@@ -18,7 +18,7 @@ export const Section: React.FC<SectionProps> = ({ title, children }) => {
         <Text
           fontSize={FontSize.SMALL}
           fontWeight="medium"
-          color={colors.palette.greyscale[400]}
+          color={colors.textSecondary}
         >
           {title}
         </Text>
