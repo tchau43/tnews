@@ -1,7 +1,7 @@
-import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import SuggestedCreatorItem from '@/features/explore/components/SuggestedCreatorItem';
+import TrendingTopicItem from '@/features/explore/components/TrendingTopicItem';
 import { useSuggestedCreators } from '@/features/explore/hooks/useSuggestedCreators';
 import { BorderRadius } from '@/theme/borderRadius';
 import { colors } from '@/theme/colors';
@@ -10,8 +10,21 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, SafeAreaView, ScrollView, TextInput } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FlatList, Platform, ScrollView, TextInput } from 'react-native';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
+
+const TOPICS = [
+  {
+    id: 1,
+    title: 'ScienceBreakthroughs',
+  },
+  { id: 2, title: 'SportsDigest' },
+  { id: 3, title: 'TechUpdates' },
+  { id: 4, title: 'HealthInsights' },
+];
 
 const ExploreScreen = () => {
   const { t } = useTranslation('explore');
@@ -24,104 +37,76 @@ const ExploreScreen = () => {
   const { data: suggestedCreators } = useSuggestedCreators();
 
   return (
-    <SafeAreaView>
-      <Box px={24} marginTop={top} paddingTop={25}>
-        <Text fontSize={FontSize.EXTRA_LARGE} fontWeight="bold">
+    <SafeAreaView style={{ flex: 1, backgroundColor: themeColors.surface }}>
+      <Box px={24} paddingTop={25}>
+        <Text fontSize={FontSize.EXTRA_LARGE} fontWeight='bold'>
           {t('title')}
         </Text>
 
-        <Box
-          flexDirection="row"
-          alignItems="center"
-          borderRadius={BorderRadius.FULL}
-          px={16}
-          py={14}
-          marginTop={20}
-          //   backgroundColor={'red'}
-        >
-          <Ionicons name="search" size={24} />
-          <TextInput
-            ref={inputRef}
-            style={[
-              Platform.OS === 'ios' && {
-                paddingVertical: 16,
-              },
-            ]}
-            placeholder={t('searchPlaceholder')}
-            value={searchText}
-            onChangeText={setSearchText}
-          />
+        <Box marginTop={20}>
+          <Box
+            flexDirection='row'
+            alignItems='center'
+            backgroundColor={'white'}
+            px={15}
+            py={8}
+            borderRadius={BorderRadius.FULL}
+          >
+            <Ionicons name='search' size={18} color={colors.greyscale[400]} />
+            <TextInput
+              ref={inputRef}
+              style={[
+                Platform.OS === 'ios' && {
+                  paddingVertical: 16,
+                },
+              ]}
+              placeholder={t('searchPlaceholder')}
+              value={searchText}
+              onChangeText={setSearchText}
+            />
+          </Box>
         </Box>
 
-        <Box>
-          <Text fontWeight="semibold">{t('trendingTopics')}</Text>
+        <Box marginTop={28}>
+          <Text fontWeight='semibold' fontSize={16}>
+            {t('trendingTopics')}
+          </Text>
 
-          <Box flexDirection="row" flexWrap="wrap" gap={10} marginTop={16}>
-            <Box
-              bgColor={colors.greyscale[50]}
-              px={12}
-              py={4}
-              borderRadius={BorderRadius.LARGE}
-            >
-              <Text fontSize={FontSize.MEDIUM}>#ScienceBreakthroughs</Text>
-            </Box>
-
-            <Box
-              bgColor={colors.greyscale[50]}
-              px={12}
-              py={4}
-              borderRadius={BorderRadius.LARGE}
-            >
-              <Text fontSize={FontSize.MEDIUM}>#SportsDigest</Text>
-            </Box>
-
-            <Box
-              bgColor={colors.greyscale[50]}
-              px={12}
-              py={4}
-              borderRadius={BorderRadius.LARGE}
-            >
-              <Text fontSize={FontSize.MEDIUM}>#TechUpdates</Text>
-            </Box>
-
-            <Box
-              bgColor={colors.greyscale[50]}
-              px={12}
-              py={4}
-              borderRadius={BorderRadius.LARGE}
-            >
-              <Text fontSize={FontSize.MEDIUM}>#HealthInsights</Text>
-            </Box>
+          <Box flexDirection='row' flexWrap='wrap' gap={10} marginTop={16}>
+            {TOPICS.map(topic => {
+              return <TrendingTopicItem key={topic.id} title={topic.title} />;
+            })}
           </Box>
         </Box>
 
         <Box marginTop={28}>
           <Box
-            flexDirection="row"
-            alignItems="center"
-            justifyContent="space-between"
+            flexDirection='row'
+            alignItems='center'
+            justifyContent='space-between'
           >
             <Text>{t('suggestedCreator')}</Text>
 
-            <Text fontWeight="semibold" color={themeColors.primary}>
+            <Text fontWeight='semibold' color={colors.blue[500]} fontSize={14}>
               {t('seeAll')}
             </Text>
           </Box>
 
-          <ScrollView horizontal>
-            <Box flexDirection="row" marginTop={16} gap={24}>
-              {suggestedCreators?.map(creator => {
-                return (
-                  <SuggestedCreatorItem
-                    key={creator.id}
-                    avatar={creator.avatar}
-                    name={creator.name}
-                    username={creator.username}
-                  />
-                );
-              })}
-            </Box>
-          </ScrollView>
+          <FlatList
+            data={suggestedCreators ?? []}
+            keyExtractor={item => item.id.toString()}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingHorizontal: 16, marginTop: 16 }}
+            ItemSeparatorComponent={() => <Box width={24} />}
+            renderItem={({ item }) => (
+              <SuggestedCreatorItem
+                avatar={item.avatar}
+                name={item.name}
+                username={item.username}
+              />
+            )}
+          />
         </Box>
       </Box>
     </SafeAreaView>

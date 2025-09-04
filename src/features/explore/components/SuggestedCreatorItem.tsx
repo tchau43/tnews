@@ -18,11 +18,13 @@ const SuggestedCreatorItem: FC<SuggestedCreatorItemProps> = ({
   username,
 }) => {
   return (
-    <Box alignItems="center">
+    <Box alignItems='center'>
       <Image source={{ uri: avatar }} style={styles.creatorAvatar} />
 
-      <Box flexDirection="row" gap={2} alignItems="center" mt={4}>
-        <Text>{name}</Text>
+      <Box flexDirection='row' gap={2} alignItems='center' mt={8}>
+        <Text fontSize={14} color={colors.greyscale[700]} fontWeight='medium'>
+          {name}
+        </Text>
         <VerifiedBadgeIcon />
       </Box>
 
