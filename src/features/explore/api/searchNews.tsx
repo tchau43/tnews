@@ -1,7 +1,19 @@
-export const searchNews = async ({ searchText }: { searchText?: string }) => {
+export type NewsItem = {
+  id: number;
+  imageUrl: string;
+  title: string;
+  authorName: string;
+  readMins: number;
+};
+
+export const searchNews = async ({
+  searchText,
+}: {
+  searchText?: string;
+}): Promise<NewsItem[]> => {
   await new Promise(resolve => setTimeout(resolve, 500));
 
-  const allNews = [
+  const allNews: NewsItem[] = [
     {
       id: 1,
       imageUrl:
@@ -96,6 +108,6 @@ export const searchNews = async ({ searchText }: { searchText?: string }) => {
   if (!searchText) return allNews;
 
   return allNews.filter(news =>
-    news.title.toLowerCase().includes(searchText.toLowerCase())
+    news.title.toLowerCase().includes(searchText.toLowerCase()),
   );
 };
