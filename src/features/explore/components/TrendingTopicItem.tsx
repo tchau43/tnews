@@ -10,6 +10,8 @@ type TrendingTopicItemProps = {
 };
 
 const TrendingTopicItem: FC<TrendingTopicItemProps> = ({ title }) => {
+  const normalizedTitle = title.startsWith('#') ? title.slice(1) : title;
+
   return (
     <Box
       bgColor={colors.greyscale[50]}
@@ -17,8 +19,13 @@ const TrendingTopicItem: FC<TrendingTopicItemProps> = ({ title }) => {
       py={4}
       borderRadius={BorderRadius.LARGE}
     >
-      <Text fontSize={FontSize.MEDIUM} fontWeight='medium'>
-        #{title}
+      <Text
+        fontSize={FontSize.MEDIUM}
+        fontWeight='medium'
+        numberOfLines={1}
+        ellipsizeMode='tail'
+      >
+        #{normalizedTitle}
       </Text>
     </Box>
   );
