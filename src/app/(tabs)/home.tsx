@@ -38,14 +38,14 @@ const HomeScreen = () => {
                 marginY={10}
                 style={styles.searchBox}
             >
-                <IconSearch color={colors.textSecondary} width={18} height={18} />
+                <IconSearch color={colors.textSecondary} width={18} height={18}/>
                 <TextInput
                     placeholder="Search"
                     placeholderTextColor="#818898"
                     style={styles.searchInput}
                 />
             </Box>
-            <HomeTopic data={categories} selectedId={selected} onChange={setSelected} />
+            <HomeTopic data={categories} selectedId={selected} onChange={setSelected}/>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
                 <EventCard
                     imageUrl={featuredEvent.imageUrl}
@@ -54,8 +54,8 @@ const HomeScreen = () => {
                     timeText={featuredEvent.timeText}
                     readTimeText={featuredEvent.readTimeText}
                 />
-                <RecentNewsSection data={recentNews} />
-                <TrendingNewsSection data={trendingNews} />
+                <RecentNewsSection data={recentNews}/>
+                <TrendingNewsSection data={trendingNews}/>
             </ScrollView>
         </Box>
     );
