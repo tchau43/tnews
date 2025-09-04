@@ -33,7 +33,13 @@ export function TrendingNewsSection({
     <Box>
       <Box flexDirection='row' alignItems='center' justifyContent='space-between' marginY={18}>
         <Text fontSize={18} fontWeight={'semibold'} color={colors.text}>{title}</Text>
-        <Box onPress={onPressSeeAll} accessibilityRole='button' hitSlop={8}>
+        <Box
+          onPress={onPressSeeAll}
+          accessibilityRole='button'
+          accessibilityLabel={`${title} — See all`}
+          accessibilityHint='Opens the full list of trending news'
+          hitSlop={8}
+        >
           <Text fontSize={15} fontWeight='semibold' color={colors.primary}>See All</Text>
         </Box>
       </Box>
@@ -59,11 +65,16 @@ export function TrendingNewsSection({
 
                 <Box flex={1}>
                   <Box flexDirection='row' alignItems='center' marginBottom={6} gap={8}>
-                    <Box width={20} height={20} borderRadius={10} overflow='hidden'
-                         backgroundColor='#E5E7EB'>
-                      <Image source={{ uri: item.authorAvatar }} style={{ flex: 1 }} />
+                    <Box
+                      width={20}
+                      height={20}
+                      borderRadius={10}
+                      overflow='hidden'
+                      backgroundColor={colors.border}
+                    >
+                      <Image source={{ uri: item.authorAvatar }} style={{ flex: 1 }} resizeMode='cover' />
                     </Box>
-                    <Text numberOfLines={1} fontSize={12} fontWeight='semibold' color='#6B7280'>
+                    <Text numberOfLines={1} fontSize={12} fontWeight='semibold' color={colors.textSecondary}>
                       {item.author}
                     </Text>
                   </Box>

@@ -1,12 +1,13 @@
 import * as React from 'react';
 import Svg, { Path } from 'react-native-svg';
+import type { StyleProp, ViewStyle } from 'react-native';
 
 export interface IconProps {
   width?: number;
   height?: number;
   color?: string;
   strokeWidth?: number;
-  style?: object;
+  style?: StyleProp<ViewStyle>;
 }
 
 const SearchIcon = ({

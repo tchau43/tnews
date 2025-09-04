@@ -1,10 +1,11 @@
 import * as React from 'react';
 import Svg, { Path } from 'react-native-svg';
+import type { StyleProp, ViewStyle } from 'react-native';
 
 interface IconProps {
   size?: number;
   color?: string;
-  style?: object;
+  style?: StyleProp<ViewStyle>;
 }
 
 const NotificationIcon = ({ size = 24, color = '#0D0D12', style }: IconProps) => (

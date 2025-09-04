@@ -3,7 +3,7 @@ import { Image, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
-import { NewsItem } from '@/features/home/types';
+import type { NewsItem } from '@/features/home/types';
 
 
 type SectionProps = {
@@ -42,7 +42,7 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
             accessibilityRole='button'
             style={styles.item}
           >
-            <Image source={{ uri: item.imageUrl }} style={styles.thumb} />
+            <Image source={{ uri: item.imageUrl }} style={styles.thumb} accessibilityLabel={item.title} />
 
             <Box flex={1}>
               <Text numberOfLines={2} fontSize={14} fontWeight='semibold' style={styles.title}>

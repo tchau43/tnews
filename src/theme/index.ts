@@ -24,7 +24,7 @@ export const lightColors = {
     onError: colors.white,
     placeholder: colors.greyDarker,
 
-    // insert the colors as pelette
+    // insert the colors as palette
     palette: colors,
 
     card: colors.greyscale[0],
