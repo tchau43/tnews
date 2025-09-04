@@ -27,7 +27,10 @@ export const lightColors = {
     // insert the colors as pelette
     palette: colors,
 
-    card: colors.greyscale[0]
+    card: colors.greyscale[0],
+
+    rankPrimary: colors.greyscale[200],
+    timeText: colors.greyscale[0],
 };
 
 export const darkColors: ColorType = {
@@ -55,7 +58,11 @@ export const darkColors: ColorType = {
     // insert the colors as palette
     palette: colors,
 
-    card: colors.greyscale[800]
+    card: colors.greyscale[800],
+
+    rankPrimary: colors.greyscale[200],
+
+    timeText: colors.greyscale[0],
 };
 
 export const lightTheme = {

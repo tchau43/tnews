@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-    Image,
-    StyleSheet,
-    FlatList,
-    Pressable,
-} from 'react-native';
+import { Image, TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
@@ -31,131 +26,69 @@ export function TrendingNewsSection({
                                         data,
                                         onPressItem,
                                         onPressSeeAll,
-                                        style,
                                     }: Props) {
     const { colors } = useTheme();
+
     return (
-        <Box style={[styles.section, style]}>
-            <Box marginBottom={8}
-                 flexDirection={'row'}
-                 alignItems={'center'}
-                 justifyContent={'space-between'}>
-                <Text fontSize={18}
-                      color={colors.text}>{title}</Text>
-                <Pressable onPress={onPressSeeAll} hitSlop={8}>
-                    <Text fontSize={15}
-                          color={colors.primaryVariant}
-                          style={{
-                              fontWeight: '700'
-                          }}>See All</Text>
-                </Pressable>
+        <Box>
+            <Box flexDirection="row" alignItems="center" justifyContent="space-between" marginY={18}>
+                <Text fontSize={18} fontWeight={'semibold'} color={colors.text}>{title}</Text>
+                <Box onPress={onPressSeeAll} accessibilityRole="button" hitSlop={8}>
+                    <Text fontSize={15} fontWeight="semibold" color={colors.primary}>See All</Text>
+                </Box>
             </Box>
 
-            {/* List */}
-            <FlatList
-                data={data}
-                keyExtractor={(it) => it.id}
-                scrollEnabled={false}
-                ItemSeparatorComponent={() => <Box style={{ height: 10 }}/>}
-                renderItem={({ item }) => (
-                    <Pressable
-                        onPress={() => onPressItem?.(item)}
-                        style={{
-                            flexDirection: 'row',
-                            backgroundColor: colors.card,
-                            borderRadius: 20,
-                            alignItems: 'stretch',
-                            gap: 10,
-                        }}
-                    >
-                        <Box style={styles.rankBox}>
-                            <Text fontSize={18}
-                                  color={colors.palette.greyscale[400]}
-                                  style={{ fontWeight: '700' }}
+            <Box>
+                {data.map((item, idx) => (
+                    <Box key={item.id} marginBottom={idx === data.length - 1 ? 0 : 10}>
+                        <TouchableOpacity activeOpacity={0.85} onPress={() => onPressItem?.(item)}>
+                            <Box
+                                flexDirection="row"
+                                alignItems="stretch"
+                                gap={10}
+                                borderRadius={20}
+                                backgroundColor={colors.card}
+                                padding={12}
                             >
-                                {item.rank.toString().padStart(2, '0')}
-                            </Text>
-                        </Box>
+                                <Box width={42} borderRadius={12} paddingTop={4} alignItems="center"
+                                     justifyContent="flex-start">
+                                    <Text fontSize={25} fontWeight="semibold" color={colors.rankPrimary}>
+                                        {item.rank.toString().padStart(2, '0')}
+                                    </Text>
+                                </Box>
 
-                        {/* Card */}
-                        <Box style={styles.card}>
-                            <Box style={styles.topRow}>
-                                <Image source={{ uri: item.authorAvatar }} style={styles.avatar}/>
-                                <Text style={styles.author} numberOfLines={1}>
-                                    {item.author}
-                                </Text>
+                                <Box flex={1}>
+                                    <Box flexDirection="row" alignItems="center" marginBottom={6} gap={8}>
+                                        <Box width={20} height={20} borderRadius={10} overflow="hidden"
+                                             backgroundColor="#E5E7EB">
+                                            <Image source={{ uri: item.authorAvatar }} style={{ flex: 1 }}/>
+                                        </Box>
+                                        <Text numberOfLines={1} fontSize={12} fontWeight="semibold" color="#6B7280">
+                                            {item.author}
+                                        </Text>
+                                    </Box>
+
+                                    <Text numberOfLines={2} fontSize={14} fontWeight="semibold" color={colors.text}
+                                          marginBottom={8}>
+                                        {item.title}
+                                    </Text>
+
+                                    <Box flexDirection="row" alignItems="center">
+                                        <Text fontSize={14} color={colors.textSecondary}>
+                                            {item.timeText}
+                                        </Text>
+                                        <Box width={4} height={4} borderRadius={2}
+                                             backgroundColor={colors.textSecondary} marginHorizontal={6}/>
+                                        <Text fontSize={14} color={colors.textSecondary}>
+                                            {item.category}
+                                        </Text>
+                                    </Box>
+                                </Box>
                             </Box>
-
-                            <Text style={{
-                                fontSize: 14,
-                                lineHeight: 18,
-                                color: colors.text,
-                                fontWeight: '600',
-                                marginBottom: 8,
-                            }} numberOfLines={2}>
-                                {item.title}
-                            </Text>
-
-                            <Box style={styles.metaRow}>
-                                <Text style={styles.meta}>{item.timeText}</Text>
-                                <Box style={styles.dot}/>
-                                <Text style={styles.meta}>{item.category}</Text>
-                            </Box>
-                        </Box>
-                    </Pressable>
-                )}
-            />
+                        </TouchableOpacity>
+                    </Box>
+                ))}
+            </Box>
         </Box>
     );
 }
-
-const styles = StyleSheet.create({
-    section: {
-        paddingHorizontal: 16,
-        paddingTop: 8,
-    },
-    rankBox: {
-        width: 42,
-        borderRadius: 12,
-        paddingTop: 12,
-        alignItems: 'center',
-        justifyContent: 'flex-start',
-    },
-    card: {
-        flex: 1,
-        padding: 12,
-    },
-    topRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 6,
-        gap: 8,
-    },
-    avatar: {
-        width: 20,
-        height: 20,
-        borderRadius: 10,
-        backgroundColor: '#E5E7EB',
-    },
-    author: {
-        flex: 1,
-        fontSize: 12,
-        color: '#6B7280',
-        fontWeight: '600',
-    },
-    metaRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-    },
-    meta: {
-        fontSize: 12,
-        color: '#6B7280',
-    },
-    dot: {
-        width: 4,
-        height: 4,
-        borderRadius: 2,
-        backgroundColor: '#9CA3AF',
-        marginHorizontal: 6,
-    },
-});

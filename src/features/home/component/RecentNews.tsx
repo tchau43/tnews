@@ -1,120 +1,90 @@
 import React from 'react';
-import {
-    Image,
-    StyleSheet,
-    FlatList,
-    Pressable,
-    Platform,
-} from 'react-native';
-import { Text } from '@/components/common/Text/Text';
+import { Image, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
+import { NewsItem } from '@/features/home/types';
 
-type NewsItem = {
-    id: string;
-    title: string;
-    imageUrl: string;
-    timeText: string;
-    category: string;
-};
 
 type SectionProps = {
-    title?: string;
     data: NewsItem[];
     onPressItem?: (item: NewsItem) => void;
     onPressSeeAll?: () => void;
+    title?: string;
 };
 
-export function RecentNewsSection({
-                                      title = 'Recent News',
-                                      data,
-                                      onPressItem,
-                                      onPressSeeAll,
-                                  }: SectionProps) {
+export const RecentNewsSection: React.FC<SectionProps> = ({
+                                                              data,
+                                                              onPressItem,
+                                                              onPressSeeAll,
+                                                              title = 'Recent News',
+                                                          }) => {
     const { colors } = useTheme();
+
     return (
-        <Box paddingY={16}
-             paddingTop={8}>
-            <Box marginBottom={8}
-                 flexDirection={'row'}
-                 alignItems={'center'}
-                 justifyContent={'space-between'}>
-                <Text fontSize={18}
-                      color={colors.text}>{title}</Text>
-                <Pressable onPress={onPressSeeAll} hitSlop={8}>
-                    <Text fontSize={15}
-                          color={colors.primary}
-                          style={{
-                              fontWeight: '700'
-                          }}>See All</Text>
-                </Pressable>
+        <Box>
+            <Box flexDirection="row" alignItems="center" justifyContent="space-between" marginY={15}>
+                <Text fontSize={18} fontWeight="semibold">{title}</Text>
+                <Box onPress={onPressSeeAll} accessibilityRole="button">
+                    <Text fontSize={16} fontWeight="semibold" color={colors.primary}>See All</Text>
+                </Box>
             </Box>
 
             <FlatList
                 data={data}
                 keyExtractor={(it) => it.id}
                 scrollEnabled={false}
-                ItemSeparatorComponent={() => <Box style={{ height: 12 }}/>}
+                ItemSeparatorComponent={() => <Box height={10} />}
                 renderItem={({ item }) => (
-                    <Pressable
+                    <TouchableOpacity
+                        activeOpacity={0.85}
                         onPress={() => onPressItem?.(item)}
-                        style={{
-                            flexDirection: 'row',
-                            backgroundColor: colors.card,
-                            borderRadius: 20,
-                            alignItems: 'stretch',
-                            gap: 10,
-                        }}
+                        accessibilityRole="button"
+                        style={styles.item}
                     >
-                        <Image source={{ uri: item.imageUrl }} style={styles.thumb}/>
-                        <Box style={styles.cardBody}>
-                            <Text numberOfLines={2}
-                                  style={{
-                                      fontSize: 14,
-                                      lineHeight: 18,
-                                      color: colors.text,
-                                      fontWeight: '600',
-                                      marginBottom: 6,
-                                  }}>
+                        <Image source={{ uri: item.imageUrl }} style={styles.thumb} />
+
+                        <Box flex={1}>
+                            <Text numberOfLines={2} fontSize={14} fontWeight="semibold" style={styles.title}>
                                 {item.title}
                             </Text>
 
-                            <Box style={styles.metaRow}>
-                                <Text fontSize={12}
-                                      color={colors.palette.greyscale[400]}>{item.timeText}</Text>
-                                <Box style={styles.dot}/>
-                                <Text fontSize={12} color={colors.palette.greyscale[400]}>{item.category}</Text>
+                            <Box flexDirection="row" alignItems="center">
+                                <Text fontSize={12} color={colors.textSecondary}>
+                                    {item.timeText}
+                                </Text>
+                                <Box width={4} height={4} borderRadius={2} backgroundColor={colors.textSecondary} mx={6} />
+                                <Text fontSize={12} color={colors.textSecondary}>
+                                    {item.readTimeText}
+                                </Text>
+                                {item.category ? (
+                                    <>
+                                        <Box width={4} height={4} borderRadius={2} backgroundColor={colors.textSecondary} mx={6} />
+                                        <Text fontSize={12} color={colors.textSecondary}>
+                                            {item.category}
+                                        </Text>
+                                    </>
+                                ) : null}
                             </Box>
                         </Box>
-                    </Pressable>
+                    </TouchableOpacity>
                 )}
             />
         </Box>
     );
-}
+};
 
 const styles = StyleSheet.create({
-
-    thumb: {
-        width: 80,
-        height: 80,
-        borderRadius: 10,
-        marginRight: 12,
-    },
-    cardBody: {
-        flex: 1,
-    },
-
-    metaRow: {
+    item: {
         flexDirection: 'row',
-        alignItems: 'center',
+        gap: 12,
     },
-
-    dot: {
-        width: 4,
-        height: 4,
-        borderRadius: 2,
-        backgroundColor: '#9CA3AF',
-        marginHorizontal: 6,
+    thumb: {
+        width: 96,
+        height: 72,
+        borderRadius: 10,
+    },
+    title: {
+        marginBottom: 8,
     },
 });

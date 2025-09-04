@@ -1,6 +1,6 @@
 import React from 'react';
 import type { FC } from 'react';
-import { ScrollView, Pressable, StyleSheet } from 'react-native';
+import { FlatList, TouchableOpacity, StyleSheet, View } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Text } from '@/components/common/Text/Text';
 
@@ -14,54 +14,52 @@ type Props = {
 
 export const HomeTopic: FC<Props> = ({ data, selectedId, onChange }) => {
     const { colors } = useTheme();
+
     return (
-        <ScrollView
+        <FlatList
+            data={data}
             horizontal
             showsHorizontalScrollIndicator={false}
-            style={{
-                height: 50,
-                flexGrow: 0,
-                marginBottom: 16
-            }}
+            keyExtractor={(item) => item.id}
             contentContainerStyle={styles.container}
-        >
-            {data.map((item, idx) => {
+            style={styles.list}
+            renderItem={({ item }) => {
                 const active = item.id === selectedId;
                 return (
-                    <Pressable
-                        key={item.id}
+                    <TouchableOpacity
+                        activeOpacity={0.85}
                         onPress={() => onChange(item.id)}
                         accessibilityRole="button"
                         accessibilityState={{ selected: active }}
-                        style={({ pressed }) => [
+                        style={[
                             styles.chip,
-                            active ? {
-                                backgroundColor: colors.primary,
-                            } : {
-                                backgroundColor: colors.card
-                            },
-                            pressed && { opacity: 0.85 },
-                            idx === 0 && { marginLeft: 0 },
+                            { backgroundColor: active ? colors.primary : colors.card },
                         ]}
                     >
                         <Text
-                            style={[styles.label, active && { fontWeight: '600' }]}
+                            style={[styles.label, active && styles.labelActive]}
                             color={active ? colors.onPrimary : undefined}
                         >
                             {item.label}
                         </Text>
-                    </Pressable>
-                )
-                    ;
-            })}
-        </ScrollView>
+                    </TouchableOpacity>
+                );
+            }}
+            ItemSeparatorComponent={Separator}
+        />
     );
 };
 
+const Separator = () => <View style={styles.separator} />;
+
 const styles = StyleSheet.create({
+    list: {
+        height: 50,
+        flexGrow: 0,
+        marginBottom: 16,
+    },
     container: {
         paddingHorizontal: 16,
-        gap: 10,
     },
     chip: {
         height: 34,
@@ -69,19 +67,14 @@ const styles = StyleSheet.create({
         borderRadius: 17,
         alignItems: 'center',
         justifyContent: 'center',
-
     },
     label: {
         fontSize: 14,
-
-    },
-    labelInactive: {
-        color: '#6B7280',
-
     },
     labelActive: {
-        color: '#ffffff',
         fontWeight: '600',
-
+    },
+    separator: {
+        width: 10,
     },
 });

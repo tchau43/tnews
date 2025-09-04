@@ -1,5 +1,5 @@
 import React from 'react';
-import { ImageBackground, Pressable, StyleSheet } from 'react-native';
+import { ImageBackground, StyleSheet, TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
@@ -20,40 +20,55 @@ export const EventCard: React.FC<Props> = ({
                                                timeText,
                                                readTimeText,
                                                onPress,
-
                                            }) => {
     const { colors } = useTheme();
+
     return (
-        <Pressable
+        <TouchableOpacity
+            activeOpacity={0.85}
             accessibilityRole="button"
             accessibilityLabel={title}
             onPress={onPress}
-            style={({ pressed }) => [styles.card, pressed && { opacity: 0.92 }]}>
-            <Box style={styles.imageWrap}>
+            style={styles.card}
+        >
+            <Box borderRadius={16} overflow="hidden" backgroundColor="#E5E7EB">
                 <ImageBackground source={{ uri: imageUrl }} style={styles.image} resizeMode="cover">
-                    <Box style={styles.content}>
-                        <Box style={styles.badge}>
-                            <Text style={styles.badgeText}>{category}</Text>
+                    <Box p={14} gap={8} flex={1}>
+                        <Box
+                            alignSelf="flex-start"
+                            position="absolute"
+                            top={20}
+                            left={10}
+                            px={10}
+                            py={6}
+                            borderRadius={12}
+                            backgroundColor="rgba(255, 255, 255, 0.32)"
+                        >
+                            <Text fontSize={12} fontWeight="semibold" color="#111827">
+                                {category}
+                            </Text>
                         </Box>
-                        <Text numberOfLines={2} style={styles.title}>
+                        <Text numberOfLines={2} fontSize={16} fontWeight="bold" color="#ffffff" style={styles.title}>
                             {title}
                         </Text>
-                        <Box style={styles.metaRow}>
-                            <Text fontSize={12}
-                                  color={colors.palette.greyscale[300]}>{timeText}</Text>
+                        <Box mt={2} flexDirection="row" alignItems="center" gap={8}>
+                            <Text fontSize={12} color={colors.timeText}>
+                                {timeText}
+                            </Text>
                             <Box
                                 width={4}
                                 height={4}
                                 borderRadius={2}
-                                backgroundColor={colors.palette.greyscale[300]}
+                                backgroundColor={colors.timeText}
                             />
-                            <Text fontSize={12}
-                                  color={colors.palette.greyscale[300]}>{readTimeText}</Text>
+                            <Text fontSize={12} color={colors.timeText}>
+                                {readTimeText}
+                            </Text>
                         </Box>
                     </Box>
                 </ImageBackground>
             </Box>
-        </Pressable>
+        </TouchableOpacity>
     );
 };
 
@@ -61,48 +76,13 @@ const styles = StyleSheet.create({
     card: {
         width: '100%',
     },
-    imageWrap: {
-        borderRadius: 16,
-        overflow: 'hidden',
-        backgroundColor: '#E5E7EB',
-    },
     image: {
         height: 200,
         width: '100%',
         justifyContent: 'flex-end',
     },
-    content: {
-        padding: 14,
-        gap: 8,
-        flex: 1
-    },
-    badge: {
-        alignSelf: 'flex-start',
-        position: 'absolute',
-        top: 20,
-        left: 20,
-        paddingHorizontal: 10,
-        paddingVertical: 6,
-        borderRadius: 12,
-        backgroundColor: 'rgba(0,0,0,0.45)',
-    },
-    badgeText: {
-        fontSize: 12,
-        color: '#111827',
-        fontWeight: '600',
-    },
     title: {
-        flex: 1,
         paddingTop: 100,
-        fontSize: 16,
         lineHeight: 22,
-        color: '#ffffff',
-        fontWeight: '700',
-    },
-    metaRow: {
-        marginTop: 2,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 8,
     },
 });
