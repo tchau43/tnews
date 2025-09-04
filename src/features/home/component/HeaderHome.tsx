@@ -27,19 +27,12 @@ export const HeaderHome: React.FC<HeaderProps> = ({
             paddingTop={10}
         >
             <Box>
-                <Text
-                    fontSize={20}
-                    color={colors.text}
-                    style={{
-                        fontWeight: 700
-                    }}
-                >{greeting}</Text>
-                <Text
-                    fontSize={14}
-                    style={{
-                        fontWeight: 400
-                    }}
-                >{name}</Text>
+                <Text fontSize={20} color={colors.text} fontWeight="700">
+                    {greeting}
+                </Text>
+                <Text fontSize={14} fontWeight="400">
+                    {name}
+                </Text>
             </Box>
 
             <TouchableOpacity

@@ -20,7 +20,7 @@ export const EventCard: React.FC<Props> = ({
                                                timeText,
                                                readTimeText,
                                                onPress,
-                                               style,
+
                                            }) => {
     const { colors } = useTheme();
     return (
@@ -28,7 +28,7 @@ export const EventCard: React.FC<Props> = ({
             accessibilityRole="button"
             accessibilityLabel={title}
             onPress={onPress}
-            style={({ pressed }) => [styles.card, style, pressed && { opacity: 0.92 }]}>
+            style={({ pressed }) => [styles.card, pressed && { opacity: 0.92 }]}>
             <Box style={styles.imageWrap}>
                 <ImageBackground source={{ uri: imageUrl }} style={styles.image} resizeMode="cover">
                     <Box style={styles.content}>
@@ -84,11 +84,11 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10,
         paddingVertical: 6,
         borderRadius: 12,
-        backgroundColor: 'rgba(255,255,255,0.35)',
+        backgroundColor: 'rgba(0,0,0,0.45)',
     },
     badgeText: {
         fontSize: 12,
-        color: '#ffffff',
+        color: '#111827',
         fontWeight: '600',
     },
     title: {
