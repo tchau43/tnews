@@ -1,6 +1,6 @@
 import type { TopicItemProps } from '@/types/topic';
 
-export const MOCK_TOPICS: TopicItemProps[] = [
+export const MOCK_TOPICS = [
   {
     id: 1,
     name: 'politics',
@@ -13,17 +13,17 @@ export const MOCK_TOPICS: TopicItemProps[] = [
   },
   {
     id: 3,
-    name: 'world news',
-    postNum: '32M',
+    name: 'sports',
+    postNum: '18M',
   },
   {
     id: 4,
-    name: 'world news',
+    name: 'entertainment',
     postNum: '32M',
   },
   {
     id: 5,
-    name: 'world news',
+    name: 'science',
     postNum: '32M',
   },
   {
@@ -46,4 +46,4 @@ export const MOCK_TOPICS: TopicItemProps[] = [
     name: 'economy',
     postNum: '26K',
   },
-];
+] as const satisfies readonly TopicItemProps[];
