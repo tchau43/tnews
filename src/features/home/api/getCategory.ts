@@ -1,4 +1,18 @@
-export const categories = [
+export type CategoryId =
+    | 'all'
+    | 'sports'
+    | 'business'
+    | 'montserrat'
+    | 'technology'
+    | 'world'
+    | 'entertainment';
+
+export interface Category {
+    id: CategoryId;
+    label: string;
+}
+
+export const categories: Category[] = [
     { id: 'all', label: 'All News' },
     { id: 'sports', label: 'Sports' },
     { id: 'business', label: 'Business' },

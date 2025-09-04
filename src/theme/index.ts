@@ -38,7 +38,7 @@ export const darkColors: ColorType = {
 
   // background
   background: colors.greyscale[900],
-  surface: colors.grey[50],
+  surface: colors.grey[800],
   error: colors.error[100],
 
   // border
@@ -52,7 +52,7 @@ export const darkColors: ColorType = {
   onError: colors.white,
   placeholder: colors.greyDarker,
 
-  // insert the colors as pelette
+  // insert the colors as palette
   palette: colors,
 
   card: colors.greyscale[800]

@@ -2,6 +2,7 @@ import React from 'react';
 import { ImageBackground, Pressable, StyleSheet } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import { useTheme } from '@react-navigation/native';
 
 type Props = {
     imageUrl: string;
@@ -10,7 +11,6 @@ type Props = {
     timeText: string;
     readTimeText: string;
     onPress?: () => void;
-    style?: any;
 };
 
 export const EventCard: React.FC<Props> = ({
@@ -22,6 +22,7 @@ export const EventCard: React.FC<Props> = ({
                                                onPress,
                                                style,
                                            }) => {
+    const { colors } = useTheme();
     return (
         <Pressable
             accessibilityRole="button"
@@ -38,9 +39,16 @@ export const EventCard: React.FC<Props> = ({
                             {title}
                         </Text>
                         <Box style={styles.metaRow}>
-                            <Text style={styles.meta}>{timeText}</Text>
-                            <Box style={styles.dot}/>
-                            <Text style={styles.meta}>{readTimeText}</Text>
+                            <Text fontSize={12}
+                                  color={colors.palette.greyscale[300]}>{timeText}</Text>
+                            <Box
+                                width={4}
+                                height={4}
+                                borderRadius={2}
+                                backgroundColor={colors.palette.greyscale[300]}
+                            />
+                            <Text fontSize={12}
+                                  color={colors.palette.greyscale[300]}>{readTimeText}</Text>
                         </Box>
                     </Box>
                 </ImageBackground>
@@ -96,15 +104,5 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 8,
-    },
-    meta: {
-        fontSize: 12,
-        color: 'rgba(255,255,255,0.85)',
-    },
-    dot: {
-        width: 4,
-        height: 4,
-        borderRadius: 2,
-        backgroundColor: 'rgba(255,255,255,0.85)',
     },
 });

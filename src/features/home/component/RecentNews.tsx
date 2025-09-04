@@ -80,7 +80,12 @@ export function RecentNewsSection({
                             </Text>
 
                             <Box style={styles.metaRow}>
-                                <Text style={styles.meta}>{item.timeText}</Text>
+                                {/*    meta: {*/}
+                                {/*    fontSize: 12,*/}
+                                {/*    color: '#6B7280',*/}
+                                {/*},*/}
+                                <Text fontSize={12}
+                                      color={colors.palette.greyscale[400]}>{item.timeText}</Text>
                                 <Box style={styles.dot}/>
                                 <Text style={styles.meta}>{item.category}</Text>
                             </Box>
@@ -93,28 +98,11 @@ export function RecentNewsSection({
 }
 
 const styles = StyleSheet.create({
-    card: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: '#FFFFFF',
-        borderRadius: 14,
-        height: 104,
-        padding: 12,
-        ...Platform.select({
-            ios: {
-                shadowColor: '#000',
-                shadowOpacity: 0.06,
-                shadowRadius: 8,
-                shadowOffset: { width: 0, height: 4 },
-            },
-            android: { elevation: 2 },
-        }),
-    },
+
     thumb: {
         width: 80,
         height: 80,
         borderRadius: 10,
-        backgroundColor: '#E5E7EB',
         marginRight: 12,
     },
     cardBody: {
@@ -125,10 +113,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
     },
-    meta: {
-        fontSize: 12,
-        color: '#6B7280',
-    },
+
     dot: {
         width: 4,
         height: 4,

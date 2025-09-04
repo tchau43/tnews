@@ -1,4 +1,14 @@
-export const trendingNews = [
+export interface TrendingNewsItem {
+    id: string;
+    rank: number;
+    author: string;
+    authorAvatar: string;
+    title: string;
+    timeText: string;
+    category: string;
+}
+
+export const trendingNews: TrendingNewsItem[] = [
     {
         id: 't1',
         rank: 1,

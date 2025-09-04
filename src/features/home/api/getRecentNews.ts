@@ -1,4 +1,12 @@
-export const recentNews = [
+export interface RecentNewsItem {
+    id: string;
+    title: string;
+    imageUrl: string;
+    timeText: string;
+    category: string;
+}
+
+export const recentNews: RecentNewsItem[] = [
     {
         id: '1',
         title: 'Elon Musk may be on the brink of achieving the impossible: S...',

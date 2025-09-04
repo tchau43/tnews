@@ -51,6 +51,9 @@ export const HeaderHome: React.FC<HeaderProps> = ({
                 }}
                 onPress={onPressNotification}
                 activeOpacity={0.7}
+                accessibilityRole="button"
+                accessibilityLabel="Notifications"
+                accessibilityHint="Opens notifications"
             >
                 <FontAwesome name="bell" size={22} color={colors.text}/>
                 {hasNotification && <Box
@@ -66,3 +69,5 @@ export const HeaderHome: React.FC<HeaderProps> = ({
         </Box>
     );
 };
+
+

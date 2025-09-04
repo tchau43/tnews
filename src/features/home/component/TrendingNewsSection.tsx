@@ -11,12 +11,12 @@ import { useTheme } from '@react-navigation/native';
 
 type TrendingItem = {
     id: string;
-    rank: number;         // 1,2,3...
+    rank: number;
     author: string;
-    authorAvatar: string; // url
+    authorAvatar: string;
     title: string;
-    timeText: string;     // "12 hours ago"
-    category: string;     // "World"
+    timeText: string;
+    category: string;
 };
 
 type Props = {
@@ -24,7 +24,6 @@ type Props = {
     data: TrendingItem[];
     onPressItem?: (item: TrendingItem) => void;
     onPressSeeAll?: () => void;
-    style?: any;
 };
 
 export function TrendingNewsSection({
@@ -71,7 +70,15 @@ export function TrendingNewsSection({
                     >
 
                         <Box style={styles.rankBox}>
-                            <Text style={styles.rankText}>
+                            {/*    rankText: {*/}
+                            {/*    fontSize: 18,*/}
+                            {/*    fontWeight: '700',*/}
+                            {/*    color: '#9AA4B2',*/}
+                            {/*},*/}
+                            <Text fontSize={18}
+                                  color={colors.palette.greyscale[400]}
+                                  style={{ fontWeight: '700' }}
+                            >
                                 {item.rank.toString().padStart(2, '0')}
                             </Text>
                         </Box>
@@ -113,24 +120,6 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         paddingTop: 8,
     },
-    header: {
-        marginBottom: 8,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-    },
-    headerTitle: {
-        fontSize: 18,
-        fontWeight: '700',
-        color: '#111827',
-    },
-    seeAll: {
-        fontSize: 14,
-        color: '#3B82F6',
-        fontWeight: '600',
-    },
-
-
     rankBox: {
         width: 42,
         borderRadius: 12,
@@ -138,12 +127,6 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'flex-start',
     },
-    rankText: {
-        fontSize: 18,
-        fontWeight: '700',
-        color: '#9AA4B2',
-    },
-
     card: {
         flex: 1,
         padding: 12,

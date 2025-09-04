@@ -10,15 +10,12 @@ import { RecentNewsSection } from '@/features/home/component/RecentNews';
 import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSection';
 import { ScrollView } from 'react-native';
 import { useTheme } from '@react-navigation/native';
-import { categories, recentNews, trendingNews } from '@/features/home/api';
-
-
+import { categories, featuredEvent, recentNews, trendingNews } from '@/features/home/api';
 
 const HomeScreen = () => {
     const { top } = useSafeAreaInsets();
     const [selected, setSelected] = useState('all');
     const { colors } = useTheme();
-    console.log('colors', colors.card);
     return (
         <Box flex={1}
              paddingTop={top}
@@ -29,7 +26,6 @@ const HomeScreen = () => {
                 name="Polina Shemanova"
                 greeting="Good Morning!"
                 hasNotification={true}
-                onPressNotification={() => console.log('Notification pressed')}
             />
             <TextField
                 placeholder="Search"
@@ -51,25 +47,19 @@ const HomeScreen = () => {
             />
             <ScrollView>
                 <EventCard
-                    imageUrl="https://images.pexels.com/photos/269948/pexels-photo-269948.jpeg"
-                    category="Sports"
-                    title="Lewis Hamilton feels ‘invigorated’ ahead of new F1 season for Ferrari"
-                    timeText="Just Now"
-                    readTimeText="5 mins read"
-                    onPress={() => console.log('open')}
+                    imageUrl={featuredEvent.imageUrl}
+                    category={featuredEvent.category}
+                    title={featuredEvent.title}
+                    timeText={featuredEvent.timeText}
+                    readTimeText={featuredEvent.readTimeText}
                 />
                 <RecentNewsSection
                     data={recentNews}
-                    onPressItem={(item) => console.log('open', item.id)}
-                    onPressSeeAll={() => console.log('see all')}
                 />
                 <TrendingNewsSection
                     data={trendingNews}
-                    onPressItem={(it) => console.log('open', it.id)}
-                    onPressSeeAll={() => console.log('see all')}
                 />
             </ScrollView>
-
         </Box>
     );
 };
