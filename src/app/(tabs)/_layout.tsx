@@ -11,6 +11,7 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
+        headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarStyle: Platform.select({
           ios: {
@@ -35,7 +36,7 @@ export default function TabLayout() {
         options={{
           title: 'Explore',
           tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name='code' color={color} />
+            <Ionicons name='search' size={28} color={color} />
           ),
         }}
       />

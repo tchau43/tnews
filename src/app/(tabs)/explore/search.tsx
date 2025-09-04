@@ -1,5 +1,5 @@
 import { Box } from '@/components/common/Layout/Box';
-import NewsCard from '@/features/explore/components/NewCard';
+import NewsCard from '@/features/explore/components/NewsCard';
 import { useSearchNewsMutation } from '@/features/explore/hooks/useSearchNewsMutation';
 import { BorderRadius } from '@/theme/borderRadius';
 import { colors } from '@/theme/colors';
@@ -8,87 +8,87 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  FlatList,
   Platform,
   SafeAreaView,
+  StyleSheet,
   TextInput,
-  ActivityIndicator,
 } from 'react-native';
-import { FlatList, ScrollView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const SearchNewsScreen = () => {
   const { t } = useTranslation('explore');
   const { top } = useSafeAreaInsets();
+
   const { searchText: initSearchText } = useLocalSearchParams<{
     searchText?: string;
   }>();
-
-  // chỉ cần 2 state: input để gõ, search để query
-  const [inputSearchText, setInputSearchText] = useState(initSearchText ?? '');
-  const [searchText, setSearchText] = useState(initSearchText ?? '');
+  const [searchText, setSearchText] = useState(initSearchText);
+  const [inputSearchText, setInputSearchText] = useState(initSearchText);
 
   const inputRef = useRef<TextInput>(null);
-
   const { mutate, data: searchedNews, isPending } = useSearchNewsMutation();
 
   const handleSearch = () => {
-    if (!inputSearchText.trim()) return;
-    setSearchText(inputSearchText);
-    mutate({ searchText: inputSearchText });
+    if (!searchText) return;
+
+    setSearchText(inputSearchText?.toLocaleLowerCase());
+
+    mutate({ searchText: inputSearchText?.toLocaleLowerCase() });
   };
 
   useEffect(() => {
-    if (initSearchText) {
-      mutate({ searchText: initSearchText });
-    }
-  }, [initSearchText]);
-
-  console.log('data: ', searchedNews);
+    handleSearch();
+  }, [searchText]);
 
   return (
     <SafeAreaView>
-      <Box px={24} marginTop={top} paddingTop={25}>
+      <Box px={24} marginTop={top} paddingTop={10}>
         <Box
-          flexDirection="row"
-          alignItems="center"
-          borderRadius={BorderRadius.FULL}
+          flexDirection='row'
+          alignItems='center'
           px={16}
           py={8}
           marginTop={20}
           backgroundColor={'rgba(213, 242, 252, 0.5)'}
+          border={1}
           borderColor={'#56CBF5'}
+          borderRadius={BorderRadius.FULL}
         >
-          <Ionicons name="search" size={24} color={colors.greyscale[400]} />
+          <Ionicons name='search' size={24} color={colors.greyscale[400]} />
           <TextInput
             ref={inputRef}
             style={[
-              Platform.OS === 'ios' && { paddingVertical: 16 },
-              { flex: 1 },
+              Platform.OS === 'ios' && {
+                paddingVertical: 16,
+              },
+              styles.input,
             ]}
             placeholder={t('searchPlaceholder')}
             value={inputSearchText}
             onChangeText={setInputSearchText}
             onSubmitEditing={handleSearch}
-            returnKeyType="search"
           />
         </Box>
 
-        {isPending && (
-          <Box marginTop={24} alignItems="center">
-            <ActivityIndicator size="large" />
-          </Box>
-        )}
-
-        {!isPending && (
-          <Box marginTop={24} gap={16}>
-            {searchedNews?.map(news => (
-              <NewsCard key={news.id} {...news} searchText={searchText} />
-            ))}
-          </Box>
-        )}
+        <FlatList
+          contentContainerStyle={{ marginTop: 24, paddingBottom: 60 }}
+          data={searchedNews}
+          keyExtractor={item => item.id.toString()}
+          renderItem={({ item }) => (
+            <NewsCard {...item} searchText={searchText} />
+          )}
+          ItemSeparatorComponent={() => <Box h={16} />}
+        />
       </Box>
     </SafeAreaView>
   );
 };
 
 export default SearchNewsScreen;
+
+const styles = StyleSheet.create({
+  input: {
+    fontSize: 14,
+  },
+});
