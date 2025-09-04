@@ -3,8 +3,11 @@ import { StyleSheet, ScrollView } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Item, Section, LogoutButton, UserProfile } from '@/features/profile';
 import { Text } from '@/components/common/Text/Text';
+import { UserProfile } from '@/features/profile/components/UserProfile';
+import { Section } from '@/features/profile/components/Section';
+import { Item } from '@/features/profile/components/Item';
+import { LogoutButton } from '@/features/profile/components/LogoutButton';
 
 export default function ProfileScreen() {
   const { top, bottom } = useSafeAreaInsets();

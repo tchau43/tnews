@@ -136,7 +136,6 @@ const TextField = forwardRef<any, TextFieldProps>(
           h={48}
           mb={12}
           paddingX={12}
-          paddingY={8}
           gap={8}
           style={[
             styles.containerInput,
