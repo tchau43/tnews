@@ -4,7 +4,7 @@ import { Text as RNText } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { fonts } from '@/theme/fonts';
 
-export type FontWeight = 'normal' | 'medium' | 'semibold' | 'bold';
+export type FontWeight = 'light' | 'normal' | 'medium' | 'semibold' | 'bold';
 
 export interface TextProps extends RNTextProps {
   fontSize?: number;
@@ -17,21 +17,21 @@ export interface TextProps extends RNTextProps {
 
 export const getFontFamily = (
   fontWeight: FontWeight = 'normal',
-  italic = false
+  italic = false,
 ): string => {
   switch (fontWeight) {
+    case 'light':
+      return italic ? fonts.Inter.LightItalic : fonts.Inter.Light;
     case 'normal':
-      return italic ? fonts.NunitoSans.Italic : fonts.NunitoSans.Regular;
+      return italic ? fonts.Inter.Italic : fonts.Inter.Regular;
     case 'medium':
-      return italic ? fonts.NunitoSans.MediumItalic : fonts.NunitoSans.Medium;
+      return italic ? fonts.Inter.MediumItalic : fonts.Inter.Medium;
     case 'semibold':
-      return italic
-        ? fonts.NunitoSans.SemiBoldItalic
-        : fonts.NunitoSans.SemiBold;
+      return italic ? fonts.Inter.SemiBoldItalic : fonts.Inter.SemiBold;
     case 'bold':
-      return italic ? fonts.NunitoSans.BoldItalic : fonts.NunitoSans.Bold;
+      return italic ? fonts.Inter.BoldItalic : fonts.Inter.Bold;
     default:
-      return italic ? fonts.NunitoSans.Italic : fonts.NunitoSans.Regular;
+      return italic ? fonts.Inter.Italic : fonts.Inter.Regular;
   }
 };
 
@@ -50,7 +50,7 @@ export const Text: React.FC<TextProps> = ({
 
   const fontFamily = useMemo(
     () => getFontFamily(fontWeight, italic),
-    [fontWeight, italic]
+    [fontWeight, italic],
   );
 
   return (
