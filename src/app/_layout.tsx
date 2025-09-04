@@ -72,12 +72,7 @@ export default function RootLayout() {
       />
       <QueryClientProvider client={queryClient}>
         <ThemeProvider value={colorScheme === 'dark' ? darkTheme : lightTheme}>
-          <Stack
-              screenOptions={{
-                  headerShown: false,
-                  animation: 'simple_push',
-                  animationDuration: 300,
-              }}>
+          <Stack>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="+not-found" />
           </Stack>

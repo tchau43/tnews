@@ -23,29 +23,29 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name="home"
+        name='index'
         options={{
           title: 'Home',
           tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name="home" color={color} />
+            <Ionicons size={28} name='home' color={color} />
           ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name='explore'
         options={{
           title: 'Explore',
           tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name="code" color={color} />
+            <Ionicons size={28} name='code' color={color} />
           ),
         }}
       />
       <Tabs.Screen
-        name="profile"
+        name='profile'
         options={{
           title: 'Profile',
           tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name="person" color={color} />
+            <Ionicons size={28} name='person' color={color} />
           ),
         }}
       />
