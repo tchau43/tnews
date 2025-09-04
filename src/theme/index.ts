@@ -26,6 +26,8 @@ export const lightColors = {
 
   // insert the colors as pelette
   palette: colors,
+
+  card: colors.greyscale[0]
 };
 
 export const darkColors: ColorType = {
@@ -35,7 +37,7 @@ export const darkColors: ColorType = {
   primaryVariant3: colors.blue[200],
 
   // background
-  background: colors.black,
+  background: colors.greyscale[900],
   surface: colors.grey[50],
   error: colors.error[100],
 
@@ -52,6 +54,8 @@ export const darkColors: ColorType = {
 
   // insert the colors as pelette
   palette: colors,
+
+  card: colors.greyscale[800]
 };
 
 export const lightTheme = {

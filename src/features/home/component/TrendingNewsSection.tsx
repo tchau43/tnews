@@ -7,6 +7,7 @@ import {
 } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import { useTheme } from '@react-navigation/native';
 
 type TrendingItem = {
     id: string;
@@ -33,12 +34,21 @@ export function TrendingNewsSection({
                                         onPressSeeAll,
                                         style,
                                     }: Props) {
+    const { colors } = useTheme();
     return (
         <Box style={[styles.section, style]}>
-            <Box style={styles.header}>
-                <Text style={styles.headerTitle}>{title}</Text>
+            <Box marginBottom={8}
+                 flexDirection={'row'}
+                 alignItems={'center'}
+                 justifyContent={'space-between'}>
+                <Text fontSize={18}
+                      color={colors.text}>{title}</Text>
                 <Pressable onPress={onPressSeeAll} hitSlop={8}>
-                    <Text style={styles.seeAll}>See All</Text>
+                    <Text fontSize={15}
+                          color={colors.primaryVariant}
+                          style={{
+                              fontWeight: '700'
+                          }}>See All</Text>
                 </Pressable>
             </Box>
 
@@ -51,7 +61,13 @@ export function TrendingNewsSection({
                 renderItem={({ item }) => (
                     <Pressable
                         onPress={() => onPressItem?.(item)}
-                        style={({ pressed }) => [styles.row, pressed && { opacity: 0.9 }]}
+                        style={{
+                            flexDirection: 'row',
+                            backgroundColor: colors.card,
+                            borderRadius: 20,
+                            alignItems: 'stretch',
+                            gap: 10,
+                        }}
                     >
 
                         <Box style={styles.rankBox}>
@@ -69,7 +85,13 @@ export function TrendingNewsSection({
                                 </Text>
                             </Box>
 
-                            <Text style={styles.title} numberOfLines={2}>
+                            <Text style={{
+                                fontSize: 14,
+                                lineHeight: 18,
+                                color: colors.text,
+                                fontWeight: '600',
+                                marginBottom: 8,
+                            }} numberOfLines={2}>
                                 {item.title}
                             </Text>
 
@@ -108,13 +130,7 @@ const styles = StyleSheet.create({
         fontWeight: '600',
     },
 
-    row: {
-        flexDirection: 'row',
-        backgroundColor: '#FFFFFF',
-        borderRadius: 20,
-        alignItems: 'stretch',
-        gap: 10,
-    },
+
     rankBox: {
         width: 42,
         borderRadius: 12,
@@ -131,7 +147,6 @@ const styles = StyleSheet.create({
     card: {
         flex: 1,
         padding: 12,
-
     },
     topRow: {
         flexDirection: 'row',
@@ -150,13 +165,6 @@ const styles = StyleSheet.create({
         fontSize: 12,
         color: '#6B7280',
         fontWeight: '600',
-    },
-    title: {
-        fontSize: 14,
-        lineHeight: 18,
-        color: '#111827',
-        fontWeight: '600',
-        marginBottom: 8,
     },
     metaRow: {
         flexDirection: 'row',

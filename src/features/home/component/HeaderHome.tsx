@@ -46,7 +46,7 @@ export const HeaderHome: React.FC<HeaderProps> = ({
                 style={{
                     position: 'relative',
                     padding: 10,
-                    backgroundColor: colors.surface,
+                    backgroundColor: colors.card,
                     borderRadius: 50,
                 }}
                 onPress={onPressNotification}

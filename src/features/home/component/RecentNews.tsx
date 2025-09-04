@@ -1,13 +1,14 @@
-import React from "react";
+import React from 'react';
 import {
-    Text,
     Image,
     StyleSheet,
     FlatList,
     Pressable,
     Platform,
-} from "react-native";
-import {Box} from "@/components/common/Layout/Box";
+} from 'react-native';
+import { Text } from '@/components/common/Text/Text';
+import { Box } from '@/components/common/Layout/Box';
+import { useTheme } from '@react-navigation/native';
 
 type NewsItem = {
     id: string;
@@ -22,46 +23,65 @@ type SectionProps = {
     data: NewsItem[];
     onPressItem?: (item: NewsItem) => void;
     onPressSeeAll?: () => void;
-    style?: any;
 };
 
 export function RecentNewsSection({
-                                      title = "Recent News",
+                                      title = 'Recent News',
                                       data,
                                       onPressItem,
                                       onPressSeeAll,
-                                      style,
                                   }: SectionProps) {
+    const { colors } = useTheme();
     return (
-        <Box style={[styles.section, style]}>
-            {/* Header */}
-            <Box style={styles.header}>
-                <Text style={styles.headerTitle}>{title}</Text>
+        <Box paddingY={16}
+             paddingTop={8}>
+            <Box marginBottom={8}
+                 flexDirection={'row'}
+                 alignItems={'center'}
+                 justifyContent={'space-between'}>
+                <Text fontSize={18}
+                      color={colors.text}>{title}</Text>
                 <Pressable onPress={onPressSeeAll} hitSlop={8}>
-                    <Text style={styles.seeAll}>See All</Text>
+                    <Text fontSize={15}
+                          color={colors.primaryVariant}
+                          style={{
+                              fontWeight: '700'
+                          }}>See All</Text>
                 </Pressable>
             </Box>
 
-            {/* List */}
             <FlatList
                 data={data}
                 keyExtractor={(it) => it.id}
                 scrollEnabled={false}
-                ItemSeparatorComponent={() => <Box style={{ height: 12 }} />}
+                ItemSeparatorComponent={() => <Box style={{ height: 12 }}/>}
                 renderItem={({ item }) => (
                     <Pressable
                         onPress={() => onPressItem?.(item)}
-                        style={({ pressed }) => [styles.card, pressed && { opacity: 0.9 }]}
+                        style={{
+                            flexDirection: 'row',
+                            backgroundColor: colors.card,
+                            borderRadius: 20,
+                            alignItems: 'stretch',
+                            gap: 10,
+                        }}
                     >
-                        <Image source={{ uri: item.imageUrl }} style={styles.thumb} />
+                        <Image source={{ uri: item.imageUrl }} style={styles.thumb}/>
                         <Box style={styles.cardBody}>
-                            <Text numberOfLines={2} style={styles.title}>
+                            <Text numberOfLines={2}
+                                  style={{
+                                      fontSize: 14,
+                                      lineHeight: 18,
+                                      color: colors.text,
+                                      fontWeight: '600',
+                                      marginBottom: 6,
+                                  }}>
                                 {item.title}
                             </Text>
 
                             <Box style={styles.metaRow}>
                                 <Text style={styles.meta}>{item.timeText}</Text>
-                                <Box style={styles.dot} />
+                                <Box style={styles.dot}/>
                                 <Text style={styles.meta}>{item.category}</Text>
                             </Box>
                         </Box>
@@ -73,37 +93,16 @@ export function RecentNewsSection({
 }
 
 const styles = StyleSheet.create({
-    section: {
-        paddingHorizontal: 16,
-        paddingTop: 8,
-    },
-    header: {
-        marginBottom: 8,
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
-    },
-    headerTitle: {
-        fontSize: 18,
-        fontWeight: "700",
-        color: "#111827",
-    },
-    seeAll: {
-        fontSize: 14,
-        color: "#3B82F6",
-        fontWeight: "600",
-    },
-
     card: {
-        flexDirection: "row",
-        alignItems: "center",
-        backgroundColor: "#FFFFFF",
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#FFFFFF',
         borderRadius: 14,
         height: 104,
         padding: 12,
         ...Platform.select({
             ios: {
-                shadowColor: "#000",
+                shadowColor: '#000',
                 shadowOpacity: 0.06,
                 shadowRadius: 8,
                 shadowOffset: { width: 0, height: 4 },
@@ -115,32 +114,26 @@ const styles = StyleSheet.create({
         width: 80,
         height: 80,
         borderRadius: 10,
-        backgroundColor: "#E5E7EB",
+        backgroundColor: '#E5E7EB',
         marginRight: 12,
     },
     cardBody: {
         flex: 1,
     },
-    title: {
-        fontSize: 14,
-        lineHeight: 18,
-        color: "#111827",
-        fontWeight: "600",
-        marginBottom: 6,
-    },
+
     metaRow: {
-        flexDirection: "row",
-        alignItems: "center",
+        flexDirection: 'row',
+        alignItems: 'center',
     },
     meta: {
         fontSize: 12,
-        color: "#6B7280",
+        color: '#6B7280',
     },
     dot: {
         width: 4,
         height: 4,
         borderRadius: 2,
-        backgroundColor: "#9CA3AF",
+        backgroundColor: '#9CA3AF',
         marginHorizontal: 6,
     },
 });

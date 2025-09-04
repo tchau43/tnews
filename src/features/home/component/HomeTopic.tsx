@@ -38,7 +38,7 @@ export const HomeTopic: FC<Props> = ({ data, selectedId, onChange }) => {
                             active ? {
                                 backgroundColor: colors.primary,
                             } : {
-                                backgroundColor: colors.palette.greyscale[0]
+                                backgroundColor: colors.card
                             },
                             pressed && { opacity: 0.85 },
                             idx === 0 && { marginLeft: 0 },
