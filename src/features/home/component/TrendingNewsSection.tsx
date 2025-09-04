@@ -4,6 +4,8 @@ import {
     StyleSheet,
     FlatList,
     Pressable,
+    StyleProp,
+    ViewStyle,
 } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -24,6 +26,7 @@ type Props = {
     data: TrendingItem[];
     onPressItem?: (item: TrendingItem) => void;
     onPressSeeAll?: () => void;
+    style?: StyleProp<ViewStyle>;
 };
 
 export function TrendingNewsSection({
