@@ -6,12 +6,11 @@ import { useTheme } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function TabLayout() {
-    const { colors } = useTheme();
+  const { colors } = useTheme();
 
   return (
     <Tabs
       screenOptions={{
-        headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarStyle: Platform.select({
           ios: {
@@ -23,20 +22,20 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name="index"
+        name='index'
         options={{
           title: 'Home',
           tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name="home" color={color} />
+            <Ionicons size={28} name='home' color={color} />
           ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name='explore'
         options={{
           title: 'Explore',
           tabBarIcon: ({ color }) => (
-            <Ionicons name="search" size={28} color={color} />
+            <Ionicons size={28} name='code' color={color} />
           ),
         }}
       />
