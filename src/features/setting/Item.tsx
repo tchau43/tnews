@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity } from 'react-native';
-import { Link, useRouter } from 'expo-router';
+import { Link } from 'expo-router';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
@@ -28,7 +28,7 @@ export const Item: React.FC<ItemProps> = ({
   const content = (
     <TouchableOpacity
       style={styles.listItem}
-      onPress={onPress}
+      onPress={!href ? onPress : undefined}
       disabled={!onPress && !href}
     >
       <Box style={styles.itemIcon}>
@@ -54,7 +54,7 @@ export const Item: React.FC<ItemProps> = ({
 
   if (href) {
     return (
-      <Link href={href as any} asChild>
+      <Link href={href as any} asChild onPress={onPress}>
         {content}
       </Link>
     );

@@ -1,19 +1,17 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
+import { StyleSheet, ScrollView } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Item, Section, LogoutButton, UserProfile } from '@/components/account';
+import { Item, Section, LogoutButton, UserProfile } from '@/features/setting';
 import { Text } from '@/components/common/Text/Text';
 
 export default function ProfileScreen() {
-  const router = useRouter();
-  const { top } = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
 
   return (
-    <Box pt={top + 16} style={styles.screen}>
-      <Box flexGrow={1}>
+    <Box pt={top + 16} pb={bottom + 16} style={styles.screen}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <UserProfile name="John Doe" email="johndoe@example.com" />
 
         <Box style={styles.card} mt={32} py={20}>
@@ -27,7 +25,7 @@ export default function ProfileScreen() {
               <Item
                 icon="key"
                 label="Account Security"
-                onPress={() => router.push('/profile/account-security')}
+                href="/profile/account-security"
               />
             </Section>
 
@@ -60,14 +58,13 @@ export default function ProfileScreen() {
               <Item
                 icon="x-circle"
                 label="Delete Account"
-                onPress={() => router.push('/profile/delete-account')}
+                href="/profile/delete-account"
               />
             </Section>
           </Box>
         </Box>
-      </Box>
-
-      <LogoutButton onPress={() => console.log('Logout pressed')} />
+        <LogoutButton onPress={() => console.log('Logout pressed')} />
+      </ScrollView>
     </Box>
   );
 }
