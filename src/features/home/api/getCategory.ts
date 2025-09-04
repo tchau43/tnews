@@ -4,6 +4,7 @@ export type CategoryId =
     | 'business'
     | 'montserrat'
     | 'technology'
+    | 'science'
     | 'world'
     | 'entertainment';
 
@@ -18,6 +19,7 @@ export const categories: Category[] = [
     { id: 'business', label: 'Business' },
     { id: 'montserrat', label: 'Montserrat' },
     { id: 'technology', label: 'Technology' },
+    { id: 'science', label: 'Science' },
     { id: 'world', label: 'World' },
     { id: 'entertainment', label: 'Entertainment' },
 ];

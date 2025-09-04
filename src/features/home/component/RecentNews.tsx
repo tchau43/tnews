@@ -14,8 +14,8 @@ type NewsItem = {
     id: string;
     title: string;
     imageUrl: string;
-    timeText: string;     // "2 hours ago"
-    category: string;     // "World"
+    timeText: string;
+    category: string;
 };
 
 type SectionProps = {
@@ -43,7 +43,7 @@ export function RecentNewsSection({
                       color={colors.text}>{title}</Text>
                 <Pressable onPress={onPressSeeAll} hitSlop={8}>
                     <Text fontSize={15}
-                          color={colors.primaryVariant}
+                          color={colors.primary}
                           style={{
                               fontWeight: '700'
                           }}>See All</Text>
@@ -80,14 +80,10 @@ export function RecentNewsSection({
                             </Text>
 
                             <Box style={styles.metaRow}>
-                                {/*    meta: {*/}
-                                {/*    fontSize: 12,*/}
-                                {/*    color: '#6B7280',*/}
-                                {/*},*/}
                                 <Text fontSize={12}
                                       color={colors.palette.greyscale[400]}>{item.timeText}</Text>
                                 <Box style={styles.dot}/>
-                                <Text style={styles.meta}>{item.category}</Text>
+                                <Text fontSize={12} color={colors.palette.greyscale[400]}>{item.category}</Text>
                             </Box>
                         </Box>
                     </Pressable>

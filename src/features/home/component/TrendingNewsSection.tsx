@@ -68,13 +68,7 @@ export function TrendingNewsSection({
                             gap: 10,
                         }}
                     >
-
                         <Box style={styles.rankBox}>
-                            {/*    rankText: {*/}
-                            {/*    fontSize: 18,*/}
-                            {/*    fontWeight: '700',*/}
-                            {/*    color: '#9AA4B2',*/}
-                            {/*},*/}
                             <Text fontSize={18}
                                   color={colors.palette.greyscale[400]}
                                   style={{ fontWeight: '700' }}
