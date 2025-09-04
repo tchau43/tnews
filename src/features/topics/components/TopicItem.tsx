@@ -2,9 +2,12 @@ import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { colors } from '@/theme/colors';
 import { TopicItemProps } from '@/types/topic';
+import { useTranslation } from 'react-i18next';
 import { Text } from 'react-native';
 
 export default function TopicItem({ name, postNum }: TopicItemProps) {
+  const { t } = useTranslation('topic');
+
   const capitalizeFirstLetter = (str: string): string =>
     str.charAt(0).toUpperCase() + str.slice(1);
 
@@ -27,12 +30,14 @@ export default function TopicItem({ name, postNum }: TopicItemProps) {
           <Text style={{ fontWeight: 'bold' }}>
             {capitalizeFirstLetter(name)}
           </Text>
-          <Text style={{ color: colors.greyscale[400] }}>{postNum} posts</Text>
+          <Text style={{ color: colors.greyscale[400] }}>
+            {`${postNum} ${t('posts')}`}
+          </Text>
         </Box>
       </Box>
       <Box></Box>
       <Button
-        text="Follow"
+        text={`${t('follow')}`}
         size="small"
         style={{ width: '20%' }}
         onPress={() => {

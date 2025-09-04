@@ -1,6 +1,6 @@
 import { TopicItemProps } from '@/types/topic';
 
-export const topicsData: TopicItemProps[] = [
+export const MOCK_TOPICS: TopicItemProps[] = [
   {
     id: 1,
     name: 'politics',
