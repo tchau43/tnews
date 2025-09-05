@@ -12,6 +12,8 @@ declare module 'i18next' {
       profile: (typeof EN['profile']);
       personalData: (typeof EN['personalData']);
       explore: (typeof EN['explore']);
+      privacyPolicy: (typeof EN['privacyPolicy']);
+      supportCenter: (typeof EN['supportCenter']);
     };
   }
 }

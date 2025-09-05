@@ -1,5 +1,6 @@
+
+import { Tabs, usePathname } from 'expo-router';
 import React from 'react';
-import { Tabs } from 'expo-router';
 import { Platform } from 'react-native';
 
 import { useTheme } from '@react-navigation/native';
@@ -8,10 +9,11 @@ import { useTranslation } from 'react-i18next';
 
 export default function TabLayout() {
   const { colors } = useTheme();
-  const { t } = useTranslation('screens');
+  const pathname = usePathname();
 
   // Hide tab bar when in profile stack (except profile index)
   const shouldHideTabBar = pathname.startsWith('/profile/') && pathname !== '/profile';
+  const { t } = useTranslation('screens');
 
   return (
     <Tabs
