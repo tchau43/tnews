@@ -1,4 +1,4 @@
-import { INews } from '../types';
+import type { INews } from '../types';
 
 export const searchNews = async ({
   searchText,

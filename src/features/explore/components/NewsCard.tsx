@@ -6,7 +6,7 @@ import { BorderRadius } from '@/theme/borderRadius';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { INews } from '../types';
+import type { INews } from '../types';
 
 const NewsCard = ({
   news,
@@ -18,7 +18,7 @@ const NewsCard = ({
   const { colors: themeColors } = useTheme();
   const { t } = useTranslation('explore');
 
-  const { id, authorName, imageUrl, readMins, title } = news;
+  const { authorName, imageUrl, readMins, title } = news;
 
   return (
     <Box
