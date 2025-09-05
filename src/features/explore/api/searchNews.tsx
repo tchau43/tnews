@@ -1,19 +1,13 @@
-export type NewsItem = {
-  id: number;
-  imageUrl: string;
-  title: string;
-  authorName: string;
-  readMins: number;
-};
+import { INews } from '../types';
 
 export const searchNews = async ({
   searchText,
 }: {
   searchText?: string;
-}): Promise<NewsItem[]> => {
+}): Promise<INews[]> => {
   await new Promise(resolve => setTimeout(resolve, 500));
 
-  const allNews: NewsItem[] = [
+  const allNews: INews[] = [
     {
       id: 1,
       imageUrl:

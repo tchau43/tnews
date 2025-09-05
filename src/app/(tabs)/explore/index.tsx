@@ -9,7 +9,7 @@ import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -25,7 +25,7 @@ const ExploreScreen = () => {
   const { data: suggestedCreators } = useSuggestedCreators();
   const { data: trendingTopics } = useTrendingTopics();
 
-  const handleSearch = () => {
+  const handleSearch = useCallback(() => {
     const q = searchText.trim();
 
     if (!q) return;
@@ -36,7 +36,7 @@ const ExploreScreen = () => {
         searchText: q,
       },
     });
-  };
+  }, [searchText, router]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: themeColors.surface }}>

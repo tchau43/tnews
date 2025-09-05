@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import SearchIcon from '@/assets/icons/SearchIcon';
 import { Box } from '@/components/common/Layout/Box';
 import NewsCard from '@/features/explore/components/NewsCard';
@@ -24,11 +24,11 @@ const SearchNewsScreen = () => {
   const inputRef = useRef<TextInput>(null);
   const { mutate, data: searchedNews, isPending } = useSearchNewsMutation();
 
-  const handleSearch = () => {
+  const handleSearch = useCallback(() => {
     const q = inputSearchText?.trim();
     if (!q || q === searchText) return;
     setSearchText(q.toLowerCase());
-  };
+  }, [inputSearchText, searchText]);
 
   useEffect(() => {
     if (searchText?.trim()) {
@@ -72,7 +72,7 @@ const SearchNewsScreen = () => {
           data={searchedNews ?? []}
           keyExtractor={item => item.id.toString()}
           renderItem={({ item }) => (
-            <NewsCard {...item} searchText={searchText} />
+            <NewsCard news={item} searchText={searchText} />
           )}
           ItemSeparatorComponent={() => <Box h={16} />}
         />

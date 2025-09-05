@@ -5,23 +5,20 @@ import { Box } from '@/components/common/Layout/Box';
 import { BorderRadius } from '@/theme/borderRadius';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { INews } from '../types';
 
 const NewsCard = ({
-  id,
-  imageUrl,
-  title,
-  authorName,
-  readMins,
+  news,
   searchText,
 }: {
-  id: number;
-  imageUrl: string;
-  title: string;
-  authorName: string;
-  readMins: number;
+  news: INews;
   searchText?: string;
 }) => {
   const { colors: themeColors } = useTheme();
+  const { t } = useTranslation('explore');
+
+  const { id, authorName, imageUrl, readMins, title } = news;
 
   return (
     <Box
@@ -54,7 +51,7 @@ const NewsCard = ({
             ellipsizeMode='tail'
             style={{ flexShrink: 1, marginRight: 4 }}
           >
-            {`by ${authorName} • `}
+            {`${t('by')} ${authorName} • `}
           </Text>
 
           <Text fontSize={12} color={themeColors.textSecondary}>

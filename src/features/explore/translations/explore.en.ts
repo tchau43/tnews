@@ -4,4 +4,5 @@ export const explore = {
   trendingTopics: 'Trending Topics',
   suggestedCreator: 'Suggested Creator',
   seeAll: 'See All',
+  by: 'by',
 };
