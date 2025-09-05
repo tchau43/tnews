@@ -25,7 +25,7 @@ export const en = {
     supportCenter: 'Support Center',
     privacyPolicy: 'Privacy & Policy',
     language: 'Language',
-    pushNotification: 'Push Notification',
+    pushNotification: 'Push Notifications',
   },
   profile: {
     sections: {
@@ -40,7 +40,7 @@ export const en = {
       privacyPolicy: 'Privacy & Policy',
       aboutApp: 'About App',
       language: 'Language',
-      pushNotification: 'Push Notification',
+      pushNotification: 'Push Notifications',
       clearCache: 'Clear Cache',
       deleteAccount: 'Delete Account',
       cacheSize: '{{size}} MB',
@@ -58,7 +58,7 @@ export const en = {
     },
     placeholders: {
       fullName: 'Enter your full name',
-      phoneNumber: 'Phone number',
+      phoneNumber: 'Enter your phone number',
       email: 'Enter your email',
       dateOfBirth: 'Select date of birth',
     },

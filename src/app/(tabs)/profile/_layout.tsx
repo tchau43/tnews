@@ -12,45 +12,22 @@ export default function ProfileStackLayout() {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="personal-data"
-        options={{
-          headerTitle: t('personalData'),
-        }}
-      />
-      <Stack.Screen
-        name="account-security"
-        options={{
-          headerTitle: t('accountSecurity'),
-        }}
-      />
-      <Stack.Screen
-        name="delete-account"
-        options={{
-          headerTitle: t('deleteAccount'),
-          presentation: 'modal',
-        }}
-      />
-      <Stack.Screen
-        name="about"
-        options={{ headerTitle: t('about') }}
-      />
-      <Stack.Screen
-        name="language"
-        options={{ headerTitle: t('language') }}
-      />
-      <Stack.Screen
-        name="privacy-policy"
-        options={{ headerTitle: t('privacyPolicy') }}
-      />
-      <Stack.Screen
-        name="push-notification"
-        options={{ headerTitle: t('pushNotification') }}
-      />
-      <Stack.Screen
-        name="support-center"
-        options={{ headerTitle: t('supportCenter') }}
-      />
+      {[
+        { name: 'personal-data', key: 'personalData' },
+        { name: 'account-security', key: 'accountSecurity' },
+        { name: 'delete-account', key: 'deleteAccount', options: { presentation: 'modal' as const } },
+        { name: 'about', key: 'about' },
+        { name: 'language', key: 'language' },
+        { name: 'privacy-policy', key: 'privacyPolicy' },
+        { name: 'push-notification', key: 'pushNotification' },
+        { name: 'support-center', key: 'supportCenter' },
+      ].map(({ name, key, options }) => (
+        <Stack.Screen
+          key={name}
+          name={name}
+          options={{ headerTitle: t(key as any), ...(options ?? {}) }}
+        />
+      ))}
     </Stack>
   );
 }
