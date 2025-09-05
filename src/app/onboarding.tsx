@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, { useState } from 'react';
-import { TouchableOpacity } from 'react-native';
+import React, { useState, useRef } from 'react';
+import { TouchableOpacity, FlatList, Dimensions, Animated } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import { Box } from '@/components/common/Layout/Box';
@@ -15,12 +15,29 @@ import onboardingIcon1 from '@/assets/svg/onboardingIcon1';
 import onboardingIcon2 from '@/assets/svg/onboardingIcon2';
 import onboardingIcon3 from '@/assets/svg/onboardingIcon3';
 
+const { width: screenWidth } = Dimensions.get('window');
+
 export default function Onboarding() {
   const router = useRouter();
   const { colors } = useTheme();
   const { t } = useTranslation('onboarding');
+  // If you have a custom type for translation keys, add "getStarted" to it.
+  // Example: If you use a type/interface for keys, update it like below:
+
+  // type OnboardingTranslationKeys =
+  //   | "skip"
+  //   | "continue"
+  //   | "getStarted" // <-- Add this line
+  //   | "page1.title"
+  //   | "page1.description"
+  //   | "page2.title"
+  //   | "page2.description"
+  //   | "page3.title"
+  //   | "page3.description";
   const { setHasSeenOnboarding } = useDeviceStore();
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(0);
+  const flatListRef = useRef<FlatList>(null);
+  const scrollX = useRef(new Animated.Value(0)).current;
 
   const pages = [
     {
@@ -41,8 +58,10 @@ export default function Onboarding() {
   ];
 
   const handleContinue = () => {
-    if (currentPage < 3) {
-      setCurrentPage(currentPage + 1);
+    if (currentPage < pages.length - 1) {
+      const nextPage = currentPage + 1;
+      flatListRef.current?.scrollToIndex({ index: nextPage, animated: true });
+      setCurrentPage(nextPage);
     } else {
       router.replace('/get-started');
       setHasSeenOnboarding(true);
@@ -54,24 +73,91 @@ export default function Onboarding() {
     setHasSeenOnboarding(true);
   };
 
+  const onViewableItemsChanged = useRef(({ viewableItems }: any) => {
+    if (viewableItems.length > 0) {
+      setCurrentPage(viewableItems[0].index);
+    }
+  }).current;
+
+  const viewabilityConfig = useRef({
+    itemVisiblePercentThreshold: 50,
+  }).current;
+
+  const renderItem = ({ item, index }: { item: any; index: number }) => (
+    <Box
+      width={screenWidth}
+      flex={1}
+      justifyContent='center'
+      alignItems='center'
+      px={20}
+    >
+      {React.createElement(item.image, {
+        width: 300,
+        height: 292.78,
+      })}
+
+      <Text
+        fontSize={24}
+        fontWeight='bold'
+        align='center'
+        style={{ marginTop: 47 }}
+      >
+        {item.title}
+      </Text>
+
+      <Text
+        fontSize={14}
+        align='center'
+        style={{ marginTop: 16, paddingHorizontal: 24 }}
+      >
+        {item.description}
+      </Text>
+    </Box>
+  );
+
+  // Progress bar component với animation
+  const ProgressBar = () => {
+    return (
+          <Box flex={1} flexDirection='row' mt={60} px={24}>
+      {[0, 1, 2].map(index => {
+        const inputRange = [
+          (index - 1) * screenWidth,
+          index * screenWidth,
+          (index + 1) * screenWidth,
+        ];
+
+        const backgroundColor = scrollX.interpolate({
+          inputRange,
+          outputRange: [
+            colors.palette.greyscale[100],
+            colors.primary,
+            colors.palette.greyscale[100],
+          ],
+          extrapolate: 'clamp',
+        });
+
+        return (
+          <Animated.View
+            key={index}
+            style={{
+              flex: 1,
+              height: 4,
+              borderRadius: 16,
+              backgroundColor, // Sử dụng animated backgroundColor
+              marginHorizontal: 2,
+            }}
+          />
+        );
+      })}
+    </Box>
+    );
+  };
+
   return (
     <SafeAreaView style={style.container}>
-      <Box flexDirection="row" alignItems="center">
-        <Box flex={1} flexDirection="row" mt={60} px={24}>
-          {[1, 2, 3].map(index => (
-            <Box
-              key={index}
-              flex={1}
-              height={4}
-              borderRadius={16}
-              backgroundColor={
-                index === currentPage
-                  ? colors.primary
-                  : colors.palette.greyscale[100]
-              }
-              mx={2}
-            />
-          ))}
+      <Box flexDirection='row' alignItems='center'>
+        <Box flex={1}>
+          <ProgressBar />
         </Box>
 
         <TouchableOpacity
@@ -83,34 +169,28 @@ export default function Onboarding() {
           </Text>
         </TouchableOpacity>
       </Box>
-      <Box flex={1} justifyContent="center" alignItems="center" px={20}>
-        {React.createElement(pages[currentPage - 1].image, {
-          width: 300,
-          height: 292.78,
-        })}
 
-        <Text
-          fontSize={24}
-          fontWeight="bold"
-          align="center"
-          style={{ marginTop: 47 }}
-        >
-          {pages[currentPage - 1].title}
-        </Text>
-
-        <Text
-          fontSize={14}
-          align="center"
-          style={{ marginTop: 16, paddingHorizontal: 24 }}
-        >
-          {pages[currentPage - 1].description}
-        </Text>
-      </Box>
+      <FlatList
+        ref={flatListRef}
+        data={pages}
+        renderItem={renderItem}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        keyExtractor={(_, index) => index.toString()}
+        onScroll={Animated.event(
+          [{ nativeEvent: { contentOffset: { x: scrollX } } }],
+          { useNativeDriver: false },
+        )}
+        onViewableItemsChanged={onViewableItemsChanged}
+        viewabilityConfig={viewabilityConfig}
+        scrollEventThrottle={16}
+      />
 
       <Box mt={76} px={20}>
         <Button
           text={t('continue')}
-          variant="primary"
+          variant='primary'
           onPress={handleContinue}
           rounded
           textStyle={{

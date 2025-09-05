@@ -1,13 +1,14 @@
 /* eslint-disable react-native/no-inline-styles */
 /* eslint-disable react-native/no-color-literals */
 import React from 'react';
-import { ImageBackground, SafeAreaView } from 'react-native';
+import { ImageBackground } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { useTranslation } from 'react-i18next';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function GetStarted() {
   const router = useRouter();
@@ -19,8 +20,12 @@ export default function GetStarted() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
       <ImageBackground
         source={require('../assets/images/get-started.jpg')}
-        style={{ flex: 1, justifyContent: 'flex-end', transform: [{ scale: 1.1 }] }}
-        resizeMode="cover"
+        style={{
+          flex: 1,
+          justifyContent: 'flex-end',
+          transform: [{ scale: 1.5 }],
+        }}
+        resizeMode='cover'
       />
 
       <Box
@@ -28,34 +33,30 @@ export default function GetStarted() {
         borderTopLeftRadius={24}
         borderTopRightRadius={24}
         pt={40}
-        pb={60}
       >
         <Box mb={16} px={24}>
           <Text
             fontSize={24}
-            align="center"
-            fontWeight="semibold"
+            align='center'
+            fontWeight='semibold'
             style={{
-            marginBottom: 16,
-          }}
-        >
-          {tStarted('title')}
-        </Text>
-      </Box>
-      <Box mb={32}>
-        <Text
-          fontSize={14}
-          align="center"
-        >
-          {tStarted('description')}
-        </Text>
-      </Box>
+              marginBottom: 16,
+            }}
+          >
+            {tStarted('title')}
+          </Text>
+        </Box>
+        <Box mb={32}>
+          <Text fontSize={14} align='center'>
+            {tStarted('description')}
+          </Text>
+        </Box>
         <Box mb={20} px={20}>
           <Button
             text={t('signin')}
-            variant="primary"
+            variant='primary'
             onPress={() => {
-              router.push('/(auth)/login');
+              // router.push('/(auth)/login');
             }}
             rounded
             textStyle={{
@@ -81,7 +82,7 @@ export default function GetStarted() {
             }}
           />
         </Box>
-        <Box mb={13.5} px={24}>
+        <Box px={24}>
           <Button
             text={t('maybeLater')}
             variant={'secondary'}

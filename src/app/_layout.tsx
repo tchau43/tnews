@@ -1,6 +1,5 @@
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { StatusBar } from 'expo-status-bar';
 import React, { Suspense, useEffect } from 'react';
 import 'react-native-reanimated';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -20,7 +19,7 @@ function SplashFallback() {
     () => () => {
       SplashScreen.hideAsync();
     },
-    []
+    [],
   );
   return null;
 }
@@ -32,54 +31,54 @@ export default function RootLayout() {
       {/* Load fonts in suspense */}
       <AsyncFont
         src={require('../assets/fonts/Inter-Light.ttf')}
-        fontFamily="Inter-Light"
+        fontFamily='Inter-Light'
       />
       <AsyncFont
         src={require('../assets/fonts/Inter-LightItalic.ttf')}
-        fontFamily="Inter-LightItalic"
+        fontFamily='Inter-LightItalic'
       />
       <AsyncFont
         src={require('../assets/fonts/Inter-Regular.ttf')}
-        fontFamily="Inter-Regular"
+        fontFamily='Inter-Regular'
       />
       <AsyncFont
         src={require('../assets/fonts/Inter-Italic.ttf')}
-        fontFamily="Inter-Italic"
+        fontFamily='Inter-Italic'
       />
       <AsyncFont
         src={require('../assets/fonts/Inter-Medium.ttf')}
-        fontFamily="Inter-Medium"
+        fontFamily='Inter-Medium'
       />
       <AsyncFont
         src={require('../assets/fonts/Inter-MediumItalic.ttf')}
-        fontFamily="Inter-MediumItalic"
+        fontFamily='Inter-MediumItalic'
       />
       <AsyncFont
         src={require('../assets/fonts/Inter-SemiBold.ttf')}
-        fontFamily="Inter-SemiBold"
+        fontFamily='Inter-SemiBold'
       />
       <AsyncFont
         src={require('../assets/fonts/Inter-SemiBoldItalic.ttf')}
-        fontFamily="Inter-SemiBoldItalic"
+        fontFamily='Inter-SemiBoldItalic'
       />
       <AsyncFont
         src={require('../assets/fonts/Inter-Bold.ttf')}
-        fontFamily="Inter-Bold"
+        fontFamily='Inter-Bold'
       />
       <AsyncFont
         src={require('../assets/fonts/Inter-BoldItalic.ttf')}
-        fontFamily="Inter-BoldItalic"
+        fontFamily='Inter-BoldItalic'
       />
       <QueryClientProvider client={queryClient}>
         <ThemeProvider value={colorScheme === 'dark' ? darkTheme : lightTheme}>
-          <Stack>
-            <Stack.Screen name='onboarding' options={{ headerShown: false }} />
-            <Stack.Screen name='get-started' options={{ headerShown: false }} />
-            {/* <Stack.Screen name="(auth)" options={{ headerShown: false }} /> */}
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="+not-found" />
-          </Stack>
-          <StatusBar style="auto" />
+            <Stack screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="index" />
+              <Stack.Screen name="onboarding" />
+              <Stack.Screen name="get-started" />
+              <Stack.Screen name="(auth)" />
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen name="+not-found" />
+            </Stack>
         </ThemeProvider>
       </QueryClientProvider>
     </Suspense>
