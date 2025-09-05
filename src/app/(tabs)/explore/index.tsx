@@ -45,7 +45,7 @@ const ExploreScreen = () => {
             <TextInput
               ref={inputRef}
               style={[
-                { flex: 1, color: themeColors.text },
+                { flex: 1, color: themeColors.text, paddingHorizontal: 8 },
                 Platform.OS === 'ios' && {
                   paddingVertical: 16,
                 },
