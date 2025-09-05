@@ -33,7 +33,7 @@ export function TrendingNewsSection({
           hitSlop={8}
         >
           <Text fontSize={15} fontWeight='semibold' color={colors.primary}>
-            {`${t('seeAll')}`}
+            {t('seeAll')}
           </Text>
         </Box>
       </Box>

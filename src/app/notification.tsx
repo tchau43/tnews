@@ -3,21 +3,13 @@ import { FlatList, StyleSheet } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import { NotificationCard } from '@/features/home/component/NotificationCard';
-import { useQuery } from '@tanstack/react-query';
-import { listNotificationSections } from '@/features/home/api/notification.api';
+import { NotificationSection } from '@/features/home/component/NotificationSection';
+import { useNotificationSections } from '@/features/home/hooks/useNotificationSections';
 
 export default function NotificationScreen() {
   const { colors } = useTheme();
 
-  const {
-    data: sections,
-    isLoading,
-    isError,
-  } = useQuery({
-    queryKey: ['notifications', { page: 1, pageSize: 50 }],
-    queryFn: () => listNotificationSections({ page: 1, pageSize: 50 }),
-  });
+  const { data: sections, isLoading, isError } = useNotificationSections();
 
   if (isLoading) {
     return (
@@ -42,7 +34,7 @@ export default function NotificationScreen() {
         data={sections}
         keyExtractor={item => item.title}
         renderItem={({ item }) => (
-          <NotificationCard title={item.title} data={item.data} />
+          <NotificationSection title={item.title} data={item.data} />
         )}
       />
     </Box>

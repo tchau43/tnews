@@ -9,7 +9,7 @@ export default function TabLayout() {
 
   return (
     <Tabs
-      initialRouteName='home'
+      initialRouteName='index'
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
@@ -22,7 +22,7 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name='home'
+        name='index'
         options={{
           title: 'Home',
           tabBarIcon: ({ color, focused }) => (

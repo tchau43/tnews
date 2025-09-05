@@ -1,33 +1,34 @@
-import React, { memo } from 'react';
-import { FlatList, Image, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { memo, useCallback } from 'react';
+import { Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import type { NotificationItem as ApiNotificationItem } from '@/features/home/api/notification.api';
-
-type NotificationItem = ApiNotificationItem & { iconUri?: string };
+import type { NotificationItem } from '@/features/home/api/notification.api';
+import type { ViewStyle } from 'react-native';
 
 type Props = {
-  title: string;
-  data: NotificationItem[];
-  onPressItem?: (item: NotificationItem) => void;
+  item: NotificationItem;
+  onPress?: (item: NotificationItem) => void;
+  style?: ViewStyle;
 };
 
-export const NotificationCard = memo(function NotificationCard({
-  title,
-  data,
-  onPressItem,
+export const NotificationItemCard = memo(function NotificationItemCard({
+  item,
+  onPress,
+  style,
 }: Props) {
   const { colors } = useTheme();
-  const Card = ({ item }: { item: NotificationItem }) => (
+
+  const handlePress = useCallback(() => {
+    onPress?.(item);
+  }, [onPress, item]);
+
+  return (
     <TouchableOpacity
-      onPress={() => onPressItem?.(item)}
-      style={[
-        styles.card,
-        {
-          backgroundColor: colors.card,
-        },
-      ]}
+      onPress={handlePress}
+      activeOpacity={0.7}
+      style={[styles.card, { backgroundColor: colors.card }, style]}
+      accessibilityRole='button'
     >
       <Box
         marginRight={15}
@@ -35,6 +36,8 @@ export const NotificationCard = memo(function NotificationCard({
         backgroundColor={colors.primary}
         width={48}
         height={48}
+        alignItems='center'
+        justifyContent='center'
       >
         <Image
           source={
@@ -45,36 +48,28 @@ export const NotificationCard = memo(function NotificationCard({
           style={styles.avatar}
         />
       </Box>
+
       <Box flex={1}>
         <Box
-          flexDirection={'row'}
-          justifyContent={'space-between'}
+          flexDirection='row'
+          justifyContent='space-between'
           marginBottom={6}
+          alignItems='flex-start'
+          gap={8}
         >
-          <Text fontSize={16} fontWeight={'bold'} style={{ fontWeight: 700 }}>
+          <Text fontSize={16} fontWeight='bold' numberOfLines={1}>
             {item.title}
           </Text>
-          <Text color={colors.palette.greyscale[400]}>{item.time}</Text>
+          <Text color={colors.textSecondary} numberOfLines={1}>
+            {item.time}
+          </Text>
         </Box>
+
         <Text fontSize={15} numberOfLines={2}>
           {item.description}
         </Text>
       </Box>
     </TouchableOpacity>
-  );
-
-  return (
-    <Box marginBottom={10}>
-      <Text fontSize={14} fontWeight={'medium'}>
-        {title}
-      </Text>
-      <FlatList
-        data={data}
-        keyExtractor={it => it.id}
-        renderItem={({ item }) => <Card item={item} />}
-        scrollEnabled={false}
-      />
-    </Box>
   );
 });
 
@@ -82,15 +77,13 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     padding: 12,
-    borderRadius: 12,
     marginVertical: 5,
     alignItems: 'center',
-    height: 105,
-    justifyContent: 'center',
+    minHeight: 96, 
   },
   avatar: {
-    width: 48,
-    height: 48,
-    borderRadius: 48,
+    width: 32,
+    height: 32,
+    borderRadius: 32,
   },
 });

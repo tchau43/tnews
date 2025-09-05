@@ -33,7 +33,7 @@ const HomeScreen = () => {
     >
       <HeaderHome
         name='Polina Shemanova'
-        greeting={`${t('greetings')}`}
+        greeting={t('greetings')}
         hasNotification
         onPressNotification={() => router.push('/notification')}
       />
@@ -48,7 +48,7 @@ const HomeScreen = () => {
       >
         <IconSearch color={colors.textSecondary} width={18} height={18} />
         <TextInput
-          placeholder={`${t('search')}`}
+          placeholder={('search')}
           placeholderTextColor={colors.textSecondary}
           style={[styles.searchInput, { color: colors.text }]}
         />
@@ -68,12 +68,12 @@ const HomeScreen = () => {
         />
         <RecentNewsSection
           data={recentNews}
-          title={`${t('recentNews')}`}
+          title={t('recentNews')}
           onPressSeeAll={() => router.push('/recent_news')}
         />
         <TrendingNewsSection
           data={trendingNews}
-          title={`${t('trendingNews')}`}
+          title={t('trendingNews')}
           onPressSeeAll={() => router.push('/trending')}
         />
       </ScrollView>

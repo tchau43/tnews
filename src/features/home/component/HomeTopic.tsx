@@ -1,6 +1,12 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import type { FC } from 'react';
-import { FlatList, TouchableOpacity, StyleSheet, View } from 'react-native';
+import {
+  FlatList,
+  TouchableOpacity,
+  StyleSheet,
+  View,
+  type ListRenderItem,
+} from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Text } from '@/components/common/Text/Text';
 
@@ -15,6 +21,29 @@ type Props = {
 export const HomeTopic: FC<Props> = ({ data, selectedId, onChange }) => {
   const { colors } = useTheme();
 
+  const renderItem = useCallback<ListRenderItem<Topic>>(
+    ({ item }) => {
+      const active = item.id === selectedId;
+      return (
+        <TouchableOpacity
+          activeOpacity={0.85}
+          onPress={() => onChange(item.id)}
+          accessibilityRole='button'
+          accessibilityState={{ selected: active }}
+          style={[
+            styles.chip,
+            { backgroundColor: active ? colors.primary : colors.card },
+          ]}
+        >
+          <Text fontSize={14} color={active ? colors.onPrimary : undefined}>
+            {item.label}
+          </Text>
+        </TouchableOpacity>
+      );
+    },
+    [selectedId, onChange, colors.primary, colors.card, colors.onPrimary],
+  );
+
   return (
     <FlatList
       data={data}
@@ -23,28 +52,7 @@ export const HomeTopic: FC<Props> = ({ data, selectedId, onChange }) => {
       keyExtractor={item => item.id}
       contentContainerStyle={styles.container}
       style={styles.list}
-      renderItem={({ item }) => {
-        const active = item.id === selectedId;
-        return (
-          <TouchableOpacity
-            activeOpacity={0.85}
-            onPress={() => onChange(item.id)}
-            accessibilityRole='button'
-            accessibilityState={{ selected: active }}
-            style={[
-              styles.chip,
-              { backgroundColor: active ? colors.primary : colors.card },
-            ]}
-          >
-            <Text
-              style={[styles.label, active && styles.labelActive]}
-              color={active ? colors.onPrimary : undefined}
-            >
-              {item.label}
-            </Text>
-          </TouchableOpacity>
-        );
-      }}
+      renderItem={renderItem}
       ItemSeparatorComponent={Separator}
     />
   );
@@ -67,12 +75,6 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  label: {
-    fontSize: 14,
-  },
-  labelActive: {
-    fontWeight: '600',
   },
   separator: {
     width: 10,

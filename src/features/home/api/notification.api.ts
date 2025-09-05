@@ -4,6 +4,7 @@ export type NotificationItem = {
   description: string;
   time: string;
   createdAt: string;
+  iconUri?: string
 };
 
 export type NotificationSection = {
