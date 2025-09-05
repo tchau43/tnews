@@ -4,12 +4,10 @@ import { Text } from '@/components/common/Text/Text';
 import type { NotificationItem as ApiNotificationItem } from '@/features/home/api/notification.api';
 import { NotificationItemCard } from './NotificationCard';
 
-type NotificationItem = ApiNotificationItem & { iconUri?: string };
-
 type Props = {
   title: string;
-  data: NotificationItem[];
-  onPressItem?: (item: NotificationItem) => void;
+  data: ReadonlyArray<ApiNotificationItem>;
+  onPressItem?: (item: ApiNotificationItem) => void;
 };
 
 export const NotificationSection = memo(function NotificationSection({
@@ -19,14 +17,14 @@ export const NotificationSection = memo(function NotificationSection({
 }: Props) {
   return (
     <Box marginBottom={10}>
-      <Text fontSize={14} fontWeight="medium">
+      <Text fontSize={14} fontWeight='medium'>
         {title}
       </Text>
       <Box>
         {data.map((item, i) => (
           <Box key={item.id}>
             <NotificationItemCard item={item} onPress={onPressItem} />
-            {i < data.length - 1 && <Box height={10} />} 
+            {i < data.length - 1 && <Box height={10} />}
           </Box>
         ))}
       </Box>

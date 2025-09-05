@@ -53,7 +53,9 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
         keyExtractor={it => it.id}
         scrollEnabled={false}
         ItemSeparatorComponent={() => <Box height={10} />}
-        renderItem={renderItem}
+        renderItem={({ item }) => (
+          <RecentNewsCard item={item} onPress={onPressItem} />
+        )}
       />
     </Box>
   );

@@ -65,13 +65,11 @@ const HomeScreen = () => {
         <RecentNewsSection
           data={recentNews}
           title={t('recentNews')}
-          onPressItem={item => router.push(`/news/${item.id}`)}
           onPressSeeAll={() => router.push('/recent_news')}
         />
         <TrendingNewsSection
           data={trendingNews}
           title={t('trendingNews')}
-          onPressItem={item => router.push(`/news/${item.id}`)}
           onPressSeeAll={() => router.push('/trending')}
         />
       </ScrollView>
