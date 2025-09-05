@@ -1,3 +1,5 @@
+import {home} from '@/features/home/translation/home.en'
+
 const en = {
   common: {
     appName: '',
@@ -14,6 +16,7 @@ const en = {
     next: 'Next',
     submit: 'Submit',
   },
+  home
 };
 
 export default en;

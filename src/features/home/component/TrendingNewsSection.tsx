@@ -4,6 +4,7 @@ import { Text } from '@/components/common/Text/Text';
 import TrendingCard from '@/features/home/component/TrendingCard';
 import { useTheme } from '@react-navigation/native';
 import type { TrendingItemProps } from '@/features/home/types';
+import { useTranslation } from 'react-i18next';
 
 
 export function TrendingNewsSection({
@@ -13,7 +14,7 @@ export function TrendingNewsSection({
                                       onPressSeeAll,
                                     }: TrendingItemProps) {
   const { colors } = useTheme();
-
+  const { t } = useTranslation('home');
   return (
     <Box>
       <Box
@@ -33,7 +34,7 @@ export function TrendingNewsSection({
           hitSlop={8}
         >
           <Text fontSize={15} fontWeight='semibold' color={colors.primary}>
-            See All
+            {`${t('seeAll')}`}
           </Text>
         </Box>
       </Box>

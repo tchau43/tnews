@@ -4,6 +4,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import type { NewsItem } from '@/features/home/types';
+import { useTranslation } from 'react-i18next';
 
 
 type SectionProps = {
@@ -20,13 +21,13 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
                                                             title,
                                                           }) => {
   const { colors } = useTheme();
-
+  const { t } = useTranslation('home');
   return (
     <Box>
       {title && (<Box flexDirection='row' alignItems='center' justifyContent='space-between' marginY={15}>
         <Text fontSize={18} fontWeight='semibold'>{title}</Text>
         <Box onPress={onPressSeeAll} accessibilityRole='button'>
-          <Text fontSize={16} fontWeight='semibold' color={colors.primary}>See All</Text>
+          <Text fontSize={16} fontWeight='semibold' color={colors.primary}>{`${t('seeAll')}`}</Text>
         </Box>
       </Box>)}
       <FlatList
