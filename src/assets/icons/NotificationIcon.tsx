@@ -8,14 +8,12 @@ interface IconProps {
   style?: StyleProp<ViewStyle>;
 }
 
-const NotificationIcon = ({ size = 24, color = '#0D0D12', style }: IconProps) => (
-  <Svg
-    width={size}
-    height={size}
-    viewBox='0 0 24 24'
-    fill='none'
-    style={style}
-  >
+const NotificationIcon = ({
+  size = 24,
+  color = '#0D0D12',
+  style,
+}: IconProps) => (
+  <Svg width={size} height={size} viewBox='0 0 24 24' fill='none' style={style}>
     <Path
       d='M10 1C9.44772 1 9 1.44772 9 2C9 2.55228 9.44772 3 10 3H14C14.5523 3 15 2.55228 15 2C15 1.44772 14.5523 1 14 1H10Z'
       fill={color}

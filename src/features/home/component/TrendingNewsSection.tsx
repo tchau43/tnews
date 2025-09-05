@@ -6,13 +6,12 @@ import { useTheme } from '@react-navigation/native';
 import type { TrendingItemProps } from '@/features/home/types';
 import { useTranslation } from 'react-i18next';
 
-
 export function TrendingNewsSection({
-                                      title = 'Trending News',
-                                      data,
-                                      onPressItem,
-                                      onPressSeeAll,
-                                    }: TrendingItemProps) {
+  title = 'Trending News',
+  data,
+  onPressItem,
+  onPressSeeAll,
+}: TrendingItemProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('home');
   return (

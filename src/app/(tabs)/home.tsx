@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { StyleSheet, ScrollView, TextInput } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
-import { Text } from '@/components/common/Text/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HeaderHome } from '@/features/home/component/HeaderHome';
 import { HomeTopic } from '@/features/home/component/HomeTopic';
@@ -9,7 +8,12 @@ import { EventCard } from '@/features/home/component/EventCard';
 import { RecentNewsSection } from '@/features/home/component/RecentNews';
 import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSection';
 import { useTheme } from '@react-navigation/native';
-import { categories, featuredEvent, recentNews, trendingNews } from '@/features/home/api';
+import {
+  categories,
+  featuredEvent,
+  recentNews,
+  trendingNews,
+} from '@/features/home/api';
 import IconSearch from '@/assets/icons/IconSearch';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -39,19 +43,22 @@ const HomeScreen = () => {
         alignItems='center'
         backgroundColor={colors.card}
         borderRadius={24}
-        paddingHorizontal={16}
+        paddingX={16}
         height={52}
         marginY={10}
-        style={styles.searchBox}
       >
         <IconSearch color={colors.textSecondary} width={18} height={18} />
         <TextInput
           placeholder={`${t('search')}`}
-          placeholderTextColor='#818898'
+          placeholderTextColor={colors.textSecondary}
           style={styles.searchInput}
         />
       </Box>
-      <HomeTopic data={categories} selectedId={selected} onChange={setSelected} />
+      <HomeTopic
+        data={categories}
+        selectedId={selected}
+        onChange={setSelected}
+      />
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <EventCard
           imageUrl={featuredEvent.imageUrl}
@@ -60,8 +67,16 @@ const HomeScreen = () => {
           timeText={featuredEvent.timeText}
           readTimeText={featuredEvent.readTimeText}
         />
-        <RecentNewsSection data={recentNews} title={`${t('recentNews')}`} onPressSeeAll={() => router.push('/recentNews')} />
-        <TrendingNewsSection data={trendingNews} title={`${t('trendingNews')}`} onPressSeeAll={() => router.push('/trending')} />
+        <RecentNewsSection
+          data={recentNews}
+          title={`${t('recentNews')}`}
+          onPressSeeAll={() => router.push('/recent_news')}
+        />
+        <TrendingNewsSection
+          data={trendingNews}
+          title={`${t('trendingNews')}`}
+          onPressSeeAll={() => router.push('/trending')}
+        />
       </ScrollView>
     </Box>
   );

@@ -1,5 +1,5 @@
-import { TouchableOpacity } from 'react-native';
-import { Box } from '@/components/common/Layout/Box';
+import React from 'react';
+import { TouchableOpacity, StyleSheet } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import IconMoreDetail from '@/assets/icons/IconMoreDetail';
 
@@ -11,14 +11,7 @@ export function MoreButton({ onPress }: Props) {
   const { colors } = useTheme();
   return (
     <TouchableOpacity
-      style={{
-        width: 44,
-        height: 44,
-        borderRadius: 20,
-        backgroundColor: colors.card,
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
+      style={[styles.container, { backgroundColor: colors.card }]}
       onPress={onPress}
       activeOpacity={0.7}
     >
@@ -27,3 +20,12 @@ export function MoreButton({ onPress }: Props) {
   );
 }
 
+const styles = StyleSheet.create({
+  container: {
+    width: 44,
+    height: 44,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

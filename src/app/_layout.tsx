@@ -26,7 +26,6 @@ function SplashFallback() {
   return null;
 }
 
-
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const theme = colorScheme === 'dark' ? darkTheme : lightTheme;
@@ -83,37 +82,50 @@ export default function RootLayout() {
               animationDuration: 300,
               headerStyle: {
                 backgroundColor: colors.background,
-                elevation: 0,
-                shadowOpacity: 0,
               },
               headerTitleAlign: 'center',
               headerShadowVisible: false,
-            }}>
+            }}
+          >
             <Stack.Screen name='(tabs)' options={{ headerShown: false }} />
-            <Stack.Screen name='notification' options={{
-              headerShown: true,
-              title: 'Notification',
-              headerLeft: () => <GoBackButton />,
-              headerRight: () => <MoreButton onPress={() => console.log('More pressed')} />,
-            }} />
-            <Stack.Screen name='trending' options={{
-              headerShown: true,
-              title: 'Trending',
-              headerLeft: () => <GoBackButton />,
-              headerRight: () => <MoreButton onPress={() => console.log('More pressed')} />,
-            }} />
-            <Stack.Screen name='recentNews' options={{
-              headerShown: true,
-              title: 'Recent News',
-              headerLeft: () => <GoBackButton />,
-              headerRight: () => <MoreButton onPress={() => console.log('More pressed')} />,
-            }} />
+            <Stack.Screen
+              name='notification'
+              options={{
+                headerShown: true,
+                title: 'Notification',
+                headerLeft: () => <GoBackButton />,
+                headerRight: () => (
+                  <MoreButton onPress={() => console.log('More pressed')} />
+                ),
+              }}
+            />
+            <Stack.Screen
+              name='trending'
+              options={{
+                headerShown: true,
+                title: 'Trending',
+                headerLeft: () => <GoBackButton />,
+                headerRight: () => (
+                  <MoreButton onPress={() => console.log('More pressed')} />
+                ),
+              }}
+            />
+            <Stack.Screen
+              name='recent_news'
+              options={{
+                headerShown: true,
+                title: 'Recent News',
+                headerLeft: () => <GoBackButton />,
+                headerRight: () => (
+                  <MoreButton onPress={() => console.log('More pressed')} />
+                ),
+              }}
+            />
             <Stack.Screen name='+not-found' />
           </Stack>
           <StatusBar style='auto' />
         </ThemeProvider>
       </QueryClientProvider>
     </Suspense>
-  )
-    ;
+  );
 }

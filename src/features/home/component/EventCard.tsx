@@ -14,13 +14,13 @@ type Props = {
 };
 
 export const EventCard: React.FC<Props> = ({
-                                             imageUrl,
-                                             category,
-                                             title,
-                                             timeText,
-                                             readTimeText,
-                                             onPress,
-                                           }) => {
+  imageUrl,
+  category,
+  title,
+  timeText,
+  readTimeText,
+  onPress,
+}) => {
   const { colors } = useTheme();
 
   return (
@@ -31,8 +31,12 @@ export const EventCard: React.FC<Props> = ({
       onPress={onPress}
       style={styles.card}
     >
-      <Box borderRadius={16} overflow='hidden' backgroundColor='#E5E7EB'>
-        <ImageBackground source={{ uri: imageUrl }} style={styles.image} resizeMode='cover'>
+      <Box borderRadius={16} overflow='hidden'>
+        <ImageBackground
+          source={{ uri: imageUrl }}
+          style={styles.image}
+          resizeMode='cover'
+        >
           <Box p={14} gap={8} flex={1}>
             <Box
               alignSelf='flex-start'
@@ -41,14 +45,24 @@ export const EventCard: React.FC<Props> = ({
               left={10}
               px={10}
               py={6}
-              borderRadius={12}
+              borderRadius={15}
               backgroundColor='rgba(255, 255, 255, 0.32)'
             >
-              <Text fontSize={12} fontWeight='semibold' color='#111827'>
+              <Text
+                fontSize={12}
+                fontWeight='semibold'
+                color={colors.onPrimary}
+              >
                 {category}
               </Text>
             </Box>
-            <Text numberOfLines={2} fontSize={16} fontWeight='bold' color='#ffffff' style={styles.title}>
+            <Text
+              numberOfLines={2}
+              fontSize={16}
+              fontWeight='bold'
+              color={colors.onPrimary}
+              style={styles.title}
+            >
               {title}
             </Text>
             <Box mt={2} flexDirection='row' alignItems='center' gap={8}>

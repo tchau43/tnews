@@ -20,7 +20,7 @@ export const HomeTopic: FC<Props> = ({ data, selectedId, onChange }) => {
       data={data}
       horizontal
       showsHorizontalScrollIndicator={false}
-      keyExtractor={(item) => item.id}
+      keyExtractor={item => item.id}
       contentContainerStyle={styles.container}
       style={styles.list}
       renderItem={({ item }) => {

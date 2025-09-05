@@ -3,5 +3,5 @@ export const home = {
   recentNews: 'Recent News',
   trendingNews: 'Trending News',
   search: 'Search',
-  seeAll: 'See All'
+  seeAll: 'See All',
 };

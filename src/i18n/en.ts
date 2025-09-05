@@ -1,4 +1,4 @@
-import {home} from '@/features/home/translation/home.en'
+import { home } from '@/features/home/translation/home.en';
 
 const en = {
   common: {
@@ -16,7 +16,7 @@ const en = {
     next: 'Next',
     submit: 'Submit',
   },
-  home
+  home,
 };
 
 export default en;

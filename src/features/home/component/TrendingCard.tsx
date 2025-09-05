@@ -36,38 +36,33 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank }) => {
   return (
     <TouchableOpacity activeOpacity={0.9} onPress={() => onPress?.(item)}>
       <Box
-        flexDirection="row"
+        flexDirection='row'
         backgroundColor={backgroundColor}
         borderRadius={20}
-        alignItems="stretch"
+        alignItems='stretch'
         gap={10}
       >
         <Box
           width={42}
           borderRadius={12}
           paddingTop={12}
-          alignItems="center"
-          justifyContent="flex-start"
+          alignItems='center'
+          justifyContent='flex-start'
         >
-          <Text fontSize={20} fontWeight="bold" color={textColor}>
+          <Text fontSize={20} fontWeight='bold' color={textColor}>
             {item.rank.toString().padStart(2, '0')}
           </Text>
         </Box>
 
         <Box flex={1} padding={12}>
-          <Box flexDirection="row" alignItems="center" marginBottom={6} gap={8}>
-            <Box
-              width={20}
-              height={20}
-              borderRadius={10}
-              overflow="hidden"
-            >
+          <Box flexDirection='row' alignItems='center' marginBottom={6} gap={8}>
+            <Box width={20} height={20} borderRadius={10} overflow='hidden'>
               <Image source={{ uri: item.authorAvatar }} style={{ flex: 1 }} />
             </Box>
             <Text
               numberOfLines={1}
               fontSize={13}
-              fontWeight="semibold"
+              fontWeight='semibold'
               color={colors.textSecondary}
             >
               {item.author}
@@ -78,14 +73,14 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank }) => {
             <Text
               numberOfLines={2}
               fontSize={16}
-              fontWeight="bold"
+              fontWeight='bold'
               style={{ lineHeight: 18 }}
             >
               {item.title}
             </Text>
           </Box>
 
-          <Box flexDirection="row" alignItems="center">
+          <Box flexDirection='row' alignItems='center'>
             <Text fontSize={12} color={colors.textSecondary}>
               {item.timeText}
             </Text>

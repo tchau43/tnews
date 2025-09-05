@@ -13,8 +13,10 @@ declare module 'i18next' {
     // custom resources type
     resources: {
       common: Translation<CommonKey>;
+      home: Translation<HomeKey>
     };
   }
 }
 
 type CommonKey = keyof typeof en.common;
+type HomeKey = keyof typeof en.home;

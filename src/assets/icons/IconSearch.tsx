@@ -2,14 +2,13 @@ import * as React from 'react';
 import Svg, { Path } from 'react-native-svg';
 import type { IconProps } from '@/features/home/types';
 
-
 const SearchIcon = ({
-                      width = 20,
-                      height = 20,
-                      color = '#818898',
-                      strokeWidth = 2,
-                      style,
-                    }: IconProps) => (
+  width = 20,
+  height = 20,
+  color = '#818898',
+  strokeWidth = 2,
+  style,
+}: IconProps) => (
   <Svg
     width={width}
     height={height}

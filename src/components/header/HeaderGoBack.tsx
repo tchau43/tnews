@@ -1,6 +1,6 @@
+import React from 'react';
 import { useRouter } from 'expo-router';
-import { TouchableOpacity } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { TouchableOpacity, StyleSheet } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import IconGoBack from '@/assets/icons/IconGoBack';
 
@@ -10,14 +10,7 @@ export function GoBackButton() {
 
   return (
     <TouchableOpacity
-      style={{
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: colors.card,
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
+      style={[styles.container, { backgroundColor: colors.card }]}
       onPress={() => router.back()}
       activeOpacity={0.7}
     >
@@ -26,3 +19,12 @@ export function GoBackButton() {
   );
 }
 
+const styles = StyleSheet.create({
+  container: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

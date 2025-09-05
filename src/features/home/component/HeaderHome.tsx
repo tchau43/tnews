@@ -12,11 +12,11 @@ type HeaderProps = {
 };
 
 export const HeaderHome: React.FC<HeaderProps> = ({
-                                                    greeting = 'Good Morning!',
-                                                    name,
-                                                    onPressNotification,
-                                                    hasNotification = false,
-                                                  }) => {
+  greeting = 'Good Morning!',
+  name,
+  onPressNotification,
+  hasNotification = false,
+}) => {
   const { colors } = useTheme();
   return (
     <Box

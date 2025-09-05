@@ -1,10 +1,10 @@
-export interface RecentNewsItem {
+export type RecentNewsItem = {
   id: string;
   title: string;
   imageUrl: string;
   timeText: string;
   category: string;
-}
+};
 
 export const recentNews: RecentNewsItem[] = [
   {

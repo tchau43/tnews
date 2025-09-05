@@ -24,7 +24,7 @@ export type TrendingItemProps = {
   data: TrendingItem[];
   onPressItem?: (item: TrendingItem) => void;
   onPressSeeAll?: () => void;
-}
+};
 
 export type IconProps = {
   width?: number;
@@ -32,4 +32,4 @@ export type IconProps = {
   color?: string;
   strokeWidth?: number;
   style?: StyleProp<ViewStyle>;
-}
+};
