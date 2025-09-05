@@ -12,14 +12,10 @@ import { useTheme } from '@react-navigation/native';
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, TextInput } from 'react-native';
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const ExploreScreen = () => {
   const { t } = useTranslation('explore');
-  const { top } = useSafeAreaInsets();
   const [searchText, setSearchText] = useState('');
   const { colors: themeColors } = useTheme();
 
@@ -39,7 +35,7 @@ const ExploreScreen = () => {
           <Box
             flexDirection='row'
             alignItems='center'
-            backgroundColor={'white'}
+            backgroundColor={themeColors.card}
             px={15}
             py={8}
             borderRadius={BorderRadius.FULL}
@@ -48,6 +44,7 @@ const ExploreScreen = () => {
             <TextInput
               ref={inputRef}
               style={[
+                { flex: 1, color: themeColors.text },
                 Platform.OS === 'ios' && {
                   paddingVertical: 16,
                 },
