@@ -12,12 +12,10 @@ declare module 'i18next' {
     defaultNS: 'common';
     // custom resources type
     resources: {
-      common: Translation<CommonKey>;
+      common: typeof en.common;
       onboarding: typeof en.onboarding;
       getStarted: typeof en.getStarted;
       explore: (typeof en)['explore'];
     };
   }
 }
-
-type CommonKey = keyof typeof en.common;

@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 import React, { useState } from 'react';
-import { Image, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import { Box } from '@/components/common/Layout/Box';
@@ -18,6 +18,7 @@ import onboardingIcon3 from '@/assets/svg/onboardingIcon3';
 export default function Onboarding() {
   const router = useRouter();
   const { colors } = useTheme();
+  const { t: tCommon } = useTranslation('common');
   const { t } = useTranslation('onboarding');
   const { setHasSeenOnboarding } = useDeviceStore();
   const [currentPage, setCurrentPage] = useState(1);
@@ -79,7 +80,7 @@ export default function Onboarding() {
           onPress={handleSkip}
         >
           <Text fontSize={14} color={colors.primary}>
-            Skip
+            {tCommon('skip')}
           </Text>
         </TouchableOpacity>
       </Box>
@@ -109,7 +110,7 @@ export default function Onboarding() {
 
       <Box mt={76} px={20}>
         <Button
-          text="Continue"
+          text={tCommon('continue')}
           variant="primary"
           onPress={handleContinue}
           rounded

@@ -11,14 +11,15 @@ import { useTranslation } from 'react-i18next';
 
 export default function GetStarted() {
   const router = useRouter();
-  const { t } = useTranslation('getStarted');
+  const { t } = useTranslation('common');
+  const { t: tStarted } = useTranslation('getStarted');
   const { colors } = useTheme();
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
       <ImageBackground
         source={require('../assets/images/get-started.jpg')}
-        style={{ flex: 1, transform: [{ scale: 1.25 }] }}
+        style={{ flex: 1, justifyContent: 'flex-end', transform: [{ scale: 1.1 }] }}
         resizeMode="cover"
       />
 
@@ -28,7 +29,6 @@ export default function GetStarted() {
         borderTopRightRadius={24}
         pt={40}
         pb={60}
-        mt={-20}
       >
         <Box mb={16} px={24}>
           <Text
@@ -39,7 +39,7 @@ export default function GetStarted() {
             marginBottom: 16,
           }}
         >
-          {t('title')}
+          {tStarted('title')}
         </Text>
       </Box>
       <Box mb={32}>
@@ -47,12 +47,12 @@ export default function GetStarted() {
           fontSize={14}
           align="center"
         >
-          {t('description')}
+          {tStarted('description')}
         </Text>
       </Box>
         <Box mb={20} px={20}>
           <Button
-            text="Sign In"
+            text={t('signin')}
             variant="primary"
             onPress={() => {
               router.push('/(auth)/login');
@@ -67,7 +67,7 @@ export default function GetStarted() {
         </Box>
         <Box mb={20} px={20}>
           <Button
-            text="Create an Account"
+            text={t('createAccount')}
             variant={'secondary'}
             onPress={() => {
               // setHasSeenOnboarding(true);
@@ -83,7 +83,7 @@ export default function GetStarted() {
         </Box>
         <Box mb={13.5} px={24}>
           <Button
-            text="Maybe later"
+            text={t('maybeLater')}
             variant={'secondary'}
             onPress={() => {
               router.replace('/(tabs)');

@@ -2,7 +2,7 @@ import { explore } from '@/features/explore/translations/explore.en';
 
 const en = {
   common: {
-    appName: '',
+    appName: 'Teaser News',
     ok: 'OK',
     cancel: 'Cancel',
     yes: 'Yes',
@@ -15,6 +15,11 @@ const en = {
     back: 'Back',
     next: 'Next',
     submit: 'Submit',
+    signin: 'Sign In',
+    skip: 'Skip',
+    continue: 'Continue',
+    createAccount: 'Create an Account',
+    maybeLater: 'Maybe later',
   },
   onboarding: {
     skip: 'Skip',
