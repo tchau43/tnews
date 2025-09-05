@@ -4,17 +4,18 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
-  KeyboardAvoidingView,
-  Platform,
 } from 'react-native';
+import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
-import { FormField } from '@/features/personal-data/components/FormField';
+import Input from '@/components/common/TextField/Input';
+import TextField from '@/components/common/TextField/TextField';
 import { PhoneField } from '@/features/personal-data/components/PhoneField';
 import { GenderField } from '@/features/personal-data/components/GenderField';
 import Button from '@/components/common/Button/Button';
 import { FontSize } from '@/theme/fonts';
+import { useTranslation } from 'react-i18next';
 
 type PersonalDataForm = {
   fullName: string;
@@ -26,6 +27,7 @@ type PersonalDataForm = {
 
 export default function PersonalDataScreen() {
   const { colors } = useTheme();
+  const { t } = useTranslation('personalData');
 
   const { control, handleSubmit, setValue, watch } = useForm<PersonalDataForm>({
     defaultValues: {
@@ -44,18 +46,23 @@ export default function PersonalDataScreen() {
   };
 
   return (
-    <Box style={[styles.screen]}>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={{ flex: 1 }}
-      >
+    <Box backgroundColor={colors.surface}>
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} >
         <ScrollView
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={{
+            paddingHorizontal: 20,
+            paddingBottom: 12,
+          }}
           showsVerticalScrollIndicator={false}
         >
           <Box alignItems='center' mt={16} mb={8}>
             <Box
-              style={[styles.avatarWrap, { backgroundColor: colors.border }]}
+              w={80}
+              h={80}
+              borderRadius={50}
+              alignItems='center'
+              justifyContent='center'
+              backgroundColor={colors.border}
             >
               <Image
                 source={{
@@ -67,28 +74,46 @@ export default function PersonalDataScreen() {
             </Box>
           </Box>
 
-          <FormField
+          <Input
+            as={TextField}
             control={control}
             name='fullName'
-            label='Full Name'
-            placeholder='Enter your full name'
+            label={t('labels.fullName')}
+            placeholder={t('placeholders.fullName')}
+            innerInputWrapper={{
+              backgroundColor: colors.background,
+              // marginTop: -16,
+              borderRadius: 12,
+            }}
           />
 
           <PhoneField control={control} name='phoneNumber' />
 
-          <FormField
+          <Input
+            as={TextField}
             control={control}
             name='email'
-            label='Email Address'
-            placeholder='Enter your email'
+            label={t('labels.email')}
+            placeholder={t('placeholders.email')}
             keyboardType='email-address'
+            innerInputWrapper={{
+              backgroundColor: colors.background,
+              // marginTop: -16,
+              borderRadius: 12,
+            }}
           />
 
-          <FormField
+          <Input
+            as={TextField}
             control={control}
             name='dateOfBirth'
-            label='Date of Birth'
-            placeholder='Select date of birth'
+            label={t('labels.dateOfBirth')}
+            placeholder={t('placeholders.dateOfBirth')}
+            innerInputWrapper={{
+              backgroundColor: colors.background,
+              // marginTop: -16,
+              borderRadius: 12,
+            }}
           />
 
           <GenderField
@@ -102,14 +127,14 @@ export default function PersonalDataScreen() {
             }
           />
 
-          <Box mt={24} px={20} mb={16}>
+          <Box mt={24} mb={16}>
             <Button
-              text='Save Changes'
+              text={t('actions.saveChanges')}
               onPress={handleSubmit(onSubmit)}
               style={{
                 backgroundColor: colors.primary,
                 borderRadius: 40,
-                paddingVertical: 8,
+                paddingVertical: 4,
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
@@ -126,25 +151,11 @@ export default function PersonalDataScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: 20,
-    paddingBottom: 12,
-  },
-  avatarWrap: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+const styles = StyleSheet.create({  
   avatar: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
+    width: 40,
+    height: 40,
+    borderRadius: 30,
     alignItems: 'center',
     justifyContent: 'center',
   },

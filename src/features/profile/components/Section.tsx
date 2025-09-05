@@ -14,7 +14,7 @@ export const Section: React.FC<SectionProps> = ({ title, children }) => {
 
   return (
     <Box mt={8}>
-      <Box flexDirection="column" gap={16}>
+      <Box flexDirection="column" gap={12}>
         <Text
           fontSize={FontSize.SMALL}
           fontWeight="medium"

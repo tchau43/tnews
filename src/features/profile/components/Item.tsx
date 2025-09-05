@@ -1,17 +1,39 @@
 import React from 'react';
 import { TouchableOpacity } from 'react-native';
-import { Link } from 'expo-router';
+import { Link, type Href, type LinkProps } from 'expo-router';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
-import { Feather } from '@expo/vector-icons';
+import UserCircle from '@/components/common/Icons/UserCircle';
+import InformationCircle from '@/components/common/Icons/InformationCircle';
+import Globe from '@/components/common/Icons/Globe';
+import BlockSquare from '@/components/common/Icons/BlockSquare';
+import Bell01 from '@/components/common/Icons/Bell01';
+import Trash05 from '@/components/common/Icons/Trash05';
+import Locked from '@/components/common/Icons/Locked';
+import ChevronRight from '@/components/common/Icons/ChevronRight';
+import QuestionCircle from '@/components/common/Icons/QuestionCircle';
+
+const icons = {
+  UserCircle,
+  InformationCircle,
+  Globe,
+  BlockSquare,
+  Bell01,
+  Trash05,
+  Locked,
+  ChevronRight,
+  QuestionCircle, 
+};
+
+type IconName = Exclude<keyof typeof icons, 'ChevronRight'>;
 
 export type ItemProps = {
-  icon: string;
+  icon: IconName;
   label: string;
-  href?: string;
-  onPress?: () => void;
+  href?: Href;
+  onPress?: LinkProps['onPress'];
   rightExtra?: React.ReactNode;
 };
 
@@ -30,23 +52,24 @@ export const Item: React.FC<ItemProps> = ({
       style={styles.listItem}
       onPress={!href ? onPress : undefined}
       disabled={!onPress && !href}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !onPress && !href }}
+      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
     >
       <Box style={styles.itemIcon}>
-        <Feather name={icon as any} size={20} color={colors.textSecondary} />
+        {React.createElement(icons[icon], { size: 20, color: colors.text })}
       </Box>
       <Text fontSize={FontSize.LARGE} style={{ flex: 1 }}>
         {label}
       </Text>
       {rightExtra}
-      {navigable ? (
-        <Feather name="chevron-right" size={20} color={colors.textSecondary} />
-      ) : null}
+      {navigable ? <ChevronRight size={20} color={colors.text} /> : null}
     </TouchableOpacity>
   );
 
   if (href) {
     return (
-      <Link href={href as any} asChild onPress={onPress}>
+      <Link href={href} asChild onPress={onPress}>
         {content}
       </Link>
     );
@@ -59,6 +82,8 @@ const styles = {
   listItem: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
+    minHeight: 44,
+    paddingVertical: 10,
   },
   itemIcon: {
     width: 24,

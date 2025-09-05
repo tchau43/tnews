@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { TouchableOpacity, StyleSheet, BackHandler } from 'react-native';
 import { useTheme } from '@react-navigation/native';
-import { Feather } from '@expo/vector-icons';
+import ChevronDown from '@/components/common/Icons/ChevronDown';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
@@ -9,6 +9,7 @@ import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
 import { CountryPicker } from 'react-native-country-codes-picker';
 import type { Control, FieldValues, Path } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 export interface PhoneFieldProps<FV extends FieldValues> {
   control: Control<FV>;
@@ -22,6 +23,8 @@ export function PhoneField<FV extends FieldValues>({
   onCountryChange,
 }: PhoneFieldProps<FV>) {
   const { colors } = useTheme();
+  const { t } = useTranslation('personalData');
+  const { t: tCommon } = useTranslation('common');
   const [country, setCountry] = useState<{ dialCode: string; flag: string }>({
     dialCode: '+84',
     flag: '🇻🇳',
@@ -47,7 +50,7 @@ export function PhoneField<FV extends FieldValues>({
   return (
     <Box style={{ gap: 0, marginBottom: 12 }}>
       <Text fontSize={FontSize.MEDIUM} color={colors.text}>
-        Phone Number
+        {t('labels.phoneNumber')}
       </Text>
       <Box style={styles.row}>
         <TouchableOpacity
@@ -61,27 +64,36 @@ export function PhoneField<FV extends FieldValues>({
             {
               backgroundColor: colors.background,
               borderColor: colors.border,
+              borderRadius: 12,
+              borderTopRightRadius: 0,
+              borderBottomRightRadius: 0,
+              borderRightWidth: 0,
+              height: 52,
             },
           ]}
         >
           <Text fontSize={FontSize.MEDIUM} color={colors.text}>
             {country.flag} {country.dialCode}
           </Text>
-          <Feather name='chevron-down' size={16} color={colors.textSecondary} />
+          <ChevronDown size={16} color={colors.textSecondary} />
         </TouchableOpacity>
         <Box style={{ flex: 1 }}>
           <Input
             as={TextField}
             control={control}
             name={name}
-            placeholder='Phone number'
+            placeholder={t('placeholders.phoneNumber')}
             keyboardType='phone-pad'
             textContentType='telephoneNumber'
             autoComplete='tel'
             innerInputWrapper={{
               backgroundColor: colors.background,
-              marginTop: -16,
-              borderRadius: 16,
+              marginTop: -8,
+              borderRadius: 12,
+              borderTopLeftRadius: 0,
+              borderBottomLeftRadius: 0,
+              borderLeftWidth: 0,
+              height: 52,
             }}
           />
         </Box>
@@ -96,7 +108,7 @@ export function PhoneField<FV extends FieldValues>({
         }}
         show={showCountryPicker}
         onBackdropPress={() => setShowCountryPicker(false)}
-        searchMessage='Search country...'
+        searchMessage={tCommon('search') as unknown as string}
         enableModalAvoiding={true}
         onRequestClose={() => setShowCountryPicker(false)}
         style={{
@@ -117,12 +129,12 @@ export function PhoneField<FV extends FieldValues>({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  row: { flexDirection: 'row', alignItems: 'center' },
   countryCode: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 12,
     borderRadius: 8,
     borderWidth: 1,
     gap: 8,

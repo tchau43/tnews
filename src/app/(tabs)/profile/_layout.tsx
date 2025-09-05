@@ -1,7 +1,9 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Stack } from 'expo-router';
 
 export default function ProfileStackLayout() {
+  const { t } = useTranslation('screens');
   return (
     <Stack
       screenOptions={{
@@ -12,42 +14,26 @@ export default function ProfileStackLayout() {
       <Stack.Screen
         name="index"
         options={{
-          headerTitle: 'Account',
           headerShown: false,
 
         }}
       />
-      <Stack.Screen
-        name="personal-data"
-        options={{
-          headerTitle: 'Personal Data',
-        }}
-      />
-      {/* <Stack.Screen
-        name="account-security"
-        options={{
-          headerTitle: 'Account Security',
-        }}
-      /> */}
-      <Stack.Screen
-        name="privacy-policy"
-        options={{
-          headerTitle: 'Privacy Policy',
-        }}
-      />
-      <Stack.Screen
-        name="support-center"
-        options={{
-          headerTitle: 'Support Center',
-        }}
-      />
-      <Stack.Screen
-        name="delete-account"
-        options={{
-          headerTitle: 'Delete Account',
-          presentation: 'modal',
-        }}
-      />
+      {[
+        { name: 'personal-data', key: 'personalData' },
+        { name: 'account-security', key: 'accountSecurity' },
+        { name: 'delete-account', key: 'deleteAccount', options: { presentation: 'modal' as const } },
+        { name: 'about', key: 'about' },
+        { name: 'language', key: 'language' },
+        { name: 'privacy-policy', key: 'privacyPolicy' },
+        { name: 'push-notification', key: 'pushNotification' },
+        { name: 'support-center', key: 'supportCenter' },
+      ].map(({ name, key, options }) => (
+        <Stack.Screen
+          key={name}
+          name={name}
+          options={{ headerTitle: t(key as any), ...(options ?? {}) }}
+        />
+      ))}
     </Stack>
   );
 }

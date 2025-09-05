@@ -4,25 +4,30 @@ import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/common/Text/Text';
+import { useTranslation } from 'react-i18next';
 import { UserProfile } from '@/features/profile/components/UserProfile';
 import { Section } from '@/features/profile/components/Section';
 import { Item } from '@/features/profile/components/Item';
 import { LogoutButton } from '@/features/profile/components/LogoutButton';
+import { useTheme } from '@react-navigation/native';
 
 export default function ProfileScreen() {
-  const { top, bottom } = useSafeAreaInsets();
+  const { colors } = useTheme();
+  const { top } = useSafeAreaInsets();
+  const { t } = useTranslation('profile');
 
   return (
-    <Box pt={top + 16} pb={bottom + 16} style={styles.screen}>
+    <Box pt={top + 16} backgroundColor={colors.surface}>
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <UserProfile name='John Doe' email='johndoe@example.com' />
 
-        <Box style={styles.card} mt={32} py={20}>
-          <Box flexDirection='column' gap={20}>
-            <Section title='Personal Info'>
+        <Box mt={32} py={16} backgroundColor={colors.background} borderTopRadius={16} flex={1} >
+        <Box style={styles.card} >
+          <Box flexDirection='column' gap={12}>
+            <Section title={t('sections.personalInfo')}>
               <Item
-                icon='user'
-                label='Personal Data'
+                icon='UserCircle'
+                label={t('items.personalData')}
                 href='/profile/personal-data'
               />
               {/* <Item
@@ -32,50 +37,48 @@ export default function ProfileScreen() {
               /> */}
             </Section>
 
-            <Section title='About'>
+            <Section title={t('sections.about')}>
               <Item
-                icon='help-circle'
-                label='Support Center'
+                icon='QuestionCircle'
+                label={t('items.supportCenter')}
                 href='/profile/support-center'
               />
               <Item
-                icon='lock'
-                label='Privacy & Policy'
+                icon='Locked'
+                label={t('items.privacyPolicy')}
                 href='/profile/privacy-policy'
               />
-              <Item icon='info' label='About App' href='/profile/about' />
+              <Item icon='InformationCircle' label={t('items.aboutApp')} href='/profile/about' />
             </Section>
 
-            <Section title='General'>
-              <Item icon='globe' label='Language' href='/profile/language' />
+            <Section title={t('sections.general')}>
+              <Item icon='Globe' label={t('items.language')} href='/profile/language' />
               <Item
-                icon='bell'
-                label='Push Notification'
+                icon='Bell01'
+                label={t('items.pushNotification')}
                 href='/profile/push-notification'
               />
               <Item
-                icon='trash-2'
-                label='Clear Cache'
-                rightExtra={<Text fontSize={FontSize.MEDIUM}>88 MB</Text>}
+                icon='Trash05'
+                label={t('items.clearCache')}
+                rightExtra={<Text fontSize={FontSize.MEDIUM}>{t('items.cacheSize', { size: 88 })}</Text>}
               />
               <Item
-                icon='x-circle'
-                label='Delete Account'
+                icon='BlockSquare'
+                label={t('items.deleteAccount')}
                 href='/profile/delete-account'
               />
             </Section>
           </Box>
         </Box>
         <LogoutButton onPress={() => console.log('Logout pressed')} />
+        </Box>
       </ScrollView>
     </Box>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-  },
   card: {
     // backgroundColor: 'white',
     borderRadius: 16,
