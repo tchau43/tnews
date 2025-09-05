@@ -1,3 +1,5 @@
+import { profile } from '@/feature/profile/translations/profile.en';
+
 const en = {
   common: {
     appName: '',
@@ -14,6 +16,7 @@ const en = {
     next: 'Next',
     submit: 'Submit',
   },
+  profile,
 };
 
 export default en;
