@@ -12,9 +12,11 @@ import { useTranslation } from 'react-i18next';
 import { Pressable } from 'react-native';
 
 const OtherReasonRadioButton = ({
+  isSelected,
   onSelect,
   onChangeOtherReason,
 }: {
+  isSelected: boolean;
   onSelect: (reason: DeleteReason) => void;
   onChangeOtherReason: (otherReason: string) => void;
 }) => {
@@ -22,7 +24,7 @@ const OtherReasonRadioButton = ({
   const { colors: themeColors } = useTheme();
 
   const handleSelect = () => {
-    onSelect(DELETE_REASONS[DELETE_REASONS.length - 1]);
+    onSelect(DELETE_REASONS['other']);
   };
 
   return (
@@ -35,12 +37,21 @@ const OtherReasonRadioButton = ({
         borderBottom={1}
         borderColor={themeColors.border}
       >
-        <Box
-          boxSize={16}
-          border={1}
-          borderColor={themeColors.border}
-          rounded={BorderRadius.FULL}
-        ></Box>
+        {isSelected ? (
+          <Box
+            boxSize={16}
+            border={6}
+            borderColor={themeColors.primary}
+            rounded={BorderRadius.FULL}
+          ></Box>
+        ) : (
+          <Box
+            boxSize={16}
+            border={1}
+            borderColor={themeColors.border}
+            rounded={BorderRadius.FULL}
+          ></Box>
+        )}
         <Text fontSize={FontSize.LARGE}>
           {t('deleteAccount.deleteReasons.other')}
         </Text>

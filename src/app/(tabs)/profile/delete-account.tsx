@@ -12,22 +12,23 @@ import { useTranslation } from 'react-i18next';
 import { TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-export const DELETE_REASONS = [
-  'noLongerUsing',
-  'foundABetter',
-  'privacyConcerns',
-  'tooManyEmailNoti',
-  'difficultyNavigating',
-  'sercurityConcerns',
-  'personalReasons',
-] as const;
+export const DELETE_REASONS = {
+  noLongerUsing: 'noLongerUsing',
+  foundABetter: 'foundABetter',
+  privacyConcerns: 'privacyConcerns',
+  tooManyEmailNoti: 'tooManyEmailNoti',
+  difficultyNavigating: 'difficultyNavigating',
+  sercurityConcerns: 'sercurityConcerns',
+  personalReasons: 'personalReasons',
+  other: 'other',
+} as const;
 
-export type DeleteReason = (typeof DELETE_REASONS)[number];
+export type DeleteReason = keyof typeof DELETE_REASONS;
 
 const DeleteAccountScreen = () => {
   const { t } = useTranslation('profile');
   const [selectedReason, setSelectedReason] = useState<DeleteReason>(
-    DELETE_REASONS[0],
+    DELETE_REASONS['noLongerUsing'],
   );
   const [otherReason, setOtherReason] = useState('');
   const { colors: themeColors } = useTheme();
@@ -78,19 +79,16 @@ const DeleteAccountScreen = () => {
           borderRadius={BorderRadius.LARGE}
           gap={16}
         >
-          {DELETE_REASONS.map(reason => (
+          {Object.entries(DELETE_REASONS).map(([key, value]) => (
             <DeleteReasonRadioButton
-              key={reason}
-              reason={reason}
-              isSelected={reason === selectedReason}
+              key={key}
+              reason={value}
+              isSelected={value === selectedReason}
               onSelect={handleSelectReason}
             />
           ))}
 
-          <OtherReasonRadioButton
-            onSelect={handleSelectReason}
-            onChangeOtherReason={handleChangeOtherReason}
-          />
+          {selectedReason === DELETE_REASONS['other']}
         </Box>
       </Box>
     </SafeAreaView>
