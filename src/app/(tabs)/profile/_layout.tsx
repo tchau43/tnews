@@ -5,17 +5,25 @@ import { Stack } from 'expo-router';
 export default function ProfileStackLayout() {
   const { t } = useTranslation('screens');
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name='index' />
+    <Stack
+      screenOptions={{
+        // headerShown: false,
+        headerTitleAlign: 'center',
+      }}
+    >
+      <Stack.Screen
+        name='index'
+        options={{
+          headerShown: false,
+        }}
+      />
       {[
         { name: 'personal-data', key: 'personalData' },
         { name: 'account-security', key: 'accountSecurity' },
         {
           name: 'delete-account',
           key: 'deleteAccount',
-          options: {
-            presentation: 'modal' as const,
-          },
+          options: { presentation: 'modal' as const },
         },
         { name: 'about', key: 'about' },
         { name: 'language', key: 'language' },

@@ -3,7 +3,6 @@
 import { Tabs, usePathname } from 'expo-router';
 >>>>>>> 30b93cb (feat: TNEWS-25 create Support Center Screen)
 import React from 'react';
-import { Tabs } from 'expo-router';
 import { Platform } from 'react-native';
 
 import { useTheme } from '@react-navigation/native';

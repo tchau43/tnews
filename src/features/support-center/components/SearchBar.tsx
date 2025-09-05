@@ -39,7 +39,12 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       >
         🔍
       </Text> */}
-      <Feather name="search" size={20} color={colors.textSecondary} marginRight={12}/>
+      <Feather
+        name='search'
+        size={20}
+        color={colors.textSecondary}
+        marginRight={12}
+      />
       <TextInput
         value={value}
         onChangeText={onChangeText}
