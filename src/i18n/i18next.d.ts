@@ -13,6 +13,8 @@ declare module 'i18next' {
     // custom resources type
     resources: {
       common: Translation<CommonKey>;
+      onboarding: typeof en.onboarding;
+      getStarted: typeof en.getStarted;
     };
   }
 }

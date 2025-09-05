@@ -7,96 +7,95 @@ import { useRouter } from 'expo-router';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
-import { useDeviceStore } from '@/store/deviceStore';
+import { useTranslation } from 'react-i18next';
 
 export default function GetStarted() {
   const router = useRouter();
+  const { t } = useTranslation('getStarted');
   const { colors } = useTheme();
-  const { setHasSeenOnboarding } = useDeviceStore();
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
       <ImageBackground
         source={require('../assets/images/get-started.jpg')}
-        style={{ flex: 1 }}
+        style={{ flex: 1, transform: [{ scale: 1.25 }] }}
         resizeMode="cover"
       />
 
-      <Box backgroundColor={colors.background} 
-        style={{
-          borderTopLeftRadius: 24,
-          borderTopRightRadius: 24,
-          paddingTop: 40,
-          paddingBottom: 60,
-          marginTop: -20,
-        }}
+      <Box
+        backgroundColor={colors.background}
+        borderTopLeftRadius={24}
+        borderTopRightRadius={24}
+        pt={40}
+        pb={60}
+        mt={-20}
       >
-        <Text
-          fontSize={20}
-          color={colors.text}
-          align="center"
-          style={{ marginBottom: 12, fontFamily: 'CrimsonPro-Bold', fontWeight:'bold' }}
+        <Box mb={16} px={24}>
+          <Text
+            fontSize={24}
+            align="center"
+            fontWeight="semibold"
+            style={{
+            marginBottom: 16,
+          }}
         >
-          Stay updated with just one tap on our platform.
+          {t('title')}
         </Text>
-
+      </Box>
+      <Box mb={32}>
         <Text
           fontSize={14}
-          color={colors.text}
           align="center"
-          style={{ marginBottom: 30 }}
         >
-          From all over the world, you’ll never miss a lot.
+          {t('description')}
         </Text>
-
-        <Box mb={20} px={20}>
-        <Button
-          text="Sign In"
-          variant="primary"
-           onPress={() => {
-            setHasSeenOnboarding(true);
-            router.push('/(auth)/login');
-          }}
-          rounded
-          textStyle={{
-            color: colors.background,
-            paddingVertical: 4,
-            fontSize: 16,
-          }}
-        />
-      </Box>
-    <Box mb={20} px={20}>
-        <Button
-          text="Create an Account"
-          variant={'secondary'}
-           onPress={() => {
-            // setHasSeenOnboarding(true);
-            // router.replace("/login");
-          }}
-          rounded
-          textStyle={{
-            color: colors.primary,
-            paddingVertical: 4,
-            fontSize: 16,
-          }}
-        />
       </Box>
         <Box mb={20} px={20}>
-        <Button
-          text="Maybe later"
-          variant={'secondary'}
-           onPress={() => {
-            setHasSeenOnboarding(true);
-            router.replace('/(tabs)');
-          }}
-          rounded
-          textStyle={{
-            color: colors.primary,
-            paddingVertical: 4,
-            fontSize: 16,
-          }}
-        />
-      </Box>
+          <Button
+            text="Sign In"
+            variant="primary"
+            onPress={() => {
+              router.push('/(auth)/login');
+            }}
+            rounded
+            textStyle={{
+              color: colors.palette.greyscale[0],
+              paddingVertical: 4,
+              fontSize: 16,
+            }}
+          />
+        </Box>
+        <Box mb={20} px={20}>
+          <Button
+            text="Create an Account"
+            variant={'secondary'}
+            onPress={() => {
+              // setHasSeenOnboarding(true);
+              // router.replace("/login");
+            }}
+            rounded
+            textStyle={{
+              color: colors.primary,
+              paddingVertical: 4,
+              fontSize: 16,
+            }}
+          />
+        </Box>
+        <Box mb={13.5} px={24}>
+          <Button
+            text="Maybe later"
+            variant={'secondary'}
+            onPress={() => {
+              router.replace('/(tabs)');
+            }}
+            rounded
+            textStyle={{
+              color: colors.primary,
+              paddingVertical: 4,
+              fontSize: 16,
+            }}
+          />
+        </Box>
       </Box>
     </SafeAreaView>
   );

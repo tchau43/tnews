@@ -14,6 +14,27 @@ const en = {
     next: 'Next',
     submit: 'Submit',
   },
+  onboarding: {
+    skip: 'Skip',
+    continue: 'Continue',
+    page1: {
+      title: 'Welcome aboard, news enthusiast!',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    },
+    page2: {
+      title: 'Read news with only one app, Morning!',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    },
+    page3: {
+      title: 'Get ready to explore the world of news!',
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    },
+  },
+  getStarted: {
+    title: 'Stay updated with just one tap on our platform.',
+    description: 'From all over the world, you’ll never miss a lot.',
+  },
 };
-
 export default en;
