@@ -1,17 +1,18 @@
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import DeleteRuleRadioButton from '@/features/profile/components/DeleteRuleRadioButton';
+import DeleteReasonRadioButton from '@/features/profile/components/DeleteReasonRadioButton';
+import OtherReasonRadioButton from '@/features/profile/components/OtherReasonRadioButton';
 import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
 import { Entypo } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const DELETE_RULES = [
+export const DELETE_REASONS = [
   'noLongerUsing',
   'foundABetter',
   'privacyConcerns',
@@ -19,20 +20,37 @@ const DELETE_RULES = [
   'difficultyNavigating',
   'sercurityConcerns',
   'personalReasons',
-  'other',
 ] as const;
+
+export type DeleteReason = (typeof DELETE_REASONS)[number];
 
 const DeleteAccountScreen = () => {
   const { t } = useTranslation('profile');
-  const [searchText, setSearchText] = useState('');
+  const [selectedReason, setSelectedReason] = useState<DeleteReason>(
+    DELETE_REASONS[0],
+  );
+  const [otherReason, setOtherReason] = useState('');
   const { colors: themeColors } = useTheme();
 
-  const inputRef = useRef<TextInput>(null);
+  const handleSelectReason = useCallback((reason: DeleteReason) => {
+    setSelectedReason(reason);
+  }, []);
+
+  const handleChangeOtherReason = useCallback((otherReason: string) => {
+    setOtherReason(otherReason);
+  }, []);
+
+  console.log('reason: ', selectedReason);
 
   return (
     <SafeAreaView style={{ backgroundColor: themeColors.surface, flex: 1 }}>
       <Box pt={16} px={24}>
-        <Box alignItems='center' justifyContent='center' position='relative'>
+        <Box
+          alignItems='center'
+          justifyContent='center'
+          position='relative'
+          marginBottom={28}
+        >
           <Button
             rounded
             variant='tertiary'
@@ -49,20 +67,30 @@ const DeleteAccountScreen = () => {
           </Text>
         </Box>
 
-        <Text>{t('deleteAccount.subTitle')}</Text>
+        <Text color={themeColors.textSecondary} fontSize={14}>
+          {t('deleteAccount.subTitle')}
+        </Text>
 
         <Box
           backgroundColor={themeColors.background}
           p={16}
+          marginTop={16}
           borderRadius={BorderRadius.LARGE}
           gap={16}
         >
-          {DELETE_RULES.map(rule => (
-            <DeleteRuleRadioButton
-              key={rule}
-              rule={t(`deleteAccount.deleteReasons.${rule}`)}
+          {DELETE_REASONS.map(reason => (
+            <DeleteReasonRadioButton
+              key={reason}
+              reason={reason}
+              isSelected={reason === selectedReason}
+              onSelect={handleSelectReason}
             />
           ))}
+
+          <OtherReasonRadioButton
+            onSelect={handleSelectReason}
+            onChangeOtherReason={handleChangeOtherReason}
+          />
         </Box>
       </Box>
     </SafeAreaView>

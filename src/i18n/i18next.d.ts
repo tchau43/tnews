@@ -14,6 +14,7 @@ declare module 'i18next' {
     resources: {
       common: Translation<CommonKey>;
       explore: (typeof en)['explore'];
+      profile: (typeof en)['profile'];
     };
   }
 }
