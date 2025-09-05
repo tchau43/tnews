@@ -4,7 +4,8 @@ import { Box } from '@/components/common/Layout/Box';
 import { colors } from '@/theme/colors';
 import type { TopicItemProps } from '@/types/topic';
 import { useTranslation } from 'react-i18next';
-import { Text } from 'react-native';
+import { Text } from '@/components/common/Text/Text';
+import { fonts } from '@/theme/fonts';
 
 export default function TopicItem({
   id,
@@ -16,8 +17,8 @@ export default function TopicItem({
   const { t } = useTranslation('topic');
 
   const formatCompact = (num: number): string => {
-    if (num >= 1e6) return (num / 1e6).toFixed(1) + 'M';
-    if (num >= 1e3) return (num / 1e3).toFixed(1) + 'K';
+    if (num >= 1e6) return (num / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (num >= 1e3) return (num / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
     return num.toString();
   };
 
@@ -36,16 +37,14 @@ export default function TopicItem({
           alignItems="center"
           mr={10}
         >
-          <Text style={{ fontSize: 24, color: colors.greyscale[200] }}>
+          <Text fontSize={24} color={colors.greyscale[200]}>
             {(name?.[0] ?? '#').toUpperCase()}
           </Text>
         </Box>
 
         <Box>
-          <Text style={{ fontWeight: 'bold' }}>
-            {capitalizeFirstLetter(name)}
-          </Text>
-          <Text style={{ color: colors.greyscale[400] }}>
+          <Text fontWeight="bold">{capitalizeFirstLetter(name)}</Text>
+          <Text color={colors.greyscale[400]}>
             {`${formatCompact(postNum)} ${t('posts')}`}
           </Text>
         </Box>
@@ -53,7 +52,6 @@ export default function TopicItem({
       <Button
         text={t(isFollowed ? 'following' : 'follow')}
         size="small"
-        style={{ width: '20%' }}
         onPress={() => onFollow?.(id)}
       />
     </Box>
