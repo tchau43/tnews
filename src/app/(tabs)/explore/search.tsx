@@ -1,9 +1,9 @@
+import React from 'react';
+import SearchIcon from '@/assets/icons/SearchIcon';
 import { Box } from '@/components/common/Layout/Box';
 import NewsCard from '@/features/explore/components/NewsCard';
 import { useSearchNewsMutation } from '@/features/explore/hooks/useSearchNewsMutation';
 import { BorderRadius } from '@/theme/borderRadius';
-import { colors } from '@/theme/colors';
-import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
@@ -30,7 +30,7 @@ const SearchNewsScreen = () => {
 
   const handleSearch = () => {
     const q = inputSearchText?.trim();
-    if (!q) return;
+    if (!q || q === searchText) return;
     setSearchText(q.toLowerCase());
   };
 
@@ -51,13 +51,14 @@ const SearchNewsScreen = () => {
           marginTop={20}
           backgroundColor={'rgba(213, 242, 252, 0.5)'}
           border={1}
-          borderColor={'#56CBF5'}
+          borderColor={themeColors.primary}
           borderRadius={BorderRadius.FULL}
         >
-          <Ionicons name='search' size={24} color={colors.greyscale[400]} />
+          <SearchIcon />
           <TextInput
             ref={inputRef}
             style={[
+              { paddingHorizontal: 8 },
               Platform.OS === 'ios' && {
                 paddingVertical: 16,
               },

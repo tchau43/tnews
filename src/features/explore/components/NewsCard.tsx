@@ -1,9 +1,7 @@
 import React from 'react';
-import { Entypo } from '@expo/vector-icons';
 import { Image } from 'react-native';
 import { HighlightedTitle } from './HighlightedTitle';
 import { Box } from '@/components/common/Layout/Box';
-import { colors } from '@/theme/colors';
 import { BorderRadius } from '@/theme/borderRadius';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
@@ -32,7 +30,7 @@ const NewsCard = ({
       alignItems='center'
       justifyContent='space-between'
       padding={12}
-      backgroundColor={colors.white}
+      backgroundColor={themeColors.background}
       borderRadius={12}
     >
       <Image
@@ -48,12 +46,18 @@ const NewsCard = ({
 
       <Box flex={1}>
         <HighlightedTitle title={title} searchText={searchText} />
-        <Box flexDirection='row' alignItems='center' gap={2} marginTop={6}>
-          <Text fontSize={12} color={colors.greyscale[400]}>
-            by {authorName}
+        <Box flexDirection='row' alignItems='center' marginTop={6}>
+          <Text
+            fontSize={12}
+            color={themeColors.textSecondary}
+            numberOfLines={1}
+            ellipsizeMode='tail'
+            style={{ flexShrink: 1, marginRight: 4 }}
+          >
+            {`by ${authorName} • `}
           </Text>
-          <Entypo name='dot-single' size={18} color={colors.greyscale[400]} />
-          <Text fontSize={12} color={colors.greyscale[400]}>
+
+          <Text fontSize={12} color={themeColors.textSecondary}>
             {readMins} mins read
           </Text>
         </Box>

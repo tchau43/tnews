@@ -46,7 +46,7 @@ export const searchNews = async ({
         'https://firebasestorage.googleapis.com/v0/b/azota-v1.appspot.com/o/1e634510f1b8cf0abe969c76c3fe684bdeeb3947.jpg?alt=media&token=93ceeebd-a98d-45c4-87dc-c95182dfdbbe',
       title:
         'The Evolution of Sport: How Technology is Shaping the Future of Athletics',
-      authorName: 'Michael Chen',
+      authorName: 'Michael Chennnnnnnnnnnnnnnnnn',
       readMins: 6,
     },
     {
