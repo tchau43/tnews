@@ -1,3 +1,5 @@
+import { explore } from '@/features/explore/translations/explore.en';
+
 const en = {
   common: {
     appName: '',
@@ -36,5 +38,6 @@ const en = {
     title: 'Stay updated with just one tap on our platform.',
     description: 'From all over the world, you’ll never miss a lot.',
   },
+  explore,
 };
 export default en;

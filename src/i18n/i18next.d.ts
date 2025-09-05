@@ -15,6 +15,7 @@ declare module 'i18next' {
       common: Translation<CommonKey>;
       onboarding: typeof en.onboarding;
       getStarted: typeof en.getStarted;
+      explore: (typeof en)['explore'];
     };
   }
 }
