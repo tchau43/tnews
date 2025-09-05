@@ -15,53 +15,53 @@ export default function ProfileScreen() {
   return (
     <Box pt={top + 16} pb={bottom + 16} style={styles.screen}>
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <UserProfile name="John Doe" email="johndoe@example.com" />
+        <UserProfile name='John Doe' email='johndoe@example.com' />
 
         <Box style={styles.card} mt={32} py={20}>
-          <Box flexDirection="column" gap={20}>
-            <Section title="Personal Info">
+          <Box flexDirection='column' gap={20}>
+            <Section title='Personal Info'>
               <Item
-                icon="user"
-                label="Personal Data"
-                href="/profile/personal-data"
+                icon='user'
+                label='Personal Data'
+                href='/profile/personal-data'
               />
               <Item
-                icon="key"
-                label="Account Security"
-                href="/profile/account-security"
+                icon='key'
+                label='Account Security'
+                href='/profile/account-security'
               />
             </Section>
 
-            <Section title="About">
+            <Section title='About'>
               <Item
-                icon="help-circle"
-                label="Support Center"
-                href="/profile/support-center"
+                icon='help-circle'
+                label='Support Center'
+                href='/profile/support-center'
               />
               <Item
-                icon="lock"
-                label="Privacy & Policy"
-                href="/profile/privacy-policy"
+                icon='lock'
+                label='Privacy & Policy'
+                href='/profile/privacy-policy'
               />
-              <Item icon="info" label="About App" href="/profile/about" />
+              <Item icon='info' label='About App' href='/profile/about' />
             </Section>
 
-            <Section title="General">
-              <Item icon="globe" label="Language" href="/profile/language" />
+            <Section title='General'>
+              <Item icon='globe' label='Language' href='/profile/language' />
               <Item
-                icon="bell"
-                label="Push Notification"
-                href="/profile/push-notification"
+                icon='bell'
+                label='Push Notification'
+                href='/profile/push-notification'
               />
               <Item
-                icon="trash-2"
-                label="Clear Cache"
+                icon='trash-2'
+                label='Clear Cache'
                 rightExtra={<Text fontSize={FontSize.MEDIUM}>88 MB</Text>}
               />
               <Item
-                icon="x-circle"
-                label="Delete Account"
-                href="/profile/delete-account"
+                icon='x-circle'
+                label='Delete Account'
+                href='/profile/delete-account'
               />
             </Section>
           </Box>
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   card: {
-    backgroundColor: 'white',
+    // backgroundColor: 'white',
     borderRadius: 16,
     paddingHorizontal: 20,
     // shadowColor: '#000',

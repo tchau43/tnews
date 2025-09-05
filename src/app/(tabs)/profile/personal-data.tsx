@@ -44,7 +44,7 @@ export default function PersonalDataScreen() {
   };
 
   return (
-    <Box style={[styles.screen, { backgroundColor: colors.surface }]}>
+    <Box style={[styles.screen]}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1 }}
