@@ -17,26 +17,25 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
                                                             data,
                                                             onPressItem,
                                                             onPressSeeAll,
-                                                            title = 'Recent News',
+                                                            title,
                                                           }) => {
   const { colors } = useTheme();
 
   return (
     <Box>
-      <Box flexDirection='row' alignItems='center' justifyContent='space-between' marginY={15}>
+      {title && (<Box flexDirection='row' alignItems='center' justifyContent='space-between' marginY={15}>
         <Text fontSize={18} fontWeight='semibold'>{title}</Text>
         <Box onPress={onPressSeeAll} accessibilityRole='button'>
           <Text fontSize={16} fontWeight='semibold' color={colors.primary}>See All</Text>
         </Box>
-      </Box>
-
+      </Box>)}
       <FlatList
         data={data}
         keyExtractor={(it) => it.id}
         scrollEnabled={false}
         ItemSeparatorComponent={() => <Box height={10} />}
         renderItem={({ item }) => (
-          <Box backgroundColor={colors.card} padding={10} borderRadius={10}>
+          <Box backgroundColor={colors.card} padding={10} paddingY={16} borderRadius={10}>
             <TouchableOpacity
               activeOpacity={0.85}
               onPress={() => onPressItem?.(item)}
@@ -45,11 +44,10 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
             >
               <Image source={{ uri: item.imageUrl }} style={styles.thumb} accessibilityLabel={item.title} />
 
-              <Box flex={1}>
+              <Box flex={1} justifyContent={'center'}>
                 <Text numberOfLines={2} fontSize={14} fontWeight='semibold' style={styles.title}>
                   {item.title}
                 </Text>
-
                 <Box flexDirection='row' alignItems='center'>
                   <Text fontSize={12} color={colors.textSecondary}>
                     {item.timeText}

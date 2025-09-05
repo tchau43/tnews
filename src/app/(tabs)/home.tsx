@@ -57,7 +57,7 @@ const HomeScreen = () => {
                     timeText={featuredEvent.timeText}
                     readTimeText={featuredEvent.readTimeText}
                 />
-                <RecentNewsSection data={recentNews} onPressSeeAll={() => router.push('/recentNews')}/>
+                <RecentNewsSection data={recentNews} title={'RecentNews'} onPressSeeAll={() => router.push('/recentNews')}/>
                 <TrendingNewsSection data={trendingNews} onPressSeeAll={() => router.push('/trending')}/>
             </ScrollView>
         </Box>
