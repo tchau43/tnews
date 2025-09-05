@@ -27,7 +27,6 @@ const HomeScreen = () => {
 
   return (
     <Box
-      flex={1}
       paddingTop={top}
       paddingX={16}
       backgroundColor={colors.background}

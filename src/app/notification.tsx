@@ -21,7 +21,7 @@ export default function NotificationScreen() {
 
   if (isLoading) {
     return (
-      <Box flex={1} padding={16} backgroundColor={colors.background}>
+      <Box padding={16} backgroundColor={colors.background}>
         <Text>Loading</Text>
       </Box>
     );
@@ -29,18 +29,18 @@ export default function NotificationScreen() {
 
   if (isError || !sections) {
     return (
-      <Box flex={1} padding={16} backgroundColor={colors.background}>
+      <Box padding={16} backgroundColor={colors.background}>
         <Text>Error</Text>
       </Box>
     );
   }
 
   return (
-    <Box flex={1} backgroundColor={colors.background}>
+    <Box backgroundColor={colors.background}>
       <FlatList
         contentContainerStyle={styles.content}
         data={sections}
-        keyExtractor={(item) => item.title}
+        keyExtractor={item => item.title}
         renderItem={({ item }) => (
           <NotificationCard title={item.title} data={item.data} />
         )}
