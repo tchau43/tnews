@@ -1,4 +1,5 @@
-import { FC } from 'react';
+import React from 'react';
+import type { FC } from 'react';
 import VerifiedBadgeIcon from '@/assets/icons/VerifiedBadgeIcon';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -17,10 +18,10 @@ const SuggestedCreatorItem: FC<SuggestedCreatorItemProps> = ({
   username,
 }) => {
   return (
-    <Box alignItems="center">
+    <Box alignItems='center'>
       <Image source={{ uri: avatar }} style={styles.creatorAvatar} />
 
-      <Box flexDirection="row" gap={2} alignItems="center" mt={4}>
+      <Box flexDirection='row' gap={2} alignItems='center' mt={4}>
         <Text>{name}</Text>
         <VerifiedBadgeIcon />
       </Box>

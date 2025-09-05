@@ -1,3 +1,4 @@
+import React from 'react';
 import { Text } from '@/components/common/Text/Text';
 import { colors } from '@/theme/colors';
 import { FontSize } from '@/theme/fonts';
@@ -13,7 +14,7 @@ export const HighlightedTitle = ({ title, searchText }: HighlightProps) => {
       <Text
         numberOfLines={2}
         fontSize={FontSize.MEDIUM}
-        fontWeight="medium"
+        fontWeight='medium'
         style={{ lineHeight: 22 }}
         color={colors.greyscale[300]}
       >
@@ -33,7 +34,7 @@ export const HighlightedTitle = ({ title, searchText }: HighlightProps) => {
             key={index}
             color={colors.greyscale[900]}
             fontSize={FontSize.MEDIUM}
-            fontWeight="medium"
+            fontWeight='medium'
             style={{ lineHeight: 22 }}
           >
             {part}
@@ -43,12 +44,12 @@ export const HighlightedTitle = ({ title, searchText }: HighlightProps) => {
             key={index}
             color={colors.greyscale[300]}
             fontSize={FontSize.MEDIUM}
-            fontWeight="medium"
+            fontWeight='medium'
             style={{ lineHeight: 22 }}
           >
             {part}
           </Text>
-        )
+        ),
       )}
     </Text>
   );

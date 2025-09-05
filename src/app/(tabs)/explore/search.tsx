@@ -4,17 +4,15 @@ import { useSearchNewsMutation } from '@/features/explore/hooks/useSearchNewsMut
 import { BorderRadius } from '@/theme/borderRadius';
 import { colors } from '@/theme/colors';
 import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '@react-navigation/native';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { FlatList, Platform, StyleSheet, TextInput } from 'react-native';
 import {
-  FlatList,
-  Platform,
   SafeAreaView,
-  StyleSheet,
-  TextInput,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 
 const SearchNewsScreen = () => {
   const { t } = useTranslation('explore');
@@ -25,25 +23,26 @@ const SearchNewsScreen = () => {
   }>();
   const [searchText, setSearchText] = useState(initSearchText);
   const [inputSearchText, setInputSearchText] = useState(initSearchText);
+  const { colors: themeColors } = useTheme();
 
   const inputRef = useRef<TextInput>(null);
   const { mutate, data: searchedNews, isPending } = useSearchNewsMutation();
 
   const handleSearch = () => {
-    if (!searchText) return;
-
-    setSearchText(inputSearchText?.toLocaleLowerCase());
-
-    mutate({ searchText: inputSearchText?.toLocaleLowerCase() });
+    const q = inputSearchText?.trim();
+    if (!q) return;
+    setSearchText(q.toLowerCase());
   };
 
   useEffect(() => {
-    handleSearch();
-  }, [searchText]);
+    if (searchText?.trim()) {
+      mutate({ searchText: searchText.toLowerCase() });
+    }
+  }, [searchText, mutate]);
 
   return (
-    <SafeAreaView>
-      <Box px={24} marginTop={top} paddingTop={10}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: themeColors.surface }}>
+      <Box px={24} paddingTop={10}>
         <Box
           flexDirection='row'
           alignItems='center'
@@ -73,7 +72,7 @@ const SearchNewsScreen = () => {
 
         <FlatList
           contentContainerStyle={{ marginTop: 24, paddingBottom: 60 }}
-          data={searchedNews}
+          data={searchedNews ?? []}
           keyExtractor={item => item.id.toString()}
           renderItem={({ item }) => (
             <NewsCard {...item} searchText={searchText} />

@@ -10,8 +10,11 @@ import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, SafeAreaView, ScrollView, TextInput } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Platform, ScrollView, TextInput } from 'react-native';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 
 const ExploreScreen = () => {
   const { t } = useTranslation('explore');
@@ -34,21 +37,21 @@ const ExploreScreen = () => {
   };
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={{ flex: 1, backgroundColor: themeColors.surface }}>
       <Box px={24} marginTop={top} paddingTop={25}>
-        <Text fontSize={FontSize.EXTRA_LARGE} fontWeight="bold">
+        <Text fontSize={FontSize.EXTRA_LARGE} fontWeight='bold'>
           {t('title')}
         </Text>
 
         <Box
-          flexDirection="row"
-          alignItems="center"
+          flexDirection='row'
+          alignItems='center'
           borderRadius={BorderRadius.FULL}
           px={16}
           py={14}
           marginTop={20}
         >
-          <Ionicons name="search" size={24} />
+          <Ionicons name='search' size={24} />
           <TextInput
             ref={inputRef}
             style={[
@@ -64,9 +67,9 @@ const ExploreScreen = () => {
         </Box>
 
         <Box>
-          <Text fontWeight="semibold">{t('trendingTopics')}</Text>
+          <Text fontWeight='semibold'>{t('trendingTopics')}</Text>
 
-          <Box flexDirection="row" flexWrap="wrap" gap={10} marginTop={16}>
+          <Box flexDirection='row' flexWrap='wrap' gap={10} marginTop={16}>
             <Box
               bgColor={colors.greyscale[50]}
               px={12}
@@ -107,19 +110,19 @@ const ExploreScreen = () => {
 
         <Box marginTop={28}>
           <Box
-            flexDirection="row"
-            alignItems="center"
-            justifyContent="space-between"
+            flexDirection='row'
+            alignItems='center'
+            justifyContent='space-between'
           >
             <Text>{t('suggestedCreator')}</Text>
 
-            <Text fontWeight="semibold" color={themeColors.primary}>
+            <Text fontWeight='semibold' color={themeColors.primary}>
               {t('seeAll')}
             </Text>
           </Box>
 
           <ScrollView horizontal>
-            <Box flexDirection="row" marginTop={16} gap={24}>
+            <Box flexDirection='row' marginTop={16} gap={24}>
               {suggestedCreators?.map(creator => {
                 return (
                   <SuggestedCreatorItem

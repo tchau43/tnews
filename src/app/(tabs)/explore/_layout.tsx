@@ -1,3 +1,4 @@
+import React from 'react';
 import { Stack } from 'expo-router';
 
 export default function ExploreLayout() {
@@ -9,8 +10,8 @@ export default function ExploreLayout() {
         animationDuration: 300,
       }}
     >
-      <Stack.Screen name="index" />
-      <Stack.Screen name="search" />
+      <Stack.Screen name='index' />
+      <Stack.Screen name='search' />
     </Stack>
   );
 }
