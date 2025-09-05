@@ -51,7 +51,7 @@ const HomeScreen = () => {
         <TextInput
           placeholder={`${t('search')}`}
           placeholderTextColor={colors.textSecondary}
-          style={styles.searchInput}
+          style={[styles.searchInput, { color: colors.text }]}
         />
       </Box>
       <HomeTopic

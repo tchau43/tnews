@@ -68,12 +68,15 @@ const MOCK_NOTIFICATIONS: NotificationItem[] = [
   },
 ];
 
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
 function getSectionTitle(d: Date, today = new Date()): string {
-  const td = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  const dd = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  const diffDays = Math.round(
-    (td.getTime() - dd.getTime()) / (24 * 60 * 60 * 1000),
+  const tdUTC = Date.UTC(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate(),
   );
+  const ddUTC = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const diffDays = Math.floor((tdUTC - ddUTC) / MS_PER_DAY);
 
   if (diffDays === 0) return 'Today';
   if (diffDays === 1) return 'Yesterday';
@@ -94,6 +97,8 @@ export async function listNotifications(params: ListParams = {}): Promise<{
   total: number;
 }> {
   const { page = 1, pageSize = 20, q } = params;
+  const safePage = Math.max(1, Math.floor(page));
+  const safePageSize = Math.min(100, Math.max(1, Math.floor(pageSize)));
 
   let filtered = MOCK_NOTIFICATIONS;
   if (q && q.trim()) {
@@ -109,16 +114,16 @@ export async function listNotifications(params: ListParams = {}): Promise<{
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
   );
 
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+  const start = (safePage - 1) * safePageSize;
+  const end = start + safePageSize;
   const paged = filtered.slice(start, end);
 
   await new Promise(res => setTimeout(res, 500));
 
   return {
     items: paged,
-    page,
-    pageSize,
+    page: safePage,
+    pageSize: safePageSize,
     total: filtered.length,
   };
 }

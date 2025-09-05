@@ -1,4 +1,5 @@
 import React from 'react';
+import { FlatList, StyleSheet } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -35,14 +36,21 @@ export default function NotificationScreen() {
   }
 
   return (
-    <Box flex={1} padding={16} backgroundColor={colors.background}>
-      {sections.map(section => (
-        <NotificationCard
-          key={section.title}
-          title={section.title}
-          data={section.data}
-        />
-      ))}
+    <Box flex={1} backgroundColor={colors.background}>
+      <FlatList
+        contentContainerStyle={styles.content}
+        data={sections}
+        keyExtractor={(item) => item.title}
+        renderItem={({ item }) => (
+          <NotificationCard title={item.title} data={item.data} />
+        )}
+      />
     </Box>
   );
 }
+
+const styles = StyleSheet.create({
+  content: {
+    padding: 16,
+  },
+});

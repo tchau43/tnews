@@ -3,14 +3,9 @@ import { FlatList, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import type { NotificationItem as ApiNotificationItem } from '@/features/home/api/notification.api';
 
-export type NotificationItem = {
-  id: string;
-  title: string;
-  description: string;
-  time: string;
-  iconUri?: string;
-};
+type NotificationItem = ApiNotificationItem & { iconUri?: string };
 
 type Props = {
   title: string;
@@ -42,9 +37,11 @@ export const NotificationCard = memo(function NotificationCard({
         height={48}
       >
         <Image
-          source={{
-            uri: item.iconUri ?? 'https://img.icons8.com/color/96/confetti.png',
-          }}
+          source={
+            item.iconUri
+              ? { uri: item.iconUri }
+              : require('@/assets/images/icon.png')
+          }
           style={styles.avatar}
         />
       </Box>

@@ -8,7 +8,7 @@ import type { RecentNewsItem } from '../api/getRecentNews';
 
 type SectionProps = {
   data: RecentNewsItem[];
-  onPressItem?: () => void;
+  onPressItem?: (item: RecentNewsItem) => void;
   onPressSeeAll?: () => void;
   title?: string;
 };
@@ -17,6 +17,7 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
   data,
   onPressSeeAll,
   title,
+  onPressItem,
 }) => {
   const { colors } = useTheme();
   const { t } = useTranslation('home');
@@ -54,6 +55,7 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
             borderRadius={10}
           >
             <TouchableOpacity
+              onPress={() => onPressItem?.(item)}
               activeOpacity={0.85}
               accessibilityRole='button'
               style={styles.item}
@@ -74,16 +76,6 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
                   {item.title}
                 </Text>
                 <Box flexDirection='row' alignItems='center'>
-                  <Text fontSize={12} color={colors.textSecondary}>
-                    {item.timeText}
-                  </Text>
-                  <Box
-                    width={4}
-                    height={4}
-                    borderRadius={2}
-                    backgroundColor={colors.textSecondary}
-                    mx={6}
-                  />
                   <Text fontSize={12} color={colors.textSecondary}>
                     {item.timeText}
                   </Text>

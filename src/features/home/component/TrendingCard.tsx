@@ -3,7 +3,7 @@ import { Image, TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
-import { withOpacity } from '@/utils';
+import { withOpacity } from '@/utils/colors';
 import type { TrendingItem } from '@/features/home/types';
 
 type Props = {
@@ -89,7 +89,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank }) => {
               height={4}
               borderRadius={10}
               backgroundColor={colors.textSecondary}
-              marginHorizontal={6}
+              marginX={6}
             />
             <Text fontSize={12} color={colors.textSecondary}>
               {item.category}
