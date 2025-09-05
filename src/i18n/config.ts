@@ -19,7 +19,7 @@ const newResources = Object.keys(resources).reduce(
 const initI18n = () => {
   i18n.use(initReactI18next).init({
     fallbackLng: 'en',
-    debug: true,
+    debug: true,  
     resources: newResources,
     defaultNS: 'common',
     ns: ['common', 'onboarding', 'getStarted'],
