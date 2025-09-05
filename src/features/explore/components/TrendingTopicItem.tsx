@@ -24,6 +24,7 @@ const TrendingTopicItem: FC<TrendingTopicItemProps> = ({ title }) => {
         fontWeight='medium'
         numberOfLines={1}
         ellipsizeMode='tail'
+        color={colors.greyscale[700]}
       >
         #{normalizedTitle}
       </Text>

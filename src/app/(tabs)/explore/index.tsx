@@ -77,7 +77,9 @@ const ExploreScreen = () => {
             alignItems='center'
             justifyContent='space-between'
           >
-            <Text>{t('suggestedCreator')}</Text>
+            <Text fontWeight='semibold' fontSize={16}>
+              {t('suggestedCreator')}
+            </Text>
 
             <Text fontWeight='semibold' color={colors.blue[500]} fontSize={14}>
               {t('seeAll')}
