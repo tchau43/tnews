@@ -1,0 +1,112 @@
+import SearchIcon from '@/assets/icons/SearchIcon';
+import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
+import SuggestedCreatorItem from '@/features/explore/components/SuggestedCreatorItem';
+import TrendingTopicItem from '@/features/explore/components/TrendingTopicItem';
+import { useSuggestedCreators } from '@/features/explore/hooks/useSuggestedCreators';
+import { useTrendingTopics } from '@/features/explore/hooks/useTrendingTopics';
+import { BorderRadius } from '@/theme/borderRadius';
+import { colors } from '@/theme/colors';
+import { FontSize } from '@/theme/fonts';
+import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '@react-navigation/native';
+import React, { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { FlatList, Platform, TextInput } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+const ExploreScreen = () => {
+  const { t } = useTranslation('explore');
+  const [searchText, setSearchText] = useState('');
+  const { colors: themeColors } = useTheme();
+
+  const inputRef = useRef<TextInput>(null);
+
+  const { data: suggestedCreators } = useSuggestedCreators();
+  const { data: trendingTopics } = useTrendingTopics();
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: themeColors.surface }}>
+      <Box px={24} paddingTop={25}>
+        <Text fontSize={FontSize.EXTRA_LARGE} fontWeight='bold'>
+          {t('title')}
+        </Text>
+
+        <Box marginTop={20}>
+          <Box
+            flexDirection='row'
+            alignItems='center'
+            backgroundColor={themeColors.card}
+            px={15}
+            py={8}
+            borderRadius={BorderRadius.FULL}
+          >
+            <SearchIcon />
+            <TextInput
+              ref={inputRef}
+              style={[
+                { flex: 1, color: themeColors.text, paddingHorizontal: 8 },
+                Platform.OS === 'ios' && {
+                  paddingVertical: 16,
+                },
+              ]}
+              placeholder={t('searchPlaceholder')}
+              value={searchText}
+              onChangeText={setSearchText}
+            />
+          </Box>
+        </Box>
+
+        <Box marginTop={28}>
+          <Text fontWeight='semibold' fontSize={16}>
+            {t('trendingTopics')}
+          </Text>
+
+          <Box flexDirection='row' flexWrap='wrap' gap={10} marginTop={16}>
+            {trendingTopics?.map(topic => {
+              return <TrendingTopicItem key={topic.id} title={topic.title} />;
+            })}
+          </Box>
+        </Box>
+
+        <Box marginTop={28}>
+          <Box
+            flexDirection='row'
+            alignItems='center'
+            justifyContent='space-between'
+          >
+            <Text fontWeight='semibold' fontSize={16}>
+              {t('suggestedCreator')}
+            </Text>
+
+            <Text
+              fontWeight='semibold'
+              color={themeColors.primary}
+              fontSize={14}
+            >
+              {t('seeAll')}
+            </Text>
+          </Box>
+
+          <FlatList
+            data={suggestedCreators ?? []}
+            keyExtractor={item => item.id.toString()}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingHorizontal: 16, marginTop: 16 }}
+            ItemSeparatorComponent={() => <Box width={24} />}
+            renderItem={({ item }) => (
+              <SuggestedCreatorItem
+                avatar={item.avatar}
+                name={item.name}
+                username={item.username}
+              />
+            )}
+          />
+        </Box>
+      </Box>
+    </SafeAreaView>
+  );
+};
+
+export default ExploreScreen;

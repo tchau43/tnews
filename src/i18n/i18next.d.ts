@@ -13,7 +13,7 @@ declare module 'i18next' {
     // custom resources type
     resources: {
       common: Translation<CommonKey>;
-      profile: (typeof en)['profile'];
+      explore: (typeof en)['explore'];
     };
   }
 }

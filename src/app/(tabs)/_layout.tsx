@@ -1,5 +1,5 @@
-import { Tabs } from 'expo-router';
 import React from 'react';
+import { Tabs } from 'expo-router';
 import { Platform } from 'react-native';
 
 import { useTheme } from '@react-navigation/native';
@@ -36,16 +36,7 @@ export default function TabLayout() {
         options={{
           title: 'Explore',
           tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name='code' color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name='delete-account'
-        options={{
-          title: 'Profile',
-          tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name='code' color={color} />
+            <Ionicons name='search' size={28} color={color} />
           ),
         }}
       />

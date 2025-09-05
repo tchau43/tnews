@@ -1,4 +1,5 @@
-import { profile } from '@/feature/profile/translations/profile.en';
+import { explore } from '@/features/explore/translations/explore.en';
+import { profile } from '@/features/profile/translations/profile.en';
 
 const en = {
   common: {
@@ -16,6 +17,7 @@ const en = {
     next: 'Next',
     submit: 'Submit',
   },
+  explore,
   profile,
 };
 

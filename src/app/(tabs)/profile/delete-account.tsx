@@ -1,7 +1,7 @@
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import DeleteRuleRadioButton from '@/feature/profile/components/DeleteRuleRadioButton';
+import DeleteRuleRadioButton from '@/features/profile/components/DeleteRuleRadioButton';
 import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
 import { Entypo } from '@expo/vector-icons';
