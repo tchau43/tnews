@@ -1,3 +1,4 @@
+import SearchIcon from '@/assets/icons/SearchIcon';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import SuggestedCreatorItem from '@/features/explore/components/SuggestedCreatorItem';
@@ -40,7 +41,7 @@ const ExploreScreen = () => {
             py={8}
             borderRadius={BorderRadius.FULL}
           >
-            <Ionicons name='search' size={18} color={colors.greyscale[400]} />
+            <SearchIcon />
             <TextInput
               ref={inputRef}
               style={[
@@ -78,7 +79,11 @@ const ExploreScreen = () => {
               {t('suggestedCreator')}
             </Text>
 
-            <Text fontWeight='semibold' color={colors.blue[500]} fontSize={14}>
+            <Text
+              fontWeight='semibold'
+              color={themeColors.primary}
+              fontSize={14}
+            >
               {t('seeAll')}
             </Text>
           </Box>
