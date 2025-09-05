@@ -26,11 +26,7 @@ const HomeScreen = () => {
   const { t } = useTranslation('home');
 
   return (
-    <Box
-      paddingTop={top}
-      paddingX={16}
-      backgroundColor={colors.background}
-    >
+    <Box paddingTop={top} paddingX={16} backgroundColor={colors.background}>
       <HeaderHome
         name='Polina Shemanova'
         greeting={t('greetings')}
@@ -48,7 +44,7 @@ const HomeScreen = () => {
       >
         <IconSearch color={colors.textSecondary} width={18} height={18} />
         <TextInput
-          placeholder={('search')}
+          placeholder={'search'}
           placeholderTextColor={colors.textSecondary}
           style={[styles.searchInput, { color: colors.text }]}
         />
@@ -69,11 +65,13 @@ const HomeScreen = () => {
         <RecentNewsSection
           data={recentNews}
           title={t('recentNews')}
+          onPressItem={item => router.push(`/news/${item.id}`)}
           onPressSeeAll={() => router.push('/recent_news')}
         />
         <TrendingNewsSection
           data={trendingNews}
           title={t('trendingNews')}
+          onPressItem={item => router.push(`/news/${item.id}`)}
           onPressSeeAll={() => router.push('/trending')}
         />
       </ScrollView>
