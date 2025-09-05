@@ -1,11 +1,4 @@
-export type SuggestedCreator = {
-  id: number;
-  avatar: string;
-  name: string;
-  username: string;
-};
-
-export const getSuggestCreators = async (): Promise<SuggestedCreator[]> => {
+export const getSuggestCreators = async () => {
   await new Promise(resolve => setTimeout(resolve, 500));
 
   return [

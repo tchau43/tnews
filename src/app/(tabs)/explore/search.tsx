@@ -9,14 +9,10 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, StyleSheet, TextInput } from 'react-native';
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const SearchNewsScreen = () => {
   const { t } = useTranslation('explore');
-  const { top } = useSafeAreaInsets();
 
   const { searchText: initSearchText } = useLocalSearchParams<{
     searchText?: string;

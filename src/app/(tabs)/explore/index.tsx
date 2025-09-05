@@ -6,10 +6,9 @@ import TrendingTopicItem from '@/features/explore/components/TrendingTopicItem';
 import { useSuggestedCreators } from '@/features/explore/hooks/useSuggestedCreators';
 import { useTrendingTopics } from '@/features/explore/hooks/useTrendingTopics';
 import { BorderRadius } from '@/theme/borderRadius';
-import { colors } from '@/theme/colors';
 import { FontSize } from '@/theme/fonts';
-import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, TextInput } from 'react-native';
@@ -25,6 +24,19 @@ const ExploreScreen = () => {
 
   const { data: suggestedCreators } = useSuggestedCreators();
   const { data: trendingTopics } = useTrendingTopics();
+
+  const handleSearch = () => {
+    const q = searchText.trim();
+
+    if (!q) return;
+
+    router.push({
+      pathname: '/explore/search',
+      params: {
+        searchText: q,
+      },
+    });
+  };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: themeColors.surface }}>
@@ -54,6 +66,7 @@ const ExploreScreen = () => {
               placeholder={t('searchPlaceholder')}
               value={searchText}
               onChangeText={setSearchText}
+              onSubmitEditing={handleSearch}
             />
           </Box>
         </Box>
