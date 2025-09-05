@@ -3,6 +3,7 @@ import { Text } from '@/components/common/Text/Text';
 import SuggestedCreatorItem from '@/features/explore/components/SuggestedCreatorItem';
 import TrendingTopicItem from '@/features/explore/components/TrendingTopicItem';
 import { useSuggestedCreators } from '@/features/explore/hooks/useSuggestedCreators';
+import { useTrendingTopics } from '@/features/explore/hooks/useTrendingTopics';
 import { BorderRadius } from '@/theme/borderRadius';
 import { colors } from '@/theme/colors';
 import { FontSize } from '@/theme/fonts';
@@ -10,21 +11,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Platform, ScrollView, TextInput } from 'react-native';
+import { FlatList, Platform, TextInput } from 'react-native';
 import {
   SafeAreaView,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-
-const TOPICS = [
-  {
-    id: 1,
-    title: 'ScienceBreakthroughs',
-  },
-  { id: 2, title: 'SportsDigest' },
-  { id: 3, title: 'TechUpdates' },
-  { id: 4, title: 'HealthInsights' },
-];
 
 const ExploreScreen = () => {
   const { t } = useTranslation('explore');
@@ -35,6 +26,7 @@ const ExploreScreen = () => {
   const inputRef = useRef<TextInput>(null);
 
   const { data: suggestedCreators } = useSuggestedCreators();
+  const { data: trendingTopics } = useTrendingTopics();
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: themeColors.surface }}>
@@ -73,7 +65,7 @@ const ExploreScreen = () => {
           </Text>
 
           <Box flexDirection='row' flexWrap='wrap' gap={10} marginTop={16}>
-            {TOPICS.map(topic => {
+            {trendingTopics?.map(topic => {
               return <TrendingTopicItem key={topic.id} title={topic.title} />;
             })}
           </Box>
