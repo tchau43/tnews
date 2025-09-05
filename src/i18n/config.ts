@@ -1,7 +1,7 @@
 import type { ResourceLanguage } from 'i18next';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import en from './en';
+import {en} from './en';
 
 const resources = {
   en,
@@ -19,7 +19,7 @@ const newResources = Object.keys(resources).reduce(
 const initI18n = () => {
   i18n.use(initReactI18next).init({
     fallbackLng: 'en',
-    debug: true,
+    debug: true,  
     resources: newResources,
   });
 };
