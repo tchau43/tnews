@@ -2,6 +2,7 @@ import React from 'react';
 import { View, TextInput, TouchableOpacity } from 'react-native';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
+import { Feather } from '@expo/vector-icons';
 
 interface SearchBarProps {
   value: string;
@@ -22,22 +23,23 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         flexDirection: 'row',
         alignItems: 'center',
         backgroundColor: colors.surface,
-        borderRadius: 12,
+        borderRadius: 40,
         paddingHorizontal: 16,
-        paddingVertical: 12,
+        paddingVertical: 4,
         marginHorizontal: 20,
         marginVertical: 16,
         borderWidth: 1,
         borderColor: colors.border,
       }}
     >
-      <Text
+      {/* <Text
         fontSize={16}
         color={colors.textSecondary}
         style={{ marginRight: 12 }}
       >
         🔍
-      </Text>
+      </Text> */}
+      <Feather name="search" size={20} color={colors.textSecondary} marginRight={12}/>
       <TextInput
         value={value}
         onChangeText={onChangeText}

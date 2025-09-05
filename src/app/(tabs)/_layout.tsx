@@ -1,4 +1,4 @@
-import { Tabs } from 'expo-router';
+import { Tabs, usePathname } from 'expo-router';
 import React from 'react';
 import { Platform } from 'react-native';
 
@@ -7,19 +7,25 @@ import { Ionicons } from '@expo/vector-icons';
 
 export default function TabLayout() {
   const { colors } = useTheme();
+  const pathname = usePathname();
+
+  // Hide tab bar when in profile stack (except profile index)
+  const shouldHideTabBar = pathname.startsWith('/profile/') && pathname !== '/profile';
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: 'absolute',
-          },
-          default: {},
-        }),
+        tabBarStyle: shouldHideTabBar 
+          ? { display: 'none' }
+          : Platform.select({
+              ios: {
+                // Use a transparent background on iOS to show the blur effect
+                position: 'absolute',
+              },
+              default: {},
+            }),
       }}
     >
       <Tabs.Screen

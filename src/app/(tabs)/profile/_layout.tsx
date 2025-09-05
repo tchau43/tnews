@@ -3,12 +3,18 @@ import { Stack } from 'expo-router';
 
 export default function ProfileStackLayout() {
   return (
-    <Stack>
+    <Stack
+      screenOptions={{
+        // headerShown: false,
+        headerTitleAlign: 'center',
+      }}
+    >
       <Stack.Screen
         name="index"
         options={{
           headerTitle: 'Account',
           headerShown: false,
+
         }}
       />
       <Stack.Screen
@@ -17,10 +23,22 @@ export default function ProfileStackLayout() {
           headerTitle: 'Personal Data',
         }}
       />
-      <Stack.Screen
+      {/* <Stack.Screen
         name="account-security"
         options={{
           headerTitle: 'Account Security',
+        }}
+      /> */}
+      <Stack.Screen
+        name="privacy-policy"
+        options={{
+          headerTitle: 'Privacy Policy',
+        }}
+      />
+      <Stack.Screen
+        name="support-center"
+        options={{
+          headerTitle: 'Support Center',
         }}
       />
       <Stack.Screen

@@ -72,14 +72,14 @@ export default function SupportCenterScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView style={{ flex: 1 }}>
         <View style={{ paddingTop: 20 }}>
-          <Text
+          {/* <Text
             fontSize={24}
             fontWeight='bold'
             color={colors.text}
             style={{ textAlign: 'center', marginBottom: 8 }}
           >
             Support Center
-          </Text>
+          </Text> */}
 
           <SearchBar
             value={searchText}

@@ -25,11 +25,11 @@ export default function ProfileScreen() {
                 label='Personal Data'
                 href='/profile/personal-data'
               />
-              <Item
+              {/* <Item
                 icon='key'
                 label='Account Security'
                 href='/profile/account-security'
-              />
+              /> */}
             </Section>
 
             <Section title='About'>
