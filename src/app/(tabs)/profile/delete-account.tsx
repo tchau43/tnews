@@ -9,7 +9,13 @@ import { Entypo } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TextInput } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export const DELETE_REASONS = {
@@ -45,54 +51,86 @@ const DeleteAccountScreen = () => {
 
   return (
     <SafeAreaView style={{ backgroundColor: themeColors.surface, flex: 1 }}>
-      <Box pt={16} px={24}>
-        <Box
-          alignItems='center'
-          justifyContent='center'
-          position='relative'
-          marginBottom={28}
+      <KeyboardAvoidingView
+        // style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
+      >
+        <ScrollView
+          // contentContainerStyle={}
+          keyboardShouldPersistTaps='handled'
         >
-          <Button
-            rounded
-            variant='tertiary'
-            icon={<Entypo name='chevron-left' size={24} color='black' />}
-            style={{
-              position: 'absolute',
-              left: 0,
-              backgroundColor: themeColors.background,
-            }}
-          />
+          <Box pt={16} px={24}>
+            <Box
+              alignItems='center'
+              justifyContent='center'
+              position='relative'
+              marginBottom={28}
+            >
+              <Button
+                rounded
+                variant='tertiary'
+                icon={<Entypo name='chevron-left' size={24} color='black' />}
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  backgroundColor: themeColors.background,
+                }}
+              />
+              <Text fontWeight='bold' fontSize={FontSize.EXTRA_LARGE}>
+                {t('deleteAccount.title')}
+              </Text>
+            </Box>
 
-          <Text fontWeight='bold' fontSize={FontSize.EXTRA_LARGE}>
-            {t('deleteAccount.title')}
-          </Text>
-        </Box>
+            {/* --- subtitle --- */}
+            <Text color={themeColors.textSecondary} fontSize={14}>
+              {t('deleteAccount.subTitle')}
+            </Text>
 
-        <Text color={themeColors.textSecondary} fontSize={14}>
-          {t('deleteAccount.subTitle')}
-        </Text>
+            {/* --- content --- */}
+            <Box
+              backgroundColor={themeColors.background}
+              p={16}
+              marginTop={16}
+              borderRadius={BorderRadius.LARGE}
+              gap={16}
+            >
+              {Object.entries(DELETE_REASONS).map(([key, value]) => (
+                <DeleteReasonRadioButton
+                  key={key}
+                  reason={value}
+                  isSelected={value === selectedReason}
+                  onSelect={handleSelectReason}
+                />
+              ))}
 
-        <Box
-          backgroundColor={themeColors.background}
-          p={16}
-          marginTop={16}
-          borderRadius={BorderRadius.LARGE}
-          gap={16}
-        >
-          {Object.entries(DELETE_REASONS).map(([key, value]) => (
-            <DeleteReasonRadioButton
-              key={key}
-              reason={value}
-              isSelected={value === selectedReason}
-              onSelect={handleSelectReason}
-            />
-          ))}
-
-          {selectedReason === DELETE_REASONS['other']}
-        </Box>
-      </Box>
+              {selectedReason === DELETE_REASONS.other && (
+                <TextInput
+                  style={styles.textarea}
+                  value={otherReason}
+                  onChangeText={setOtherReason}
+                  placeholder={t('deleteAccount.otherReasonPlaceholder')}
+                  multiline
+                  numberOfLines={3}
+                  textAlignVertical='top'
+                />
+              )}
+            </Box>
+          </Box>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };
 
 export default DeleteAccountScreen;
+
+const styles = StyleSheet.create({
+  textarea: {
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 8,
+    padding: 12,
+    minHeight: 120,
+  },
+});

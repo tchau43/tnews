@@ -14,5 +14,6 @@ export const profile = {
       other: 'Other',
     },
     deleteAccount: 'Delete Account',
+    otherReasonPlaceholder: 'Write a message here',
   },
 };
