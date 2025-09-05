@@ -1,5 +1,7 @@
 import { home } from '@/features/home/translation/home.en';
 
+import { explore } from '@/features/explore/translations/explore.en';
+
 const en = {
   common: {
     appName: '',
@@ -17,6 +19,7 @@ const en = {
     submit: 'Submit',
   },
   home,
+  explore,
 };
 
 export default en;
