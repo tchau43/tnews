@@ -10,11 +10,13 @@ import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSecti
 import { useTheme } from '@react-navigation/native';
 import { categories, featuredEvent, recentNews, trendingNews } from '@/features/home/api';
 import IconSearch from '@/assets/icons/IconSearch';
+import { useRouter } from 'expo-router';
 
 const HomeScreen = () => {
     const { top } = useSafeAreaInsets();
     const [selected, setSelected] = useState('all');
     const { colors } = useTheme();
+    const router = useRouter()
 
     return (
         <Box
@@ -27,6 +29,7 @@ const HomeScreen = () => {
                 name="Polina Shemanova"
                 greeting="Good Morning!"
                 hasNotification
+                onPressNotification={() => router.push('/notification')}
             />
             <Box
                 flexDirection="row"
@@ -54,8 +57,8 @@ const HomeScreen = () => {
                     timeText={featuredEvent.timeText}
                     readTimeText={featuredEvent.readTimeText}
                 />
-                <RecentNewsSection data={recentNews}/>
-                <TrendingNewsSection data={trendingNews}/>
+                <RecentNewsSection data={recentNews} onPressSeeAll={() => router.push('/recentNews')}/>
+                <TrendingNewsSection data={trendingNews} onPressSeeAll={() => router.push('/trending')}/>
             </ScrollView>
         </Box>
     );

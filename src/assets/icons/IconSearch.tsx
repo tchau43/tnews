@@ -1,14 +1,7 @@
 import * as React from 'react';
 import Svg, { Path } from 'react-native-svg';
-import type { StyleProp, ViewStyle } from 'react-native';
+import type { IconProps } from '@/features/home/types';
 
-export interface IconProps {
-  width?: number;
-  height?: number;
-  color?: string;
-  strokeWidth?: number;
-  style?: StyleProp<ViewStyle>;
-}
 
 const SearchIcon = ({
                       width = 20,

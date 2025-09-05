@@ -36,38 +36,40 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
         scrollEnabled={false}
         ItemSeparatorComponent={() => <Box height={10} />}
         renderItem={({ item }) => (
-          <TouchableOpacity
-            activeOpacity={0.85}
-            onPress={() => onPressItem?.(item)}
-            accessibilityRole='button'
-            style={styles.item}
-          >
-            <Image source={{ uri: item.imageUrl }} style={styles.thumb} accessibilityLabel={item.title} />
+          <Box backgroundColor={colors.card} padding={10} borderRadius={10}>
+            <TouchableOpacity
+              activeOpacity={0.85}
+              onPress={() => onPressItem?.(item)}
+              accessibilityRole='button'
+              style={styles.item}
+            >
+              <Image source={{ uri: item.imageUrl }} style={styles.thumb} accessibilityLabel={item.title} />
 
-            <Box flex={1}>
-              <Text numberOfLines={2} fontSize={14} fontWeight='semibold' style={styles.title}>
-                {item.title}
-              </Text>
+              <Box flex={1}>
+                <Text numberOfLines={2} fontSize={14} fontWeight='semibold' style={styles.title}>
+                  {item.title}
+                </Text>
 
-              <Box flexDirection='row' alignItems='center'>
-                <Text fontSize={12} color={colors.textSecondary}>
-                  {item.timeText}
-                </Text>
-                <Box width={4} height={4} borderRadius={2} backgroundColor={colors.textSecondary} mx={6} />
-                <Text fontSize={12} color={colors.textSecondary}>
-                  {item.readTimeText}
-                </Text>
-                {item.category ? (
-                  <>
-                    <Box width={4} height={4} borderRadius={2} backgroundColor={colors.textSecondary} mx={6} />
-                    <Text fontSize={12} color={colors.textSecondary}>
-                      {item.category}
-                    </Text>
-                  </>
-                ) : null}
+                <Box flexDirection='row' alignItems='center'>
+                  <Text fontSize={12} color={colors.textSecondary}>
+                    {item.timeText}
+                  </Text>
+                  <Box width={4} height={4} borderRadius={2} backgroundColor={colors.textSecondary} mx={6} />
+                  <Text fontSize={12} color={colors.textSecondary}>
+                    {item.readTimeText}
+                  </Text>
+                  {item.category ? (
+                    <>
+                      <Box width={4} height={4} borderRadius={2} backgroundColor={colors.textSecondary} mx={6} />
+                      <Text fontSize={12} color={colors.textSecondary}>
+                        {item.category}
+                      </Text>
+                    </>
+                  ) : null}
+                </Box>
               </Box>
-            </Box>
-          </TouchableOpacity>
+            </TouchableOpacity>
+          </Box>
         )}
       />
     </Box>

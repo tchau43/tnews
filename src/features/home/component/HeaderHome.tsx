@@ -3,7 +3,6 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import NotificationIcon from '@/assets/icons/NotificationIcon';
-import { useRouter } from 'expo-router';
 
 type HeaderProps = {
   greeting?: string;
