@@ -4,7 +4,8 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
-import { Feather } from '@expo/vector-icons';
+import Logout05 from '@/components/common/Icons/Logout05';
+import { useTranslation } from 'react-i18next';
 
 export interface LogoutButtonProps {
   onPress?: () => void;
@@ -12,17 +13,18 @@ export interface LogoutButtonProps {
 
 export const LogoutButton: React.FC<LogoutButtonProps> = ({ onPress }) => {
   const { colors } = useTheme();
+  const { t } = useTranslation('profile');
 
   return (
-    <Box mt={16} alignItems="center" justifyContent="center" px={16} pb={16}>
+    <Box mt={36} alignItems="center" justifyContent="center" px={16} pb={16}>
       <TouchableOpacity
         style={[styles.logoutButton, { borderColor: colors.error }]}
         onPress={onPress}
       >
         <Box flexDirection="row" alignItems="center" gap={8}>
-          <Feather name="log-out" size={20} color={colors.error} />
-          <Text fontSize={FontSize.LARGE} color={colors.error}>
-            Logout
+          <Logout05 size={20} color={colors.error} />
+          <Text fontSize={FontSize.LARGE} color={colors.error} fontWeight="bold">
+            {t('logout')}
           </Text>
         </Box>
       </TouchableOpacity>
