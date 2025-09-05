@@ -38,7 +38,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
 
   const maxHeight = animation.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 200], // Adjust based on content
+    outputRange: [0, 200],
   });
 
   return (
