@@ -1,5 +1,5 @@
-import React from 'react';
-import { TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useEffect } from 'react';
+import { TouchableOpacity, StyleSheet, BackHandler } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Feather } from '@expo/vector-icons';
 import { Box } from '@/components/common/Layout/Box';
@@ -7,13 +7,30 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 
 export interface GenderFieldProps {
-  value?: string;
+  value?: 'Male' | 'Female';
   onChange: (val: 'Male' | 'Female') => void;
 }
 
 export function GenderField({ value, onChange }: GenderFieldProps) {
   const { colors } = useTheme();
   const [open, setOpen] = React.useState(false);
+
+  // Handle back button press to close dropdown
+  useEffect(() => {
+    const backAction = () => {
+      if (open) {
+        setOpen(false);
+        return true;
+      }
+      return false;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+    return () => backHandler.remove();
+  }, [open]);
 
   return (
     <Box style={{ gap: 6, marginBottom: 12 }}>
@@ -22,15 +39,21 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
       </Text>
       <Box style={[styles.anchor, open && styles.active]}>
         <TouchableOpacity
-          onPress={() => setOpen(!open)}
+          accessibilityRole='button'
+          accessibilityLabel='Gender'
+          accessibilityState={{ expanded: open }}
+          onPress={() => setOpen(prev => !prev)}
           activeOpacity={0.8}
           style={[
             styles.select,
             { backgroundColor: colors.background, borderColor: colors.border },
           ]}
         >
-          <Text fontSize={FontSize.MEDIUM} color={colors.text}>
-            {value || 'Select gender'}
+          <Text
+            fontSize={FontSize.MEDIUM}
+            color={value ? colors.text : colors.textSecondary}
+          >
+            {value ?? 'Select gender'}
           </Text>
           <Feather name='chevron-down' size={16} color={colors.textSecondary} />
         </TouchableOpacity>
@@ -44,7 +67,12 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
             {(['Male', 'Female'] as const).map(option => (
               <TouchableOpacity
                 key={option}
-                style={styles.item}
+                accessibilityRole='button'
+                accessibilityState={{ selected: value === option }}
+                style={[
+                  styles.item,
+                  value === option && { backgroundColor: colors.background },
+                ]}
                 onPress={() => {
                   onChange(option);
                   setOpen(false);

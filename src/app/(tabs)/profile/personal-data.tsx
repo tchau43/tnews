@@ -1,5 +1,12 @@
 import React from 'react';
-import { StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
+import {
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
@@ -14,7 +21,7 @@ type PersonalDataForm = {
   phoneNumber: string;
   email: string;
   dateOfBirth: string;
-  gender: string;
+  gender: 'Male' | 'Female';
 };
 
 export default function PersonalDataScreen() {
@@ -38,92 +45,83 @@ export default function PersonalDataScreen() {
 
   return (
     <Box style={[styles.screen, { backgroundColor: colors.surface }]}>
-      {/* <Box
-        pt={top}
-        pb={16}
-        px={20}
-        style={[styles.header, { backgroundColor: colors.surface }]}
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={{ flex: 1 }}
       >
-        <TouchableOpacity
-          onPress={() => router.back()}
-          style={[styles.backButton, { backgroundColor: colors.background }]}
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
         >
-          <Feather name='arrow-left' size={22} color={colors.text} />
-        </TouchableOpacity>
-        <Text
-          fontSize={FontSize.EXTRA_LARGE}
-          fontWeight='bold'
-          color={colors.text}
-        >
-          Personal Data
-        </Text>
-        <Box style={styles.headerSpacer} />
-      </Box> */}
+          <Box alignItems='center' mt={16} mb={8}>
+            <Box
+              style={[styles.avatarWrap, { backgroundColor: colors.border }]}
+            >
+              <Image
+                source={{
+                  uri: 'https://via.placeholder.com/160/808080/FFFFFF?text=JD',
+                }}
+                style={styles.avatar}
+                resizeMode='cover'
+              />
+            </Box>
+          </Box>
 
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        <Box alignItems='center' mt={16} mb={8}>
-          <Box style={[styles.avatarWrap, { backgroundColor: colors.border }]}>
-            <Image
-              source={{
-                uri: 'https://via.placeholder.com/160/808080/FFFFFF?text=JD',
+          <FormField
+            control={control}
+            name='fullName'
+            label='Full Name'
+            placeholder='Enter your full name'
+          />
+
+          <PhoneField control={control} name='phoneNumber' />
+
+          <FormField
+            control={control}
+            name='email'
+            label='Email Address'
+            placeholder='Enter your email'
+            keyboardType='email-address'
+          />
+
+          <FormField
+            control={control}
+            name='dateOfBirth'
+            label='Date of Birth'
+            placeholder='Select date of birth'
+          />
+
+          <GenderField
+            value={genderValue}
+            onChange={val =>
+              setValue('gender', val, {
+                shouldDirty: true,
+                shouldTouch: true,
+                shouldValidate: true,
+              })
+            }
+          />
+
+          <Box mt={24} px={20} mb={16}>
+            <Button
+              text='Save Changes'
+              onPress={handleSubmit(onSubmit)}
+              style={{
+                backgroundColor: colors.primary,
+                borderRadius: 40,
+                paddingVertical: 8,
+                alignItems: 'center',
+                justifyContent: 'center',
               }}
-              style={styles.avatar}
-              resizeMode='cover'
+              textStyle={{
+                color: colors.onPrimary,
+                fontSize: FontSize.LARGE,
+                fontWeight: 'bold',
+              }}
             />
           </Box>
-        </Box>
-
-        <FormField
-          control={control}
-          name='fullName'
-          label='Full Name'
-          placeholder='Enter your full name'
-        />
-
-        <PhoneField control={control} name='phoneNumber' />
-
-        <FormField
-          control={control}
-          name='email'
-          label='Email Address'
-          placeholder='Enter your email'
-          keyboardType='email-address'
-        />
-
-        <FormField
-          control={control}
-          name='dateOfBirth'
-          label='Date of Birth'
-          placeholder='Select date of birth'
-        />
-
-        <GenderField
-          value={genderValue}
-          onChange={val => setValue('gender', val)}
-        />
-
-        <Box mt={24} px={20} mb={16}>
-          <Button
-            text='Save Changes'
-            onPress={handleSubmit(onSubmit)}
-            style={{
-              backgroundColor: colors.primary,
-              borderRadius: 40,
-              paddingVertical: 8,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-            textStyle={{
-              color: colors.onPrimary,
-              fontSize: FontSize.LARGE,
-              fontWeight: 'bold',
-            }}
-          />
-        </Box>
-      </ScrollView>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </Box>
   );
 }
@@ -131,21 +129,6 @@ export default function PersonalDataScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headerSpacer: {
-    width: 40,
   },
   scrollContent: {
     paddingHorizontal: 20,
@@ -164,28 +147,5 @@ const styles = StyleSheet.create({
     borderRadius: 40,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  fieldContainer: {
-    flexDirection: 'column',
-    // gap: 0,
-    // marginBottom: 16,
-  },
-  phoneContainer: {
-    flexDirection: 'row',
-    gap: 12,
-    alignItems: 'center',
-  },
-  countryCode: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 14,
-    borderRadius: 8,
-    borderWidth: 1,
-    gap: 8,
-    minWidth: 90,
-  },
-  phoneInput: {
-    flex: 1,
   },
 });

@@ -13,14 +13,19 @@ import type { Control, FieldValues, Path } from 'react-hook-form';
 export interface PhoneFieldProps<FV extends FieldValues> {
   control: Control<FV>;
   name: Path<FV>;
+  onCountryChange?: (dialCode: string) => void;
 }
 
 export function PhoneField<FV extends FieldValues>({
   control,
   name,
+  onCountryChange,
 }: PhoneFieldProps<FV>) {
   const { colors } = useTheme();
-  const [countryCode, setCountryCode] = useState('+84');
+  const [country, setCountry] = useState<{ dialCode: string; flag: string }>({
+    dialCode: '+84',
+    flag: '🇻🇳',
+  });
   const [showCountryPicker, setShowCountryPicker] = useState(false);
 
   useEffect(() => {
@@ -46,6 +51,9 @@ export function PhoneField<FV extends FieldValues>({
       </Text>
       <Box style={styles.row}>
         <TouchableOpacity
+          accessibilityRole='button'
+          accessibilityLabel='Select country code'
+          accessibilityState={{ expanded: showCountryPicker }}
           onPress={() => setShowCountryPicker(true)}
           activeOpacity={0.8}
           style={[
@@ -57,7 +65,7 @@ export function PhoneField<FV extends FieldValues>({
           ]}
         >
           <Text fontSize={FontSize.MEDIUM} color={colors.text}>
-            🇻🇳 {countryCode}
+            {country.flag} {country.dialCode}
           </Text>
           <Feather name='chevron-down' size={16} color={colors.textSecondary} />
         </TouchableOpacity>
@@ -67,6 +75,9 @@ export function PhoneField<FV extends FieldValues>({
             control={control}
             name={name}
             placeholder='Phone number'
+            keyboardType='phone-pad'
+            textContentType='telephoneNumber'
+            autoComplete='tel'
             innerInputWrapper={{
               backgroundColor: colors.background,
               marginTop: -16,
@@ -79,7 +90,8 @@ export function PhoneField<FV extends FieldValues>({
       <CountryPicker
         lang={'en'}
         pickerButtonOnPress={item => {
-          setCountryCode(item.dial_code);
+          setCountry({ dialCode: item.dial_code, flag: item.flag });
+          onCountryChange?.(item.dial_code);
           setShowCountryPicker(false);
         }}
         show={showCountryPicker}
@@ -89,7 +101,7 @@ export function PhoneField<FV extends FieldValues>({
         onRequestClose={() => setShowCountryPicker(false)}
         style={{
           modal: {
-            height: 500,
+            height: '70%',
             backgroundColor: colors.surface,
           },
           countryName: {

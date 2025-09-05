@@ -1,4 +1,6 @@
 import React from 'react';
+import type { KeyboardTypeOptions } from 'react-native';
+import type { ComponentProps } from 'react';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -12,12 +14,13 @@ export interface FormFieldProps<FV extends FieldValues> {
   name: Path<FV>;
   label: string;
   placeholder?: string;
-  keyboardType?: any;
+  keyboardType?: KeyboardTypeOptions;
+  inputProps?: Partial<ComponentProps<typeof TextField>>;
 }
 
 export function FormField<FV extends FieldValues>(props: FormFieldProps<FV>) {
   const { colors } = useTheme();
-  const { control, name, label, placeholder, keyboardType } = props;
+  const { control, name, label, placeholder, keyboardType, inputProps } = props;
 
   return (
     <Box gap={0}>
@@ -35,7 +38,7 @@ export function FormField<FV extends FieldValues>(props: FormFieldProps<FV>) {
           marginTop: -16,
           borderRadius: 16,
         }}
-        // containerStyle={{ marginBottom: 0, gap: 2 }}
+        {...inputProps}
       />
     </Box>
   );
