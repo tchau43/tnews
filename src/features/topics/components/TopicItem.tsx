@@ -7,12 +7,19 @@ import { useTranslation } from 'react-i18next';
 import { Text } from 'react-native';
 
 export default function TopicItem({
+  id,
   name,
   postNum,
   isFollowed,
   onFollow,
 }: TopicItemProps) {
   const { t } = useTranslation('topic');
+
+  const formatCompact = (num: number): string => {
+    if (num >= 1e6) return (num / 1e6).toFixed(1) + 'M';
+    if (num >= 1e3) return (num / 1e3).toFixed(1) + 'K';
+    return num.toString();
+  };
 
   const capitalizeFirstLetter = (str: string): string =>
     str ? str[0].toUpperCase() + str.slice(1) : '';
@@ -39,7 +46,7 @@ export default function TopicItem({
             {capitalizeFirstLetter(name)}
           </Text>
           <Text style={{ color: colors.greyscale[400] }}>
-            {`${postNum} ${t('posts')}`}
+            {`${formatCompact(postNum)} ${t('posts')}`}
           </Text>
         </Box>
       </Box>
@@ -47,7 +54,7 @@ export default function TopicItem({
         text={t(isFollowed ? 'following' : 'follow')}
         size="small"
         style={{ width: '20%' }}
-        onPress={() => onFollow?.()}
+        onPress={() => onFollow?.(id)}
       />
     </Box>
   );

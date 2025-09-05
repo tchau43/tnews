@@ -1,7 +1,7 @@
 export type Topic = {
   id: number;
   name: string;
-  postNum: string; // human-formatted count like "32M"/"20K"
+  postNum: number;
   isFollowed?: boolean;
 };
 

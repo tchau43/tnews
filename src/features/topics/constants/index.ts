@@ -1,49 +1,49 @@
-import type { TopicItemProps } from '@/types/topic';
+import type { Topic } from '@/types/topic';
 
 export const MOCK_TOPICS = [
   {
     id: 1,
     name: 'politics',
-    postNum: '47.3M',
+    postNum: 47300000,
   },
   {
     id: 2,
     name: 'world news',
-    postNum: '32M',
+    postNum: 32000000,
   },
   {
     id: 3,
     name: 'sports',
-    postNum: '18M',
+    postNum: 18000000,
   },
   {
     id: 4,
     name: 'entertainment',
-    postNum: '32M',
+    postNum: 32000000,
   },
   {
     id: 5,
     name: 'science',
-    postNum: '32M',
+    postNum: 32000000,
   },
   {
     id: 6,
     name: 'health',
-    postNum: '20K',
+    postNum: 20000,
   },
   {
     id: 7,
     name: 'technology',
-    postNum: '42K',
+    postNum: 42000,
   },
   {
     id: 8,
     name: 'business',
-    postNum: '20M',
+    postNum: 20000000,
   },
   {
     id: 9,
     name: 'economy',
-    postNum: '26K',
+    postNum: 26000,
   },
-] as const satisfies readonly TopicItemProps[];
+] as const satisfies readonly Topic[];

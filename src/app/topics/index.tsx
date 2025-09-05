@@ -14,6 +14,7 @@ export default function Topics() {
         data={topicsData ?? []}
         keyExtractor={item => item.id.toString()}
         renderItem={({ item }) => <TopicItem {...item} />}
+        extraData={topicsData}
         ListEmptyComponent={isLoading ? <ActivityIndicator /> : null}
         refreshing={isLoading}
         onRefresh={refetch}
