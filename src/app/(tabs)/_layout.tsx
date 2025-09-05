@@ -3,9 +3,11 @@ import { Tabs } from 'expo-router';
 import { Platform } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 
 export default function TabLayout() {
   const { colors } = useTheme();
+  const { t } = useTranslation('screens');
 
   return (
     <Tabs
@@ -39,7 +41,16 @@ export default function TabLayout() {
         options={{
           title: 'Explore',
           tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name='code' color={color} />
+            <Ionicons size={28} name="code" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name='profile'
+        options={{
+          title: t('profile'),
+          tabBarIcon: ({ color }) => (
+            <Ionicons size={28} name='person' color={color} />
           ),
         }}
       />
