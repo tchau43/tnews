@@ -20,6 +20,8 @@ export const LogoutButton: React.FC<LogoutButtonProps> = ({ onPress }) => {
       <TouchableOpacity
         style={[styles.logoutButton, { borderColor: colors.error }]}
         onPress={onPress}
+        disabled={!onPress}
+        accessibilityRole="button"
       >
         <Box flexDirection="row" alignItems="center" gap={8}>
           <Logout05 size={20} color={colors.error} />

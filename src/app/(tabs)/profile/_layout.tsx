@@ -9,7 +9,6 @@ export default function ProfileStackLayout() {
       <Stack.Screen
         name="index"
         options={{
-          headerTitle: t('profile'),
           headerShown: false,
         }}
       />
@@ -31,6 +30,26 @@ export default function ProfileStackLayout() {
           headerTitle: t('deleteAccount'),
           presentation: 'modal',
         }}
+      />
+      <Stack.Screen
+        name="about"
+        options={{ headerTitle: t('about') }}
+      />
+      <Stack.Screen
+        name="language"
+        options={{ headerTitle: t('language') }}
+      />
+      <Stack.Screen
+        name="privacy-policy"
+        options={{ headerTitle: t('privacyPolicy') }}
+      />
+      <Stack.Screen
+        name="push-notification"
+        options={{ headerTitle: t('pushNotification') }}
+      />
+      <Stack.Screen
+        name="support-center"
+        options={{ headerTitle: t('supportCenter') }}
       />
     </Stack>
   );

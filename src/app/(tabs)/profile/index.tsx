@@ -21,9 +21,9 @@ export default function ProfileScreen() {
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <UserProfile name='John Doe' email='johndoe@example.com' />
 
-        <Box mt={32} py={20} backgroundColor={colors.background} borderTopRadius={16} flex={1} >
+        <Box mt={32} py={16} backgroundColor={colors.background} borderTopRadius={16} flex={1} >
         <Box style={styles.card} >
-          <Box flexDirection='column' gap={20}>
+          <Box flexDirection='column' gap={12}>
             <Section title={t('sections.personalInfo')}>
               <Item
                 icon='UserCircle'

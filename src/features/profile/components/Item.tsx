@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity } from 'react-native';
-import { Link } from 'expo-router';
+import { Link, type Href, type LinkProps } from 'expo-router';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
@@ -27,13 +27,13 @@ const icons = {
   QuestionCircle, 
 };
 
-type IconName = keyof typeof icons;
+type IconName = Exclude<keyof typeof icons, 'ChevronRight'>;
 
 export type ItemProps = {
   icon: IconName;
   label: string;
-  href?: string;
-  onPress?: () => void;
+  href?: Href;
+  onPress?: LinkProps['onPress'];
   rightExtra?: React.ReactNode;
 };
 
@@ -52,6 +52,9 @@ export const Item: React.FC<ItemProps> = ({
       style={styles.listItem}
       onPress={!href ? onPress : undefined}
       disabled={!onPress && !href}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !onPress && !href }}
+      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
     >
       <Box style={styles.itemIcon}>
         {React.createElement(icons[icon], { size: 20, color: colors.text })}
@@ -60,15 +63,13 @@ export const Item: React.FC<ItemProps> = ({
         {label}
       </Text>
       {rightExtra}
-      {navigable ? (
-        React.createElement(icons.ChevronRight, { size: 20, color: colors.text })
-      ) : null}
+      {navigable ? <ChevronRight size={20} color={colors.text} /> : null}
     </TouchableOpacity>
   );
 
   if (href) {
     return (
-      <Link href={href as any} asChild onPress={onPress}>
+      <Link href={href} asChild onPress={onPress}>
         {content}
       </Link>
     );
@@ -81,6 +82,8 @@ const styles = {
   listItem: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
+    minHeight: 44,
+    paddingVertical: 10,
   },
   itemIcon: {
     width: 24,

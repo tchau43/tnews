@@ -1,7 +1,7 @@
 // import the original type declarations
 import 'i18next';
 // import all namespaces (for the default language, only)
-import type EN from './en';
+import type { en as EN } from './en';
 
 declare module 'i18next' {
   export interface CustomTypeOptions {

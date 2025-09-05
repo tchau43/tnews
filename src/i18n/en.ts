@@ -1,4 +1,4 @@
-import { explore } from '@/features/explore/translations/explore.en';
+export const en = {
   common: {
     appName: '',
     ok: 'OK',
@@ -16,9 +16,8 @@ import { explore } from '@/features/explore/translations/explore.en';
     submit: 'Submit',
     select: 'Select',
   },
-  explore,
   screens: {
-    profile: 'Account',
+    profile: 'Profile',
     personalData: 'Personal Data',
     accountSecurity: 'Account Security',
     deleteAccount: 'Delete Account',
@@ -68,54 +67,3 @@ import { explore } from '@/features/explore/translations/explore.en';
     },
   },
 };
-
-export const vi = {
-  common: {
-    appName: '',
-    ok: 'OK',
-    cancel: 'Cancel',
-    yes: 'Yes',
-    no: 'No',
-  },
-  screens: {
-    profile: 'Tài khoản',
-    personalData: 'Thông tin cá nhân',
-    accountSecurity: 'Bảo mật tài khoản',
-    deleteAccount: 'Xóa tài khoản',
-    about: 'Về chúng tôi',
-  },
-  profile: {
-    sections: {
-      personalInfo: 'Thông tin cá nhân',
-      about: 'Về chúng tôi',
-      general: 'Tổng quan',
-    },
-  },
-  personalData: {
-    labels: {
-      fullName: 'Tên đầy đủ',
-      phoneNumber: 'Số điện thoại',
-      email: 'Email',
-      dateOfBirth: 'Ngày sinh',
-    },
-  },
-  actions: {
-    saveChanges: 'Lưu thay đổi',
-  },
-  placeholders: {
-    fullName: 'Nhập tên đầy đủ',
-    phoneNumber: 'Số điện thoại',
-    email: 'Email',
-    dateOfBirth: 'Chọn ngày sinh',
-  },
-};
-
-export const zh = {
-  common: {
-    appName: '',
-    ok: 'OK',
-    cancel: 'Cancel',
-    yes: 'Yes',
-    no: 'No',
-  },
-};  
