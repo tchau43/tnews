@@ -1,7 +1,5 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
-import { Platform } from 'react-native';
-
 import { useTheme } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -11,7 +9,7 @@ export default function TabLayout() {
   return (
     <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: colors.primary }}>
       <Tabs.Screen
-        name="home/index"
+        name="home"                    // Chỉ "home", không "home/index"
         options={{
           title: 'Home',
           tabBarLabel: 'Home',
@@ -19,7 +17,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore/index"
+        name="explore"                 // Chỉ "explore", không "explore/index"
         options={{
           title: 'Explore',
           tabBarLabel: 'Explore',
@@ -27,7 +25,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="saved/index"
+        name="saved"                   // Chỉ "saved", không "saved/index"
         options={{
           title: 'Saved',
           tabBarLabel: 'Saved',
@@ -35,11 +33,10 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="profile/index"
+        name="profile"                 // Chỉ "profile", không "profile/index"
         options={{
           title: 'Profile',
           tabBarLabel: 'Profile',
-          
           tabBarIcon: ({ color, size }) => <Ionicons name="person" size={size ?? 24} color={color} />,
         }}
       />

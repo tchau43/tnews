@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import type { GestureResponderEvent } from 'react-native';
 import {
   cancelAnimation,
-  interpolate,
   interpolateColor,
   runOnJS,
   useAnimatedStyle,
@@ -10,9 +9,9 @@ import {
   withTiming,
 } from 'react-native-reanimated';
 
-import type { ButtonVariant } from './types';
-import { useTheme } from '@react-navigation/native';
 import useLatest from '@/hooks/useLatest';
+import { useTheme } from '@react-navigation/native';
+import type { ButtonVariant } from './types';
 
 const useButtonBehavior = ({
   loading,
@@ -32,15 +31,19 @@ const useButtonBehavior = ({
   onPressOutAction?: (event: GestureResponderEvent) => void;
 }) => {
   const theme = useTheme();
-  const { maxElevationLevel, minElevationLevel, animationConfig } =
-    theme.components.button;
+  // console.log('🚀 ~ useButtonBehavior ~ theme:', theme);
+  // console.log('🚀 ~ useButtonBehavior ~  theme.components:', theme.components);
+  // console.log('🚀 ~ useButtonBehavior ~ theme.components?.button:', theme.components?.button);
+  //
+  const buttonConfig = theme.components?.button;
+  const maxElevationLevel = buttonConfig?.maxElevationLevel ?? 4;
+  const minElevationLevel = buttonConfig?.minElevationLevel ?? 0;
+  const animationConfig = buttonConfig?.animationConfig ?? { duration: 200 };
   const colors = theme.components.button.colors[variant];
 
   const flat = variant === 'text' || variant === 'text-inline';
   // elevation
-  const elevation = useSharedValue(
-    elevated && !flat ? maxElevationLevel : minElevationLevel
-  );
+  const elevation = useSharedValue(elevated && !flat ? maxElevationLevel : minElevationLevel);
   useEffect(() => {
     if (elevated && !flat) {
       elevation.value = maxElevationLevel;
@@ -51,9 +54,7 @@ const useButtonBehavior = ({
 
   // colors
   const progress = useSharedValue(disabled ? -1 : 0);
-  const [textColor, setTextColor] = useState(
-    disabled ? colors.labelDisabled : colors.label
-  );
+  const [textColor, setTextColor] = useState(disabled ? colors.labelDisabled : colors.label);
   useEffect(() => {
     cancelAnimation(progress);
     progress.value = withTiming(disabled ? -1 : 0, animationConfig);
@@ -105,7 +106,7 @@ const useButtonBehavior = ({
       backgroundColor: interpolateColor(
         progress.value,
         [-1, 0, 1],
-        [colors.background, colors.background, colors.backgroundHighlight]
+        [colors.background, colors.background, colors.backgroundHighlight],
       ),
     };
   });

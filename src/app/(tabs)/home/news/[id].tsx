@@ -1,112 +1,708 @@
 // app/(tabs)/home/news/[id].tsx
-import { useLocalSearchParams } from 'expo-router';
+import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import ListBackground from '@/features/news/components/DisplaySetting/ListBackground';
+import ListFont from '@/features/news/components/DisplaySetting/ListFont';
+import UpNextList, {
+  UpNextItemType,
+} from '@/features/news/components/UpNextList/UpNextList';
+import { useFontStore } from '@/store/fontStore';
+import { useThemeStore } from '@/store/themeStore';
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'react-native';
-import UpNextList, { UpNextItemType } from '@/features/news/components/UpNextList/UpNextList';
-import { ScrollView } from 'react-native';
-import {router } from 'expo-router';
-import Button from '@/components/common/Button';
-const NewsDetailsScreen = () =>  {
+import {
+  BottomSheetBackdrop,
+  BottomSheetBackdropProps,
+  BottomSheetModal,
+  BottomSheetScrollView,
+} from '@gorhom/bottom-sheet';
+import Slider from '@react-native-community/slider';
+import { useNavigation, useTheme } from '@react-navigation/native';
+import { router } from 'expo-router';
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { Image, ScrollView, useWindowDimensions } from 'react-native';
+import RenderHtml from 'react-native-render-html';
 
-    const upNextMock: UpNextItemType[] = [
-        {
-        id: 'nx-1',
-        title: 'Elon Musk may be on the brink of achieving the impossible: S...',
-        image: require('@/assets/images/upNext1.png'),
-        timeAgo: '2 hours ago',
-        category: 'World',
-        },
-        {
-        id: 'nx-2',
-        title: 'The US now considers these cartels and gangs terrorist gro...',
-        image: require('@/assets/images/upNext2.png'),
-        timeAgo: '11 hours ago',
-        category: 'World',
-        },
-        {
-        id: 'nx-3',
-        title: 'Barcelona player Mapi León denies ‘touching the private pa...',
-        image: require('@/assets/images/upNext3.png'),
-        timeAgo: '23 hours ago',
-        category: 'World',
-        },
-      ];
-    const handleBack = () => {
+const NewsDetailsScreen = () => {
+  const { colorScheme, toggleTheme, setColorScheme } = useThemeStore(); // Dùng Zustand store
+  const { setFontScale, fontScale } = useFontStore();
+  const theme = useTheme();
+  const { width } = useWindowDimensions();
+
+  // Thay thế dòng 37-40
+  const htmlContent = `
+<p>Lewis Hamilton says he feels "full of life" and "invigorated" as he prepares to start his new <a href="#">Ferrari</a> adventure <a href="#">this season</a>.</p>
+<p>The seven-time world champion made the comments in front of his adoring fans at F1's official launch show in London's O2 Arena on Tuesday.</p>
+<p>Hamilton received a huge cheer as he walked out on stage with teammate Charles Leclerc and Ferrari team principal Frédéric Vasseur. It was also a chance for Ferrari fans to see the new design for this season's car.</p>
+<p>"If I have to choose one word, I was going to say fulfillment – fulfilling my childhood dream of becoming a Formula 1 world champion," Leclerc said when asked to choose one word for the upcoming season.</p>
+<p>"But I think the one that fits better is probably honored – honored to be part of this team.</p>
+<p>"It's been a dream of mine since being a child, growing up with the red dream. I'm living the dream and I'm just super honored to be part of this team. I'm really, really looking forward to hopefully writing history alongside Lewis (Hamilton)."</p>
+<p>Preseason testing is set to begin in Bahrain on February 26, before the new season gets underway with the Australian Grand Prix on March 16.</p>
+`;
+
+  const colors = {
+    background: theme.colors.background,
+    surface: (theme.colors as any).surface,
+    text: theme.colors.text,
+    textSecondary: (theme.colors as any).textSecondary,
+    link: (theme.colors as any).link,
+    separator: (theme.colors as any).separator,
+    overlay: (theme.colors as any).overlay,
+  };
+
+  const navigation = useNavigation();
+
+  useLayoutEffect(() => {
+    const parent = navigation.getParent(); // Tabs navigator
+    parent?.setOptions({ tabBarStyle: { display: 'none' } });
+    return () => parent?.setOptions({ tabBarStyle: undefined });
+  }, [navigation]);
+
+  const isAuthentication = false;
+  const [showMenu, setShowMenu] = useState(false);
+  const [showModalLogin, setShowModalLogin] = useState(false);
+  const [showShare, setShowShare] = useState(false);
+  const [showDisplay, setShowDisplay] = useState(false);
+  const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
+  const { fontFamily, setFontFamily } = useFontStore();
+  const [value, setValue] = useState(16);
+  const [tempValue, setTempValue] = useState(value);
+
+  const min = 10;
+  const max = 20;
+  const upNextMock: UpNextItemType[] = [
+    {
+      id: 'nx-1',
+      title: 'Elon Musk may be on the brink of achieving the impossible: S...',
+      image: require('@/assets/images/upNext1.png'),
+      timeAgo: '2 hours ago',
+      category: 'World',
+    },
+    {
+      id: 'nx-2',
+      title: 'The US now considers these cartels and gangs terrorist gro...',
+      image: require('@/assets/images/upNext2.png'),
+      timeAgo: '11 hours ago',
+      category: 'World',
+    },
+    {
+      id: 'nx-3',
+      title: 'Barcelona player Mapi León denies ‘touching the private pa...',
+      image: require('@/assets/images/upNext3.png'),
+      timeAgo: '23 hours ago',
+      category: 'World',
+    },
+  ];
+  const fontSizeHtml = fontScale;
+  const [bg, setBg] = useState('#FFFFFF');
+  const [font, setFont] = useState<
+    'Inter' | 'Roboto' | 'Poppins' | 'Lato' | 'Montse'
+  >(fontFamily);
+  // console.log('🚀 ~ NewsDetailsScreen ~ font:', fontFamily);
+  const displaySheetRef = useRef<BottomSheetModal>(null);
+  const displaySnapPoints = useMemo(() => ['65%'], []);
+
+  const shareSheetRef = useRef<BottomSheetModal>(null);
+  const shareSnapPoints = useMemo(() => ['40%'], []);
+
+  const handleBack = () => {
     router.back();
+  };
+  const handleShowMenu = (event: any) => {
+    // Lấy vị trí của nút 3 chấm
+    event.target.measure(
+      (
+        x: number,
+        y: number,
+        width: number,
+        height: number,
+        pageX: number,
+        pageY: number,
+      ) => {
+        setMenuPosition({ x: pageX, y: pageY - 10 });
+        setShowMenu(true);
+      },
+    );
+  };
+
+  const handleShowReport = () => {
+    setShowMenu(false);
+    if (!isAuthentication) {
+      setShowModalLogin(true);
     }
-return (
-    <ScrollView >
-        <Box bgColor="#F6F8FA" w="100%" h="100%" px={24} py={60} pb={20}  >
-            {/* Top navigation */}
-            <Box flexDirection='row' justifyContent='space-between' alignItems='center' mb={27} bgColor="transparent">
-                <Box onPress={handleBack} backgroundColor="white" padding={10} rounded={50} >
-                    <Ionicons name="arrow-back" size={ 24} color={"black"} fontWeight="bold" />
-                {/* <Button text="return" /> */}
-                </Box>
-                <Text fontSize={25} fontWeight='bold' >News Detail</Text>
-                <Box backgroundColor="white" padding={10} rounded={50}>
-                    <Ionicons name="apps" size={ 24} color={"black"} fontWeight="bold"/>
+  };
 
-                </Box>
+  const handleShowDisplay = useCallback(() => {
+    console.log(font);
+    // setFont(fontFamily);
+    setShowMenu(false);
+
+    displaySheetRef.current?.present();
+    // ép về 65% sau khi render/interaction xong
+    requestAnimationFrame(() => {
+      displaySheetRef.current?.snapToIndex(0);
+    });
+    // dự phòng nếu máy chậm
+    setTimeout(() => displaySheetRef.current?.snapToIndex(0), 65);
+  }, []);
+
+  const handleShowShare = () => {
+    setShowMenu(false);
+    shareSheetRef.current?.present();
+  };
+
+  const closeDisplay = useCallback(() => {
+    displaySheetRef.current?.dismiss();
+  }, []);
+
+  const renderBackdrop = useCallback(
+    (props: BottomSheetBackdropProps) => (
+      <BottomSheetBackdrop
+        {...props}
+        appearsOnIndex={0}
+        disappearsOnIndex={-1}
+        pressBehavior='close'
+      />
+    ),
+    [],
+  );
+
+  const handleToggleTheme = () => {
+    // console.log('🚀 ~ handleToggleTheme ~ colorScheme:', colorScheme);
+    toggleTheme(); // Dùng Zustand toggleTheme
+  };
+
+  const colorToThemeMap = {
+    '#FFFFFF': 'light', // Trắng → light theme
+    '#0D0D12': 'dark', // Đen → dark theme
+    '#56CBF5': 'blue', // Xanh → blue theme
+  };
+  const themeToColorMap = {
+    light: '#FFFFFF',
+    dark: '#0D0D12',
+    blue: '#56CBF5',
+  };
+
+  const handleApply = () => {
+    console.log('🚀 ~ handleApplyTheme ~ bg:', bg);
+    // Lấy theme name từ màu được chọn
+
+    setFontFamily(font);
+    const selectedTheme = colorToThemeMap[bg as keyof typeof colorToThemeMap];
+    if (selectedTheme) {
+      setColorScheme(selectedTheme as 'light' | 'dark' | 'blue');
+    }
+    // Đóng modal
+    // closeDisplay();
+  };
+
+  const handleCloseModal = () => {
+    setFont(fontFamily);
+    console.log('🚀 ~ handleCloseModal ~ colorScheme:', colorScheme);
+    // setBg()
+  };
+
+  useEffect(() => {
+    setFontScale(value / 16);
+  }, [value]);
+
+  return (
+    <>
+      <ScrollView>
+        <Box
+          bgColor={colors.background}
+          w='100%'
+          h='100%'
+          px={24}
+          py={60}
+          pb={20}
+          position='relative'
+        >
+          {/* Top navigation */}
+          <Box
+            flexDirection='row'
+            justifyContent='space-between'
+            alignItems='center'
+            mb={27}
+            bgColor='transparent'
+          >
+            <Box
+              onPress={handleBack}
+              backgroundColor={colors.surface}
+              padding={10}
+              rounded={50}
+            >
+              <Ionicons
+                name='arrow-back'
+                size={24}
+                color={colors.text}
+                fontWeight='bold'
+              />
             </Box>
-            {/* Content */}
-            <Box>
-                <Box marginBottom={24}>
-                <Image
-                    source={require('@/assets/images/newDetails1.png')}
-                    style={{ width: "100%", height: 224, borderRadius: 16 }}
 
-                    resizeMode="cover"
-                />
+            <Text fontSize={25} fontWeight='bold' color={colors.text}>
+              News Detail
+            </Text>
 
-                </Box>
-                <Box mb={16}>
-                    <Box mb={8}>
-                        <Box flexDirection='row' alignItems='center'>
-                            <Image
-                                source={require('@/assets/images/iconNews.png')}
-                                style={{ width: 24, height: 24, borderRadius: 50,marginRight:8 }}
-
-                                resizeMode="cover"
-                            />
-                            <Box mr={8}>
-                                <Text fontSize={16} fontWeight='bold' >BBC News</Text>
-                            </Box>
-                            <Box>
-                                <Text fontSize={16} fontWeight='bold' color={"#40C4AA"}>Following</Text>
-                            </Box>
-                        </Box>
-                        <Box>
-                            <Text fontSize={27} fontWeight='bold'>
-                                Lewis Hamilton feels ‘invigorated’ ahead of new F1 season for Ferrari
-                            </Text>
-                        </Box>
-                    </Box>
-                    <Box>
-                        <Text fontSize={16} color="#818898">Lewis Hamilton says he feels “full of life” and “invigorated” as he prepares to start his new Ferrari adventure this season.</Text>
-                    </Box>
-                </Box>
+            <Box
+              onPress={handleShowMenu}
+              backgroundColor={colors.surface}
+              padding={10}
+              rounded={50}
+            >
+              <Ionicons
+                name='apps'
+                size={24}
+                color={colors.text}
+                fontWeight='bold'
+              />
             </Box>
-            {/* List Post */}
-            <Box>
-                <Box >
-                    <Text fontSize={16} fontWeight='bold'>
-                        Up Next
+          </Box>
+
+          {/* Content */}
+          <Box>
+            <Box marginBottom={24}>
+              <Image
+                source={require('@/assets/images/newDetails1.png')}
+                style={{ width: '100%', height: 224, borderRadius: 16 }}
+                resizeMode='cover'
+              />
+            </Box>
+
+            <Box mb={16}>
+              <Box mb={8}>
+                <Box flexDirection='row' alignItems='center'>
+                  <Image
+                    source={require('@/assets/images/iconNews.png')}
+                    style={{
+                      width: 24,
+                      height: 24,
+                      borderRadius: 50,
+                      marginRight: 8,
+                    }}
+                    resizeMode='cover'
+                  />
+                  <Box mr={8}>
+                    <Text fontSize={16} fontWeight='bold' color={colors.text}>
+                      BBC News
                     </Text>
-                    <Box w="100%" mt={16}>
-                    <UpNextList
-                        items={upNextMock}
-                        />
-                    </Box>
+                  </Box>
+                  <Box>
+                    <Text fontSize={16} fontWeight='bold' color={colors.link}>
+                      Following
+                    </Text>
+                  </Box>
+                </Box>
+                <Box>
+                  <Text fontSize={27} fontWeight='bold' color={colors.text}>
+                    Lewis Hamilton feels 'invigorated' ahead of new F1 season
+                    for Ferrari
+                  </Text>
+                </Box>
+              </Box>
+            </Box>
+          </Box>
+
+          <Box mb={16}>
+            <Text>
+              <RenderHtml
+                contentWidth={width}
+                source={{ html: htmlContent }}
+                defaultTextProps={{ selectable: true }}
+                tagsStyles={{
+                  p: {
+                    color: colors.textSecondary,
+                    fontSize: 16 * fontScale,
+                    fontFamily: fontFamily,
+                    lineHeight: 24, // ← Tăng line height (16 * 1.5 = 24)
+                    marginBottom: 16,
+                    marginTop: 0,
+                    padding: 0, // ← Đảm bảo không có padding
+                  },
+                  a: {
+                    color: colors.link,
+                    textDecorationLine: 'underline',
+                  },
+                }}
+                // ← Thêm baseStyle để đảm bảo
+                baseStyle={{
+                  fontSize: 16 * fontScale,
+                  lineHeight: 24,
+                  color: colors.textSecondary,
+                }}
+              />
+            </Text>
+          </Box>
+
+          {/* List Post */}
+          <Box>
+            <Box>
+              <Text fontSize={16} fontWeight='bold' color={colors.text}>
+                Up Next
+              </Text>
+              <Box w='100%' mt={16}>
+                <UpNextList items={upNextMock} />
+              </Box>
+            </Box>
+          </Box>
+
+          {/* Menu popup */}
+          {showMenu && (
+            <>
+              <Box
+                position='absolute'
+                top={0}
+                right={0}
+                left={0}
+                bottom={0}
+                onPress={() => setShowMenu(false)}
+                backgroundColor='transparent'
+              />
+
+              <Box
+                position='absolute'
+                top={menuPosition.y}
+                right={24}
+                w={150}
+                bgColor={colors.surface}
+                borderRadius={12}
+                p={12}
+                zIndex={200}
+                style={{
+                  shadowColor: '#000',
+                  shadowOpacity: 0.12,
+                  shadowRadius: 12,
+                  shadowOffset: { width: 0, height: 8 },
+                  elevation: 8,
+                }}
+              >
+                <Box
+                  onPress={handleShowShare}
+                  flexDirection='row'
+                  alignItems='center'
+                  gap={8}
+                  py={8}
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                >
+                  <Ionicons
+                    name='share-outline'
+                    size={20}
+                    color={colors.text}
+                  />
+                  <Text fontSize={16} color={colors.text}>
+                    Share
+                  </Text>
                 </Box>
 
+                <Box h={1} bgColor={colors.separator} my={4} />
 
-            </Box>
+                <Box
+                  onPress={handleShowDisplay}
+                  flexDirection='row'
+                  alignItems='center'
+                  gap={8}
+                  py={8}
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                >
+                  <Ionicons
+                    name='color-palette-outline'
+                    size={20}
+                    color={colors.text}
+                  />
+                  <Text fontSize={16} color={colors.text}>
+                    Display
+                  </Text>
+                </Box>
+
+                <Box h={1} bgColor={colors.separator} my={4} />
+
+                <Box
+                  onPress={handleShowReport}
+                  flexDirection='row'
+                  alignItems='center'
+                  gap={8}
+                  py={8}
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                >
+                  <Ionicons name='close' size={20} color={colors.text} />
+                  <Text fontSize={16} color={colors.text}>
+                    Report
+                  </Text>
+                </Box>
+              </Box>
+            </>
+          )}
         </Box>
-    </ScrollView>
-);
-}
+      </ScrollView>
 
-export default  NewsDetailsScreen;
+      {/* Modal Login */}
+      {showModalLogin && (
+        <>
+          <Box
+            position='absolute'
+            top={0}
+            right={0}
+            bottom={0}
+            left={0}
+            backgroundColor={colors.overlay}
+            zIndex={100}
+            onPress={() => setShowModalLogin(false)}
+          />
+
+          <Box
+            position='absolute'
+            top={0}
+            right={0}
+            bottom={0}
+            left={0}
+            zIndex={200}
+            alignItems='center'
+            justifyContent='center'
+            pointerEvents='box-none'
+          >
+            <Box
+              padding={24}
+              borderRadius={16}
+              backgroundColor={colors.surface}
+              w={300}
+              minH={220}
+              gap={12}
+              justifyContent='center'
+              alignItems='center'
+            >
+              <Text
+                fontSize={20}
+                fontWeight='bold'
+                align='center'
+                color={colors.text}
+              >
+                Unlock more features
+              </Text>
+              <Text color={colors.textSecondary} fontSize={16} align='center'>
+                To access this feature, please sign in to your account
+              </Text>
+
+              <Box w='100%' mt={8} gap={12}>
+                <Button text='Sign in' />
+                <Button
+                  variant='secondary'
+                  text='Maybe later'
+                  onPress={() => setShowModalLogin(false)}
+                />
+              </Box>
+            </Box>
+          </Box>
+        </>
+      )}
+
+      {/* BottomSheet Display */}
+      <BottomSheetModal
+        ref={displaySheetRef}
+        snapPoints={displaySnapPoints}
+        enablePanDownToClose
+        enableOverDrag={false}
+        backdropComponent={renderBackdrop}
+        enableHandlePanningGesture={true}
+        enableContentPanningGesture={false}
+        onDismiss={() => {
+          setFont(fontFamily);
+          setBg(themeToColorMap[colorScheme]);
+        }}
+        // handleStyle={{
+        //   backgroundColor: colors.surface,
+        //   borderTopLeftRadius: 20,
+        //   borderTopRightRadius: 20,
+        // }}
+        backgroundStyle={{ backgroundColor: colors.background }}
+        handleIndicatorStyle={{ backgroundColor: colors.separator }}
+      >
+        <BottomSheetScrollView contentContainerStyle={{ padding: 24, gap: 24 }}>
+          <Box alignItems='center'>
+            <Text fontSize={25} fontWeight='bold' color={colors.text}>
+              Display Settings
+            </Text>
+          </Box>
+
+          <Box>
+            <Text fontSize={16} fontWeight='bold' color={colors.text}>
+              Font
+            </Text>
+            <ListFont value={font} onChange={setFont} />
+          </Box>
+
+          <Box>
+            <Text fontSize={16} fontWeight='bold' color={colors.text}>
+              Font Size
+            </Text>
+            <Slider
+              style={{ width: '100%', height: 40 }}
+              minimumValue={min}
+              maximumValue={max}
+              step={1}
+              value={value}
+              minimumTrackTintColor='#56CBF5'
+              maximumTrackTintColor='#E5E5E5'
+              thumbTintColor='#56CBF5'
+              onSlidingComplete={setValue}
+            />
+          </Box>
+
+          <Box>
+            <Text fontSize={16} fontWeight='bold' color={colors.text}>
+              Background Color
+            </Text>
+            <ListBackground value={bg} onChange={setBg} />
+          </Box>
+
+          <Box flexDirection='row' gap={16} h={48}>
+            <Box flex={1}>
+              <Button
+                text='Reset'
+                variant='secondary'
+                onPress={() => {
+                  setFont('Inter');
+                  setBg('#FFFFFF');
+                }}
+              />
+            </Box>
+            <Box flex={1}>
+              <Button text='Apply' variant='primary' onPress={handleApply} />
+            </Box>
+          </Box>
+        </BottomSheetScrollView>
+      </BottomSheetModal>
+
+      {/* BottomSheet Share */}
+      <BottomSheetModal
+        ref={shareSheetRef}
+        snapPoints={shareSnapPoints}
+        enablePanDownToClose
+        backdropComponent={renderBackdrop}
+        // handleStyle={{
+        //   backgroundColor: colors.surface,
+        //   borderTopLeftRadius: 20,
+        //   borderTopRightRadius: 20,
+        // }}
+        backgroundStyle={{ backgroundColor: colors.background }}
+        handleIndicatorStyle={{ backgroundColor: colors.separator }}
+      >
+        <BottomSheetScrollView contentContainerStyle={{ padding: 24 }}>
+          <Box alignItems='center' mb={16}>
+            <Text fontSize={20} fontWeight='bold' color={colors.text}>
+              Share
+            </Text>
+          </Box>
+
+          <Box
+            flexDirection='row'
+            flexWrap='wrap'
+            justifyContent='space-between'
+          >
+            {[
+              {
+                src: require('@/assets/images/instagram.png'),
+                label: 'Instagram',
+              },
+              {
+                src: require('@/assets/images/messenger.png'),
+                label: 'Messenger',
+              },
+              {
+                src: require('@/assets/images/facebook.png'),
+                label: 'Facebook',
+              },
+              {
+                src: require('@/assets/images/telegram.png'),
+                label: 'Telegram',
+              },
+              {
+                src: require('@/assets/images/whatapp.png'),
+                label: 'WhatsApp',
+              },
+              { src: require('@/assets/images/twitter.png'), label: 'Twitter' },
+              { src: require('@/assets/images/meta.png'), label: 'Meta' },
+              {
+                src: require('@/assets/images/snapchat.png'),
+                label: 'Snapchat',
+              },
+            ].map(item => (
+              <Box
+                key={item.label}
+                w='25%'
+                alignItems='center'
+                mb={20}
+                onPress={() => {
+                  /* TODO: share */
+                }}
+              >
+                <Box
+                  w={56}
+                  h={56}
+                  rounded={28}
+                  bgColor={colors.background}
+                  alignItems='center'
+                  justifyContent='center'
+                  mb={8}
+                >
+                  <Image
+                    source={item.src}
+                    style={{ width: 40, height: 40, borderRadius: 16 }}
+                    resizeMode='cover'
+                  />
+                </Box>
+                <Text align='center' color={colors.text}>
+                  {item.label}
+                </Text>
+              </Box>
+            ))}
+          </Box>
+        </BottomSheetScrollView>
+      </BottomSheetModal>
+
+      {/* Floating Action Bar */}
+      <Box
+        position='absolute'
+        left={120}
+        right={120}
+        bottom={40}
+        height={60}
+        flexDirection='row'
+        justifyContent='space-around'
+        alignItems='center'
+        backgroundColor={colors.surface}
+        borderTopColor={colors.separator}
+        borderRadius={12}
+        zIndex={9999}
+        style={{
+          shadowColor: '#000',
+          shadowOpacity: 0.12,
+          shadowRadius: 12,
+          shadowOffset: { width: 0, height: 4 },
+          elevation: 2,
+        }}
+      >
+        <Box flexDirection='row' justifyContent='center' alignItems='center'>
+          <Ionicons name='heart' size={24} color={'red'} fontWeight='bold' />
+          <Text color={colors.text}>764</Text>
+        </Box>
+        <Box>
+          <Ionicons
+            name='bookmark'
+            size={24}
+            color={colors.text}
+            fontWeight='bold'
+          />
+        </Box>
+      </Box>
+    </>
+  );
+};
+
+export default NewsDetailsScreen;
