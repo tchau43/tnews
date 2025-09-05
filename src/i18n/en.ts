@@ -16,8 +16,6 @@ const en = {
     next: 'Next',
     submit: 'Submit',
     signin: 'Sign In',
-    skip: 'Skip',
-    continue: 'Continue',
     createAccount: 'Create an Account',
     maybeLater: 'Maybe later',
   },

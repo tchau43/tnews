@@ -18,7 +18,6 @@ import onboardingIcon3 from '@/assets/svg/onboardingIcon3';
 export default function Onboarding() {
   const router = useRouter();
   const { colors } = useTheme();
-  const { t: tCommon } = useTranslation('common');
   const { t } = useTranslation('onboarding');
   const { setHasSeenOnboarding } = useDeviceStore();
   const [currentPage, setCurrentPage] = useState(1);
@@ -80,7 +79,7 @@ export default function Onboarding() {
           onPress={handleSkip}
         >
           <Text fontSize={14} color={colors.primary}>
-            {tCommon('skip')}
+            {t('skip')}
           </Text>
         </TouchableOpacity>
       </Box>
@@ -110,7 +109,7 @@ export default function Onboarding() {
 
       <Box mt={76} px={20}>
         <Button
-          text={tCommon('continue')}
+          text={t('continue')}
           variant="primary"
           onPress={handleContinue}
           rounded

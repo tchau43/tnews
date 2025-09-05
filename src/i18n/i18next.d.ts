@@ -11,11 +11,6 @@ declare module 'i18next' {
     // custom namespace type, if you changed it
     defaultNS: 'common';
     // custom resources type
-    resources: {
-      common: typeof en.common;
-      onboarding: typeof en.onboarding;
-      getStarted: typeof en.getStarted;
-      explore: (typeof en)['explore'];
-    };
+    resources: typeof en;
   }
 }
