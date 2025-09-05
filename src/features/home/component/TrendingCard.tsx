@@ -41,6 +41,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank }) => {
         borderRadius={20}
         alignItems='stretch'
         gap={10}
+        paddingY={8}
       >
         <Box
           width={42}
