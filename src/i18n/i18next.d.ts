@@ -11,6 +11,7 @@ declare module 'i18next' {
       screens: (typeof EN['screens']);
       profile: (typeof EN['profile']);
       personalData: (typeof EN['personalData']);
+      explore: (typeof EN['explore']);
     };
   }
 }

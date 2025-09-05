@@ -204,7 +204,6 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   containerInput: {
-    borderBottomWidth: 1,
     borderColor: '#000',
     borderWidth: 1,
     borderRadius: 6,

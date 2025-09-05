@@ -1,4 +1,4 @@
-export const en = {
+import { explore } from '@/features/explore/translations/explore.en';
   common: {
     appName: '',
     ok: 'OK',
@@ -16,6 +16,7 @@ export const en = {
     submit: 'Submit',
     select: 'Select',
   },
+  explore,
   screens: {
     profile: 'Account',
     personalData: 'Personal Data',
