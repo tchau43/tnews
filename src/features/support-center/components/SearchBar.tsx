@@ -1,5 +1,5 @@
 import React from 'react';
-import { TextInput, TouchableOpacity } from 'react-native';
+import { TextInput, TouchableOpacity, StyleProp, ViewStyle } from 'react-native';
 import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
 import { useTheme } from '@react-navigation/native';
@@ -9,12 +9,16 @@ interface SearchBarProps {
   value: string;
   onChangeText: (text: string) => void;
   placeholder?: string;
+  containerStyle?: StyleProp<ViewStyle>;
+  clearA11yLabel?: string;
 }
 
 export const SearchBar: React.FC<SearchBarProps> = ({
   value,
   onChangeText,
   placeholder,
+  containerStyle,
+  clearA11yLabel,
 }) => {
   const { colors } = useTheme();
 
@@ -26,10 +30,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       borderRadius={40}
       px={16}
       py={4}
-      mx={16}
-      my={16}
       borderWidth={1}
       borderColor={colors.border}
+      style={containerStyle}
     >
       <Search01
         size={20}
@@ -42,6 +45,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         placeholder={placeholder}
         placeholderTextColor={colors.textTertiary}
         returnKeyType='search'
+        autoCapitalize='none'
+        autoCorrect={false}
         style={{
           flex: 1,
           fontSize: 16,
@@ -53,7 +58,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         <TouchableOpacity
           onPress={() => onChangeText('')}
           accessibilityRole='button'
-          accessibilityLabel='Clear search'
+          accessibilityLabel={clearA11yLabel ?? 'Clear search'}
+          accessibilityHint='Clears the current search text'
           hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
           style={{ padding: 4 }}
         >

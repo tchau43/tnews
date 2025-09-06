@@ -27,4 +27,4 @@ export const supportCenter = {
         'You can find the latest updates:\n1. In the app\'s "What\'s New" section\n2. On our official website\n3. Through push notifications\n4. In the app store description\n5. Follow our social media channels for announcements',
     },
   },
-};
+} as const;

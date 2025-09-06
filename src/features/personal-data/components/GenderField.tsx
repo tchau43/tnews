@@ -6,16 +6,18 @@ import Animated, {
   useAnimatedStyle,
   withTiming,
   interpolate,
+  Easing,
 } from 'react-native-reanimated';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import { useTranslation } from 'react-i18next';
+import { Gender } from '../types/gender';
 
 export interface GenderFieldProps {
-  value?: 'Male' | 'Female';
-  onChange: (val: 'Male' | 'Female') => void;
+  value?: Gender;
+  onChange: (val: Gender) => void;
 }
 
 export function GenderField({ value, onChange }: GenderFieldProps) {
@@ -44,8 +46,9 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
 
   // Animate chevron and dropdown
   useEffect(() => {
-    chevronAnimation.value = withTiming(open ? 1 : 0, {
-      duration: 200,
+    chevronAnimation.value = withTiming(open ? 1 : 0, { 
+      duration: 200, 
+      easing: Easing.out(Easing.cubic) 
     });
     dropdownAnimation.value = withTiming(open ? 1 : 0, {
       duration: 250,
@@ -93,13 +96,14 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
             fontSize={FontSize.MEDIUM}
             color={value ? colors.text : colors.textSecondary}
           >
-            {value ?? t('labels.selectGender')}
+            {value ? t(`options.${value}`) : t('labels.selectGender')}
           </Text>
           <Animated.View style={chevronAnimatedStyle}>
             <ChevronDown size={16} color={colors.textSecondary} />
           </Animated.View>
         </Box>
         <Animated.View
+          pointerEvents={open ? 'auto' : 'none'}
           style={[
             {
               position: 'absolute',
@@ -121,7 +125,7 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
             dropdownAnimatedStyle,
           ]}
         >
-          {(['Male', 'Female'] as const).map(option => (
+          {Object.values(Gender).map(option => (
             <Box
               key={option}
               accessibilityRole='button'
@@ -136,7 +140,7 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
                 value === option && { backgroundColor: colors.background },
               ]}
             >
-              <Text fontSize={FontSize.MEDIUM}>{option}</Text>
+              <Text fontSize={FontSize.MEDIUM}>{t(`options.${option}`)}</Text>
             </Box>
           ))}
         </Animated.View>

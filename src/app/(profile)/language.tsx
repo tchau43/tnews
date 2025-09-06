@@ -12,18 +12,13 @@ type Language = 'en' | 'vi';
 
 interface LanguageOption {
   code: Language;
-  name: string;
-  nativeName: string;
 }
 
-const languages: LanguageOption[] = [
-  { code: 'en', name: 'English', nativeName: 'English' },
-  { code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt' },
-];
+const languages: LanguageOption[] = [{ code: 'en' }, { code: 'vi' }] as const;
 
 export default function LanguageScreen() {
   const { colors } = useTheme();
-  const { i18n, t } = useTranslation("language");
+  const { i18n, t } = useTranslation('language');
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(i18n.language as Language);
 
   const handleLanguageSelect = (languageCode: Language) => {
@@ -48,6 +43,9 @@ export default function LanguageScreen() {
               <Box key={language.code}>
                 <Pressable
                   onPress={() => handleLanguageSelect(language.code)}
+                  accessibilityRole='radio'
+                  accessibilityState={{ selected: selectedLanguage === language.code }}
+                  accessibilityLabel={t(`languages.${language.code}.nativeName`)}
                   style={({ pressed }) => ({
                     opacity: pressed ? 0.7 : 1,
                   })}

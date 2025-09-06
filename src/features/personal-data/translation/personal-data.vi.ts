@@ -16,4 +16,15 @@ export const personalData = {
   actions: {
     saveChanges: 'Lưu thay đổi',
   },
-};
+  options: {
+    male: 'Nam',
+    female: 'Nữ',
+  },
+  accessibility: {
+    selectCountryCode: 'Chọn mã quốc gia',
+  },
+  countryPicker: {
+    searchPlaceholder: 'Tìm kiếm quốc gia của bạn',
+    noResultsFound: 'Xin lỗi, chúng tôi không thể tìm thấy quốc gia của bạn :(',
+  },
+} as const;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, ScrollView } from 'react-native';
+import {  ScrollView } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -27,7 +27,9 @@ export default function ProfileScreen() {
         borderTopRadius={24}
         flex={1}
       >
-        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+        <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+
+        >
           <Box borderRadius={24} px={20}>
             <Box flexDirection='column' gap={12}>
               <Section title={t('sections.personalInfo')}>

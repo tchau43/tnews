@@ -24,7 +24,6 @@ export function PrivacyPolicySection({ section }: PrivacyPolicySectionProps) {
       <Text
         fontSize={FontSize.MEDIUM}
         color={colors.textSecondary}
-        style={{ lineHeight: 20 }}
       >
         {section.content}
       </Text>

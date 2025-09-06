@@ -1,6 +1,6 @@
-import { supportCenter } from '@/features/support-center/translatation/support-center.en';
-import { personalData } from '@/features/personal-data/translatation/personal-data.en';
-import { profile } from '@/features/profile/translatation/profile.en';
+import { supportCenter } from '@/features/support-center/translation/support-center.en';
+import { personalData } from '@/features/personal-data/translation/personal-data.en';
+import { profile } from '@/features/profile/translation/profile.en';
 
 export const en = {
   common: {
@@ -27,7 +27,7 @@ export const en = {
     deleteAccount: 'Delete Account',
     about: 'About',
     supportCenter: 'Support Center',
-    privacyPolicy: 'Privacy & Policy',
+    privacyPolicy: 'Privacy Policy',
     language: 'Language',
     pushNotification: 'Push Notifications',
   },

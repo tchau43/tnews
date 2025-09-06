@@ -1,5 +1,5 @@
 
-import { Tabs, usePathname } from 'expo-router';
+import { Tabs } from 'expo-router';
 import React from 'react';
 import { Platform } from 'react-native';
 
@@ -9,10 +9,6 @@ import { useTranslation } from 'react-i18next';
 
 export default function TabLayout() {
   const { colors } = useTheme();
-  const pathname = usePathname();
-
-  // Hide tab bar when in profile stack (except profile index)
-  // const shouldHideTabBar = pathname.startsWith('/profile/') && pathname !== '/profile';
   const { t } = useTranslation('screens');
 
   return (
@@ -21,8 +17,6 @@ export default function TabLayout() {
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarStyle
-        // : shouldHideTabBar 
-        //   ? { display: 'none' }
           : Platform.select({
               ios: {
                 position: 'absolute',

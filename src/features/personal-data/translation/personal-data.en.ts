@@ -16,4 +16,15 @@ export const personalData = {
   actions: {
     saveChanges: 'Save Changes',
   },
-};
+  options: {
+    male: 'Male',
+    female: 'Female',
+  },
+  accessibility: {
+    selectCountryCode: 'Select country code',
+  },
+  countryPicker: {
+    searchPlaceholder: 'Search your country',
+    noResultsFound: 'Sorry we cant find your country :(',
+  },
+} as const;

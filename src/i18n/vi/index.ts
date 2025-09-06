@@ -1,6 +1,6 @@
-import { supportCenter } from '@/features/support-center/translatation/support-center.vi';
-import { personalData } from '@/features/personal-data/translatation/personal-data.vi';
-import { profile } from '@/features/profile/translatation/profile.vi';
+import { supportCenter } from '@/features/support-center/translation/support-center.vi';
+import { personalData } from '@/features/personal-data/translation/personal-data.vi';
+import { profile } from '@/features/profile/translation/profile.vi';
 
 export const vi = {
   common: {

@@ -34,7 +34,7 @@ const Checkbox: React.FC<CheckboxProps> = ({
         height="19" 
         rx="5.5" 
         fill={checked ? fillColor : 'transparent'}
-        stroke={strokeColor}
+        stroke={strokeColor || 'transparent'}
       />
       {checked && (
         <Path 

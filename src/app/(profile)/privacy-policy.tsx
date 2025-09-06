@@ -16,7 +16,7 @@ export default function PrivacyPolicyScreen() {
   const { colors } = useTheme();
   const { t, i18n } = useTranslation('privacyPolicy');
   const { bottom } = useSafeAreaInsets();
-  const data = useMemo(() => getPrivacyPolicyData(t), [i18n.language]);
+  const data = useMemo(() => getPrivacyPolicyData(t), [i18n.language, t]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>

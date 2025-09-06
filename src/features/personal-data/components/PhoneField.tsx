@@ -30,7 +30,6 @@ export function PhoneField<FV extends FieldValues>({
 }: PhoneFieldProps<FV>) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
-  const { t: tCommon } = useTranslation('common');
   const [country, setCountry] = useState<{ dialCode: string; flag: string }>({
     dialCode: '+84',
     flag: '🇻🇳',
@@ -75,7 +74,7 @@ export function PhoneField<FV extends FieldValues>({
       <Box flexDirection='row' alignItems='center'>
         <TouchableOpacity
           accessibilityRole='button'
-          accessibilityLabel='Select country code'
+          accessibilityLabel={t('accessibility.selectCountryCode')}
           accessibilityState={{ expanded: showCountryPicker }}
           onPress={() => setShowCountryPicker(true)}
           activeOpacity={0.8}
@@ -127,18 +126,20 @@ export function PhoneField<FV extends FieldValues>({
         </Box>
       </Box>
 
-      <CountryPicker
-        lang={'en'}
-        pickerButtonOnPress={item => {
-          setCountry({ dialCode: item.dial_code, flag: item.flag });
-          onCountryChange?.(item.dial_code);
-          setShowCountryPicker(false);
-        }}
-        show={showCountryPicker}
-        onBackdropPress={() => setShowCountryPicker(false)}
-        searchMessage={tCommon('search') as unknown as string}
-        enableModalAvoiding={true}
-        onRequestClose={() => setShowCountryPicker(false)}
+        <CountryPicker
+          // lang={i18n.language?.startsWith('vi') ? 'vi' : 'en'}
+          lang={'en'}
+          inputPlaceholder={t('countryPicker.searchPlaceholder')}
+          pickerButtonOnPress={item => {
+            setCountry({ dialCode: item.dial_code, flag: item.flag });
+            onCountryChange?.(item.dial_code);
+            setShowCountryPicker(false);
+          }}
+          show={showCountryPicker}
+          onBackdropPress={() => setShowCountryPicker(false)}
+          searchMessage={t('countryPicker.noResultsFound')}
+          enableModalAvoiding={true}
+          onRequestClose={() => setShowCountryPicker(false)}
         style={{
           modal: {
             height: '70%',
@@ -156,15 +157,4 @@ export function PhoneField<FV extends FieldValues>({
   );
 }
 
-const styles = StyleSheet.create({
-  countryCode: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 12,
-    borderRadius: 8,
-    borderWidth: 1,
-    gap: 8,
-    minWidth: 90,
-  },
-});
+const styles = StyleSheet.create({});

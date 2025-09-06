@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box } from '../../../components/common/Layout/Box';
+import { Box } from '@/components/common/Layout/Box';
 import { PrivacyPolicySection } from './PrivacyPolicySection';
 import type { PrivacyPolicyData } from '../types';
 

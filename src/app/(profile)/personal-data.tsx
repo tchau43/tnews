@@ -16,13 +16,14 @@ import { GenderField } from '@/features/personal-data/components/GenderField';
 import Button from '@/components/common/Button/Button';
 import { FontSize } from '@/theme/fonts';
 import { useTranslation } from 'react-i18next';
+import { Gender } from '@/features/personal-data/types/gender';
 
 type PersonalDataForm = {
   fullName: string;
   phoneNumber: string;
   email: string;
   dateOfBirth: string;
-  gender: 'Male' | 'Female';
+  gender: Gender;
 };
 
 export default function PersonalDataScreen() {
@@ -36,14 +37,18 @@ export default function PersonalDataScreen() {
       phoneNumber: '123 456 789',
       email: 'johndoe@example.com',
       dateOfBirth: 'December 22, 1987',
-      gender: 'Male',
+      gender: Gender.MALE,
     },
   });
 
   const genderValue = watch('gender');
 
   const onSubmit = (data: PersonalDataForm) => {
-    console.log('submit personal data', data);
+    if (__DEV__) {
+      // Avoid logging PII in production
+      // eslint-disable-next-line no-console
+      console.log('submit personal data', data);
+    }
   };
 
   return (
@@ -160,9 +165,9 @@ export default function PersonalDataScreen() {
 
 const styles = StyleSheet.create({  
   avatar: {
-    width: 40,
-    height: 40,
-    borderRadius: 30,
+    width: 80,
+    height: 80,
+    borderRadius: 40,
     alignItems: 'center',
     justifyContent: 'center',
   },
