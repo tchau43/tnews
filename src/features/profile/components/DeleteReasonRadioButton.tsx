@@ -36,7 +36,7 @@ const DeleteReasonRadioButton = ({
         {isSelected ? (
           <Box
             boxSize={16}
-            border={6}
+            border={5}
             borderColor={themeColors.primary}
             rounded={BorderRadius.FULL}
           ></Box>

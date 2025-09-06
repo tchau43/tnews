@@ -1,3 +1,4 @@
+import ChevronLeftIcon from '@/assets/icons/ChevronLeftIcon';
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -12,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import {
   KeyboardAvoidingView,
   Platform,
+  Pressable,
   ScrollView,
   StyleSheet,
   TextInput,
@@ -47,20 +49,18 @@ const DeleteAccountScreen = () => {
     setOtherReason(otherReason);
   }, []);
 
-  console.log('reason: ', selectedReason);
-
   return (
     <SafeAreaView style={{ backgroundColor: themeColors.surface, flex: 1 }}>
       <KeyboardAvoidingView
-        // style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
       >
         <ScrollView
-          // contentContainerStyle={}
+          contentContainerStyle={{ flexGrow: 1 }}
           keyboardShouldPersistTaps='handled'
         >
-          <Box pt={16} px={24}>
+          <Box pt={16} px={24} flex={1}>
             <Box
               alignItems='center'
               justifyContent='center'
@@ -70,11 +70,12 @@ const DeleteAccountScreen = () => {
               <Button
                 rounded
                 variant='tertiary'
-                icon={<Entypo name='chevron-left' size={24} color='black' />}
+                icon={<ChevronLeftIcon />}
                 style={{
                   position: 'absolute',
                   left: 0,
                   backgroundColor: themeColors.background,
+                  borderRadius: 9999,
                 }}
               />
               <Text fontWeight='bold' fontSize={FontSize.EXTRA_LARGE}>
@@ -82,12 +83,10 @@ const DeleteAccountScreen = () => {
               </Text>
             </Box>
 
-            {/* --- subtitle --- */}
             <Text color={themeColors.textSecondary} fontSize={14}>
               {t('deleteAccount.subTitle')}
             </Text>
 
-            {/* --- content --- */}
             <Box
               backgroundColor={themeColors.background}
               p={16}
@@ -113,9 +112,24 @@ const DeleteAccountScreen = () => {
                   multiline
                   numberOfLines={3}
                   textAlignVertical='top'
+                  maxLength={200}
                 />
               )}
             </Box>
+
+            <Pressable
+              onPress={() => {
+                console.log('Press Custom Button');
+              }}
+            >
+              <Text
+                color={themeColors.error}
+                fontSize={16}
+                fontWeight='semibold'
+              >
+                Delete Account
+              </Text>
+            </Pressable>
           </Box>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -129,8 +143,11 @@ const styles = StyleSheet.create({
   textarea: {
     borderColor: '#ccc',
     borderWidth: 1,
-    borderRadius: 8,
-    padding: 12,
-    minHeight: 120,
+    borderRadius: BorderRadius.MEDIUM,
+    paddingVertical: 12,
+    paddingHorizontal: 10,
+    marginBottom: 28,
+    minHeight: 110,
+    fontSize: FontSize.LARGE,
   },
 });
