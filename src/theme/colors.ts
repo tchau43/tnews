@@ -106,6 +106,7 @@ export const lightColors = {
   primaryVariant3: colors.blue[200],
   // Expose full palette for components expecting nested palette access
   palette: colors,
+  font: colors.blue[500],
 };
 
 export const darkColors = {
@@ -125,4 +126,5 @@ export const darkColors = {
   primaryVariant2: colors.blue[400],
   primaryVariant3: colors.blue[200],
   palette: colors,
+  font: colors.white,
 };

@@ -70,28 +70,28 @@ export default function HomeScreen() {
         onPress={() => {
           console.log('Press Primary Button');
         }}
-        variant={'primary'}
+        variant='primary'
       />
       <Button
         text='Secondary'
         onPress={() => {
           console.log('Press Secondary Button');
         }}
-        variant={'secondary'}
+        variant='secondary'
       />
       <Button
         text='Tertiary'
         onPress={() => {
           console.log('Press Tertiary Button');
         }}
-        variant={'tertiary'}
+        variant='tertiary'
       />
       <Button
         text='Text'
         onPress={() => {
           console.log('Press Text Button');
         }}
-        variant={'text'}
+        variant='text'
       />
     </Box>
   );

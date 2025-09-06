@@ -41,13 +41,19 @@ export default function ListFont({
   };
 
   return (
-    <Box flexDirection='row' flexWrap='wrap' gap={10} mt={12}>
+    <Box
+      flexDirection='row'
+      flexWrap='wrap'
+      gap={10}
+      mt={12}
+      accessibilityRole='radiogroup'
+    >
       {fonts.map(f => {
         const selected = value === f; // ← So sánh với value từ cha
         return (
           <Box
             key={f}
-            accessibilityRole='button'
+            accessibilityRole='radio'
             accessibilityState={{ selected }}
             h={30}
             px={12}
