@@ -46,6 +46,15 @@ export default function TabLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name='saved'
+        options={{
+          title: 'Saved',
+          tabBarIcon: ({ color }) => (
+            <Ionicons size={28} name='bookmark' color={color} />
+          ),
+        }}
+      />
     </Tabs>
   );
 }

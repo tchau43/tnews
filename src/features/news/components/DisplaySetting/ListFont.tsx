@@ -1,7 +1,6 @@
 // src/features/news/components/DisplaySetting/ListFont.tsx
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import { useFontStore } from '@/store/fontStore'; // ← Chỉ import type
 import { FontKey } from '@/types/fonts';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
@@ -20,15 +19,11 @@ const DEFAULT_FONTS: FontKey[] = [
   'Montserrat',
 ];
 
-export default function ListFont({
-  value,
-  onChange,
-  fonts = DEFAULT_FONTS,
-}: Props) {
+function ListFont({ value, onChange, fonts = DEFAULT_FONTS }: Props) {
   const theme = useTheme();
-  // ← BỎ useFontStore ở đây
-  const { fontFamily, setFontFamily } = useFontStore();
   const colors = {
+    notFontBg: theme.colors.notFontBg,
+    fontBg: theme.colors.fontBg,
     font: theme.colors.font,
     backgroundSecondary: theme.colors.backgroundSecondary,
     background: theme.colors.background,
@@ -47,19 +42,21 @@ export default function ListFont({
       gap={10}
       mt={12}
       accessibilityRole='radiogroup'
+      accessibilityLabel='Font'
     >
       {fonts.map(f => {
-        const selected = value === f; // ← So sánh với value từ cha
+        const selected = value === f;
         return (
           <Box
             key={f}
             accessibilityRole='radio'
             accessibilityState={{ selected }}
+            accessibilityHint='Select font'
             h={30}
             px={12}
             py={4}
             rounded={20}
-            bgColor={colors.backgroundSecondary}
+            bgColor={selected ? colors.fontBg : colors.notFontBg}
             onPress={() => onChange(f)} // ← Chỉ gọi onChange
           >
             <Text
@@ -75,3 +72,5 @@ export default function ListFont({
     </Box>
   );
 }
+
+export default React.memo(ListFont);

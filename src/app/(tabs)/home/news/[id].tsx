@@ -569,8 +569,11 @@ const NewsDetailsScreen = () => {
                 text='Reset'
                 variant='secondary'
                 onPress={() => {
-                  setFont('Inter');
-                  setBg('#FFFFFF');
+                  setFontFamily('Inter');
+                  setColorScheme('light');
+                  setFontScale(1);
+                  setValue(15);
+                  closeDisplay();
                 }}
               />
             </Box>
