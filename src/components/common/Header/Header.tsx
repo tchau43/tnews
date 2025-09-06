@@ -32,11 +32,9 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <Box
       backgroundColor={colors.surface}
-      pt={50} // Status bar height
-      pb={16}
+      pt={50} 
+    //   pb={16}
       px={20}
-    //   borderBottomWidth={1}
-    //   borderBottomColor="rgba(0, 0, 0, 0.1)"
     >
       <Box
         flexDirection="row"
