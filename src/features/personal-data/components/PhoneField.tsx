@@ -48,11 +48,11 @@ export function PhoneField<FV extends FieldValues>({
   }, [showCountryPicker]);
 
   return (
-    <Box style={{ gap: 0, marginBottom: 12 }}>
+    <Box >
       <Text fontSize={FontSize.MEDIUM} color={colors.text}>
         {t('labels.phoneNumber')}
       </Text>
-      <Box style={styles.row}>
+      <Box flexDirection='row' alignItems='center'>
         <TouchableOpacity
           accessibilityRole='button'
           accessibilityLabel='Select country code'
@@ -60,8 +60,14 @@ export function PhoneField<FV extends FieldValues>({
           onPress={() => setShowCountryPicker(true)}
           activeOpacity={0.8}
           style={[
-            styles.countryCode,
             {
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              paddingHorizontal: 12,
+              borderWidth: 1,
+              gap: 8,
+              minWidth: 90,
               backgroundColor: colors.background,
               borderColor: colors.border,
               borderRadius: 12,
@@ -88,7 +94,7 @@ export function PhoneField<FV extends FieldValues>({
             autoComplete='tel'
             innerInputWrapper={{
               backgroundColor: colors.background,
-              marginTop: -8,
+              marginTop: -7.5,
               borderRadius: 12,
               borderTopLeftRadius: 0,
               borderBottomLeftRadius: 0,
@@ -129,7 +135,6 @@ export function PhoneField<FV extends FieldValues>({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center' },
   countryCode: {
     flexDirection: 'row',
     alignItems: 'center',

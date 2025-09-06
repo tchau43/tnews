@@ -57,7 +57,7 @@ export default function PersonalDataScreen() {
           }}
           showsVerticalScrollIndicator={false}
         >
-          <Box alignItems='center' mt={16} mb={8}>
+          <Box alignItems='center' mt={28} mb={8}>
             <Box
               w={80}
               h={80}
