@@ -26,3 +26,4 @@ export const ChevronLeft = React.memo<ChevronLeftProps>(
     </Svg>
   );
 });
+ChevronLeft.displayName = 'ChevronLeft';
