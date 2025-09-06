@@ -41,7 +41,7 @@ const TextField = forwardRef<any, TextFieldProps>(
       onPressToolTip,
       ...props
     },
-    ref
+    ref,
   ) => {
     const { colors } = useTheme();
     const [isFocused, setIsFocused] = useState<boolean>(false);
@@ -85,7 +85,7 @@ const TextField = forwardRef<any, TextFieldProps>(
         if (placeholderProp) {
           placeholderTimer.current = setTimeout(
             () => setPlaceholder(placeholderProp),
-            50
+            50,
           ) as unknown as number;
         }
       } else {
@@ -106,10 +106,10 @@ const TextField = forwardRef<any, TextFieldProps>(
         opacity={disabled ? 0.7 : 1}
         style={[styles.inputContainerStyle, containerStyle]}
       >
-        <Box flexDirection={'row'} alignItems="center">
+        <Box flexDirection={'row'} alignItems='center'>
           <Text
             fontSize={14}
-            fontWeight="medium"
+            fontWeight='medium'
             color={labelColor ? labelColor : colors.text}
           >
             {label}
@@ -134,9 +134,8 @@ const TextField = forwardRef<any, TextFieldProps>(
           justifyContent={'space-between'}
           w={'100%'}
           h={48}
-          mb={12}
+          // mb={12}
           paddingX={12}
-          paddingY={8}
           gap={8}
           style={[
             styles.containerInput,
@@ -185,7 +184,7 @@ const TextField = forwardRef<any, TextFieldProps>(
         )}
       </Box>
     );
-  }
+  },
 );
 
 TextField.displayName = 'TextField';
@@ -205,7 +204,6 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   containerInput: {
-    borderBottomWidth: 1,
     borderColor: '#000',
     borderWidth: 1,
     borderRadius: 6,
