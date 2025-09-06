@@ -4,6 +4,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
+  SafeAreaView,
 } from 'react-native';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useForm } from 'react-hook-form';
@@ -27,7 +28,7 @@ type PersonalDataForm = {
 
 export default function PersonalDataScreen() {
   const { colors } = useTheme();
-  const { t } = useTranslation('personalData');
+  const { t } = useTranslation(['personalData', 'screens']);
 
   const { control, handleSubmit, setValue, watch } = useForm<PersonalDataForm>({
     defaultValues: {
@@ -46,8 +47,9 @@ export default function PersonalDataScreen() {
   };
 
   return (
-    <Box backgroundColor={colors.surface}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} >
+    <SafeAreaView style={{ flex: 1 }}>
+      <Box backgroundColor={colors.surface} flex={1}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} >
         <ScrollView
           contentContainerStyle={{
             paddingHorizontal: 20,
@@ -146,8 +148,9 @@ export default function PersonalDataScreen() {
             />
           </Box>
         </ScrollView>
-      </KeyboardAvoidingView>
-    </Box>
+        </KeyboardAvoidingView>
+      </Box>
+    </SafeAreaView>
   );
 }
 

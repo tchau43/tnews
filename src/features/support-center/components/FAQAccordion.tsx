@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
-import { View, TouchableOpacity, Animated } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+  interpolate,
+} from 'react-native-reanimated';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 
@@ -21,25 +27,27 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
   onToggle,
 }) => {
   const { colors } = useTheme();
-  const [animation] = useState(new Animated.Value(0));
+  const animation = useSharedValue(0);
   const [contentHeight, setContentHeight] = React.useState(0);
 
   React.useEffect(() => {
-    Animated.timing(animation, {
-      toValue: isExpanded ? 1 : 0,
+    animation.value = withTiming(isExpanded ? 1 : 0, {
       duration: 300,
-      useNativeDriver: false,
-    }).start();
+    });
   }, [isExpanded, animation]);
 
-  const rotateIcon = animation.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '180deg'],
+  const iconAnimatedStyle = useAnimatedStyle(() => {
+    const rotate = interpolate(animation.value, [0, 1], [0, 180]);
+    return {
+      transform: [{ rotate: `${rotate}deg` }],
+    };
   });
 
-  const height = animation.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, contentHeight || 1], // avoid NaN before measurement
+  const contentAnimatedStyle = useAnimatedStyle(() => {
+    const height = interpolate(animation.value, [0, 1], [0, contentHeight || 1]);
+    return {
+      height,
+    };
   });
 
   return (
@@ -47,7 +55,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
       style={{
         borderBottomWidth: 1,
         borderBottomColor: colors.border,
-        backgroundColor: colors.background,
+        // backgroundColor: colors.,
       }}
     >
       <TouchableOpacity
@@ -72,11 +80,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
         >
           {item.question}
         </Text>
-        <Animated.View
-          style={{
-            transform: [{ rotate: rotateIcon }],
-          }}
-        >
+        <Animated.View style={iconAnimatedStyle}>
           <Text
             fontSize={16}
             color={colors.textSecondary}
@@ -87,7 +91,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
         </Animated.View>
       </TouchableOpacity>
 
-      <Animated.View style={{ height, overflow: 'hidden' }}>
+      <Animated.View style={[{ overflow: 'hidden' }, contentAnimatedStyle]}>
         <View
           onLayout={e => setContentHeight(e.nativeEvent.layout.height)}
           style={{

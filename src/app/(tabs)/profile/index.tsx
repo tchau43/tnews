@@ -34,12 +34,12 @@ export default function ProfileScreen() {
                 <Item
                   icon='UserCircle'
                   label={t('items.personalData')}
-                  href='/profile/personal-data'
+                  href='/personal-data'
                 />
                 {/* <Item
                 icon='key'
                 label='Account Security'
-                href='/profile/account-security'
+                href='/account-security'
               /> */}
               </Section>
 
@@ -47,26 +47,26 @@ export default function ProfileScreen() {
                 <Item
                   icon='QuestionCircle'
                   label={t('items.supportCenter')}
-                  href='/profile/support-center'
+                  href='/support-center'
                 />
                 <Item
                   icon='Locked'
                   label={t('items.privacyPolicy')}
-                  href='/profile/privacy-policy'
+                  href='/privacy-policy'
                 />
-                {/* <Item icon='InformationCircle' label={t('items.aboutApp')} href='/profile/about' /> */}
+                {/* <Item icon='InformationCircle' label={t('items.aboutApp')} href='/about' /> */}
               </Section>
 
               <Section title={t('sections.general')}>
                 <Item
                   icon='Globe'
                   label={t('items.language')}
-                  href='/profile/language'
+                  href='/language'
                 />
                 <Item
                   icon='Bell01'
                   label={t('items.pushNotification')}
-                  href='/profile/push-notification'
+                  href='/push-notification'
                 />
                 <Item
                   icon='Trash05'
@@ -80,7 +80,7 @@ export default function ProfileScreen() {
                 <Item
                   icon='BlockSquare'
                   label={t('items.deleteAccount')}
-                  href='/profile/delete-account'
+                  href='/delete-account'
                 />
               </Section>
             </Box>
