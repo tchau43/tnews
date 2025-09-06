@@ -94,7 +94,7 @@ export function PhoneField<FV extends FieldValues>({
             autoComplete='tel'
             innerInputWrapper={{
               backgroundColor: colors.background,
-              marginTop: -7.5,
+              marginTop: -8,
               borderRadius: 12,
               borderTopLeftRadius: 0,
               borderBottomLeftRadius: 0,

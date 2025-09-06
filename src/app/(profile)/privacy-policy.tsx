@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ScrollView } from 'react-native';
 import {
   SafeAreaView,
@@ -14,14 +14,15 @@ import { useTranslation } from 'react-i18next';
 
 export default function PrivacyPolicyScreen() {
   const { colors } = useTheme();
-  const { t } = useTranslation('privacyPolicy');
+  const { t, i18n } = useTranslation<'privacyPolicy'>('privacyPolicy');
   const { bottom } = useSafeAreaInsets();
+  const data = useMemo(() => getPrivacyPolicyData(t), [i18n.language]);
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
       <Box flex={1}>
         {/* Fixed Introduction */}
-        <Box px={16} py={16} backgroundColor={colors.background}>
+        <Box px={16}  backgroundColor={colors.surface}>
           <Text
             fontSize={FontSize.SMALL}
             color={colors.text}
@@ -35,9 +36,10 @@ export default function PrivacyPolicyScreen() {
         <ScrollView
           style={{ flex: 1 }}
           showsVerticalScrollIndicator={true}
+          contentInsetAdjustmentBehavior="automatic"
           contentContainerStyle={{ paddingBottom: bottom + 20 }}
         >
-          <PrivacyPolicyContent data={getPrivacyPolicyData(t)} />
+          <PrivacyPolicyContent data={data} />
         </ScrollView>
       </Box>
     </SafeAreaView>

@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from 'react';
-import { ScrollView, SafeAreaView } from 'react-native';
+import { ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
 import { FAQAccordion } from '@/features/support-center/components/FAQAccordion';
 import { SearchBar } from '@/features/support-center/components/SearchBar';
 import type { FAQItem } from '@/features/support-center/types';
@@ -87,6 +89,14 @@ export default function SupportCenterScreen() {
                 onToggle={handleToggle}
               />
             ))}
+            {filteredFAQs.length === 0 && (
+              <Box mt={16} alignItems="center">
+                {/* Uses defaultValue to avoid hard dependency on a new key */}
+                <Text>
+                  {t('noResults', { defaultValue: 'No results found' })}
+                </Text>
+              </Box>
+            )}
           </Box>
         </Box>
       </ScrollView>

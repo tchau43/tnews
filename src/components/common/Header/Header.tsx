@@ -1,6 +1,8 @@
 import React from 'react';
 import { useRouter } from 'expo-router';
+import { Pressable } from 'react-native';
 import { useTheme } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
 import { ChevronLeft } from '@/components/common/Icons/ChevronLeft';
@@ -20,6 +22,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const { colors } = useTheme();
   const router = useRouter();
+  const { top } = useSafeAreaInsets();
 
   const handleBackPress = () => {
     if (onBackPress) {
@@ -30,12 +33,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <Box
-      backgroundColor={colors.surface}
-      pt={50} 
-    //   pb={16}
-      px={20}
-    >
+    <Box backgroundColor={colors.surface} pt={top + 8} px={20}>
       <Box
         flexDirection="row"
         alignItems="center"
@@ -48,13 +46,16 @@ export const Header: React.FC<HeaderProps> = ({
             height={44}
             borderRadius={20}
             backgroundColor={colors.background}
-            alignItems="center"
-            justifyContent="center"
-            onPress={handleBackPress}
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
           >
-            <ChevronLeft size={20} color={colors.text} />
+            <Pressable
+              onPress={handleBackPress}
+              accessibilityRole="button"
+              accessibilityLabel="Go back"
+              hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
+              style={{ flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 20 }}
+            >
+              <ChevronLeft size={20} color={colors.text} />
+            </Pressable>
           </Box>
         )}
         
