@@ -127,7 +127,7 @@ export const FontLoader: React.FC = () => {
       />
       <AsyncFont
         src={require('@/assets/fonts/Poppins/Poppins-BoldItalic.ttf')}
-        fontFamily='Poppins-Bold'
+        fontFamily='Poppins-BoldItalic'
       />
       {/* Lato Fonts */}
       <AsyncFont

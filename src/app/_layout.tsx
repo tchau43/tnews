@@ -17,9 +17,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 initI18n();
-try {
-  SplashScreen.preventAutoHideAsync();
-} catch {}
+void SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function SplashFallback() {
   useEffect(
@@ -44,7 +42,7 @@ export default function RootLayout() {
         <GestureHandlerRootView style={{ flex: 1 }}>
           <QueryClientProvider client={queryClient}>
             <ThemeProvider
-              value={colorScheme === 'dark' ? darkTheme : (lightTheme as any)}
+              value={colorScheme === 'dark' ? darkTheme : lightTheme}
             >
               <BottomSheetModalProvider>
                 <Stack>

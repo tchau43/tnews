@@ -53,7 +53,6 @@ export default function ListFont({
             py={4}
             rounded={20}
             bgColor={colors.backgroundSecondary}
-            borderColor='white'
             onPress={() => onChange(f)} // ← Chỉ gọi onChange
           >
             <Text

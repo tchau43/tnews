@@ -8,19 +8,21 @@ export type UpNextItemType = {
   image: any;
   timeAgo: string;
   category: string;
+  onPress?: () => void;
 };
 
 type Props = {
-  items: UpNextItemType[];
+  items: ReadonlyArray<UpNextItemType>;
+  onItemPress?: (item: UpNextItemType) => void;
 };
 
-const UpNextList = ({ items }: Props): JSX.Element => {
+const UpNextList = ({ items, onItemPress }: Props): JSX.Element => {
   return (
     <Box w='100%'>
       <Box>
-        {items.map(item => (
-          <Box key={item.id} mb={12}>
-            <UpNextItem {...item} />
+        {items.map((item, i) => (
+          <Box key={item.id} mb={i === items.length - 1 ? 0 : 12}>
+            <UpNextItem {...item} onPress={() => onItemPress?.(item)} />
           </Box>
         ))}
       </Box>

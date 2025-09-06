@@ -1,5 +1,3 @@
-import { DarkTheme, DefaultTheme } from '@react-navigation/native';
-
 export const colors = {
   blue: {
     50: '#D5F2FC',
@@ -88,31 +86,21 @@ export const colors = {
   },
 };
 
-// Tạo light colors - chỉ thêm custom colors
 export const lightColors = {
-  // Base colors từ React Navigation
-  ...DefaultTheme.colors,
-
-  // Custom colors từ file colors.ts của bạn
-  background: colors.greyscale[0], // #FFFFFF
-  surface: colors.greyscale[0], // #FFFFFF
-  text: colors.greyscale[900], // #0D0D12
-  textMuted: colors.greyscale[400], // #818898
-  link: colors.success[100], // #40C4AA
-  separator: colors.greyscale[100], // #DFE1E7
-  sheet: colors.greyscale[0], // #FFFFFF
+  background: colors.greyscale[0],
+  surface: colors.greyscale[0],
+  text: colors.greyscale[900],
+  textMuted: colors.greyscale[400],
+  link: colors.success[100],
+  separator: colors.greyscale[100],
+  sheet: colors.greyscale[0],
   overlay: 'rgba(0,0,0,0.5)',
 
   // Giữ nguyên primary
-  primary: colors.blue[500], // #56CBF5
+  primary: colors.blue[500],
 };
 
-// Tạo dark colors - chỉ thêm custom colors
 export const darkColors = {
-  // Base colors từ React Navigation
-  ...DarkTheme.colors,
-
-  // Custom colors cho dark mode
   background: colors.greyscale[900], // #0D0D12
   surface: colors.greyscale[800], // #1A1B25
   text: colors.greyscale[0], // #FFFFFF
@@ -122,28 +110,5 @@ export const darkColors = {
   sheet: colors.greyscale[800], // #1A1B25
   overlay: 'rgba(0,0,0,0.8)',
 
-  // Giữ nguyên primary
   primary: colors.blue[500], // #56CBF5
 };
-
-// Tạo theme objects - theo cách Ayora
-export const lightTheme = {
-  ...DefaultTheme,
-  colors: {
-    ...DefaultTheme.colors,
-    ...lightColors,
-  },
-  components: {},
-};
-
-export const darkTheme = {
-  ...DarkTheme,
-  colors: {
-    ...DarkTheme.colors,
-    ...darkColors,
-  },
-  components: {},
-};
-
-// Type cho TypeScript
-export type ColorType = typeof lightColors;

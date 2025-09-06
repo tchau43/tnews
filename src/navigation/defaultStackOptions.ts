@@ -6,8 +6,8 @@ export type DefaultStackScreenOptions = {
 };
 
 // Khai báo giá trị mặc định
-export const defaultStackScreenOptions: DefaultStackScreenOptions = {
+export const defaultStackScreenOptions = {
   headerShown: false,
   animation: 'simple_push',
   animationDuration: 300,
-};
+} satisfies DefaultStackScreenOptions;

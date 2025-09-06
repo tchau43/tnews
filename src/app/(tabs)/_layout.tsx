@@ -23,36 +23,6 @@ export default function TabLayout() {
           ),
         }}
       />
-      <Tabs.Screen
-        name='explore'
-        options={{
-          title: 'Explore',
-          tabBarLabel: 'Explore',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name='compass' size={size ?? 24} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name='saved'
-        options={{
-          title: 'Saved',
-          tabBarLabel: 'Saved',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name='bookmark' size={size ?? 24} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name='profile'
-        options={{
-          title: 'Profile',
-          tabBarLabel: 'Profile',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name='person' size={size ?? 24} color={color} />
-          ),
-        }}
-      />
     </Tabs>
   );
 }

@@ -34,6 +34,8 @@ export const lightColors = {
   palette: colors,
 };
 
+export type ColorType = typeof lightColors;
+
 export const darkColors: ColorType = {
   primary: colors.blue[500],
   primaryVariant: colors.blue[600],
@@ -47,7 +49,7 @@ export const darkColors: ColorType = {
   error: colors.error[100],
 
   // border
-  border: colors.greyscale[100],
+  border: colors.greyscale[700],
   separator: colors.greyscale[700], // Thêm
 
   // text
@@ -71,10 +73,9 @@ export const lightTheme = {
   colors: { ...DefaultTheme.colors, ...lightColors },
   components: { button: button(lightColors) },
 };
+
 export const darkTheme = {
   ...DarkTheme,
   colors: { ...DarkTheme.colors, ...darkColors },
   components: { button: button(darkColors) },
 };
-
-export type ColorType = typeof lightColors;
