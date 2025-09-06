@@ -4,7 +4,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { colors } from '@/theme/colors';
 import { useTranslation } from 'react-i18next';
 import { Text } from '@/components/common/Text/Text';
-import { Topic } from '@/types/topic';
+import type { Topic } from '@/types/topic';
 import { formatCompact } from '@/utils/numberFormat';
 
 export type TopicItemProps = Topic & {
@@ -42,7 +42,7 @@ export default function TopicItem({
             {name}
           </Text>
           <Text color={colors.greyscale[400]}>
-            {`${formatCompact(postNum)} ${t('posts')}`}
+            {`${formatCompact(postNum)} ${t('posts', { count: postNum })}`}
           </Text>
         </Box>
       </Box>
