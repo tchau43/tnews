@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TouchableOpacity, StyleSheet, BackHandler } from 'react-native';
+import { TouchableOpacity, BackHandler } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import Animated, {
   useSharedValue,
@@ -38,26 +38,19 @@ export function PhoneField<FV extends FieldValues>({
   const chevronAnimation = useSharedValue(0);
 
   useEffect(() => {
-    const backAction = () => {
-      if (showCountryPicker) {
-        setShowCountryPicker(false);
-        return true;
-      }
-      return false;
-    };
-
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction,
-    );
-    return () => backHandler.remove();
+    if (!showCountryPicker) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setShowCountryPicker(false);
+      return true;
+    });
+    return () => sub.remove();
   }, [showCountryPicker]);
 
   useEffect(() => {
     chevronAnimation.value = withTiming(showCountryPicker ? 1 : 0, {
       duration: 200,
     });
-  }, [showCountryPicker, chevronAnimation]);
+  }, [showCountryPicker]);
 
   const chevronAnimatedStyle = useAnimatedStyle(() => {
     const rotate = interpolate(chevronAnimation.value, [0, 1], [0, 180]);
@@ -85,7 +78,6 @@ export function PhoneField<FV extends FieldValues>({
               justifyContent: 'center',
               paddingHorizontal: 12,
               borderWidth: 1,
-              gap: 8,
               minWidth: 90,
               backgroundColor: colors.background,
               borderColor: colors.border,
@@ -100,8 +92,8 @@ export function PhoneField<FV extends FieldValues>({
           <Text fontSize={FontSize.MEDIUM} color={colors.text}>
             {country.flag} {country.dialCode}
           </Text>
-          <Animated.View style={chevronAnimatedStyle}>
-            <ChevronDown size={16} color={colors.textSecondary} />
+          <Animated.View style={[chevronAnimatedStyle, { marginLeft: 8 }]}>
+            <ChevronDown size={16} color={colors.textSecondary ?? colors.text} />
           </Animated.View>
         </TouchableOpacity>
         <Box style={{ flex: 1 }}>
@@ -130,7 +122,7 @@ export function PhoneField<FV extends FieldValues>({
           // lang={i18n.language?.startsWith('vi') ? 'vi' : 'en'}
           lang={'en'}
           inputPlaceholder={t('countryPicker.searchPlaceholder')}
-          pickerButtonOnPress={item => {
+          pickerButtonOnPress={(item: { dial_code: string; flag: string }) => {
             setCountry({ dialCode: item.dial_code, flag: item.flag });
             onCountryChange?.(item.dial_code);
             setShowCountryPicker(false);
@@ -143,13 +135,13 @@ export function PhoneField<FV extends FieldValues>({
         style={{
           modal: {
             height: '70%',
-            backgroundColor: colors.surface,
+            backgroundColor: colors.surface ?? colors.card,
           },
           countryName: {
             color: colors.text,
           },
           dialCode: {
-            color: colors.textSecondary,
+            color: colors.textSecondary ?? colors.text,
           },
         }}
       />
@@ -157,4 +149,3 @@ export function PhoneField<FV extends FieldValues>({
   );
 }
 
-const styles = StyleSheet.create({});

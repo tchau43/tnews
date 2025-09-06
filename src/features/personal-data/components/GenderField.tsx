@@ -62,14 +62,10 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
     };
   });
 
-  const dropdownAnimatedStyle = useAnimatedStyle(() => {
-    const opacity = interpolate(dropdownAnimation.value, [0, 1], [0, 1]);
-    const scaleY = interpolate(dropdownAnimation.value, [0, 1], [0, 1]);
-    return {
-      opacity,
-      transform: [{ scaleY }],
-    };
-  });
+  const dropdownAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: dropdownAnimation.value,
+    transform: [{ scaleY: dropdownAnimation.value }],
+  }));
 
   return (
     <Box gap={6} mb={12}>
@@ -79,7 +75,7 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
       <Box position='relative' zIndex={open ? 10 : 5}>
         <Box
           accessibilityRole='button'
-          accessibilityLabel='Gender'
+          accessibilityLabel={t('labels.gender')}
           accessibilityState={{ expanded: open }}
           onPress={() => setOpen(prev => !prev)}
           px={12}

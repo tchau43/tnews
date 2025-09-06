@@ -4,7 +4,7 @@ import { profile } from '@/features/profile/translation/profile.en';
 
 export const en = {
   common: {
-    appName: '',
+    appName: 'Teaser News', // TODO: source from config/env
     ok: 'OK',
     cancel: 'Cancel',
     yes: 'Yes',

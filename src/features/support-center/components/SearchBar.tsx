@@ -1,5 +1,6 @@
 import React from 'react';
-import { TextInput, TouchableOpacity, StyleProp, ViewStyle } from 'react-native';
+import { TextInput, TouchableOpacity } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
 import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
 import { useTheme } from '@react-navigation/native';
@@ -21,6 +22,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   clearA11yLabel,
 }) => {
   const { colors } = useTheme();
+  const inputRef = React.useRef<React.ComponentRef<typeof TextInput>>(null);
 
   return (
     <Box
@@ -40,6 +42,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         style={{ marginRight: 12 }}
       />
       <TextInput
+        ref={inputRef}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
@@ -47,6 +50,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         returnKeyType='search'
         autoCapitalize='none'
         autoCorrect={false}
+        accessibilityLabel={placeholder ?? 'Search'}
+        testID='supportCenter.searchInput'
         style={{
           flex: 1,
           fontSize: 16,
@@ -56,14 +61,22 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       />
       {value.length > 0 && (
         <TouchableOpacity
-          onPress={() => onChangeText('')}
+          onPress={() => {
+            onChangeText('');
+            inputRef?.current?.focus?.();
+          }}
           accessibilityRole='button'
           accessibilityLabel={clearA11yLabel ?? 'Clear search'}
           accessibilityHint='Clears the current search text'
           hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
           style={{ padding: 4 }}
         >
-          <Text fontSize={16} color={colors.textSecondary}>
+          <Text
+            fontSize={16}
+            color={colors.textSecondary}
+            accessible={false}
+            importantForAccessibility="no"
+          >
             ✕
           </Text>
         </TouchableOpacity>

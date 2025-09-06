@@ -27,4 +27,4 @@ export const supportCenter = {
         'Bạn có thể tìm thông tin cập nhật mới nhất:\n1. Trong phần "Có gì mới" của ứng dụng\n2. Trên trang web chính thức của chúng tôi\n3. Thông qua thông báo đẩy\n4. Trong mô tả cửa hàng ứng dụng\n5. Theo dõi các kênh truyền thông xã hội của chúng tôi để nhận thông báo',
     },
   },
-};
+} as const;

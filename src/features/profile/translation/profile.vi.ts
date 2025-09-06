@@ -17,4 +17,4 @@ export const profile = {
     cacheSize: '{{size}} MB',
   },
   logout: 'Đăng xuất',
-};
+} as const;

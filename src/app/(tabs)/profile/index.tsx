@@ -1,5 +1,5 @@
 import React from 'react';
-import {  ScrollView } from 'react-native';
+import { ScrollView } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -13,7 +13,7 @@ import { useTheme } from '@react-navigation/native';
 
 export default function ProfileScreen() {
   const { colors } = useTheme();
-  const { top } = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
   const { t } = useTranslation('profile');
 
   return (
@@ -27,8 +27,11 @@ export default function ProfileScreen() {
         borderTopRadius={24}
         flex={1}
       >
-        <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={{ flexGrow: 1, paddingBottom: bottom + 16 }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
         >
           <Box borderRadius={24} px={20}>
             <Box flexDirection='column' gap={12}>

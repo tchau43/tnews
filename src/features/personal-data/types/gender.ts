@@ -3,7 +3,3 @@ export enum Gender {
   FEMALE = 'female',
 }
 
-export const GENDER_LABELS = {
-  [Gender.MALE]: 'Male',
-  [Gender.FEMALE]: 'Female',
-} as const;

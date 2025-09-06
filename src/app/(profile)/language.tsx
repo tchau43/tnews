@@ -19,7 +19,9 @@ const languages: LanguageOption[] = [{ code: 'en' }, { code: 'vi' }] as const;
 export default function LanguageScreen() {
   const { colors } = useTheme();
   const { i18n, t } = useTranslation('language');
-  const [selectedLanguage, setSelectedLanguage] = useState<Language>(i18n.language as Language);
+  const initialLang = ((i18n.resolvedLanguage ?? i18n.language) || 'en')
+    .split('-')[0] as Language;
+  const [selectedLanguage, setSelectedLanguage] = useState<Language>(initialLang);
 
   const handleLanguageSelect = (languageCode: Language) => {
     setSelectedLanguage(languageCode);
@@ -29,7 +31,14 @@ export default function LanguageScreen() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
       <ScrollView style={{ flex: 1 }}>
-        <Box mx={24} px={16} pt={16} backgroundColor={colors.background} borderRadius={16}>
+        <Box
+          mx={24}
+          px={16}
+          pt={16}
+          backgroundColor={colors.background}
+          borderRadius={16}
+          accessibilityRole='radiogroup'
+        >
           <Box >
             <Text
               fontSize={FontSize.SMALL}
