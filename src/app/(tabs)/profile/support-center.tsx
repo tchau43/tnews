@@ -17,28 +17,28 @@ export default function SupportCenterScreen() {
     () => [
       {
         id: '1',
-        question: t('faqs.resetPassword.question' as any),
-        answer: t('faqs.resetPassword.answer' as any),
+        question: t('faqs.resetPassword.question'),
+        answer: t('faqs.resetPassword.answer'),
       },
       {
         id: '2',
-        question: t('faqs.updateAccountInfo.question' as any),
-        answer: t('faqs.updateAccountInfo.answer' as any),
+        question: t('faqs.updateAccountInfo.question'),
+        answer: t('faqs.updateAccountInfo.answer'),
       },
       {
         id: '3',
-        question: t('faqs.technicalIssues.question' as any),
-        answer: t('faqs.technicalIssues.answer' as any),
+        question: t('faqs.technicalIssues.question'),
+        answer: t('faqs.technicalIssues.answer'),
       },
       {
         id: '4',
-        question: t('faqs.deleteAccount.question' as any),
-        answer: t('faqs.deleteAccount.answer' as any),
+        question: t('faqs.deleteAccount.question'),
+        answer: t('faqs.deleteAccount.answer'),
       },
       {
         id: '5',
-        question: t('faqs.appUpdates.question' as any),
-        answer: t('faqs.appUpdates.answer' as any),
+        question: t('faqs.appUpdates.question'),
+        answer: t('faqs.appUpdates.answer'),
       },
     ],
     [i18n.language],
@@ -48,17 +48,22 @@ export default function SupportCenterScreen() {
     if (!searchText.trim()) {
       return faqData;
     }
-    return faqData.filter(
-      item =>
-        item.question.toLowerCase().includes(searchText.toLowerCase()) ||
-        item.answer.toLowerCase().includes(searchText.toLowerCase()),
-    );
-  }, [searchText, faqData]);
+    const q = searchText.toLocaleLowerCase(i18n.language);
+    return faqData.filter(item => {
+      const question = item.question.toLocaleLowerCase(i18n.language);
+      const answer = item.answer.toLocaleLowerCase(i18n.language);
+      return question.includes(q) || answer.includes(q);
+    });
+  }, [searchText, faqData, i18n.language]);
 
   const handleToggle = (id: string) => {
     setExpandedItems(prev => {
       const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
       return next;
     });
   };
@@ -80,7 +85,7 @@ export default function SupportCenterScreen() {
           <SearchBar
             value={searchText}
             onChangeText={setSearchText}
-            placeholder={t('searchPlaceholder' as any)}
+            placeholder={t('searchPlaceholder')}
           />
 
           <Box mt={8}>
