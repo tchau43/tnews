@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box } from '../../../components/common/Layout/Box';
 import { PrivacyPolicySection } from './PrivacyPolicySection';
-import { PrivacyPolicyData } from '../types';
+import type { PrivacyPolicyData } from '../types';
 
 interface PrivacyPolicyContentProps {
   data: PrivacyPolicyData;

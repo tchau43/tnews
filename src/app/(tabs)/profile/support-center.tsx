@@ -1,48 +1,48 @@
 import React, { useState, useMemo } from 'react';
 import { ScrollView, SafeAreaView } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
-import {
-  FAQAccordion,
-  SearchBar,
-  FAQItem,
-} from '@/features/support-center/types';
+import { FAQAccordion } from '@/features/support-center/components/FAQAccordion';
+import { SearchBar } from '@/features/support-center/components/SearchBar';
+import type { FAQItem } from '@/features/support-center/types';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 
 export default function SupportCenterScreen() {
   const { colors } = useTheme();
-  const { t } = useTranslation('supportCenter');
+  const { t, i18n } = useTranslation('supportCenter');
   const [searchText, setSearchText] = useState('');
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
 
-  // FAQ data using translations
-  const faqData: FAQItem[] = [
-    {
-      id: '1',
-      question: t('faqs.resetPassword.question' as any),
-      answer: t('faqs.resetPassword.answer' as any),
-    },
-    {
-      id: '2',
-      question: t('faqs.updateAccountInfo.question' as any),
-      answer: t('faqs.updateAccountInfo.answer' as any),
-    },
-    {
-      id: '3',
-      question: t('faqs.technicalIssues.question' as any),
-      answer: t('faqs.technicalIssues.answer' as any),
-    },
-    {
-      id: '4',
-      question: t('faqs.deleteAccount.question' as any),
-      answer: t('faqs.deleteAccount.answer' as any),
-    },
-    {
-      id: '5',
-      question: t('faqs.appUpdates.question' as any),
-      answer: t('faqs.appUpdates.answer' as any),
-    },
-  ];
+  const faqData: FAQItem[] = useMemo(
+    () => [
+      {
+        id: '1',
+        question: t('faqs.resetPassword.question' as any),
+        answer: t('faqs.resetPassword.answer' as any),
+      },
+      {
+        id: '2',
+        question: t('faqs.updateAccountInfo.question' as any),
+        answer: t('faqs.updateAccountInfo.answer' as any),
+      },
+      {
+        id: '3',
+        question: t('faqs.technicalIssues.question' as any),
+        answer: t('faqs.technicalIssues.answer' as any),
+      },
+      {
+        id: '4',
+        question: t('faqs.deleteAccount.question' as any),
+        answer: t('faqs.deleteAccount.answer' as any),
+      },
+      {
+        id: '5',
+        question: t('faqs.appUpdates.question' as any),
+        answer: t('faqs.appUpdates.answer' as any),
+      },
+    ],
+    [i18n.language],
+  );
 
   const filteredFAQs = useMemo(() => {
     if (!searchText.trim()) {
@@ -53,21 +53,19 @@ export default function SupportCenterScreen() {
         item.question.toLowerCase().includes(searchText.toLowerCase()) ||
         item.answer.toLowerCase().includes(searchText.toLowerCase()),
     );
-  }, [searchText]);
+  }, [searchText, faqData]);
 
   const handleToggle = (id: string) => {
-    const newExpandedItems = new Set(expandedItems);
-    if (newExpandedItems.has(id)) {
-      newExpandedItems.delete(id);
-    } else {
-      newExpandedItems.add(id);
-    }
-    setExpandedItems(newExpandedItems);
+    setExpandedItems(prev => {
+      const next = new Set(prev);
+      next.has(id) ? next.delete(id) : next.add(id);
+      return next;
+    });
   };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScrollView style={{ flex: 1 }}>
+      <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps='handled'>
         <Box pt={20}>
           {/* <Text
             fontSize={24}

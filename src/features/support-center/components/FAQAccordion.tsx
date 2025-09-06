@@ -22,6 +22,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
 }) => {
   const { colors } = useTheme();
   const [animation] = useState(new Animated.Value(0));
+  const [contentHeight, setContentHeight] = React.useState(0);
 
   React.useEffect(() => {
     Animated.timing(animation, {
@@ -36,9 +37,9 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
     outputRange: ['0deg', '180deg'],
   });
 
-  const maxHeight = animation.interpolate({
+  const height = animation.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 200],
+    outputRange: [0, contentHeight || 1], // avoid NaN before measurement
   });
 
   return (
@@ -50,6 +51,9 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
       }}
     >
       <TouchableOpacity
+        accessibilityRole='button'
+        accessibilityState={{ expanded: isExpanded }}
+        accessibilityLabel={item.question}
         onPress={() => onToggle(item.id)}
         style={{
           flexDirection: 'row',
@@ -83,16 +87,15 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
         </Animated.View>
       </TouchableOpacity>
 
-      <Animated.View
-        style={{
-          maxHeight,
-          overflow: 'hidden',
-        }}
-      >
+      <Animated.View style={{ height, overflow: 'hidden' }}>
         <View
+          onLayout={e => setContentHeight(e.nativeEvent.layout.height)}
           style={{
             paddingHorizontal: 20,
             paddingBottom: 16,
+            position: 'absolute',
+            left: 0,
+            right: 0,
           }}
         >
           <Text
