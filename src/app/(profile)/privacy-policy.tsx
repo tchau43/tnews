@@ -22,7 +22,7 @@ export default function PrivacyPolicyScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
       <Box flex={1}>
         {/* Fixed Introduction */}
-        <Box px={16}  backgroundColor={colors.surface}>
+        <Box px={16} pb={16} backgroundColor={colors.surface}>
           <Text
             fontSize={FontSize.SMALL}
             color={colors.text}
