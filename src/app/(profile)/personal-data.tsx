@@ -27,7 +27,7 @@ type PersonalDataForm = {
 
 export default function PersonalDataScreen() {
   const { colors } = useTheme();
-  const { t } = useTranslation(['personalData', 'screens']);
+  const { t } = useTranslation(['personalData']);
 
   const { control, handleSubmit, setValue, watch } = useForm<PersonalDataForm>({
     defaultValues: {
