@@ -1,7 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { TouchableOpacity, StyleSheet, BackHandler } from 'react-native';
 import { useTheme } from '@react-navigation/native';
-import ChevronDown from '@/components/common/Icons/ChevronDown';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+  interpolate,
+} from 'react-native-reanimated';
+import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
@@ -30,6 +36,7 @@ export function PhoneField<FV extends FieldValues>({
     flag: '🇻🇳',
   });
   const [showCountryPicker, setShowCountryPicker] = useState(false);
+  const chevronAnimation = useSharedValue(0);
 
   useEffect(() => {
     const backAction = () => {
@@ -47,9 +54,22 @@ export function PhoneField<FV extends FieldValues>({
     return () => backHandler.remove();
   }, [showCountryPicker]);
 
+  useEffect(() => {
+    chevronAnimation.value = withTiming(showCountryPicker ? 1 : 0, {
+      duration: 200,
+    });
+  }, [showCountryPicker, chevronAnimation]);
+
+  const chevronAnimatedStyle = useAnimatedStyle(() => {
+    const rotate = interpolate(chevronAnimation.value, [0, 1], [0, 180]);
+    return {
+      transform: [{ rotate: `${rotate}deg` }],
+    };
+  });
+
   return (
     <Box >
-      <Text fontSize={FontSize.MEDIUM} color={colors.text}>
+      <Text fontSize={FontSize.MEDIUM} color={colors.text} style={{ marginBottom: -8 }}>
         {t('labels.phoneNumber')}
       </Text>
       <Box flexDirection='row' alignItems='center'>
@@ -81,7 +101,9 @@ export function PhoneField<FV extends FieldValues>({
           <Text fontSize={FontSize.MEDIUM} color={colors.text}>
             {country.flag} {country.dialCode}
           </Text>
-          <ChevronDown size={16} color={colors.textSecondary} />
+          <Animated.View style={chevronAnimatedStyle}>
+            <ChevronDown size={16} color={colors.textSecondary} />
+          </Animated.View>
         </TouchableOpacity>
         <Box style={{ flex: 1 }}>
           <Input

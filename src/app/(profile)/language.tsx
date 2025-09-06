@@ -1,10 +1,96 @@
-import React from 'react';
-import { View, Text } from 'react-native';
+import React, { useState } from 'react';
+import { ScrollView, Pressable } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useTheme } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
+import { FontSize } from '@/theme/fonts';
+import Checkbox from '@/assets/icons/svg/Checkbox';
+
+type Language = 'en' | 'vi';
+
+interface LanguageOption {
+  code: Language;
+  name: string;
+  nativeName: string;
+}
+
+const languages: LanguageOption[] = [
+  { code: 'en', name: 'English', nativeName: 'English' },
+  { code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt' },
+];
 
 export default function LanguageScreen() {
+  const { colors } = useTheme();
+  const { i18n, t } = useTranslation("language");
+  const [selectedLanguage, setSelectedLanguage] = useState<Language>(i18n.language as Language);
+
+  const handleLanguageSelect = (languageCode: Language) => {
+    setSelectedLanguage(languageCode);
+    i18n.changeLanguage(languageCode);
+  };
+
   return (
-    <View>
-      <Text>Language</Text>
-    </View>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
+      <ScrollView style={{ flex: 1 }}>
+        <Box mx={24} px={16} pt={16} backgroundColor={colors.background} borderRadius={16}>
+          <Box >
+            <Text
+              fontSize={FontSize.SMALL}
+              color={colors.textSecondary}
+              fontWeight='medium'
+            >
+              {t('title')}
+            </Text>
+            
+            {languages.map((language, index) => (
+              <Box key={language.code}>
+                <Pressable
+                  onPress={() => handleLanguageSelect(language.code)}
+                  style={({ pressed }) => ({
+                    opacity: pressed ? 0.7 : 1,
+                  })}
+                >
+                  <Box
+                    flexDirection="row"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    py={16}
+                    // gap={16}
+                  >
+                    <Box flex={1} my={8}>
+                      <Text
+                        fontSize={FontSize.LARGE}
+                        color={colors.text}
+                        fontWeight='medium'
+                      >
+                        {t(`languages.${language.code}.nativeName`)}
+                      </Text>
+                    </Box>
+                    
+                    <Checkbox
+                      size={24}
+                      checked={selectedLanguage === language.code}
+                      fillColor={colors.primary}
+                      strokeColor={selectedLanguage === language.code ? colors.primary : ""}
+                      checkColor="white"
+                    />
+                  </Box>
+                </Pressable>
+                
+                {index < languages.length - 1 && (
+                  <Box
+                    height={1}
+                    backgroundColor={colors.border}
+                    // mx={0}
+                  />
+                )}
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      </ScrollView>
+    </SafeAreaView>
   );
 }

@@ -17,18 +17,18 @@ export default function ProfileScreen() {
   const { t } = useTranslation('profile');
 
   return (
-    <Box pt={top + 16} backgroundColor={colors.surface}>
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <UserProfile name='John Doe' email='johndoe@example.com' />
+    <Box pt={top + 16} backgroundColor={colors.surface} flex={1}>
+      <UserProfile name='John Doe' email='johndoe@example.com' />
 
-        <Box
-          mt={32}
-          py={16}
-          backgroundColor={colors.background}
-          borderTopRadius={16}
-          flex={1}
-        >
-          <Box style={styles.card}>
+      <Box
+        mt={32}
+        py={16}
+        backgroundColor={colors.background}
+        borderTopRadius={24}
+        flex={1}
+      >
+        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+          <Box borderRadius={24} px={20}>
             <Box flexDirection='column' gap={12}>
               <Section title={t('sections.personalInfo')}>
                 <Item
@@ -85,22 +85,9 @@ export default function ProfileScreen() {
               </Section>
             </Box>
           </Box>
-          <LogoutButton onPress={() => console.log('Logout pressed')} />
-        </Box>
-      </ScrollView>
+        </ScrollView>
+        <LogoutButton onPress={() => console.log('Logout pressed')} />
+      </Box>
     </Box>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    // backgroundColor: 'white',
-    borderRadius: 16,
-    paddingHorizontal: 20,
-    // shadowColor: '#000',
-    // shadowOffset: { width: 0, height: 2 },
-    // shadowOpacity: 0.1,
-    // shadowRadius: 3.84,
-    // elevation: 1,
-  },
-});

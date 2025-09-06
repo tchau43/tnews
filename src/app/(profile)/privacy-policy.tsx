@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 
 export default function PrivacyPolicyScreen() {
   const { colors } = useTheme();
-  const { t, i18n } = useTranslation<'privacyPolicy'>('privacyPolicy');
+  const { t, i18n } = useTranslation('privacyPolicy');
   const { bottom } = useSafeAreaInsets();
   const data = useMemo(() => getPrivacyPolicyData(t), [i18n.language]);
 

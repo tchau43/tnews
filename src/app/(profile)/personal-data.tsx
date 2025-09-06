@@ -4,7 +4,7 @@ import {
   ScrollView,
   Image,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
@@ -28,6 +28,7 @@ type PersonalDataForm = {
 export default function PersonalDataScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation(['personalData']);
+  const { bottom } = useSafeAreaInsets();
 
   const { control, handleSubmit, setValue, watch } = useForm<PersonalDataForm>({
     defaultValues: {
@@ -46,7 +47,7 @@ export default function PersonalDataScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={['bottom']}>
       <Box backgroundColor={colors.surface} flex={1}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -132,7 +133,8 @@ export default function PersonalDataScreen() {
             }
           />
 
-          <Box mt={24} mb={16}>
+        </ScrollView>
+          <Box mt={24} mb={bottom + 16} mx={24}>
             <Button
               text={t('actions.saveChanges')}
               onPress={handleSubmit(onSubmit)}
@@ -150,7 +152,6 @@ export default function PersonalDataScreen() {
               }}
             />
           </Box>
-        </ScrollView>
         </KeyboardAvoidingView>
       </Box>
     </SafeAreaView>

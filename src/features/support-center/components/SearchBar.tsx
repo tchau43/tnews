@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, TextInput, TouchableOpacity } from 'react-native';
+import { TextInput, TouchableOpacity } from 'react-native';
 import { Text } from '@/components/common/Text/Text';
+import { Box } from '@/components/common/Layout/Box';
 import { useTheme } from '@react-navigation/native';
-import { Search01 } from '@/components/common/Icons/Search01';
+import { Search01 } from '@/assets/icons/svg/Search01';
 
 interface SearchBarProps {
   value: string;
@@ -18,27 +19,18 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   const { colors } = useTheme();
 
   return (
-    <View
-      style={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: colors.background,
-        borderRadius: 40,
-        paddingHorizontal: 16,
-        paddingVertical: 4,
-        marginHorizontal: 20,
-        marginVertical: 16,
-        borderWidth: 1,
-        borderColor: colors.border,
-      }}
+    <Box
+      flexDirection='row'
+      alignItems='center'
+      backgroundColor={colors.background}
+      borderRadius={40}
+      px={16}
+      py={4}
+      mx={16}
+      my={16}
+      borderWidth={1}
+      borderColor={colors.border}
     >
-      {/* <Text
-        fontSize={16}
-        color={colors.textSecondary}
-        style={{ marginRight: 12 }}
-      >
-        🔍
-      </Text> */}
       <Search01
         size={20}
         color={colors.textSecondary}
@@ -70,6 +62,6 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           </Text>
         </TouchableOpacity>
       )}
-    </View>
+    </Box>
   );
 };

@@ -5,7 +5,7 @@ import { useTheme } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
-import { ChevronLeft } from '@/components/common/Icons/ChevronLeft';
+import { ChevronLeft } from '@/assets/icons/svg/ChevronLeft';
 
 export interface HeaderProps {
   title: string;
@@ -33,7 +33,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <Box backgroundColor={colors.surface} pt={top + 8} px={20}>
+    <Box backgroundColor={colors.surface} pt={top + 16} px={20} pb={16}>
       <Box
         flexDirection="row"
         alignItems="center"

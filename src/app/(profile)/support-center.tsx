@@ -71,9 +71,9 @@ export default function SupportCenterScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={['bottom']}>
       <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps='handled'>
-        <Box pt={20} px={20}>
+        <Box px={20}>
           <SearchBar
             value={searchText}
             onChangeText={setSearchText}

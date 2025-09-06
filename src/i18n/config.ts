@@ -1,10 +1,11 @@
 import type { ResourceLanguage } from 'i18next';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import { en } from './en';
+import {en} from './en';
+import {vi} from './vi';
 
 const resources = {
-  en,
+  en, vi, 
 } as const;
 
 const newResources = Object.keys(resources).reduce(
@@ -13,13 +14,13 @@ const newResources = Object.keys(resources).reduce(
     acc[key] = { ...resources[key] };
     return acc;
   },
-  {} as Record<keyof typeof resources, ResourceLanguage>,
+  {} as Record<keyof typeof resources, ResourceLanguage>
 );
 
 const initI18n = () => {
   i18n.use(initReactI18next).init({
     fallbackLng: 'en',
-    debug: true,
+    debug: true,  
     resources: newResources,
   });
 };
