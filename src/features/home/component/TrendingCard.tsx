@@ -57,7 +57,13 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank }) => {
 
         <Box flex={1} padding={12}>
           <Box flexDirection='row' alignItems='center' marginBottom={6} gap={8}>
-            <Box width={20} height={20} borderRadius={10} overflow='hidden'>
+            <Box
+              width={20}
+              height={20}
+              borderRadius={10}
+              flex={1}
+              overflow='hidden'
+            >
               <Image source={{ uri: item.authorAvatar }} style={{ flex: 1 }} />
             </Box>
             <Text
@@ -71,12 +77,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank }) => {
           </Box>
 
           <Box marginBottom={8}>
-            <Text
-              numberOfLines={2}
-              fontSize={16}
-              fontWeight='bold'
-              style={{ lineHeight: 18 }}
-            >
+            <Text numberOfLines={2} fontSize={16} fontWeight='bold'>
               {item.title}
             </Text>
           </Box>

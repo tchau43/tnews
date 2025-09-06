@@ -1,5 +1,5 @@
-import React, { useCallback } from 'react';
-import { Image, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
+import React from 'react';
+import { FlatList } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
@@ -23,12 +23,6 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
   const { colors } = useTheme();
   const { t } = useTranslation('home');
 
-  const renderItem = useCallback(
-    ({ item }: { item: RecentNewsItem }) => (
-      <RecentNewsCard item={item} onPress={onPressItem} />
-    ),
-    [onPressItem],
-  );
   return (
     <Box>
       {title && (
