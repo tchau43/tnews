@@ -10,7 +10,7 @@ import { useTheme } from '@react-navigation/native';
 
 export default function HomeScreen() {
   const { colors } = useTheme();
-  const { t } = useTranslation();
+      const { t } = useTranslation();
 
   const [value, setValue] = useState('Value');
 

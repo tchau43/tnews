@@ -32,7 +32,7 @@ export default function Input<
       ref={ref}
       value={value}
       onFocus={() => {
-        onBlur();
+        // Focus handler - no action needed for form state
       }}
       onBlur={() => {
         onBlur();
