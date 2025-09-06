@@ -1,4 +1,7 @@
-import { DeleteReason } from '@/app/(tabs)/profile/delete-account';
+import {
+  DELETE_REASONS,
+  DeleteReason,
+} from '@/app/(tabs)/profile/delete-account';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { BorderRadius } from '@/theme/borderRadius';
@@ -26,12 +29,14 @@ const DeleteReasonRadioButton = ({
   return (
     <Pressable onPress={handleSelect}>
       <Box
+        height={42}
         flexDirection='row'
         alignItems='center'
         gap={8}
         paddingBottom={16}
-        borderBottom={1}
+        borderBottom={reason === DELETE_REASONS['other'] ? 0 : 1}
         borderColor={themeColors.border}
+        marginBottom={reason === DELETE_REASONS['other'] ? 0 : 16}
       >
         {isSelected ? (
           <Box

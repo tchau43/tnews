@@ -64,6 +64,10 @@ export const en = {
       },
       deleteAccount: 'Delete Account',
       otherReasonPlaceholder: 'Write a message here',
+      areYouSure: 'Are you sure?',
+      warning: 'Deleting your account is permanent and cannot be undone',
+      keepAccount: 'Keep Account',
+      delete: 'Delete',
     },
   },
   personalData: {

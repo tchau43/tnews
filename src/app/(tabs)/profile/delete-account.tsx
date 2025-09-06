@@ -2,11 +2,10 @@ import ChevronLeftIcon from '@/assets/icons/ChevronLeftIcon';
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import DeleteAccountButton from '@/features/profile/components/DeleteAccountButton';
 import DeleteReasonRadioButton from '@/features/profile/components/DeleteReasonRadioButton';
-import OtherReasonRadioButton from '@/features/profile/components/OtherReasonRadioButton';
 import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
-import { Entypo } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -39,6 +38,7 @@ const DeleteAccountScreen = () => {
     DELETE_REASONS['noLongerUsing'],
   );
   const [otherReason, setOtherReason] = useState('');
+
   const { colors: themeColors } = useTheme();
 
   const handleSelectReason = useCallback((reason: DeleteReason) => {
@@ -48,6 +48,8 @@ const DeleteAccountScreen = () => {
   const handleChangeOtherReason = useCallback((otherReason: string) => {
     setOtherReason(otherReason);
   }, []);
+
+  const handleDelete = useCallback(() => {}, []);
 
   return (
     <SafeAreaView style={{ backgroundColor: themeColors.surface, flex: 1 }}>
@@ -60,7 +62,7 @@ const DeleteAccountScreen = () => {
           contentContainerStyle={{ flexGrow: 1 }}
           keyboardShouldPersistTaps='handled'
         >
-          <Box pt={16} px={24} flex={1}>
+          <Box mt={16} px={24} flex={1}>
             <Box
               alignItems='center'
               justifyContent='center'
@@ -92,7 +94,6 @@ const DeleteAccountScreen = () => {
               p={16}
               marginTop={16}
               borderRadius={BorderRadius.LARGE}
-              gap={16}
             >
               {Object.entries(DELETE_REASONS).map(([key, value]) => (
                 <DeleteReasonRadioButton
@@ -107,7 +108,7 @@ const DeleteAccountScreen = () => {
                 <TextInput
                   style={styles.textarea}
                   value={otherReason}
-                  onChangeText={setOtherReason}
+                  onChangeText={t => handleChangeOtherReason(t)}
                   placeholder={t('deleteAccount.otherReasonPlaceholder')}
                   multiline
                   numberOfLines={3}
@@ -117,19 +118,7 @@ const DeleteAccountScreen = () => {
               )}
             </Box>
 
-            <Pressable
-              onPress={() => {
-                console.log('Press Custom Button');
-              }}
-            >
-              <Text
-                color={themeColors.error}
-                fontSize={16}
-                fontWeight='semibold'
-              >
-                Delete Account
-              </Text>
-            </Pressable>
+            <DeleteAccountButton onDelete={handleDelete} />
           </Box>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -146,7 +135,6 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.MEDIUM,
     paddingVertical: 12,
     paddingHorizontal: 10,
-    marginBottom: 28,
     minHeight: 110,
     fontSize: FontSize.LARGE,
   },
