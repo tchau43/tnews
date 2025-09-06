@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 export default function SupportCenterScreen() {
   const { colors } = useTheme();
-  const { t, i18n } = useTranslation('supportCenter');
+  const { t, i18n } = useTranslation(['supportCenter', 'screens']);
   const [searchText, setSearchText] = useState('');
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
 
@@ -69,19 +69,9 @@ export default function SupportCenterScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
       <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps='handled'>
-        <Box pt={20}>
-          {/* <Text
-            fontSize={24}
-            fontWeight='bold'
-            color={colors.text}
-            align='center'
-            mb={8}
-          >
-            Support Center
-          </Text> */}
-
+        <Box pt={20} px={20}>
           <SearchBar
             value={searchText}
             onChangeText={setSearchText}

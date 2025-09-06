@@ -22,7 +22,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       style={{
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: colors.surface,
+        backgroundColor: colors.background,
         borderRadius: 40,
         paddingHorizontal: 16,
         paddingVertical: 4,

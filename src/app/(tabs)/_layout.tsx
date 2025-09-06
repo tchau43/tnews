@@ -12,7 +12,7 @@ export default function TabLayout() {
   const pathname = usePathname();
 
   // Hide tab bar when in profile stack (except profile index)
-  const shouldHideTabBar = pathname.startsWith('/profile/') && pathname !== '/profile';
+  // const shouldHideTabBar = pathname.startsWith('/profile/') && pathname !== '/profile';
   const { t } = useTranslation('screens');
 
   return (
@@ -20,8 +20,9 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
-        tabBarStyle: shouldHideTabBar 
-          ? { display: 'none' }
+        tabBarStyle
+        // : shouldHideTabBar 
+        //   ? { display: 'none' }
           : Platform.select({
               ios: {
                 position: 'absolute',
