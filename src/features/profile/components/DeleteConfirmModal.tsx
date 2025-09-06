@@ -1,3 +1,4 @@
+import React from 'react';
 import WarningIcon from '@/assets/icons/WarningIcon';
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
@@ -22,7 +23,12 @@ const DeleteConfirmModal = ({
   const { colors: themeColors } = useTheme();
 
   return (
-    <Modal transparent visible={visible} animationType='fade'>
+    <Modal
+      transparent
+      visible={visible}
+      animationType='fade'
+      onRequestClose={onCancel}
+    >
       <Pressable
         style={[StyleSheet.absoluteFill, styles.overlay]}
         onPress={onCancel}
@@ -98,16 +104,5 @@ export default DeleteConfirmModal;
 const styles = StyleSheet.create({
   overlay: {
     backgroundColor: 'rgba(0,0,0,0.5)',
-  },
-  btn: {
-    flex: 1,
-    marginHorizontal: 5,
-    padding: 12,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  btnText: {
-    color: 'white',
-    fontWeight: 'bold',
   },
 });

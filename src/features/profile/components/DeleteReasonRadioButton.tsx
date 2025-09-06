@@ -1,7 +1,4 @@
-import {
-  DELETE_REASONS,
-  DeleteReason,
-} from '@/app/(tabs)/profile/delete-account';
+import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { BorderRadius } from '@/theme/borderRadius';
@@ -9,6 +6,10 @@ import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { Pressable } from 'react-native';
+import {
+  DELETE_REASONS,
+  type DeleteReason,
+} from '../types/deleteAccount.types';
 
 const DeleteReasonRadioButton = ({
   reason,

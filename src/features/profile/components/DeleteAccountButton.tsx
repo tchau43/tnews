@@ -1,8 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { Box } from '@/components/common/Layout/Box';
-import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
-import { Pressable } from 'react-native';
 import DeleteConfirmModal from './DeleteConfirmModal';
 import Button from '@/components/common/Button';
 import { FontSize } from '@/theme/fonts';
@@ -22,10 +20,10 @@ const DeleteAccountButton = ({ onDelete }: { onDelete: () => void }) => {
   const handleDelete = useCallback(() => {
     onDelete();
     setConfirmModalVisible(false);
-  }, []);
+  }, [onDelete]);
 
   return (
-    <Box mt={40}>
+    <Box mt={40} paddingBottom={42}>
       <Box width={'100%'}>
         <Button
           variant={'tertiary'}

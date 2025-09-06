@@ -6,12 +6,7 @@ export default function ProfileStackLayout() {
   const { t } = useTranslation('screens');
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen
-        name='index'
-        options={{
-          headerShown: false,
-        }}
-      />
+      <Stack.Screen name='index' />
       {[
         { name: 'personal-data', key: 'personalData' },
         { name: 'account-security', key: 'accountSecurity' },
