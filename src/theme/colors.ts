@@ -98,6 +98,14 @@ export const lightColors = {
 
   // Giữ nguyên primary
   primary: colors.blue[500],
+  // Required by components/themes
+  onPrimary: colors.white,
+  onError: colors.white,
+  primaryVariant: colors.blue[600],
+  primaryVariant2: colors.blue[400],
+  primaryVariant3: colors.blue[200],
+  // Expose full palette for components expecting nested palette access
+  palette: colors,
 };
 
 export const darkColors = {
@@ -111,4 +119,10 @@ export const darkColors = {
   overlay: 'rgba(0,0,0,0.8)',
 
   primary: colors.blue[500], // #56CBF5
+  onPrimary: colors.white,
+  onError: colors.white,
+  primaryVariant: colors.blue[600],
+  primaryVariant2: colors.blue[400],
+  primaryVariant3: colors.blue[200],
+  palette: colors,
 };

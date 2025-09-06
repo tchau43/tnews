@@ -5,6 +5,7 @@ import { useFontStore } from '@/store/fontStore'; // ← Chỉ import type
 import { FontKey } from '@/types/fonts';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
+
 type Props = {
   value: FontKey;
   onChange: (font: FontKey) => void;
