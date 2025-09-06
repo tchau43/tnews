@@ -1,9 +1,9 @@
 export interface PrivacyPolicySection {
-  id: string;
-  title: string;
-  content: string;
+  readonly id: string;
+  readonly title: string;
+  readonly content: string;
 }
 
 export interface PrivacyPolicyData {
-  sections: PrivacyPolicySection[];
+  readonly sections: ReadonlyArray<PrivacyPolicySection>;
 }

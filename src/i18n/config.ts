@@ -13,13 +13,13 @@ const newResources = Object.keys(resources).reduce(
     acc[key] = { ...resources[key] };
     return acc;
   },
-  {} as Record<keyof typeof resources, ResourceLanguage>
+  {} as Record<keyof typeof resources, ResourceLanguage>,
 );
 
 const initI18n = () => {
   i18n.use(initReactI18next).init({
     fallbackLng: 'en',
-    debug: true,  
+    debug: true,
     resources: newResources,
     defaultNS: 'common',
     ns: ['common', 'onboarding', 'getStarted'],

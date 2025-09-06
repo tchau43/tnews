@@ -2,7 +2,7 @@ import React from 'react';
 import { View, TextInput, TouchableOpacity } from 'react-native';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
-import { Feather } from '@expo/vector-icons';
+import { Search01 } from '@/components/common/Icons/Search01';
 
 interface SearchBarProps {
   value: string;
@@ -13,7 +13,7 @@ interface SearchBarProps {
 export const SearchBar: React.FC<SearchBarProps> = ({
   value,
   onChangeText,
-  placeholder = 'Search your problems',
+  placeholder,
 }) => {
   const { colors } = useTheme();
 
@@ -39,17 +39,17 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       >
         🔍
       </Text> */}
-      <Feather
-        name='search'
+      <Search01
         size={20}
         color={colors.textSecondary}
-        marginRight={12}
+        style={{ marginRight: 12 }}
       />
       <TextInput
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
         placeholderTextColor={colors.textTertiary}
+        returnKeyType='search'
         style={{
           flex: 1,
           fontSize: 16,
@@ -60,9 +60,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       {value.length > 0 && (
         <TouchableOpacity
           onPress={() => onChangeText('')}
-          style={{
-            padding: 4,
-          }}
+          accessibilityRole='button'
+          accessibilityLabel='Clear search'
+          hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
+          style={{ padding: 4 }}
         >
           <Text fontSize={16} color={colors.textSecondary}>
             ✕
