@@ -105,10 +105,18 @@ const DeleteAccountScreen = () => {
 
             {selectedReason === DELETE_REASONS.other && (
               <TextInput
-                style={styles.textarea}
+                style={[
+                  styles.textarea,
+                  {
+                    color: themeColors.text,
+                    borderColor: themeColors.border,
+                    backgroundColor: themeColors.card,
+                  },
+                ]}
                 value={otherReason}
                 onChangeText={text => handleChangeOtherReason(text)}
                 placeholder={t('deleteAccount.otherReasonPlaceholder')}
+                placeholderTextColor={themeColors.textSecondary}
                 multiline
                 numberOfLines={3}
                 textAlignVertical='top'
