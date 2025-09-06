@@ -1,17 +1,21 @@
 import React from 'react';
-import { Svg, Path } from 'react-native-svg';
+import { Svg, Path, type SvgProps } from 'react-native-svg';
 
-interface ChevronLeftProps {
+interface ChevronLeftProps extends SvgProps {
   size?: number;
   color?: string;
 }
 
-export const ChevronLeft: React.FC<ChevronLeftProps> = ({
-  size = 24,
-  color = '#000000',
-}) => {
+export const ChevronLeft = React.memo<ChevronLeftProps>(
+({ size = 24, color = '#000000', ...svgProps }) => {
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <Svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      {...svgProps}
+    >
       <Path
         d="M15 18L9 12L15 6"
         stroke={color}
@@ -21,4 +25,4 @@ export const ChevronLeft: React.FC<ChevronLeftProps> = ({
       />
     </Svg>
   );
-};
+});

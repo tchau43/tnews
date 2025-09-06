@@ -2,10 +2,9 @@ import React from 'react';
 import {
   StyleSheet,
   ScrollView,
-  TouchableOpacity,
   Image,
-  SafeAreaView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
@@ -47,17 +46,21 @@ export default function PersonalDataScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={['top', 'bottom']}>
       <Box backgroundColor={colors.surface} flex={1}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} >
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={{ flex: 1 }}
+        >
         <ScrollView
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
             paddingHorizontal: 20,
             paddingBottom: 12,
           }}
           showsVerticalScrollIndicator={false}
         >
-          <Box alignItems='center' mt={28} mb={8}>
+          <Box alignItems='center' mb={8}>
             <Box
               w={80}
               h={80}
