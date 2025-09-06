@@ -31,10 +31,7 @@ const useButtonBehavior = ({
   onPressOutAction?: (event: GestureResponderEvent) => void;
 }) => {
   const theme = useTheme();
-  // console.log('🚀 ~ useButtonBehavior ~ theme:', theme);
-  // console.log('🚀 ~ useButtonBehavior ~  theme.components:', theme.components);
-  // console.log('🚀 ~ useButtonBehavior ~ theme.components?.button:', theme.components?.button);
-  //
+
   const buttonConfig = theme.components?.button;
   const maxElevationLevel = buttonConfig?.maxElevationLevel ?? 4;
   const minElevationLevel = buttonConfig?.minElevationLevel ?? 0;
@@ -43,7 +40,9 @@ const useButtonBehavior = ({
 
   const flat = variant === 'text' || variant === 'text-inline';
   // elevation
-  const elevation = useSharedValue(elevated && !flat ? maxElevationLevel : minElevationLevel);
+  const elevation = useSharedValue(
+    elevated && !flat ? maxElevationLevel : minElevationLevel,
+  );
   useEffect(() => {
     if (elevated && !flat) {
       elevation.value = maxElevationLevel;
@@ -54,12 +53,14 @@ const useButtonBehavior = ({
 
   // colors
   const progress = useSharedValue(disabled ? -1 : 0);
-  const [textColor, setTextColor] = useState(disabled ? colors.labelDisabled : colors.label);
+  const [textColor, setTextColor] = useState(
+    disabled ? colors.labelDisabled : colors.label,
+  );
   useEffect(() => {
     cancelAnimation(progress);
     progress.value = withTiming(disabled ? -1 : 0, animationConfig);
     setTextColor(disabled ? colors.labelDisabled : colors.label);
-  }, [colors.label, colors.labelDisabled, disabled, progress]);
+  }, [colors.label, colors.labelDisabled, disabled, progress, animationConfig]);
 
   const latestDisabled = useLatest(disabled);
   const runDisabledAnimation = useCallback(() => {

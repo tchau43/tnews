@@ -1,14 +1,13 @@
-import React from 'react';
-import { FlatList } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
+import React from 'react';
 import UpNextItem from './UpNextItem';
 
 export type UpNextItemType = {
   id: string;
   title: string;
-  image: any;          
-  timeAgo: string;    
-  category: string;    
+  image: any;
+  timeAgo: string;
+  category: string;
 };
 
 type Props = {
@@ -16,21 +15,16 @@ type Props = {
 };
 
 const UpNextList = ({ items }: Props): JSX.Element => {
-    return (
-      <Box w="100%">
-        <FlatList
-        data={items}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={{ rowGap: 12 }}
-        scrollEnabled={false}
-        showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <Box>
+  return (
+    <Box w='100%'>
+      <Box>
+        {items.map(item => (
+          <Box key={item.id} mb={12}>
             <UpNextItem {...item} />
           </Box>
-        )}
-      />
+        ))}
       </Box>
-    );
-  };
-  export default UpNextList;
+    </Box>
+  );
+};
+export default UpNextList;

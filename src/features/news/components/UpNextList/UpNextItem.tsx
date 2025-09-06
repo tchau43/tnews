@@ -42,7 +42,7 @@ const UpNextItem = (item: UpNextItemType) => {
               {title}
             </Text>
           </Box>
-          <Text color='#818898' fontSize={12}>
+          <Text color={colors.textSecondary} fontSize={12}>
             {timeAgo} • {category}
           </Text>
         </Box>

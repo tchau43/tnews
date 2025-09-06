@@ -1,8 +1,7 @@
 import { create } from 'zustand';
-
 interface ThemeStore {
-  colorScheme: 'light' | 'dark' | 'blue';
-  setColorScheme: (colorScheme: 'light' | 'dark' | 'blue') => void;
+  colorScheme: 'light' | 'dark';
+  setColorScheme: (colorScheme: 'light' | 'dark') => void;
   toggleTheme: () => void;
 }
 

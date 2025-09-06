@@ -29,7 +29,7 @@ export const lightColors = {
   // Thêm các màu quan trọng
   link: colors.success[100], // #40C4AA (xanh)
   overlay: 'rgba(0,0,0,0.5)', // nền mờ
-
+  font: colors.blue[500],
   // insert the colors as palette
   palette: colors,
 };
@@ -61,7 +61,7 @@ export const darkColors: ColorType = {
   // Thêm các màu quan trọng
   link: colors.greyscale[0], // #FFFFFF (trắng) - chữ xanh → trắng
   overlay: 'rgba(0,0,0,0.8)', // nền mờ đậm hơn
-
+  font: colors.white,
   // insert the colors as palette
   palette: colors,
 };

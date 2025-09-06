@@ -4,15 +4,15 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import ListBackground from '@/features/news/components/DisplaySetting/ListBackground';
 import ListFont from '@/features/news/components/DisplaySetting/ListFont';
-import UpNextList, {
-  UpNextItemType,
-} from '@/features/news/components/UpNextList/UpNextList';
+import type { UpNextItemType } from '@/features/news/components/UpNextList/UpNextList';
+import UpNextList from '@/features/news/components/UpNextList/UpNextList';
 import { useFontStore } from '@/store/fontStore';
 import { useThemeStore } from '@/store/themeStore';
+import type { FontKey } from '@/types/fonts';
 import { Ionicons } from '@expo/vector-icons';
+import type { BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
 import {
   BottomSheetBackdrop,
-  BottomSheetBackdropProps,
   BottomSheetModal,
   BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
@@ -74,7 +74,6 @@ const NewsDetailsScreen = () => {
   const { fontFamily, setFontFamily } = useFontStore();
   const [value, setValue] = useState(16);
   const [tempValue, setTempValue] = useState(value);
-
   const min = 10;
   const max = 20;
   const upNextMock: UpNextItemType[] = [
@@ -102,21 +101,25 @@ const NewsDetailsScreen = () => {
   ];
   const fontSizeHtml = fontScale;
   const [bg, setBg] = useState('#FFFFFF');
-  const [font, setFont] = useState<
-    'Inter' | 'Roboto' | 'Poppins' | 'Lato' | 'Montse'
-  >(fontFamily);
-  // console.log('🚀 ~ NewsDetailsScreen ~ font:', fontFamily);
+  const [font, setFont] = useState<FontKey>(fontFamily);
   const displaySheetRef = useRef<BottomSheetModal>(null);
   const displaySnapPoints = useMemo(() => ['65%'], []);
 
   const shareSheetRef = useRef<BottomSheetModal>(null);
   const shareSnapPoints = useMemo(() => ['40%'], []);
+  const [social, setSocial] = useState({
+    heart: false,
+    like: false,
+  });
+
+  const handleChangeSocial = (name: keyof typeof social) => {
+    setSocial(pre => ({ ...pre, [name]: !pre[name] }));
+  };
 
   const handleBack = () => {
     router.back();
   };
   const handleShowMenu = (event: any) => {
-    // Lấy vị trí của nút 3 chấm
     event.target.measure(
       (
         x: number,
@@ -197,10 +200,10 @@ const NewsDetailsScreen = () => {
     setFontFamily(font);
     const selectedTheme = colorToThemeMap[bg as keyof typeof colorToThemeMap];
     if (selectedTheme) {
-      setColorScheme(selectedTheme as 'light' | 'dark' | 'blue');
+      setColorScheme(selectedTheme as 'light' | 'dark');
     }
     // Đóng modal
-    // closeDisplay();
+    closeDisplay();
   };
 
   const handleCloseModal = () => {
@@ -302,8 +305,8 @@ const NewsDetailsScreen = () => {
                 </Box>
                 <Box>
                   <Text fontSize={27} fontWeight='bold' color={colors.text}>
-                    Lewis Hamilton feels 'invigorated' ahead of new F1 season
-                    for Ferrari
+                    Dưỡng Hamiltonnnn feels &apos;invigorated&apos; ahead of new
+                    F1 season for Ferrari
                   </Text>
                 </Box>
               </Box>
@@ -311,34 +314,32 @@ const NewsDetailsScreen = () => {
           </Box>
 
           <Box mb={16}>
-            <Text>
-              <RenderHtml
-                contentWidth={width}
-                source={{ html: htmlContent }}
-                defaultTextProps={{ selectable: true }}
-                tagsStyles={{
-                  p: {
-                    color: colors.textSecondary,
-                    fontSize: 16 * fontScale,
-                    fontFamily: fontFamily,
-                    lineHeight: 24, // ← Tăng line height (16 * 1.5 = 24)
-                    marginBottom: 16,
-                    marginTop: 0,
-                    padding: 0, // ← Đảm bảo không có padding
-                  },
-                  a: {
-                    color: colors.link,
-                    textDecorationLine: 'underline',
-                  },
-                }}
-                // ← Thêm baseStyle để đảm bảo
-                baseStyle={{
-                  fontSize: 16 * fontScale,
-                  lineHeight: 24,
+            <RenderHtml
+              contentWidth={width}
+              source={{ html: htmlContent }}
+              defaultTextProps={{ selectable: true }}
+              tagsStyles={{
+                p: {
                   color: colors.textSecondary,
-                }}
-              />
-            </Text>
+                  fontSize: 16 * fontScale,
+                  fontFamily: font,
+                  lineHeight: 16 * fontScale * 1.5,
+                  marginBottom: 16,
+                  marginTop: 0,
+                  padding: 0,
+                },
+                a: {
+                  color: colors.link,
+                  textDecorationLine: 'underline',
+                },
+              }}
+              // ← Thêm baseStyle để đảm bảo
+              baseStyle={{
+                fontSize: 16 * fontScale,
+                lineHeight: 16 * fontScale * 1.5,
+                color: colors.textSecondary,
+              }}
+            />
           </Box>
 
           {/* List Post */}
@@ -515,6 +516,7 @@ const NewsDetailsScreen = () => {
           setFont(fontFamily);
           setBg(themeToColorMap[colorScheme]);
         }}
+        style={{ zIndex: 1000 }}
         // handleStyle={{
         //   backgroundColor: colors.surface,
         //   borderTopLeftRadius: 20,
@@ -669,8 +671,8 @@ const NewsDetailsScreen = () => {
       {/* Floating Action Bar */}
       <Box
         position='absolute'
-        left={120}
-        right={120}
+        alignSelf='center'
+        w='40%'
         bottom={40}
         height={60}
         flexDirection='row'
@@ -679,7 +681,7 @@ const NewsDetailsScreen = () => {
         backgroundColor={colors.surface}
         borderTopColor={colors.separator}
         borderRadius={12}
-        zIndex={9999}
+        zIndex={50}
         style={{
           shadowColor: '#000',
           shadowOpacity: 0.12,
@@ -688,16 +690,24 @@ const NewsDetailsScreen = () => {
           elevation: 2,
         }}
       >
-        <Box flexDirection='row' justifyContent='center' alignItems='center'>
-          <Ionicons name='heart' size={24} color={'red'} fontWeight='bold' />
+        <Box
+          flexDirection='row'
+          justifyContent='center'
+          alignItems='center'
+          onPress={() => handleChangeSocial('heart')}
+        >
+          <Ionicons
+            name='heart'
+            size={24}
+            color={social.heart ? 'red' : 'black'}
+          />
           <Text color={colors.text}>764</Text>
         </Box>
-        <Box>
+        <Box onPress={() => handleChangeSocial('like')}>
           <Ionicons
             name='bookmark'
             size={24}
-            color={colors.text}
-            fontWeight='bold'
+            color={social.like ? '#F4AE0F' : 'black'}
           />
         </Box>
       </Box>

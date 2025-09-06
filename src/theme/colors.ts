@@ -86,7 +86,6 @@ export const colors = {
   brown: {
     100: '#391900',
   },
-  AquaBlue: '#56CBF5',
 };
 
 // Tạo light colors - chỉ thêm custom colors
@@ -105,7 +104,7 @@ export const lightColors = {
   overlay: 'rgba(0,0,0,0.5)',
 
   // Giữ nguyên primary
-  primary: colors.AquaBlue, // #56CBF5
+  primary: colors.blue[500], // #56CBF5
 };
 
 // Tạo dark colors - chỉ thêm custom colors
@@ -124,7 +123,7 @@ export const darkColors = {
   overlay: 'rgba(0,0,0,0.8)',
 
   // Giữ nguyên primary
-  primary: colors.AquaBlue, // #56CBF5
+  primary: colors.blue[500], // #56CBF5
 };
 
 // Tạo theme objects - theo cách Ayora

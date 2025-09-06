@@ -17,12 +17,14 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 initI18n();
-SplashScreen.preventAutoHideAsync();
+try {
+  SplashScreen.preventAutoHideAsync();
+} catch {}
 
 function SplashFallback() {
   useEffect(
     () => () => {
-      SplashScreen.hideAsync();
+      SplashScreen.hideAsync().catch(() => {});
     },
     [],
   );
@@ -30,28 +32,20 @@ function SplashFallback() {
 }
 
 export default function RootLayout() {
-  const { colorScheme } = useThemeStore(); // Dùng Zustand store
-
-  // console.log('🚀 ~ RootLayout ~ colorScheme:', colorScheme);
-  // console.log('🚀 ~ RootLayout ~ lightTheme:', lightTheme);
-  // console.log('🚀 ~ RootLayout ~ lightTheme.components:', lightTheme.components);
-  // console.log('🚀 ~ RootLayout ~ lightTheme.components.button:', lightTheme.components?.button);
+  const { colorScheme } = useThemeStore();
 
   return (
     <>
       <Suspense fallback={<SplashFallback />}>
         <FontLoader />
-
-        {/* Bỏ duplicate QueryClientProvider và ThemeProvider */}
-        <StatusBar style='auto' />
       </Suspense>
+      <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
       <SafeAreaProvider>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <QueryClientProvider client={queryClient}>
             <ThemeProvider
               value={colorScheme === 'dark' ? darkTheme : (lightTheme as any)}
             >
-              {/* <ThemeProvider value={lightTheme}> */}
               <BottomSheetModalProvider>
                 <Stack>
                   <Stack.Screen

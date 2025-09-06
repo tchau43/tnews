@@ -41,14 +41,14 @@ export const fonts = {
     LightItalic: 'Lato-LightItalic',
     Regular: 'Lato-Regular',
     Italic: 'Lato-Italic',
+    Bold: 'Lato-Bold',
+    BoldItalic: 'Lato-BoldItalic',
     Medium: 'Lato-Medium',
     MediumItalic: 'Lato-MediumItalic',
     SemiBold: 'Lato-SemiBold',
     SemiBoldItalic: 'Lato-SemiBoldItalic',
-    Bold: 'Lato-Bold',
-    BoldItalic: 'Lato-BoldItalic',
   },
-  Montse: {
+  Montserrat: {
     Light: 'Montserrat-Light',
     LightItalic: 'Montserrat-LightItalic',
     Regular: 'Montserrat-Regular',

@@ -2,9 +2,6 @@
 import React from 'react';
 import { AsyncFont } from '../AsyncFont/AsyncFont';
 
-// Font types
-export type FontKey = 'Inter' | 'Roboto' | 'Poppins' | 'Montse';
-
 // Font loader component
 export const FontLoader: React.FC = () => {
   return (
@@ -50,7 +47,6 @@ export const FontLoader: React.FC = () => {
         src={require('@/assets/fonts/Inter/Inter-BoldItalic.ttf')}
         fontFamily='Inter-BoldItalic'
       />
-
       {/* Roboto Fonts */}
       <AsyncFont
         src={require('@/assets/fonts/Roboto/Roboto-Light.ttf')}
@@ -92,7 +88,6 @@ export const FontLoader: React.FC = () => {
         src={require('@/assets/fonts/Roboto/Roboto-BoldItalic.ttf')}
         fontFamily='Roboto-BoldItalic'
       />
-
       {/* Poppins Fonts */}
       <AsyncFont
         src={require('@/assets/fonts/Poppins/Poppins-Light.ttf')}
@@ -132,10 +127,9 @@ export const FontLoader: React.FC = () => {
       />
       <AsyncFont
         src={require('@/assets/fonts/Poppins/Poppins-BoldItalic.ttf')}
-        fontFamily='Poppins-BoldItalic'
+        fontFamily='Poppins-Bold'
       />
-
-      {/* Lato Fonts
+      {/* Lato Fonts */}
       <AsyncFont
         src={require('@/assets/fonts/Lato/Lato-Light.ttf')}
         fontFamily='Lato-Light'
@@ -175,8 +169,7 @@ export const FontLoader: React.FC = () => {
       <AsyncFont
         src={require('@/assets/fonts/Lato/Lato-BoldItalic.ttf')}
         fontFamily='Lato-BoldItalic'
-      /> */}
-
+      />
       {/* Montserrat Fonts */}
       <AsyncFont
         src={require('@/assets/fonts/Montserrat/Montserrat-Light.ttf')}

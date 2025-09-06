@@ -1,5 +1,6 @@
-import { FontKey, useFontStore } from '@/store/fontStore';
+import { useFontStore } from '@/store/fontStore';
 import { fonts } from '@/theme/fonts';
+import { type FontKey } from '@/types/fonts';
 import { useTheme } from '@react-navigation/native';
 import React, { useMemo } from 'react';
 import type { ColorValue, TextProps as RNTextProps } from 'react-native';
@@ -52,7 +53,8 @@ export const Text: React.FC<TextProps> = ({
   const { colors } = useTheme();
 
   const { fontFamily: currentFontFamily, fontScale } = useFontStore();
-
+  // const currentFontFamily = useFontStore(s => s.fontFamily);
+  //  const fontScale = useFontStore(s => s.fontScale);
   const fontFamily = useMemo(
     () => getFontFamily(fontWeight, italic, currentFontFamily),
     [fontWeight, italic, currentFontFamily],
@@ -63,7 +65,7 @@ export const Text: React.FC<TextProps> = ({
       style={[
         { fontFamily },
         { color: color ?? colors.text },
-        { textAlign: align ?? align },
+        { textAlign: align },
         { textDecorationLine: underline ? 'underline' : 'none' },
         fontSize
           ? {

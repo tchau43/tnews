@@ -1,7 +1,8 @@
 // src/features/news/components/DisplaySetting/ListFont.tsx
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import { FontKey, useFontStore } from '@/store/fontStore'; // ← Chỉ import type
+import { useFontStore } from '@/store/fontStore'; // ← Chỉ import type
+import { FontKey } from '@/types/fonts';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
 type Props = {
@@ -15,7 +16,7 @@ const DEFAULT_FONTS: FontKey[] = [
   'Roboto',
   'Poppins',
   'Lato',
-  'Montse',
+  'Montserrat',
 ];
 
 export default function ListFont({
@@ -27,6 +28,7 @@ export default function ListFont({
   // ← BỎ useFontStore ở đây
   const { fontFamily, setFontFamily } = useFontStore();
   const colors = {
+    font: theme.colors.font,
     backgroundSecondary: theme.colors.backgroundSecondary,
     background: theme.colors.background,
     surface: (theme.colors as any).surface,
@@ -44,6 +46,8 @@ export default function ListFont({
         return (
           <Box
             key={f}
+            accessibilityRole='button'
+            accessibilityState={{ selected }}
             h={30}
             px={12}
             py={4}
@@ -55,7 +59,7 @@ export default function ListFont({
             <Text
               fontSize={16}
               fontWeight={selected ? 'bold' : 'medium'}
-              color={selected ? '#56CBF5' : undefined}
+              color={selected ? colors.font : colors.textSecondary}
             >
               {f}
             </Text>
