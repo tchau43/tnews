@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 export default function PrivacyPolicyScreen() {
   const { colors } = useTheme();
   const { t, i18n } = useTranslation<'privacyPolicy'>('privacyPolicy');
+  const { t: tCommon } = useTranslation('common');
   const { bottom } = useSafeAreaInsets();
   const data = useMemo(() => getPrivacyPolicyData(t), [i18n.language]);
 
@@ -28,7 +29,7 @@ export default function PrivacyPolicyScreen() {
             color={colors.text}
             style={{ lineHeight: 20 }}
           >
-            {t('introduction')}
+            {t('introduction', { appName: tCommon('appName') })}
           </Text>
         </Box>
 

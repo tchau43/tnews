@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FAQAccordion } from '@/features/support-center/components/FAQAccordion';
@@ -11,34 +11,35 @@ import { useTranslation } from 'react-i18next';
 
 export default function SupportCenterScreen() {
   const { colors } = useTheme();
-  const { t, i18n } = useTranslation(['supportCenter', 'screens']);
+  const { t, i18n } = useTranslation(['supportCenter']);
+  const { bottom } = useSafeAreaInsets();
   const [searchText, setSearchText] = useState('');
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
 
   const faqData: FAQItem[] = useMemo(
     () => [
       {
-        id: '1',
+        id: 'resetPassword',
         question: t('faqs.resetPassword.question'),
         answer: t('faqs.resetPassword.answer'),
       },
       {
-        id: '2',
+        id: 'updateAccountInfo',
         question: t('faqs.updateAccountInfo.question'),
         answer: t('faqs.updateAccountInfo.answer'),
       },
       {
-        id: '3',
+        id: 'technicalIssues',
         question: t('faqs.technicalIssues.question'),
         answer: t('faqs.technicalIssues.answer'),
       },
       {
-        id: '4',
+        id: 'deleteAccount',
         question: t('faqs.deleteAccount.question'),
         answer: t('faqs.deleteAccount.answer'),
       },
       {
-        id: '5',
+        id: 'appUpdates',
         question: t('faqs.appUpdates.question'),
         answer: t('faqs.appUpdates.answer'),
       },
@@ -72,7 +73,11 @@ export default function SupportCenterScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
-      <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps='handled'>
+      <ScrollView
+        style={{ flex: 1 }}
+        keyboardShouldPersistTaps='handled'
+        contentContainerStyle={{ paddingBottom: bottom + 16 }}
+      >
         <Box pt={20} px={20}>
           <SearchBar
             value={searchText}

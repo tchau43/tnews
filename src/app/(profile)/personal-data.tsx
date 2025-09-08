@@ -49,10 +49,11 @@ export default function PersonalDataScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={['top', 'bottom']}>
       <Box backgroundColor={colors.surface} flex={1}>
         <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          behavior={Platform.select({ ios: 'padding', android: 'height' })}
           style={{ flex: 1 }}
         >
         <ScrollView
+          keyboardDismissMode="on-drag"
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
             paddingHorizontal: 20,
