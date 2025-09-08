@@ -23,23 +23,23 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
   return (
     <Modal
       visible={visible}
+      style={{ height: 375 }}
       transparent
-      animationType="fade"
+      animationType="slide"
       onRequestClose={onClose}
     >
       <Box
         flex={1}
         backgroundColor="rgba(0, 0, 0, 0.5)"
-        justifyContent="center"
-        alignItems="center"
-        px={20}
+        justifyContent="flex-end"
+        h="100%"
       >
         <Box
           backgroundColor={colors.background}
-          borderRadius={16}
+          borderTopLeftRadius={20}
+          borderTopRightRadius={20}
           p={24}
           w="100%"
-          maxW={320}
         >
           {/* Warning Icon */}
           <Box alignItems="center" mb={16}>
@@ -47,11 +47,11 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
               w={48}
               h={48}
               borderRadius={24}
-              backgroundColor={colors.error}
+              backgroundColor="#FEE2E2"
               alignItems="center"
               justifyContent="center"
             >
-              <Text fontSize={24} color={colors.onPrimary} fontWeight="bold">
+              <Text fontSize={24} color="#DC2626" fontWeight="bold">
                 !
               </Text>
             </Box>
@@ -66,7 +66,7 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
               textAlign: 'center',
               marginBottom: 8,
             }}
-        >
+          >
             {t('logout.title')}
           </Text>
 
@@ -93,14 +93,14 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
                 paddingHorizontal: 16,
                 borderRadius: 8,
                 borderWidth: 1,
-                borderColor: colors.border,
-                backgroundColor: colors.background,
+                borderColor: '#DC2626',
+                backgroundColor: 'transparent',
               }}
             >
               <Text
                 fontSize={FontSize.MEDIUM}
-                fontWeight="medium"
-                color={colors.text}
+                fontWeight="600"
+                color="#DC2626"
                 style={{
                   textAlign: 'center',
                 }}
@@ -116,13 +116,13 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
                 paddingVertical: 12,
                 paddingHorizontal: 16,
                 borderRadius: 8,
-                backgroundColor: colors.error,
+                backgroundColor: '#3B82F6',
               }}
             >
               <Text
                 fontSize={FontSize.MEDIUM}
-                fontWeight="medium"
-                color={colors.onPrimary}
+                fontWeight="600"
+                color="#FFFFFF"
                 style={{
                   textAlign: 'center',
                 }}
