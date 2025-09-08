@@ -12,7 +12,7 @@ const RecentNewsScreen = () => {
   const { t } = useTranslation('home');
   const { top } = useSafeAreaInsets();
   return (
-    <Box paddingTop={top}>
+    <Box paddingTop={top} flex={1}>
       <Header title={t('recentNews')} showMore={false} />
       <RecentNewsSection
         data={recentNews}

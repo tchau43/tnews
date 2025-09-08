@@ -12,7 +12,7 @@ const TrendingScreen = ({ data = trendingNews }: TrendingItemProps) => {
   const { t } = useTranslation('home');
   const { top } = useSafeAreaInsets();
   return (
-    <Box paddingTop={top}>
+    <Box paddingTop={top} flex={1}>
       <Header title={t('trendingNews')} showMore={false} />
       <FlatList
         data={data}

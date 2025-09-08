@@ -12,6 +12,7 @@ type SectionProps = {
   onPressItem?: (item: RecentNewsItem) => void;
   onPressSeeAll?: () => void;
   title?: string;
+  virtualized?: boolean;
 };
 
 export const RecentNewsSection: React.FC<SectionProps> = ({
@@ -19,12 +20,13 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
   onPressSeeAll,
   title,
   onPressItem,
+  virtualized = true,
 }) => {
   const { colors } = useTheme();
   const { t } = useTranslation('home');
 
   return (
-    <Box paddingX={24}>
+    <Box paddingX={24} flex={1}>
       {title && (
         <Box
           flexDirection='row'
@@ -42,14 +44,22 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
           </Box>
         </Box>
       )}
-      <FlatList
-        data={data}
-        keyExtractor={it => it.id}
-        scrollEnabled={false}
-        renderItem={({ item }) => (
-          <RecentNewsCard item={item} onPress={onPressItem} />
-        )}
-      />
+      {virtualized ? (
+        <FlatList
+          data={data}
+          keyExtractor={(it) => it.id}
+          showsVerticalScrollIndicator={false}
+          renderItem={({ item }) => (
+            <RecentNewsCard item={item} onPress={onPressItem} />
+          )}
+        />
+      ) : (
+        <>
+          {data.map((item) => (
+            <RecentNewsCard key={item.id} item={item} onPress={onPressItem} />
+          ))}
+        </>
+      )}
     </Box>
   );
 };

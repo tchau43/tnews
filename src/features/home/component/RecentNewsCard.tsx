@@ -25,7 +25,7 @@ export const RecentNewsCard = memo(function RecentNewsCard({
     <Box
       backgroundColor={colors.card}
       padding={10}
-      paddingY={16}
+      paddingY={12}
       borderRadius={10}
       style={style}
       marginBottom={16}
@@ -79,6 +79,6 @@ export const RecentNewsCard = memo(function RecentNewsCard({
 
 const styles = StyleSheet.create({
   item: { flexDirection: 'row', gap: 12 },
-  thumb: { width: 96, height: 72, borderRadius: 10 },
+  thumb: { width: 80, height: 80, borderRadius: 10 },
   title: { marginBottom: 8 },
 });

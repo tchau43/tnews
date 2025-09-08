@@ -32,10 +32,11 @@ export default function NotificationScreen() {
   }
 
   return (
-    <Box backgroundColor={colors.background} paddingTop={top}>
+    <Box backgroundColor={colors.background} paddingTop={top} flex={1}>
       <Header title={t('notification')} showMore={false} />
       <FlatList
         contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
         data={sections}
         keyExtractor={item => item.title}
         renderItem={({ item }) => (

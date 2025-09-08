@@ -49,4 +49,18 @@ export const recentNews: RecentNewsItem[] = [
     timeText: '7 hours ago',
     category: 'Science',
   },
+  {
+    id: '7',
+    title: 'Scientists unveil room‑temperature superconductor claim',
+    imageUrl: 'https://picsum.photos/seed/6/120/120',
+    timeText: '7 hours ago',
+    category: 'Science',
+  },
+  {
+    id: '8',
+    title: 'Scientists unveil room‑temperature superconductor claim',
+    imageUrl: 'https://picsum.photos/seed/6/120/120',
+    timeText: '7 hours ago',
+    category: 'Science',
+  },
 ];

@@ -8,16 +8,24 @@ type HeaderProps = {
   title?: string;
   showBack?: boolean;
   showMore?: boolean;
+  onMorePress?: () => void;
 };
 
 export const Header: React.FC<HeaderProps> = ({
   title = 'Trending',
   showBack = true,
   showMore = true,
+  onMorePress
 }) => {
   return (
-    <Box flexDirection='row' alignItems='center' height={56} paddingX={24}>
-      <Box position='absolute' left={24}>
+    <Box
+      flexDirection='row'
+      alignItems='center'
+      height={56}
+      paddingX={24}
+      accessibilityRole='header'
+    >
+      <Box width={44} alignItems='flex-start'>
         {showBack && <GoBackButton />}
       </Box>
       <Box flex={1} justifyContent='center' alignItems='center'>
@@ -25,8 +33,8 @@ export const Header: React.FC<HeaderProps> = ({
           {title}
         </Text>
       </Box>
-      <Box position='absolute' right={24}>
-        {showMore && <MoreButton />}
+      <Box width={44} alignItems='flex-end'>
+        {showMore && <MoreButton onPress={onMorePress} />}
       </Box>
     </Box>
   );

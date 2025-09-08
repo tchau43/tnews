@@ -66,12 +66,13 @@ const HomeScreen = () => {
           readTimeText={featuredEvent.readTimeText}
         />
         <RecentNewsSection
-          data={recentNews}
+          data={recentNews.slice(0, 3)}
           title={t('recentNews')}
           onPressSeeAll={() => router.push('/recent_news')}
+          virtualized={false}
         />
         <TrendingNewsSection
-          data={trendingNews}
+          data={trendingNews.slice(0, 3)}
           title={t('trendingNews')}
           onPressSeeAll={() => router.push('/trending')}
         />

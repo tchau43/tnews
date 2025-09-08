@@ -58,6 +58,15 @@ const MOCK_NOTIFICATIONS: NotificationItem[] = [
       new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1),
     ),
   },
+  {
+    id: '6',
+    title: 'Notifications1',
+    description: 'Another yesterday…',
+    time: '11.20 AM',
+    createdAt: iso(
+      new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1),
+    ),
+  },
 ];
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
