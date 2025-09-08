@@ -1,6 +1,7 @@
 import { home } from '@/features/home/translation/home.en';
 
 import { explore } from '@/features/explore/translations/explore.en';
+import { topic } from '@/features/topics/translation/topic.en';
 
 export const en = {
   common: {
@@ -78,6 +79,27 @@ export const en = {
       cacheSize: '{{size}} MB',
     },
     logout: 'Logout',
+    deleteAccount: {
+      title: 'Delete Account',
+      subTitle:
+        'If you need to delete an account and you’re prompted to provide a reason.',
+      deleteReasons: {
+        noLongerUsing: 'No longer using the service/platform',
+        foundABetter: 'Found a better alternative',
+        privacyConcerns: 'Privacy concerns',
+        tooManyEmailNoti: 'Too many emails/notifications',
+        difficultyNavigating: 'Difficulty navigating the platform',
+        securityConcerns: 'Account security concerns',
+        personalReasons: 'Personal reasons',
+        other: 'Other',
+      },
+      deleteAccount: 'Delete Account',
+      otherReasonPlaceholder: 'Write a message here',
+      areYouSure: 'Are you sure?',
+      warning: 'Deleting your account is permanent and cannot be undone',
+      keepAccount: 'Keep Account',
+      delete: 'Delete',
+    },
   },
   personalData: {
     labels: {
@@ -98,4 +120,8 @@ export const en = {
       saveChanges: 'Save Changes',
     },
   },
+  explore,
+  topic,
 };
+
+export default en;

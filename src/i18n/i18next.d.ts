@@ -1,18 +1,19 @@
 // import the original type declarations
 import 'i18next';
 // import all namespaces (for the default language, only)
-import type { en as EN } from './en';
+import type en from './en';
+
 type Translation<Key> = Record<Key, string>;
+type CommonKey = keyof typeof en.common;
+type TopicKey = keyof typeof en.topic;
+
 declare module 'i18next' {
   export interface CustomTypeOptions {
     defaultNS: 'common';
+    // custom resources type
     resources: {
       common: Translation<CommonKey>;
-      screens: (typeof EN)['screens'];
-      profile: (typeof EN)['profile'];
-      personalData: (typeof EN)['personalData'];
-      explore: (typeof EN)['explore'];
-      home: Translation<HomeKey>;
+      topic: Translation<TopicKey>;
     };
   }
 }
