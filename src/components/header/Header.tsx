@@ -8,7 +8,6 @@ type HeaderProps = {
   title?: string;
   showBack?: boolean;
   showMore?: boolean;
-  rightSlot?: React.ReactNode;
 };
 
 export const Header: React.FC<HeaderProps> = ({
