@@ -40,7 +40,7 @@ const DeleteAccountButton = ({ onDelete }: { onDelete: () => void }) => {
           }}
           text={t('deleteAccount.delete')}
           onPress={() => setConfirmModalVisible(true)}
-        ></Button>
+        />
       </Box>
 
       <DeleteConfirmModal

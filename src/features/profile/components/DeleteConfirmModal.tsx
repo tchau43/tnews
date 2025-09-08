@@ -72,7 +72,7 @@ const DeleteConfirmModal = ({
                 fontSize: FontSize.LARGE,
               }}
               onPress={onCancel}
-            ></Button>
+            />
           </Box>
 
           <Box width={'100%'} mt={8}>
@@ -91,7 +91,7 @@ const DeleteConfirmModal = ({
               }}
               text={t('deleteAccount.delete')}
               onPress={onDelete}
-            ></Button>
+            />
           </Box>
         </Box>
       </Box>

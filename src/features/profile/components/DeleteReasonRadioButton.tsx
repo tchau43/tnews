@@ -5,7 +5,7 @@ import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { Pressable } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import {
   DELETE_REASONS,
   type DeleteReason,
@@ -28,7 +28,7 @@ const DeleteReasonRadioButton = ({
   };
 
   return (
-    <Pressable onPress={handleSelect}>
+    <TouchableOpacity onPress={handleSelect}>
       <Box
         height={42}
         flexDirection='row'
@@ -58,7 +58,7 @@ const DeleteReasonRadioButton = ({
           {t(`deleteAccount.deleteReasons.${reason}`)}
         </Text>
       </Box>
-    </Pressable>
+    </TouchableOpacity>
   );
 };
 
