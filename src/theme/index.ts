@@ -31,9 +31,9 @@ export const lightColors = {
   card: colors.greyscale[0],
   rankPrimary: colors.greyscale[200],
   rank1Bg: colors.blue[50],
-  timeText: colors.greyscale[0],
-  rank1: colors.error[200],
-  rank2: colors.warning[200],
+  timeText: colors.greyscale[400],
+  rank1: colors.error[50],
+  rank2: colors.warning[100],
 };
 
 export const darkColors: ColorType = {
@@ -64,7 +64,7 @@ export const darkColors: ColorType = {
   // card
   card: colors.greyscale[800],
   rankPrimary: colors.greyscale[200],
-  timeText: colors.greyscale[0],
+  timeText: colors.greyscale[400],
   rank1Bg: colors.blue[600],
   rank1: colors.error[50],
   rank2: colors.warning[100],
