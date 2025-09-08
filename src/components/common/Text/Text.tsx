@@ -1,10 +1,9 @@
-import { useFontStore } from '@/store/fontStore';
 import { fonts } from '@/theme/fonts';
-import { type FontKey } from '@/types/fonts';
 import { useTheme } from '@react-navigation/native';
 import React, { useMemo } from 'react';
 import type { ColorValue, TextProps as RNTextProps } from 'react-native';
 import { Text as RNText } from 'react-native';
+
 export type FontWeight = 'light' | 'normal' | 'medium' | 'semibold' | 'bold';
 
 export interface TextProps extends RNTextProps {
@@ -19,23 +18,20 @@ export interface TextProps extends RNTextProps {
 export const getFontFamily = (
   fontWeight: FontWeight = 'normal',
   italic = false,
-  fontFamily: FontKey = 'Inter', // ← Thêm parameter
 ): string => {
-  const currentFont = fonts[fontFamily]; // ← Dynamic
-
   switch (fontWeight) {
     case 'light':
-      return italic ? currentFont.LightItalic : currentFont.Light;
+      return italic ? fonts.Inter.LightItalic : fonts.Inter.Light;
     case 'normal':
-      return italic ? currentFont.Italic : currentFont.Regular;
+      return italic ? fonts.Inter.Italic : fonts.Inter.Regular;
     case 'medium':
-      return italic ? currentFont.MediumItalic : currentFont.Medium;
+      return italic ? fonts.Inter.MediumItalic : fonts.Inter.Medium;
     case 'semibold':
-      return italic ? currentFont.SemiBoldItalic : currentFont.SemiBold;
+      return italic ? fonts.Inter.SemiBoldItalic : fonts.Inter.SemiBold;
     case 'bold':
-      return italic ? currentFont.BoldItalic : currentFont.Bold;
+      return italic ? fonts.Inter.BoldItalic : fonts.Inter.Bold;
     default:
-      return italic ? currentFont.Italic : currentFont.Regular;
+      return italic ? fonts.Inter.Italic : fonts.Inter.Regular;
   }
 };
 
@@ -52,12 +48,9 @@ export const Text: React.FC<TextProps> = ({
 }) => {
   const { colors } = useTheme();
 
-  const { fontFamily: currentFontFamily, fontScale } = useFontStore();
-  // const currentFontFamily = useFontStore(s => s.fontFamily);
-  //  const fontScale = useFontStore(s => s.fontScale);
   const fontFamily = useMemo(
-    () => getFontFamily(fontWeight, italic, currentFontFamily),
-    [fontWeight, italic, currentFontFamily],
+    () => getFontFamily(fontWeight, italic),
+    [fontWeight, italic],
   );
 
   return (
@@ -65,11 +58,11 @@ export const Text: React.FC<TextProps> = ({
       style={[
         { fontFamily },
         { color: color ?? colors.text },
-        { textAlign: align },
+        { textAlign: align ?? align },
         { textDecorationLine: underline ? 'underline' : 'none' },
         fontSize
           ? {
-              fontSize: fontSize,
+              fontSize,
               lineHeight: fontSize * 1.25,
             }
           : undefined,
