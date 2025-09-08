@@ -120,7 +120,6 @@ export const en = {
       saveChanges: 'Save Changes',
     },
   },
-  explore,
   topic,
 };
 

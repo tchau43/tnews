@@ -6,6 +6,7 @@ import type en from './en';
 type Translation<Key> = Record<Key, string>;
 type CommonKey = keyof typeof en.common;
 type TopicKey = keyof typeof en.topic;
+type HomeKey = keyof typeof en.home;
 
 declare module 'i18next' {
   export interface CustomTypeOptions {
@@ -14,9 +15,7 @@ declare module 'i18next' {
     resources: {
       common: Translation<CommonKey>;
       topic: Translation<TopicKey>;
+      home: Translation<HomeKey>;
     };
   }
 }
-
-type CommonKey = keyof typeof EN.common;
-type HomeKey = keyof typeof EN.home;

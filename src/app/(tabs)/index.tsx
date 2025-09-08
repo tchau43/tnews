@@ -26,92 +26,12 @@ const HomeScreen = () => {
   const { t } = useTranslation('home');
 
   return (
-<<<<<<< HEAD
     <Box paddingTop={top} backgroundColor={colors.background} flex={1}>
       <HeaderHome
         name='Polina Shemanova'
         greeting={t('greetings')}
         hasNotification
         onPressNotification={() => router.push('/notification')}
-=======
-    <Box flex={1} gap={8} padding={8}>
-      <Button
-        text="text-inline"
-        variant="text-inline"
-        onPress={() => {
-          console.log('Press Text Inline Button');
-        }}
-      />
-      <TextField
-        label="Email"
-        placeholder="Your email"
-        left={<Ionicons size={20} name="home" color={colors.text} />}
-        value={value}
-        onChangeText={setValue}
-      />
-      <Spinner color={colors.text} />
-      <Button
-        text={'Custom'}
-        variant="custom"
-        onPress={() => {
-          console.log('Press Custom Button');
-        }}
-      >
-        <Text color={colors.primary}>Custom Text</Text>
-      </Button>
-      <Button
-        text="Icon"
-        icon={<Ionicons size={20} name="home" color={colors.text} />}
-        onPress={() => {
-          console.log('Press Icon Button');
-        }}
-        size="medium"
-      />
-      <Button
-        text="Primary Default"
-        subtext="Primary Default Subtext"
-        onPress={() => {
-          console.log('Press Primary Default Button');
-        }}
-        size="default"
-        rounded
-      />
-      <Button
-        text="Primary Medium"
-        subtext="Primary Medium Subtext"
-        onPress={() => {
-          console.log('Press Primary Medium Button');
-        }}
-        size="medium"
-      />
-      <Button
-        text="Primary"
-        onPress={() => {
-          console.log('Press Primary Button');
-        }}
-        variant={'primary'}
-      />
-      <Button
-        text="Secondary"
-        onPress={() => {
-          console.log('Press Secondary Button');
-        }}
-        variant={'secondary'}
-      />
-      <Button
-        text="Tertiary"
-        onPress={() => {
-          console.log('Press Tertiary Button');
-        }}
-        variant={'tertiary'}
-      />
-      <Button
-        text="Text"
-        onPress={() => {
-          console.log('Press Text Button');
-        }}
-        variant={'text'}
->>>>>>> main
       />
       <Box paddingX={24}>
         <Box
