@@ -1,7 +1,10 @@
 import React from 'react';
 import { Stack } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
 export default function ProfileStackLayout() {
+  const { t } = useTranslation('screens');
+  
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name='index' />

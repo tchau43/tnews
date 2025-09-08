@@ -1,26 +1,21 @@
-<<<<<<< HEAD
 import React, { useCallback } from 'react';
 import { StyleSheet, ScrollView } from 'react-native';
-=======
-import React from 'react';
-import { ScrollView } from 'react-native';
->>>>>>> feature/TNEWS-59
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/common/Text/Text';
 import { useTranslation } from 'react-i18next';
-import { UserProfile } from '@/features/profile/components/UserProfile';
-import { Section } from '@/features/profile/components/Section';
-import { Item } from '@/features/profile/components/Item';
-import { LogoutButton } from '@/features/profile/components/LogoutButton';
+import { UserProfile } from '@/features/accountSetting/components/UserProfile';
+import { Section } from '@/features/accountSetting/components/Section';
+import { Item } from '@/features/accountSetting/components/Item';
+import { LogoutButton } from '@/features/accountSetting/components/LogoutButton';
 import { useTheme } from '@react-navigation/native';
 import ToggleSwitch from '@/components/common/Toggle /ToggleButton';
 
 export default function ProfileScreen() {
   const { colors } = useTheme();
   const { top, bottom } = useSafeAreaInsets();
-  const { t } = useTranslation('profile');
+  const { t } = useTranslation('accountSetting');
   const handleLogout = useCallback(async () => {
     try {
     } catch (e) {
@@ -29,10 +24,10 @@ export default function ProfileScreen() {
   }, []);
 
   return (
-    <Box pt={top + 16} backgroundColor={colors.surface} flex={1}>
-      <UserProfile name='John Doe' email='johndoe@example.com' />
+    <Box pt={top + 16} backgroundColor={colors.surface}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+        <UserProfile name='John Doe' email='johndoe@example.com' />
 
-<<<<<<< HEAD
         <Box
           mt={32}
           py={16}
@@ -43,28 +38,11 @@ export default function ProfileScreen() {
         >
           <Box style={styles.card}>
             <Box flexDirection='column' gap={20}>
-=======
-      <Box
-        mt={32}
-        py={16}
-        backgroundColor={colors.background}
-        borderTopRadius={24}
-        flex={1}
-      >
-        <ScrollView
-          style={{ flex: 1 }}
-          contentContainerStyle={{ flexGrow: 1, paddingBottom: bottom + 16 }}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
-        >
-          <Box borderRadius={24} px={20}>
-            <Box flexDirection='column' gap={12}>
->>>>>>> feature/TNEWS-59
               <Section title={t('sections.personalInfo')}>
                 <Item
                   icon='UserCircle'
                   label={t('items.personalData')}
-                  href='/profile/personal-data'
+                  href='/accountSetting/personal-data'
                 />
                 
               </Section>
@@ -73,25 +51,25 @@ export default function ProfileScreen() {
               <Item
                 icon='QuestionCircle'
                 label={t('items.supportCenter')}
-                href='/profile/support-center'
+                href='/accountSetting/support-center'
               />
               <Item
                 icon='Locked'
                 label={t('items.privacyPolicy')}
-                href='/profile/privacy-policy'
+                href='/accountSetting/privacy-policy'
               />
-              <Item
+              {/* <Item
                 icon='DocumentKey'
                 label={t('items.termsAndConditions')}
-                href='/profile/terms-and-conditions'
-              />
+                href='/accountSetting/terms-and-conditions'
+              /> */}
             </Section>
 
               <Section title={t('sections.general')}>
                 <Item
                   icon='Globe'
                   label={t('items.language')}
-                  href='/profile/language'
+                  href='/accountSetting/language'
                 />
                 <Item
                   icon='Bell01'
@@ -119,12 +97,11 @@ export default function ProfileScreen() {
                 <Item
                   icon='BlockSquare'
                   label={t('items.deleteAccount')}
-                  href='/profile/delete-account'
+                  href='/accountSetting/delete-account'
                 />
               </Section>
             </Box>
           </Box>
-<<<<<<< HEAD
           <LogoutButton onPress={handleLogout} />
         </Box>
       </ScrollView>
@@ -144,11 +121,3 @@ const styles = StyleSheet.create({
     // elevation: 1,
   },
 });
-=======
-        </ScrollView>
-        <LogoutButton onPress={() => console.log('Logout pressed')} />
-      </Box>
-    </Box>
-  );
-}
->>>>>>> feature/TNEWS-59

@@ -28,7 +28,7 @@ const initI18n = () => {
       'onboarding',
       'getStarted',
       'screens',
-      'profile',
+      'accountSetting',
       'personalData',
       'explore',
       'topic',

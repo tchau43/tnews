@@ -20,7 +20,7 @@ const DeleteReasonRadioButton = ({
   isSelected: boolean;
   onSelect: (reason: DeleteReason) => void;
 }) => {
-  const { t } = useTranslation('profile');
+  const { t } = useTranslation('accountSetting');
   const { colors: themeColors } = useTheme();
 
   const handleSelect = () => {

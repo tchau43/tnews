@@ -1,5 +1,5 @@
 import React from 'react';
-import WarningIcon from '@/assets/icons/WarningIcon';
+import WarningIcon from '@/assets/icons/svg/WarningIcon';
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';

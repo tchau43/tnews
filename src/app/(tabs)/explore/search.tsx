@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import SearchIcon from '@/assets/icons/SearchIcon';
+import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { Box } from '@/components/common/Layout/Box';
 import NewsCard from '@/features/explore/components/NewsCard';
 import { useSearchNewsMutation } from '@/features/explore/hooks/useSearchNewsMutation';

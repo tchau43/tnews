@@ -1,17 +1,16 @@
-import ChevronLeftIcon from '@/assets/icons/ChevronLeftIcon';
+import ChevronLeftIcon from '@/assets/icons/svg/ChevronLeftIcon';
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import DeleteAccountButton from '@/features/profile/components/DeleteAccountButton';
-import DeleteReasonRadioButton from '@/features/profile/components/DeleteReasonRadioButton';
+import DeleteAccountButton from '@/features/accountSetting/components/DeleteAccountButton';
+import DeleteReasonRadioButton from '@/features/accountSetting/components/DeleteReasonRadioButton';
 import {
   DELETE_REASONS,
   type DeleteReason,
-} from '@/features/profile/types/deleteAccount.types';
+} from '@/features/accountSetting/types/deleteAccount.types';
 import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
-import { router } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -24,7 +23,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const DeleteAccountScreen = () => {
-  const { t } = useTranslation('profile');
+  const { t } = useTranslation('accountSetting');
+  console.log(t('deleteAccount'));
   const [selectedReason, setSelectedReason] = useState<DeleteReason>(
     DELETE_REASONS['noLongerUsing'],
   );
@@ -60,7 +60,7 @@ const DeleteAccountScreen = () => {
         keyboardShouldPersistTaps='handled'
       >
         <Box mt={16} px={24} flex={1}>
-          <Box
+          {/* <Box
             alignItems='center'
             justifyContent='center'
             position='relative'
@@ -82,7 +82,7 @@ const DeleteAccountScreen = () => {
             <Text fontWeight='bold' fontSize={FontSize.EXTRA_LARGE}>
               {t('deleteAccount.title')}
             </Text>
-          </Box>
+          </Box> */}
 
           <Text color={themeColors.textSecondary} fontSize={14}>
             {t('deleteAccount.subTitle')}

@@ -5,16 +5,16 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
-import UserCircle from '@/components/common/Icons/UserCircle';
-import InformationCircle from '@/components/common/Icons/InformationCircle';
-import Globe from '@/components/common/Icons/Globe';
-import BlockSquare from '@/components/common/Icons/BlockSquare';
-import Bell01 from '@/components/common/Icons/Bell01';
-import Trash05 from '@/components/common/Icons/Trash05';
-import Locked from '@/components/common/Icons/Locked';
-import ChevronRight from '@/components/common/Icons/ChevronRight';
-import QuestionCircle from '@/components/common/Icons/QuestionCircle';
-import DocumentKey from '@/components/common/Icons/DocumentKey20';
+import UserCircle from '@/assets/icons/svg/UserCircle';
+import InformationCircle from '@/assets/icons/svg/InformationCircle';
+import Globe from '@/assets/icons/svg/Globe';
+import BlockSquare from '@/assets/icons/svg/BlockSquare';
+import Bell01 from '@/assets/icons/svg/Bell01';
+import Trash05 from '@/assets/icons/svg/Trash05';
+import Locked from '@/assets/icons/svg/Locked';
+import ChevronRight from '@/assets/icons/svg/ChevronRight';
+import QuestionCircle from '@/assets/icons/svg/QuestionCircle';
+import DocumentKey from '@/assets/icons/svg/DocumentKey20';
 
 const icons = {
   UserCircle,

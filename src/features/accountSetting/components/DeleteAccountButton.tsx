@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 const DeleteAccountButton = ({ onDelete }: { onDelete: () => void }) => {
   const { colors: themeColors } = useTheme();
-  const { t } = useTranslation('profile');
+  const { t } = useTranslation('accountSetting');
 
   const [confirmModalVisible, setConfirmModalVisible] =
     useState<boolean>(false);

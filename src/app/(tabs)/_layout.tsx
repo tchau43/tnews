@@ -43,7 +43,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name='profile'
+        name='accountSetting'
         options={{
           title: t('profile'),
           tabBarIcon: ({ color }) => (
