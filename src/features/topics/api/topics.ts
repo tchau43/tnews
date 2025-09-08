@@ -1,4 +1,4 @@
-import type { Topic } from '@/types/topic';
+import type { Topic } from '../types/topic';
 import { MOCK_TOPICS } from '../constants';
 
 export const getTopics = async (): Promise<readonly Topic[]> => {

@@ -5,7 +5,7 @@ import { colors } from '@/theme/colors';
 import { useTheme } from '@react-navigation/native';
 import { Image } from 'react-native';
 import Button from '@/components/common/Button';
-import type { AuthorDetail } from '@/types/author';
+import type { AuthorDetail } from '@/features/author/types/author';
 import { useTranslation } from 'react-i18next';
 
 type AuthorDetailProps = AuthorDetail & { onFollow?: (id: string) => void };

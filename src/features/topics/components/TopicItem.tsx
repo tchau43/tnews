@@ -1,11 +1,8 @@
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import { colors } from '@/theme/colors';
-import type { Topic } from '@/types/topic';
 import { formatCompact } from '@/utils/numberFormat';
-import React from 'react';
-import { useTranslation } from 'react-i18next';
+import type { Topic } from '../types/topic';
 
 export type TopicItemProps = Topic & {
   onFollow?: (id: number) => void;

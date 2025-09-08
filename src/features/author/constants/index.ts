@@ -1,5 +1,5 @@
-import type { AuthorDetail } from '@/types/author';
-import type { Post } from '@/types/post';
+import type { AuthorDetail } from '@/features/author/types/author';
+import type { Post } from '@/features/author/types/post';
 
 export const MOCK_AUTHOR_DETAIL: AuthorDetail = {
   id: 'au1',
@@ -24,7 +24,7 @@ export const MOCK_POSTS = [
   {
     id: 'p2',
     postImageUrl: 'https://i.im.ge/2025/09/06/nqM0cS.post2.jpeg',
-    title: 'Why Sport Psychology is Crucial for Elite Athletes \' Success',
+    title: "Why Sport Psychology is Crucial for Elite Athletes ' Success",
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 7 * 3).toISOString(),
     topic: 'sport',
   },

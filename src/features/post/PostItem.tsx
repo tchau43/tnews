@@ -2,7 +2,7 @@ import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { colors } from '@/theme/colors';
-import type { Post } from '@/types/post';
+import type { Post } from '@/features/author/types/post';
 import { Image } from 'react-native';
 import PostMeta from './PostMeta';
 
