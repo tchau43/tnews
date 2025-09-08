@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { StyleSheet, ScrollView } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
@@ -15,6 +15,14 @@ export default function ProfileScreen() {
   const { colors } = useTheme();
   const { top } = useSafeAreaInsets();
   const { t } = useTranslation('profile');
+  const handleLogout = useCallback(async () => {
+    try {
+      // await auth.signOut();
+      // router.replace('/auth/login');
+    } catch (e) {
+      console.warn('Logout failed', e);
+    }
+  }, []);
 
   return (
     <Box pt={top + 16} backgroundColor={colors.surface}>
@@ -25,7 +33,8 @@ export default function ProfileScreen() {
           mt={32}
           py={16}
           backgroundColor={colors.background}
-          borderTopRadius={16}
+          borderTopLeftRadius={16}
+          borderTopRightRadius={16}
           flex={1}
         >
           <Box style={styles.card}>
@@ -84,7 +93,7 @@ export default function ProfileScreen() {
               </Section>
             </Box>
           </Box>
-          <LogoutButton onPress={() => console.log('Logout pressed')} />
+          <LogoutButton onPress={handleLogout} />
         </Box>
       </ScrollView>
     </Box>

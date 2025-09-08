@@ -9,7 +9,7 @@ export const profile = {
       privacyConcerns: 'Privacy concerns',
       tooManyEmailNoti: 'Too many emails/notifications',
       difficultyNavigating: 'Difficulty navigating the platform',
-      sercurityConcerns: 'Account security concerns',
+      securityConcerns: 'Account security concerns',
       personalReasons: 'Personal reasons',
       other: 'Other',
     },

@@ -10,3 +10,14 @@ export const DELETE_REASONS = {
 } as const;
 
 export type DeleteReason = keyof typeof DELETE_REASONS;
+
+export const DELETE_REASONS_ORDERED: readonly DeleteReason[] = [
+  'noLongerUsing',
+  'foundABetter',
+  'privacyConcerns',
+  'tooManyEmailNoti',
+  'difficultyNavigating',
+  'securityConcerns',
+  'personalReasons',
+  'other',
+] as const;

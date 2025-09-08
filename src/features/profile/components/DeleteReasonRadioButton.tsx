@@ -28,7 +28,12 @@ const DeleteReasonRadioButton = ({
   };
 
   return (
-    <TouchableOpacity onPress={handleSelect}>
+    <TouchableOpacity
+      onPress={handleSelect}
+      accessibilityRole='radio'
+      accessibilityState={{ selected: isSelected }}
+      accessibilityLabel={t(`deleteAccount.deleteReasons.${reason}`)}
+    >
       <Box
         height={42}
         flexDirection='row'
