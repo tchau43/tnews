@@ -14,6 +14,7 @@ import Trash05 from '@/components/common/Icons/Trash05';
 import Locked from '@/components/common/Icons/Locked';
 import ChevronRight from '@/components/common/Icons/ChevronRight';
 import QuestionCircle from '@/components/common/Icons/QuestionCircle';
+import DocumentKey from '@/components/common/Icons/DocumentKey20';
 
 const icons = {
   UserCircle,
@@ -25,6 +26,7 @@ const icons = {
   Locked,
   ChevronRight,
   QuestionCircle, 
+  DocumentKey,
 };
 
 type IconName = Exclude<keyof typeof icons, 'ChevronRight'>;

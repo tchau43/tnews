@@ -10,6 +10,7 @@ import { Section } from '@/features/profile/components/Section';
 import { Item } from '@/features/profile/components/Item';
 import { LogoutButton } from '@/features/profile/components/LogoutButton';
 import { useTheme } from '@react-navigation/native';
+import ToggleSwitch from '@/components/common/Toggle /ToggleButton';
 
 export default function ProfileScreen() {
   const { colors } = useTheme();
@@ -43,11 +44,7 @@ export default function ProfileScreen() {
                   label={t('items.personalData')}
                   href='/profile/personal-data'
                 />
-                {/* <Item
-                icon='key'
-                label='Account Security'
-                href='/account-security'
-              /> */}
+                
               </Section>
 
             <Section title={t('sections.about')}>
@@ -61,6 +58,11 @@ export default function ProfileScreen() {
                 label={t('items.privacyPolicy')}
                 href='/profile/privacy-policy'
               />
+              <Item
+                icon='DocumentKey'
+                label={t('items.termsAndConditions')}
+                href='/profile/terms-and-conditions'
+              />
             </Section>
 
               <Section title={t('sections.general')}>
@@ -72,7 +74,16 @@ export default function ProfileScreen() {
                 <Item
                   icon='Bell01'
                   label={t('items.pushNotification')}
-                  href='/profile/push-notification'
+                  rightExtra={
+                    <ToggleSwitch
+                      containerStyle={{ width: 44, height: 24 }}
+                      circleStyle={{ width: 20, height: 20, marginRight : 20 }}
+                      activeColor={colors.primary}
+                      inactiveColor={colors.border}
+                      value={true}
+                      onToggle={() => {}}
+                    />
+                  }
                 />
                 <Item
                   icon='Trash05'
