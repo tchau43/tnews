@@ -1,5 +1,6 @@
-import { ReactNode } from 'react';
-import type { setupAccount } from '../translations/setup-account.en';
+import type { ReactNode } from 'react';
+type SetupAccount =
+  typeof import('../translations/setup-account.en').setupAccount;
 
 export type Step = {
   key: string;
@@ -9,4 +10,4 @@ export type Step = {
   canContinue?: () => boolean;
 };
 
-export type TopicKey = keyof typeof setupAccount.topics.topicList;
+export type TopicKey = keyof SetupAccount['topics']['topicList'];
