@@ -69,7 +69,7 @@ export const Text: React.FC<TextProps> = ({
         { textDecorationLine: underline ? 'underline' : 'none' },
         fontSize
           ? {
-              fontSize: fontSize * fontScale,
+              fontSize: fontSize,
               lineHeight: fontSize * 1.25,
             }
           : undefined,

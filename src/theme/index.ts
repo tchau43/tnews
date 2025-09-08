@@ -11,8 +11,8 @@ export const lightColors = {
   // background
   backgroundSecondary: '#F6F8FA',
   background: colors.greyscale[0], // #FFFFFF (trắng)
-  surface: colors.greyscale[0], // #FFFFFF (trắng) - SỬA
-  error: colors.error[100],
+  surface: '#F2F2F7', // #FFFFFF (trắng) - SỬA
+  error: '#F2F2F7',
 
   // border
   border: colors.greyscale[100],
@@ -67,7 +67,7 @@ export const darkColors: ColorType = {
   overlay: 'rgba(0,0,0,0.8)', // nền mờ đậm hơn
   font: colors.white,
   fontBg: colors.blue[900],
-  notFontBg: colors.greyscale[800],
+  notFontBg: colors.greyscale[25],
   // insert the colors as palette
   palette: colors,
 };

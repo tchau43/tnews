@@ -29,11 +29,14 @@ function ListFont({ value, onChange, fonts = DEFAULT_FONTS }: Props) {
     background: theme.colors.background,
     surface: (theme.colors as any).surface,
     text: theme.colors.text,
-    textSecondary: (theme.colors as any).textSecondary,
+    textSecondary: theme.colors.textSecondary,
     link: (theme.colors as any).link,
     separator: (theme.colors as any).separator,
     overlay: (theme.colors as any).overlay,
   };
+
+  console.log(colors.font);
+  console.log(colors.fontBg);
 
   return (
     <Box

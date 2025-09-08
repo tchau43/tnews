@@ -1,13 +1,11 @@
 // app/(tabs)/home/news/[id].tsx
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
-import { Text } from '@/components/common/Text/Text';
 import ListBackground from '@/features/news/components/DisplaySetting/ListBackground';
 import ListFont from '@/features/news/components/DisplaySetting/ListFont';
+import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
 import type { UpNextItemType } from '@/features/news/components/UpNextList/UpNextList';
 import UpNextList from '@/features/news/components/UpNextList/UpNextList';
-import { useFontStore } from '@/store/fontStore';
-import { useThemeStore } from '@/store/themeStore';
 import type { FontKey } from '@/types/fonts';
 import { Ionicons } from '@expo/vector-icons';
 import type { BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
@@ -16,8 +14,15 @@ import {
   BottomSheetModal,
   BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
+
+import { useNewsDetailZustand } from '@/store/newsDetailZustand';
+import { darkTheme, lightTheme } from '@/theme';
 import Slider from '@react-native-community/slider';
-import { useNavigation, useTheme } from '@react-navigation/native';
+import {
+  ThemeProvider,
+  useNavigation,
+  useTheme,
+} from '@react-navigation/native';
 import { router } from 'expo-router';
 import React, {
   useCallback,
@@ -28,11 +33,42 @@ import React, {
   useState,
 } from 'react';
 import { Image, ScrollView, useWindowDimensions } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import RenderHtml from 'react-native-render-html';
 
 const NewsDetailsScreen = () => {
-  const { colorScheme, toggleTheme, setColorScheme } = useThemeStore(); // Dùng Zustand store
-  const { setFontScale, fontScale } = useFontStore();
+  const { colorScheme } = useNewsDetailZustand();
+  const localTheme = useMemo(
+    () => (colorScheme === 'dark' ? darkTheme : lightTheme),
+    [colorScheme],
+  );
+
+  return (
+    <ThemeProvider value={localTheme}>
+      <NewsDetailsContent />
+    </ThemeProvider>
+  );
+};
+
+const NewsDetailsContent = () => {
+  const {
+    fontScale,
+    setFontScale,
+    fontFamily,
+    setFontFamily,
+    backgroundColor,
+    setBackgroundColor,
+    colorScheme,
+    setColorScheme,
+    reset,
+  } = useNewsDetailZustand();
+
+  // UI controls
+  const [value, setValue] = useState(16 * fontScale);
+  const [currentValue, setCurrentValue] = useState(value);
+  const [bg, setBg] = useState(backgroundColor);
+  const [font, setFont] = useState<FontKey>(fontFamily);
+
   const theme = useTheme();
   const { width } = useWindowDimensions();
 
@@ -49,14 +85,16 @@ const NewsDetailsScreen = () => {
 
   const colors = {
     background: theme.colors.background,
-    surface: (theme.colors as any).surface,
+    surface: theme.colors.surface,
     text: theme.colors.text,
-    textSecondary: (theme.colors as any).textSecondary,
-    link: (theme.colors as any).link,
-    separator: (theme.colors as any).separator,
-    overlay: (theme.colors as any).overlay,
+    textSecondary: theme.colors.textSecondary,
+    link: theme.colors.link,
+    separator: theme.colors.separator,
+    overlay: theme.colors.overlay,
   };
 
+  console.log(theme.colors.background);
+  console.log(theme.colors.surface);
   const navigation = useNavigation();
 
   useLayoutEffect(() => {
@@ -71,8 +109,6 @@ const NewsDetailsScreen = () => {
   const [showShare, setShowShare] = useState(false);
   const [showDisplay, setShowDisplay] = useState(false);
   const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
-  const { fontFamily, setFontFamily } = useFontStore();
-  const [value, setValue] = useState(16);
   const [tempValue, setTempValue] = useState(value);
   const min = 10;
   const max = 20;
@@ -100,13 +136,11 @@ const NewsDetailsScreen = () => {
     },
   ];
   const fontSizeHtml = fontScale;
-  const [bg, setBg] = useState('#FFFFFF');
-  const [font, setFont] = useState<FontKey>(fontFamily);
   const displaySheetRef = useRef<BottomSheetModal>(null);
   const displaySnapPoints = useMemo(() => ['65%'], []);
 
   const shareSheetRef = useRef<BottomSheetModal>(null);
-  const shareSnapPoints = useMemo(() => ['40%'], []);
+  const shareSnapPoints = useMemo(() => ['55%'], []);
   const [social, setSocial] = useState({
     heart: false,
     like: false,
@@ -177,39 +211,25 @@ const NewsDetailsScreen = () => {
     [],
   );
 
-  const handleToggleTheme = () => {
-    // console.log('🚀 ~ handleToggleTheme ~ colorScheme:', colorScheme);
-    toggleTheme(); // Dùng Zustand toggleTheme
-  };
-
   const colorToThemeMap = {
     '#FFFFFF': 'light', // Trắng → light theme
     '#0D0D12': 'dark', // Đen → dark theme
-    '#56CBF5': 'blue', // Xanh → blue theme
   };
   const themeToColorMap = {
     light: '#FFFFFF',
     dark: '#0D0D12',
-    blue: '#56CBF5',
   };
 
   const handleApply = () => {
-    console.log('🚀 ~ handleApplyTheme ~ bg:', bg);
-    // Lấy theme name từ màu được chọn
-
     setFontFamily(font);
+    setBackgroundColor(bg);
+    setValue(currentValue);
     const selectedTheme = colorToThemeMap[bg as keyof typeof colorToThemeMap];
     if (selectedTheme) {
       setColorScheme(selectedTheme as 'light' | 'dark');
     }
-    // Đóng modal
-    closeDisplay();
-  };
 
-  const handleCloseModal = () => {
-    setFont(fontFamily);
-    console.log('🚀 ~ handleCloseModal ~ colorScheme:', colorScheme);
-    // setBg()
+    // closeDisplay();
   };
 
   useEffect(() => {
@@ -250,9 +270,9 @@ const NewsDetailsScreen = () => {
               />
             </Box>
 
-            <Text fontSize={25} fontWeight='bold' color={colors.text}>
+            <NewsDetailText fontSize={25} fontWeight='bold' color={colors.text}>
               News Detail
-            </Text>
+            </NewsDetailText>
 
             <Box
               onPress={handleShowMenu}
@@ -293,21 +313,33 @@ const NewsDetailsScreen = () => {
                     resizeMode='cover'
                   />
                   <Box mr={8}>
-                    <Text fontSize={16} fontWeight='bold' color={colors.text}>
+                    <NewsDetailText
+                      fontSize={16}
+                      fontWeight='bold'
+                      color={colors.text}
+                    >
                       BBC News
-                    </Text>
+                    </NewsDetailText>
                   </Box>
                   <Box>
-                    <Text fontSize={16} fontWeight='bold' color={colors.link}>
+                    <NewsDetailText
+                      fontSize={16}
+                      fontWeight='bold'
+                      color={colors.link}
+                    >
                       Following
-                    </Text>
+                    </NewsDetailText>
                   </Box>
                 </Box>
                 <Box>
-                  <Text fontSize={27} fontWeight='bold' color={colors.text}>
+                  <NewsDetailText
+                    fontSize={27}
+                    fontWeight='bold'
+                    color={colors.text}
+                  >
                     Dưỡng Hamiltonnnn feels &apos;invigorated&apos; ahead of new
                     F1 season for Ferrari
-                  </Text>
+                  </NewsDetailText>
                 </Box>
               </Box>
             </Box>
@@ -345,9 +377,13 @@ const NewsDetailsScreen = () => {
           {/* List Post */}
           <Box>
             <Box>
-              <Text fontSize={16} fontWeight='bold' color={colors.text}>
+              <NewsDetailText
+                fontSize={16}
+                fontWeight='bold'
+                color={colors.text}
+              >
                 Up Next
-              </Text>
+              </NewsDetailText>
               <Box w='100%' mt={16}>
                 <UpNextList items={upNextMock} />
               </Box>
@@ -397,9 +433,9 @@ const NewsDetailsScreen = () => {
                     size={20}
                     color={colors.text}
                   />
-                  <Text fontSize={16} color={colors.text}>
+                  <NewsDetailText fontSize={16} color={colors.text}>
                     Share
-                  </Text>
+                  </NewsDetailText>
                 </Box>
 
                 <Box h={1} bgColor={colors.separator} my={4} />
@@ -417,9 +453,9 @@ const NewsDetailsScreen = () => {
                     size={20}
                     color={colors.text}
                   />
-                  <Text fontSize={16} color={colors.text}>
+                  <NewsDetailText fontSize={16} color={colors.text}>
                     Display
-                  </Text>
+                  </NewsDetailText>
                 </Box>
 
                 <Box h={1} bgColor={colors.separator} my={4} />
@@ -433,9 +469,9 @@ const NewsDetailsScreen = () => {
                   hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                 >
                   <Ionicons name='close' size={20} color={colors.text} />
-                  <Text fontSize={16} color={colors.text}>
+                  <NewsDetailText fontSize={16} color={colors.text}>
                     Report
-                  </Text>
+                  </NewsDetailText>
                 </Box>
               </Box>
             </>
@@ -478,17 +514,21 @@ const NewsDetailsScreen = () => {
               justifyContent='center'
               alignItems='center'
             >
-              <Text
+              <NewsDetailText
                 fontSize={20}
                 fontWeight='bold'
                 align='center'
                 color={colors.text}
               >
                 Unlock more features
-              </Text>
-              <Text color={colors.textSecondary} fontSize={16} align='center'>
+              </NewsDetailText>
+              <NewsDetailText
+                color={colors.textSecondary}
+                fontSize={16}
+                align='center'
+              >
                 To access this feature, please sign in to your account
-              </Text>
+              </NewsDetailText>
 
               <Box w='100%' mt={8} gap={12}>
                 <Button text='Sign in' />
@@ -517,49 +557,46 @@ const NewsDetailsScreen = () => {
           setBg(themeToColorMap[colorScheme]);
         }}
         style={{ zIndex: 1000 }}
-        // handleStyle={{
-        //   backgroundColor: colors.surface,
-        //   borderTopLeftRadius: 20,
-        //   borderTopRightRadius: 20,
-        // }}
         backgroundStyle={{ backgroundColor: colors.background }}
         handleIndicatorStyle={{ backgroundColor: colors.separator }}
       >
         <BottomSheetScrollView contentContainerStyle={{ padding: 24, gap: 24 }}>
           <Box alignItems='center'>
-            <Text fontSize={25} fontWeight='bold' color={colors.text}>
+            <NewsDetailText fontSize={25} fontWeight='bold' color={colors.text}>
               Display Settings
-            </Text>
+            </NewsDetailText>
           </Box>
 
           <Box>
-            <Text fontSize={16} fontWeight='bold' color={colors.text}>
+            <NewsDetailText fontSize={16} fontWeight='bold' color={colors.text}>
               Font
-            </Text>
+            </NewsDetailText>
             <ListFont value={font} onChange={setFont} />
           </Box>
 
           <Box>
-            <Text fontSize={16} fontWeight='bold' color={colors.text}>
+            <NewsDetailText fontSize={16} fontWeight='bold' color={colors.text}>
               Font Size
-            </Text>
-            <Slider
-              style={{ width: '100%', height: 40 }}
-              minimumValue={min}
-              maximumValue={max}
-              step={1}
-              value={value}
-              minimumTrackTintColor='#56CBF5'
-              maximumTrackTintColor='#E5E5E5'
-              thumbTintColor='#56CBF5'
-              onSlidingComplete={setValue}
-            />
+            </NewsDetailText>
+            <GestureHandlerRootView>
+              <Slider
+                style={{ width: '100%', height: 40 }}
+                minimumValue={min}
+                maximumValue={max}
+                step={1}
+                value={value}
+                minimumTrackTintColor='#56CBF5'
+                maximumTrackTintColor='#E5E5E5'
+                thumbTintColor='#56CBF5'
+                onSlidingComplete={setCurrentValue}
+              />
+            </GestureHandlerRootView>
           </Box>
 
           <Box>
-            <Text fontSize={16} fontWeight='bold' color={colors.text}>
+            <NewsDetailText fontSize={16} fontWeight='bold' color={colors.text}>
               Background Color
-            </Text>
+            </NewsDetailText>
             <ListBackground value={bg} onChange={setBg} />
           </Box>
 
@@ -572,7 +609,10 @@ const NewsDetailsScreen = () => {
                   setFontFamily('Inter');
                   setColorScheme('light');
                   setFontScale(1);
-                  setValue(15);
+                  setBackgroundColor('#FFFFFF'); // ← Reset background color
+                  setValue(16);
+                  setBg('#FFFFFF');
+                  setFont('Inter');
                   closeDisplay();
                 }}
               />
@@ -584,93 +624,269 @@ const NewsDetailsScreen = () => {
         </BottomSheetScrollView>
       </BottomSheetModal>
 
-      {/* BottomSheet Share */}
       <BottomSheetModal
         ref={shareSheetRef}
         snapPoints={shareSnapPoints}
         enablePanDownToClose
         backdropComponent={renderBackdrop}
-        // handleStyle={{
-        //   backgroundColor: colors.surface,
-        //   borderTopLeftRadius: 20,
-        //   borderTopRightRadius: 20,
-        // }}
-        backgroundStyle={{ backgroundColor: colors.background }}
+        enableHandlePanningGesture={true}
+        enableContentPanningGesture={false}
+        style={{ zIndex: 1000 }}
+        backgroundStyle={{ backgroundColor: colors.surface }}
         handleIndicatorStyle={{ backgroundColor: colors.separator }}
       >
-        <BottomSheetScrollView contentContainerStyle={{ padding: 24 }}>
-          <Box alignItems='center' mb={16}>
-            <Text fontSize={20} fontWeight='bold' color={colors.text}>
-              Share
-            </Text>
-          </Box>
-
+        <BottomSheetScrollView contentContainerStyle={{ padding: 16 }}>
+          {/* Preview */}
           <Box
             flexDirection='row'
-            flexWrap='wrap'
-            justifyContent='space-between'
+            alignItems='center'
+            bgColor={colors.surface}
+            rounded={12}
+            p={12}
+            mb={12}
+          >
+            <Image
+              source={require('@/assets/images/newDetails1.png')}
+              style={{ width: 44, height: 44, borderRadius: 8 }}
+            />
+            <Box flex={1} mx={12}>
+              <NewsDetailText
+                numberOfLines={1}
+                fontSize={14}
+                color={colors.text}
+              >
+                Lewis Hamilton feels ‘invigorated’…
+              </NewsDetailText>
+              <NewsDetailText
+                numberOfLines={1}
+                fontSize={12}
+                color={colors.textSecondary}
+              >
+                teasernews.com
+              </NewsDetailText>
+            </Box>
+            <Box
+              w={28}
+              h={28}
+              rounded={14}
+              alignItems='center'
+              justifyContent='center'
+              bgColor={colors.surface}
+              onPress={() => shareSheetRef.current?.dismiss()}
+            >
+              <Ionicons name='close' size={18} color={colors.text} />
+            </Box>
+          </Box>
+          <Box h={1} bgColor={colors.separator} />
+          {/* People horizontal */}
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingVertical: 12 }}
           >
             {[
               {
-                src: require('@/assets/images/instagram.png'),
-                label: 'Instagram',
+                name: 'Hugo Collins',
+                badge: require('@/assets/images/messenger.png'),
               },
               {
-                src: require('@/assets/images/messenger.png'),
+                name: 'Laura Scott',
+                badge: require('@/assets/images/whatapp.png'),
+              },
+              {
+                name: 'Anne Frank',
+                badge: require('@/assets/images/whatapp.png'),
+              },
+              {
+                name: 'Jasper Jacobs',
+                badge: require('@/assets/images/messenger.png'),
+              },
+              {
+                name: 'Hugo Collins',
+                badge: require('@/assets/images/messenger.png'),
+              },
+              {
+                name: 'Laura Scott',
+                badge: require('@/assets/images/whatapp.png'),
+              },
+              {
+                name: 'Anne Frank',
+                badge: require('@/assets/images/whatapp.png'),
+              },
+              {
+                name: 'Jasper Jacobs',
+                badge: require('@/assets/images/messenger.png'),
+              },
+            ].map((p, i) => (
+              <Box key={`${p.name}-${i}`} alignItems='center' mr={20}>
+                <Box position='relative'>
+                  <Box w={54} h={54} rounded={27} bgColor={colors.separator}>
+                    <Image
+                      source={require('@/assets/images/newDetails1.png')}
+                      style={{ width: 60, height: 60, borderRadius: 7 }}
+                      borderRadius={27}
+                    />
+                  </Box>
+                  <Box
+                    position='absolute'
+                    right={-10}
+                    bottom={-10}
+                    w={20}
+                    h={20}
+                    rounded={5}
+                    bgColor={colors.background}
+                    alignItems='center'
+                    justifyContent='center'
+                  >
+                    <Image
+                      source={p.badge}
+                      style={{ width: '100%', height: '100%', borderRadius: 7 }}
+                    />
+                  </Box>
+                </Box>
+                <NewsDetailText
+                  numberOfLines={1}
+                  fontSize={12}
+                  color={colors.textSecondary}
+                  align='center'
+                  style={{ width: 76, marginTop: 6 }}
+                >
+                  {p.name}
+                </NewsDetailText>
+              </Box>
+            ))}
+          </ScrollView>
+          <Box h={1} bgColor={colors.separator} />
+          {/* Apps grid */}
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingVertical: 12 }}
+          >
+            {[
+              {
                 label: 'Messenger',
+                img: require('@/assets/images/messenger.png'),
               },
               {
-                src: require('@/assets/images/facebook.png'),
+                label: 'Whatsapp',
+                img: require('@/assets/images/whatapp.png'),
+              },
+              {
+                label: 'Twitter',
+                img: require('@/assets/images/twitter.png'),
+              },
+              {
                 label: 'Facebook',
+                img: require('@/assets/images/facebook.png'),
               },
               {
-                src: require('@/assets/images/telegram.png'),
                 label: 'Telegram',
+                img: require('@/assets/images/telegram.png'),
               },
               {
-                src: require('@/assets/images/whatapp.png'),
-                label: 'WhatsApp',
-              },
-              { src: require('@/assets/images/twitter.png'), label: 'Twitter' },
-              { src: require('@/assets/images/meta.png'), label: 'Meta' },
-              {
-                src: require('@/assets/images/snapchat.png'),
                 label: 'Snapchat',
+                img: require('@/assets/images/snapchat.png'),
               },
-            ].map(item => (
+            ].map((app, i) => (
               <Box
-                key={item.label}
-                w='25%'
+                key={app.label}
+                w={60}
+                h={60}
                 alignItems='center'
-                mb={20}
-                onPress={() => {
-                  /* TODO: share */
-                }}
+                mb={18}
+                mr={20}
+                onPress={() => {}}
               >
                 <Box
-                  w={56}
-                  h={56}
-                  rounded={28}
+                  w='100%'
+                  h='100%'
+                  rounded={16}
                   bgColor={colors.background}
                   alignItems='center'
                   justifyContent='center'
-                  mb={8}
+                  style={{
+                    shadowColor: '#000',
+                    shadowOpacity: 0.08,
+                    shadowRadius: 8,
+                    shadowOffset: { width: 0, height: 2 },
+                    elevation: 2,
+                  }}
                 >
                   <Image
-                    source={item.src}
-                    style={{ width: 40, height: 40, borderRadius: 16 }}
-                    resizeMode='cover'
+                    source={app.img}
+                    style={{ width: '100%', height: '100%', borderRadius: 8 }}
                   />
                 </Box>
-                <Text align='center' color={colors.text}>
-                  {item.label}
-                </Text>
+                <NewsDetailText
+                  fontSize={12}
+                  align='center'
+                  color={colors.text}
+                  style={{ marginTop: 6 }}
+                >
+                  {app.label}
+                </NewsDetailText>
               </Box>
             ))}
+          </ScrollView>
+          {/* Actions */}
+          <Box rounded={12} overflow='hidden'>
+            <Box
+              flexDirection='row'
+              alignItems='center'
+              justifyContent='space-between'
+              px={14}
+              py={12}
+              onPress={() => {}}
+              mb={10}
+              backgroundColor={colors.background}
+              borderRadius={8}
+            >
+              <NewsDetailText fontSize={16} color={colors.text}>
+                Copy
+              </NewsDetailText>
+              <Box
+                w={28}
+                h={28}
+                rounded={6}
+                alignItems='center'
+                justifyContent='center'
+              >
+                <Ionicons name='copy-outline' size={20} color={colors.text} />
+              </Box>
+            </Box>
+
+            <Box
+              flexDirection='row'
+              alignItems='center'
+              justifyContent='space-between'
+              px={14}
+              py={12}
+              onPress={() => {}}
+              backgroundColor={colors.background}
+              borderRadius={8}
+            >
+              <NewsDetailText fontSize={16} color={colors.text}>
+                Add to readinglist
+              </NewsDetailText>
+              <Box
+                w={28}
+                h={28}
+                rounded={6}
+                alignItems='center'
+                justifyContent='center'
+                bgColor={colors.background}
+              >
+                <Ionicons
+                  name='glasses-outline'
+                  size={20}
+                  color={colors.text}
+                />
+              </Box>
+            </Box>
           </Box>
         </BottomSheetScrollView>
       </BottomSheetModal>
-
       {/* Floating Action Bar */}
       <Box
         position='absolute'
@@ -704,7 +920,7 @@ const NewsDetailsScreen = () => {
             size={24}
             color={social.heart ? 'red' : 'black'}
           />
-          <Text color={colors.text}>764</Text>
+          <NewsDetailText color={colors.text}>764</NewsDetailText>
         </Box>
         <Box onPress={() => handleChangeSocial('like')}>
           <Ionicons

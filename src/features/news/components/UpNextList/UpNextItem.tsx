@@ -1,8 +1,9 @@
 import { Box } from '@/components/common/Layout/Box';
-import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import { Image, TouchableOpacity } from 'react-native';
+import NewsDetailText from '../Text/NewsDetailText';
 import { UpNextItemType } from './UpNextList';
+
 const UpNextItem = (item: UpNextItemType) => {
   const theme = useTheme();
 
@@ -10,7 +11,7 @@ const UpNextItem = (item: UpNextItemType) => {
     background: theme.colors.background,
     surface: (theme.colors as any).surface,
     text: theme.colors.text,
-    textSecondary: (theme.colors as any).textSecondary,
+    textSecondary: theme.colors.textSecondary,
     link: (theme.colors as any).link,
     separator: (theme.colors as any).separator,
     overlay: (theme.colors as any).overlay,
@@ -33,18 +34,19 @@ const UpNextItem = (item: UpNextItemType) => {
         />
         <Box flex={1}>
           <Box mb={8}>
-            <Text
+            <NewsDetailText
               numberOfLines={2}
               ellipsizeMode='tail'
-              fontWeight='semibold'
+              fontWeight='bold'
               fontSize={16}
+              color={colors.textSecondary}
             >
               {title}
-            </Text>
+            </NewsDetailText>
           </Box>
-          <Text color={colors.textSecondary} fontSize={12}>
+          <NewsDetailText color={colors.textSecondary} fontSize={12}>
             {timeAgo} • {category}
-          </Text>
+          </NewsDetailText>
         </Box>
       </Box>
     </TouchableOpacity>

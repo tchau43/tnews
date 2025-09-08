@@ -50,8 +50,12 @@ export default function TabLayout() {
         name='saved'
         options={{
           title: 'Saved',
-          tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name='bookmark' color={color} />
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? 'bookmark' : 'bookmark-outline'}
+              size={size ?? 28}
+              color={color}
+            />
           ),
         }}
       />

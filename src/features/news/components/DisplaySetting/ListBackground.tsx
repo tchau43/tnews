@@ -7,7 +7,7 @@ type Props = {
   colors?: string[];
 };
 
-const DEFAULT_COLORS = ['#FFFFFF', '#0D0D12', '#56CBF5'];
+const DEFAULT_COLORS = ['#FFFFFF', '#0D0D12'];
 
 export default function ListBackground({
   value,
@@ -21,11 +21,11 @@ export default function ListBackground({
         return (
           <Box
             key={c}
-            w={100}
-            h={40}
+            w='49%'
+            h={45}
             rounded={8}
             bgColor={c}
-            borderWidth={selected ? 2 : 1}
+            borderWidth={selected ? 1 : 0}
             borderColor={selected ? '#56CBF5' : '#E1E6ED'}
             onPress={() => onChange(c)}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}

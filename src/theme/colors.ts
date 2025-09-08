@@ -88,7 +88,7 @@ export const colors = {
 
 export const lightColors = {
   background: colors.greyscale[0],
-  surface: colors.greyscale[0],
+  surface: '#F2F2F7',
   text: colors.greyscale[900],
   textMuted: colors.greyscale[400],
   link: colors.success[100],

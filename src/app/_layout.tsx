@@ -7,15 +7,14 @@ import React, { Suspense, useEffect } from 'react';
 import 'react-native-reanimated';
 
 import { queryClient } from '@/lib/react-query';
-import { useThemeStore } from '@/store/themeStore';
-import { darkTheme, lightTheme } from '@/theme';
+import { lightTheme } from '@/theme';
 import { ThemeProvider } from '@react-navigation/native';
 
+import { FontLoader } from '@/components/common/FontLoader/FontLoader';
+import { useNewsDetailZustand } from '@/store/newsDetailZustand';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-
-import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 initI18n();
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -30,7 +29,7 @@ function SplashFallback() {
 }
 
 export default function RootLayout() {
-  const { colorScheme } = useThemeStore();
+  const { colorScheme } = useNewsDetailZustand();
 
   return (
     <>
@@ -38,12 +37,10 @@ export default function RootLayout() {
         <FontLoader />
       </Suspense>
       <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
-      <SafeAreaProvider>
-        <GestureHandlerRootView style={{ flex: 1 }}>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <SafeAreaProvider>
           <QueryClientProvider client={queryClient}>
-            <ThemeProvider
-              value={colorScheme === 'dark' ? darkTheme : lightTheme}
-            >
+            <ThemeProvider value={lightTheme}>
               <BottomSheetModalProvider>
                 <Stack>
                   <Stack.Screen
@@ -55,8 +52,8 @@ export default function RootLayout() {
               </BottomSheetModalProvider>
             </ThemeProvider>
           </QueryClientProvider>
-        </GestureHandlerRootView>
-      </SafeAreaProvider>
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
     </>
   );
 }
