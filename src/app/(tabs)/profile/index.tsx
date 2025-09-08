@@ -21,16 +21,22 @@ export default function ProfileScreen() {
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <UserProfile name='John Doe' email='johndoe@example.com' />
 
-        <Box mt={32} py={16} backgroundColor={colors.background} borderTopRadius={16} flex={1} >
-        <Box style={styles.card} >
-          <Box flexDirection='column' gap={12}>
-            <Section title={t('sections.personalInfo')}>
-              <Item
-                icon='UserCircle'
-                label={t('items.personalData')}
-                href='/profile/personal-data'
-              />
-              {/* <Item
+        <Box
+          mt={32}
+          py={16}
+          backgroundColor={colors.background}
+          borderTopRadius={16}
+          flex={1}
+        >
+          <Box style={styles.card}>
+            <Box flexDirection='column' gap={12}>
+              <Section title={t('sections.personalInfo')}>
+                <Item
+                  icon='UserCircle'
+                  label={t('items.personalData')}
+                  href='/profile/personal-data'
+                />
+                {/* <Item
                 icon='key'
                 label='Account Security'
                 href='/account-security'
@@ -50,27 +56,35 @@ export default function ProfileScreen() {
               />
             </Section>
 
-            <Section title={t('sections.general')}>
-              <Item icon='Globe' label={t('items.language')} href='/profile/language' />
-              <Item
-                icon='Bell01'
-                label={t('items.pushNotification')}
-                href='/profile/push-notification'
-              />
-              <Item
-                icon='Trash05'
-                label={t('items.clearCache')}
-                rightExtra={<Text fontSize={FontSize.MEDIUM}>{t('items.cacheSize', { size: 88 })}</Text>}
-              />
-              <Item
-                icon='BlockSquare'
-                label={t('items.deleteAccount')}
-                href='/profile/delete-account'
-              />
-            </Section>
+              <Section title={t('sections.general')}>
+                <Item
+                  icon='Globe'
+                  label={t('items.language')}
+                  href='/profile/language'
+                />
+                <Item
+                  icon='Bell01'
+                  label={t('items.pushNotification')}
+                  href='/profile/push-notification'
+                />
+                <Item
+                  icon='Trash05'
+                  label={t('items.clearCache')}
+                  rightExtra={
+                    <Text fontSize={FontSize.MEDIUM}>
+                      {t('items.cacheSize', { size: 88 })}
+                    </Text>
+                  }
+                />
+                <Item
+                  icon='BlockSquare'
+                  label={t('items.deleteAccount')}
+                  href='/profile/delete-account'
+                />
+              </Section>
+            </Box>
           </Box>
-        </Box>
-        <LogoutButton onPress={() => console.log('Logout pressed')} />
+          <LogoutButton onPress={() => console.log('Logout pressed')} />
         </Box>
       </ScrollView>
     </Box>

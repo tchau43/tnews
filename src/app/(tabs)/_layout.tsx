@@ -1,4 +1,3 @@
-import { Tabs, usePathname } from 'expo-router';
 import React from 'react';
 import { Platform } from 'react-native';
 
@@ -8,6 +7,10 @@ import { useTranslation } from 'react-i18next';
 
 export default function TabLayout() {
   const { colors } = useTheme();
+  const pathname = usePathname();
+
+  // Hide tab bar when in profile stack (except profile index)
+  // const shouldHideTabBar = pathname.startsWith('/profile/') && pathname !== '/profile';
   const { t } = useTranslation('screens');
 
 
@@ -16,13 +19,13 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
-        tabBarStyle
-          : Platform.select({
-              ios: {
-                position: 'absolute',
-              },
-              default: {},
-            }),
+        tabBarStyle: Platform.select({
+          ios: {
+            // Use a transparent background on iOS to show the blur effect
+            position: 'absolute',
+          },
+          default: {},
+        }),
       }}
     >
       <Tabs.Screen
