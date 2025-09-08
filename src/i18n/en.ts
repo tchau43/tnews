@@ -1,6 +1,9 @@
+import { explore } from '@/features/explore/translations/explore.en';
+import { topic } from '@/features/topics/translation/topic.en';
+
 export const en = {
   common: {
-    appName: '',
+    appName: 'Teaser News',
     ok: 'OK',
     cancel: 'Cancel',
     yes: 'Yes',
@@ -14,7 +17,33 @@ export const en = {
     back: 'Back',
     next: 'Next',
     submit: 'Submit',
+    signin: 'Sign In',
+    createAccount: 'Create an Account',
+    maybeLater: 'Maybe later',
     select: 'Select',
+  },
+  onboarding: {
+    skip: 'Skip',
+    continue: 'Continue',
+    page1: {
+      title: 'Welcome aboard, news enthusiast!',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    },
+    page2: {
+      title: 'Read news with only one app, Morning!',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    },
+    page3: {
+      title: 'Get ready to explore the world of news!',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    },
+  },
+  getStarted: {
+    title: 'Stay updated with just one tap on our platform.',
+    description: 'From all over the world, you’ll never miss a lot.',
   },
   screens: {
     profile: 'Profile',
@@ -46,6 +75,27 @@ export const en = {
       cacheSize: '{{size}} MB',
     },
     logout: 'Logout',
+    deleteAccount: {
+      title: 'Delete Account',
+      subTitle:
+        'If you need to delete an account and you’re prompted to provide a reason.',
+      deleteReasons: {
+        noLongerUsing: 'No longer using the service/platform',
+        foundABetter: 'Found a better alternative',
+        privacyConcerns: 'Privacy concerns',
+        tooManyEmailNoti: 'Too many emails/notifications',
+        difficultyNavigating: 'Difficulty navigating the platform',
+        securityConcerns: 'Account security concerns',
+        personalReasons: 'Personal reasons',
+        other: 'Other',
+      },
+      deleteAccount: 'Delete Account',
+      otherReasonPlaceholder: 'Write a message here',
+      areYouSure: 'Are you sure?',
+      warning: 'Deleting your account is permanent and cannot be undone',
+      keepAccount: 'Keep Account',
+      delete: 'Delete',
+    },
   },
   personalData: {
     labels: {
@@ -66,4 +116,8 @@ export const en = {
       saveChanges: 'Save Changes',
     },
   },
+  explore,
+  topic,
 };
+
+export default en;
