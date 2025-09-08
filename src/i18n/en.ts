@@ -97,7 +97,7 @@ export const en = {
   privacyPolicy: {
     title: 'Privacy Policy',
     introduction:
-      'At [Your App Name], we value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and protect your data when you use our app. By accessing or using [Your App Name], you agree to the practices described in this policy.',
+      'At {{appName}}, we value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and protect your data when you use our app. By accessing or using {{appName}}, you agree to the practices described in this policy.',
     sections: {
       informationWeCollect: {
         title: '1. Information We Collect',
