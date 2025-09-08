@@ -1,5 +1,8 @@
 import { explore } from '@/features/explore/translations/explore.en';
 import { topic } from '@/features/topics/translation/topic.en';
+import { supportCenter } from '@/features/support-center/translation/support-center.en';
+import { personalData } from '@/features/personal-data/translation/personal-data.en';
+import { profile } from '@/features/profile/translation/profile.en';
 
 export const en = {
   common: {
@@ -52,72 +55,12 @@ export const en = {
     deleteAccount: 'Delete Account',
     about: 'About',
     supportCenter: 'Support Center',
-    privacyPolicy: 'Privacy & Policy',
+    privacyPolicy: 'Privacy Policy',
     language: 'Language',
     pushNotification: 'Push Notifications',
-    termsAndConditions: 'Terms and Conditions',
-  },  
-  profile: {
-    sections: {
-      personalInfo: 'Personal Info',
-      about: 'About',
-      general: 'General',
-    },
-    items: {
-      personalData: 'Personal Data',
-      accountSecurity: 'Account Security',
-      supportCenter: 'Support Center',
-      privacyPolicy: 'Privacy & Policy',
-      aboutApp: 'About App',
-      language: 'Language',
-      pushNotification: 'Push Notifications',
-      clearCache: 'Clear Cache',
-      deleteAccount: 'Delete Account',
-      termsAndConditions: 'Terms and Conditions',
-      cacheSize: '{{size}} MB',
-    },
-    logout: 'Logout',
-    deleteAccount: {
-      title: 'Delete Account',
-      subTitle:
-        'If you need to delete an account and you’re prompted to provide a reason.',
-      deleteReasons: {
-        noLongerUsing: 'No longer using the service/platform',
-        foundABetter: 'Found a better alternative',
-        privacyConcerns: 'Privacy concerns',
-        tooManyEmailNoti: 'Too many emails/notifications',
-        difficultyNavigating: 'Difficulty navigating the platform',
-        securityConcerns: 'Account security concerns',
-        personalReasons: 'Personal reasons',
-        other: 'Other',
-      },
-      deleteAccount: 'Delete Account',
-      otherReasonPlaceholder: 'Write a message here',
-      areYouSure: 'Are you sure?',
-      warning: 'Deleting your account is permanent and cannot be undone',
-      keepAccount: 'Keep Account',
-      delete: 'Delete',
-    },
   },
-  personalData: {
-    labels: {
-      fullName: 'Full Name',
-      phoneNumber: 'Phone Number',
-      email: 'Email Address',
-      dateOfBirth: 'Date of Birth',
-      gender: 'Gender',
-      selectGender: 'Select gender',
-    },
-    placeholders: {
-      fullName: 'Enter your full name',
-      phoneNumber: 'Enter your phone number',
-      email: 'Enter your email',
-      dateOfBirth: 'Select date of birth',
-    },
-    actions: {
-      saveChanges: 'Save Changes',
-    },
-  },
+  profile,
+  personalData,
   privacyPolicy: {
     title: 'Privacy Policy',
     introduction:
@@ -175,33 +118,17 @@ export const en = {
       },
     },
   },
-  supportCenter: {
-    searchPlaceholder: 'Search your problems',
-    faqs: {
-      resetPassword: {
-        question: 'How do I reset my password?',
-        answer:
-          'To reset your password:\n1. Go to the login screen\n2. Tap "Forgot Password"\n3. Enter your email address\n4. Check your email for reset instructions\n5. Follow the link to create a new password',
+  supportCenter,
+  language: {
+    title: 'Suggested Languages',
+    languages: {
+      en: {
+        name: 'English',
+        nativeName: 'English',
       },
-      updateAccountInfo: {
-        question: 'How can I update my account information?',
-        answer:
-          'To update your account information (like email, phone number, or password):\n1. Open your profile settings from the main menu\n2. Select "Edit Profile"\n3. Update your details and save changes\n\nYour account will be updated immediately, and you\'ll be notified if anything is changed.',
-      },
-      technicalIssues: {
-        question: 'What should I do if I experience a technical issue?',
-        answer:
-          'If you encounter technical issues:\n1. Try closing and reopening the app\n2. Check your internet connection\n3. Restart your device\n4. Update the app to the latest version\n5. Contact our support team if the issue persists',
-      },
-      deleteAccount: {
-        question: 'How do I delete my account?',
-        answer:
-          'To delete your account:\n1. Go to Profile Settings\n2. Scroll down to "Account Management"\n3. Tap "Delete Account"\n4. Confirm your decision\n\nNote: This action cannot be undone and all your data will be permanently removed.',
-      },
-      appUpdates: {
-        question: 'Where can I find the latest updates on app features?',
-        answer:
-          'You can find the latest updates:\n1. In the app\'s "What\'s New" section\n2. On our official website\n3. Through push notifications\n4. In the app store description\n5. Follow our social media channels for announcements',
+      vi: {
+        name: 'Vietnamese',
+        nativeName: 'Tiếng Việt (Vietnamese)',
       },
     },
   },

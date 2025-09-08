@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import React from 'react';
+import { TouchableOpacity } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -7,6 +7,7 @@ import Animated, {
   interpolate,
 } from 'react-native-reanimated';
 import { Text } from '@/components/common/Text/Text';
+import { Box } from '@/components/common/Layout/Box';
 import { useTheme } from '@react-navigation/native';
 
 export interface FAQItem {
@@ -51,12 +52,9 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
   });
 
   return (
-    <View
-      style={{
-        borderBottomWidth: 1,
-        borderBottomColor: colors.border,
-        // backgroundColor: colors.,
-      }}
+    <Box
+      borderBottomWidth={1}
+      borderBottomColor={colors.border}
     >
       <TouchableOpacity
         accessibilityRole='button'
@@ -84,7 +82,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
           <Text
             fontSize={16}
             color={colors.textSecondary}
-            style={{ fontWeight: 'bold' }}
+            fontWeight='bold'
           >
             ▼
           </Text>
@@ -92,15 +90,13 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
       </TouchableOpacity>
 
       <Animated.View style={[{ overflow: 'hidden' }, contentAnimatedStyle]}>
-        <View
+        <Box
           onLayout={e => setContentHeight(e.nativeEvent.layout.height)}
-          style={{
-            paddingHorizontal: 20,
-            paddingBottom: 16,
-            position: 'absolute',
-            left: 0,
-            right: 0,
-          }}
+          px={20}
+          pb={16}
+          position='absolute'
+          left={0}
+          right={0}
         >
           <Text
             fontSize={14}
@@ -109,8 +105,8 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
           >
             {item.answer}
           </Text>
-        </View>
+        </Box>
       </Animated.View>
-    </View>
+    </Box>
   );
 };

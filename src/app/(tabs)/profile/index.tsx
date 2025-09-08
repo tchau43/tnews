@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 import React, { useCallback } from 'react';
 import { StyleSheet, ScrollView } from 'react-native';
+=======
+import React from 'react';
+import { ScrollView } from 'react-native';
+>>>>>>> feature/TNEWS-59
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,7 +19,7 @@ import ToggleSwitch from '@/components/common/Toggle /ToggleButton';
 
 export default function ProfileScreen() {
   const { colors } = useTheme();
-  const { top } = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
   const { t } = useTranslation('profile');
   const handleLogout = useCallback(async () => {
     try {
@@ -24,10 +29,10 @@ export default function ProfileScreen() {
   }, []);
 
   return (
-    <Box pt={top + 16} backgroundColor={colors.surface}>
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <UserProfile name='John Doe' email='johndoe@example.com' />
+    <Box pt={top + 16} backgroundColor={colors.surface} flex={1}>
+      <UserProfile name='John Doe' email='johndoe@example.com' />
 
+<<<<<<< HEAD
         <Box
           mt={32}
           py={16}
@@ -38,6 +43,23 @@ export default function ProfileScreen() {
         >
           <Box style={styles.card}>
             <Box flexDirection='column' gap={20}>
+=======
+      <Box
+        mt={32}
+        py={16}
+        backgroundColor={colors.background}
+        borderTopRadius={24}
+        flex={1}
+      >
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={{ flexGrow: 1, paddingBottom: bottom + 16 }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <Box borderRadius={24} px={20}>
+            <Box flexDirection='column' gap={12}>
+>>>>>>> feature/TNEWS-59
               <Section title={t('sections.personalInfo')}>
                 <Item
                   icon='UserCircle'
@@ -102,6 +124,7 @@ export default function ProfileScreen() {
               </Section>
             </Box>
           </Box>
+<<<<<<< HEAD
           <LogoutButton onPress={handleLogout} />
         </Box>
       </ScrollView>
@@ -121,3 +144,11 @@ const styles = StyleSheet.create({
     // elevation: 1,
   },
 });
+=======
+        </ScrollView>
+        <LogoutButton onPress={() => console.log('Logout pressed')} />
+      </Box>
+    </Box>
+  );
+}
+>>>>>>> feature/TNEWS-59

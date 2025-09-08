@@ -1,7 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { TouchableOpacity, StyleSheet, BackHandler } from 'react-native';
+import { TouchableOpacity, BackHandler } from 'react-native';
 import { useTheme } from '@react-navigation/native';
-import ChevronDown from '@/components/common/Icons/ChevronDown';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+  interpolate,
+} from 'react-native-reanimated';
+import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
@@ -24,38 +30,44 @@ export function PhoneField<FV extends FieldValues>({
 }: PhoneFieldProps<FV>) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
-  const { t: tCommon } = useTranslation('common');
   const [country, setCountry] = useState<{ dialCode: string; flag: string }>({
     dialCode: '+84',
     flag: '🇻🇳',
   });
   const [showCountryPicker, setShowCountryPicker] = useState(false);
+  const chevronAnimation = useSharedValue(0);
 
   useEffect(() => {
-    const backAction = () => {
-      if (showCountryPicker) {
-        setShowCountryPicker(false);
-        return true;
-      }
-      return false;
-    };
-
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction,
-    );
-    return () => backHandler.remove();
+    if (!showCountryPicker) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setShowCountryPicker(false);
+      return true;
+    });
+    return () => sub.remove();
   }, [showCountryPicker]);
+
+  useEffect(() => {
+    chevronAnimation.value = withTiming(showCountryPicker ? 1 : 0, {
+      duration: 200,
+    });
+  }, [showCountryPicker]);
+
+  const chevronAnimatedStyle = useAnimatedStyle(() => {
+    const rotate = interpolate(chevronAnimation.value, [0, 1], [0, 180]);
+    return {
+      transform: [{ rotate: `${rotate}deg` }],
+    };
+  });
 
   return (
     <Box >
-      <Text fontSize={FontSize.MEDIUM} color={colors.text}>
+      <Text fontSize={FontSize.MEDIUM} color={colors.text} style={{ marginBottom: -8 }}>
         {t('labels.phoneNumber')}
       </Text>
       <Box flexDirection='row' alignItems='center'>
         <TouchableOpacity
           accessibilityRole='button'
-          accessibilityLabel='Select country code'
+          accessibilityLabel={t('accessibility.selectCountryCode')}
           accessibilityState={{ expanded: showCountryPicker }}
           onPress={() => setShowCountryPicker(true)}
           activeOpacity={0.8}
@@ -66,7 +78,6 @@ export function PhoneField<FV extends FieldValues>({
               justifyContent: 'center',
               paddingHorizontal: 12,
               borderWidth: 1,
-              gap: 8,
               minWidth: 90,
               backgroundColor: colors.background,
               borderColor: colors.border,
@@ -81,7 +92,9 @@ export function PhoneField<FV extends FieldValues>({
           <Text fontSize={FontSize.MEDIUM} color={colors.text}>
             {country.flag} {country.dialCode}
           </Text>
-          <ChevronDown size={16} color={colors.textSecondary} />
+          <Animated.View style={[chevronAnimatedStyle, { marginLeft: 8 }]}>
+            <ChevronDown size={16} color={colors.textSecondary ?? colors.text} />
+          </Animated.View>
         </TouchableOpacity>
         <Box style={{ flex: 1 }}>
           <Input
@@ -105,28 +118,30 @@ export function PhoneField<FV extends FieldValues>({
         </Box>
       </Box>
 
-      <CountryPicker
-        lang={'en'}
-        pickerButtonOnPress={item => {
-          setCountry({ dialCode: item.dial_code, flag: item.flag });
-          onCountryChange?.(item.dial_code);
-          setShowCountryPicker(false);
-        }}
-        show={showCountryPicker}
-        onBackdropPress={() => setShowCountryPicker(false)}
-        searchMessage={tCommon('search') as unknown as string}
-        enableModalAvoiding={true}
-        onRequestClose={() => setShowCountryPicker(false)}
+        <CountryPicker
+          // lang={i18n.language?.startsWith('vi') ? 'vi' : 'en'}
+          lang={'en'}
+          inputPlaceholder={t('countryPicker.searchPlaceholder')}
+          pickerButtonOnPress={(item: { dial_code: string; flag: string }) => {
+            setCountry({ dialCode: item.dial_code, flag: item.flag });
+            onCountryChange?.(item.dial_code);
+            setShowCountryPicker(false);
+          }}
+          show={showCountryPicker}
+          onBackdropPress={() => setShowCountryPicker(false)}
+          searchMessage={t('countryPicker.noResultsFound')}
+          enableModalAvoiding={true}
+          onRequestClose={() => setShowCountryPicker(false)}
         style={{
           modal: {
             height: '70%',
-            backgroundColor: colors.surface,
+            backgroundColor: colors.surface ?? colors.card,
           },
           countryName: {
             color: colors.text,
           },
           dialCode: {
-            color: colors.textSecondary,
+            color: colors.textSecondary ?? colors.text,
           },
         }}
       />
@@ -134,15 +149,3 @@ export function PhoneField<FV extends FieldValues>({
   );
 }
 
-const styles = StyleSheet.create({
-  countryCode: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 12,
-    borderRadius: 8,
-    borderWidth: 1,
-    gap: 8,
-    minWidth: 90,
-  },
-});

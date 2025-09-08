@@ -7,3 +7,5 @@ export interface PrivacyPolicySection {
 export interface PrivacyPolicyData {
   readonly sections: ReadonlyArray<PrivacyPolicySection>;
 }
+
+export type PrivacyPolicySectionType = PrivacyPolicySection;
