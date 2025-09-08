@@ -11,7 +11,7 @@ const RecentNewsScreen = () => {
   const { t } = useTranslation('home');
   return (
     <Box marginTop={5} padding={16}>
-      <Header title={t('recentNews')} onBack={() => router.back()} />
+      <Header title={t('recentNews')} />
       <RecentNewsSection
         data={recentNews}
         onPressSeeAll={() => router.push('/recent_news')}

@@ -6,14 +6,12 @@ import { trendingNews } from '@/features/home/api';
 import { FlatList, StyleSheet } from 'react-native';
 import { Header } from '@/components/header/Header';
 import { useTranslation } from 'react-i18next';
-import { useRouter } from 'expo-router';
 
 const TrendingScreen = ({ data = trendingNews }: TrendingItemProps) => {
   const { t } = useTranslation('home');
-  const router = useRouter();
   return (
     <Box marginTop={5} padding={16}>
-      <Header title={t('trendingNews')} onBack={() => router.back()} />
+      <Header title={t('trendingNews')} />
       <FlatList
         data={data}
         keyExtractor={item => item.id.toString()}

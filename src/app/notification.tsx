@@ -6,11 +6,9 @@ import { Text } from '@/components/common/Text/Text';
 import { NotificationSection } from '@/features/home/component/NotificationSection';
 import { useNotificationSections } from '@/features/home/hooks/useNotificationSections';
 import { Header } from '@/components/header/Header';
-import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 export default function NotificationScreen() {
-  const router = useRouter();
   const { colors } = useTheme();
   const { data: sections, isLoading, isError } = useNotificationSections();
   const { t } = useTranslation('home');
@@ -33,7 +31,7 @@ export default function NotificationScreen() {
 
   return (
     <Box backgroundColor={colors.background} padding={16}>
-      <Header title={t('notification')} onBack={() => router.back()} />
+      <Header title={t('notification')} />
       <FlatList
         contentContainerStyle={styles.content}
         data={sections}
