@@ -24,7 +24,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const DeleteAccountScreen = () => {
   const { t } = useTranslation('accountSetting');
-  console.log(t('deleteAccount'));
   const [selectedReason, setSelectedReason] = useState<DeleteReason>(
     DELETE_REASONS['noLongerUsing'],
   );
