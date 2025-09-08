@@ -48,7 +48,6 @@ export const en = {
   },
   explore,
   home,
-  explore,
   screens: {
     profile: 'Profile',
     personalData: 'Personal Data',
