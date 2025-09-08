@@ -13,8 +13,8 @@ export const Section: React.FC<SectionProps> = ({ title, children }) => {
   const { colors } = useTheme();
 
   return (
-    <Box mt={8}>
-      <Box flexDirection="column" gap={12}>
+    <Box>
+      <Box flexDirection="column" gap={16}>
         <Text
           fontSize={FontSize.SMALL}
           fontWeight="medium"

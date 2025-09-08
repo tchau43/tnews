@@ -57,7 +57,7 @@ export const Item: React.FC<ItemProps> = ({
       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
     >
       <Box style={styles.itemIcon}>
-        {React.createElement(icons[icon], { size: 20, color: colors.text })}
+        {React.createElement(icons[icon], { color: colors.text })}
       </Box>
       <Text fontSize={FontSize.LARGE} style={{ flex: 1 }}>
         {label}
@@ -82,8 +82,8 @@ const styles = {
   listItem: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
-    minHeight: 44,
-    paddingVertical: 10,
+    // minHeight: 44,
+    // paddingVertical: 10,
   },
   itemIcon: {
     width: 24,

@@ -17,8 +17,6 @@ export default function ProfileScreen() {
   const { t } = useTranslation('profile');
   const handleLogout = useCallback(async () => {
     try {
-      // await auth.signOut();
-      // router.replace('/auth/login');
     } catch (e) {
       console.warn('Logout failed', e);
     }
@@ -38,7 +36,7 @@ export default function ProfileScreen() {
           flex={1}
         >
           <Box style={styles.card}>
-            <Box flexDirection='column' gap={12}>
+            <Box flexDirection='column' gap={20}>
               <Section title={t('sections.personalInfo')}>
                 <Item
                   icon='UserCircle'
@@ -104,7 +102,7 @@ const styles = StyleSheet.create({
   card: {
     // backgroundColor: 'white',
     borderRadius: 16,
-    paddingHorizontal: 20,
+    paddingHorizontal: 28,
     // shadowColor: '#000',
     // shadowOffset: { width: 0, height: 2 },
     // shadowOpacity: 0.1,
