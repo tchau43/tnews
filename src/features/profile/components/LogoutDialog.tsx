@@ -1,11 +1,12 @@
 import React from 'react';
-import { Modal, TouchableOpacity } from 'react-native';
+import { Modal } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Button  from '@/components/common/Button';
+import RedAlert from '@/assets/icons/svg/RedAlert';
 
 export interface LogoutDialogProps {
   visible: boolean;
@@ -39,28 +40,17 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
           borderTopRightRadius={20}
           p={24}
           w="100%"
-          minHeight={375} 
+          h={340}
           justifyContent="flex-end"
         >
           {/* Warning Icon */}
-          <Box alignItems="center" mb={16}>
-            <Box
-              w={48}
-              h={48}
-              borderRadius={24}
-              backgroundColor="#FEE2E2"
-              alignItems="center"
-              justifyContent="center"
-            >
-              <Text fontSize={24} color="#DC2626" fontWeight="bold">
-                !
-              </Text>
-            </Box>
+          <Box alignItems="center" mb={32}>
+            <RedAlert size={76} />
           </Box>
 
           {/* Title */}
           <Text
-            fontSize={FontSize.EXTRA_LARGE}
+            fontSize={24}
             fontWeight="bold"
             color={colors.text}
             style={{
@@ -77,7 +67,7 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
             color={colors.textSecondary}
             style={{
               textAlign: 'center',
-              marginBottom: 24,
+              marginBottom: 32,
               lineHeight: 20,
             }}
           >
@@ -86,20 +76,33 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
 
           {/* Action Buttons */}
           <Box flexDirection="row" gap={12}>
-            <Button
-              text={t('logout.cancel')}
-              variant="secondary"
-              onPress={onClose}
-              style={{
-                borderColor: colors.error,
-              }}
-            />
+            <Box flex={1}>
+              <Button
+                text={t('logout.confirm')}
+                variant="tertiary"
+                onPress={onConfirm}
+                contentStyle={{
+                  backgroundColor: colors.background,
+                  borderWidth: 1,
+                  borderColor: colors.error,
+                  paddingVertical: 12,
+                }}
+                textStyle={{ color: colors.error, fontWeight: 'bold', fontSize: FontSize.LARGE }}
+              />
+            </Box>
 
-            <Button
-              text={t('logout.confirm')}
-              variant="primary"
-              onPress={onConfirm}
-            />
+            <Box flex={1}>
+              <Button
+                text={t('logout.cancel')}
+                variant="primary"
+                onPress={onClose}
+                contentStyle={{
+                  backgroundColor: colors.primary,
+                  paddingVertical: 12,
+                }}
+                textStyle={{ color: colors.background, fontWeight: 'bold', fontSize: FontSize.LARGE }}
+              />
+            </Box>
           </Box>
         </Box>
       </Box>
