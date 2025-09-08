@@ -72,9 +72,14 @@ const ExploreScreen = () => {
         </Box>
 
         <Box marginTop={28}>
-          <Text fontWeight='semibold' fontSize={16}>
-            {t('trendingTopics')}
-          </Text>
+          <Box
+            onPress={() => router.push('/explore/topics')}
+            accessibilityRole='button'
+          >
+            <Text fontWeight='semibold' fontSize={16}>
+              {t('trendingTopics')}
+            </Text>
+          </Box>
 
           <Box flexDirection='row' flexWrap='wrap' gap={10} marginTop={16}>
             {trendingTopics?.map(topic => {
