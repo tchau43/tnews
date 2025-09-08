@@ -21,71 +21,56 @@ export default function ProfileScreen() {
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <UserProfile name='John Doe' email='johndoe@example.com' />
 
-        <Box
-          mt={32}
-          py={16}
-          backgroundColor={colors.background}
-          borderTopRadius={16}
-          flex={1}
-        >
-          <Box style={styles.card}>
-            <Box flexDirection='column' gap={12}>
-              <Section title={t('sections.personalInfo')}>
-                <Item
-                  icon='UserCircle'
-                  label={t('items.personalData')}
-                  href='/personal-data'
-                />
-                {/* <Item
+        <Box mt={32} py={16} backgroundColor={colors.background} borderTopRadius={16} flex={1} >
+        <Box style={styles.card} >
+          <Box flexDirection='column' gap={12}>
+            <Section title={t('sections.personalInfo')}>
+              <Item
+                icon='UserCircle'
+                label={t('items.personalData')}
+                href='/profile/personal-data'
+              />
+              {/* <Item
                 icon='key'
                 label='Account Security'
                 href='/account-security'
               /> */}
               </Section>
 
-              <Section title={t('sections.about')}>
-                <Item
-                  icon='QuestionCircle'
-                  label={t('items.supportCenter')}
-                  href='/support-center'
-                />
-                <Item
-                  icon='Locked'
-                  label={t('items.privacyPolicy')}
-                  href='/privacy-policy'
-                />
-                {/* <Item icon='InformationCircle' label={t('items.aboutApp')} href='/about' /> */}
-              </Section>
+            <Section title={t('sections.about')}>
+              <Item
+                icon='QuestionCircle'
+                label={t('items.supportCenter')}
+                href='/profile/support-center'
+              />
+              <Item
+                icon='Locked'
+                label={t('items.privacyPolicy')}
+                href='/profile/privacy-policy'
+              />
+            </Section>
 
-              <Section title={t('sections.general')}>
-                <Item
-                  icon='Globe'
-                  label={t('items.language')}
-                  href='/language'
-                />
-                <Item
-                  icon='Bell01'
-                  label={t('items.pushNotification')}
-                  href='/push-notification'
-                />
-                <Item
-                  icon='Trash05'
-                  label={t('items.clearCache')}
-                  rightExtra={
-                    <Text fontSize={FontSize.MEDIUM}>
-                      {t('items.cacheSize', { size: 88 })}
-                    </Text>
-                  }
-                />
-                <Item
-                  icon='BlockSquare'
-                  label={t('items.deleteAccount')}
-                  href='/delete-account'
-                />
-              </Section>
-            </Box>
+            <Section title={t('sections.general')}>
+              <Item icon='Globe' label={t('items.language')} href='/profile/language' />
+              <Item
+                icon='Bell01'
+                label={t('items.pushNotification')}
+                href='/profile/push-notification'
+              />
+              <Item
+                icon='Trash05'
+                label={t('items.clearCache')}
+                rightExtra={<Text fontSize={FontSize.MEDIUM}>{t('items.cacheSize', { size: 88 })}</Text>}
+              />
+              <Item
+                icon='BlockSquare'
+                label={t('items.deleteAccount')}
+                href='/profile/delete-account'
+              />
+            </Section>
           </Box>
-          <LogoutButton onPress={() => console.log('Logout pressed')} />
+        </Box>
+        <LogoutButton onPress={() => console.log('Logout pressed')} />
         </Box>
       </ScrollView>
     </Box>
