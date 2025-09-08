@@ -5,6 +5,7 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import Button  from '@/components/common/Button';
 
 export interface LogoutDialogProps {
   visible: boolean;
@@ -23,7 +24,6 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
   return (
     <Modal
       visible={visible}
-      style={{ height: 375 }}
       transparent
       animationType="slide"
       onRequestClose={onClose}
@@ -32,7 +32,6 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
         flex={1}
         backgroundColor="rgba(0, 0, 0, 0.5)"
         justifyContent="flex-end"
-        h="100%"
       >
         <Box
           backgroundColor={colors.background}
@@ -40,6 +39,8 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
           borderTopRightRadius={20}
           p={24}
           w="100%"
+          minHeight={375} 
+          justifyContent="flex-end"
         >
           {/* Warning Icon */}
           <Box alignItems="center" mb={16}>
@@ -85,51 +86,20 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
 
           {/* Action Buttons */}
           <Box flexDirection="row" gap={12}>
-            <TouchableOpacity
+            <Button
+              text={t('logout.cancel')}
+              variant="secondary"
               onPress={onClose}
               style={{
-                flex: 1,
-                paddingVertical: 12,
-                paddingHorizontal: 16,
-                borderRadius: 8,
-                borderWidth: 1,
-                borderColor: '#DC2626',
-                backgroundColor: 'transparent',
+                borderColor: colors.error,
               }}
-            >
-              <Text
-                fontSize={FontSize.MEDIUM}
-                fontWeight="600"
-                color="#DC2626"
-                style={{
-                  textAlign: 'center',
-                }}
-              >
-                {t('logout.cancel')}
-              </Text>
-            </TouchableOpacity>
+            />
 
-            <TouchableOpacity
+            <Button
+              text={t('logout.confirm')}
+              variant="primary"
               onPress={onConfirm}
-              style={{
-                flex: 1,
-                paddingVertical: 12,
-                paddingHorizontal: 16,
-                borderRadius: 8,
-                backgroundColor: '#3B82F6',
-              }}
-            >
-              <Text
-                fontSize={FontSize.MEDIUM}
-                fontWeight="600"
-                color="#FFFFFF"
-                style={{
-                  textAlign: 'center',
-                }}
-              >
-                {t('logout.confirm')}
-              </Text>
-            </TouchableOpacity>
+            />
           </Box>
         </Box>
       </Box>
