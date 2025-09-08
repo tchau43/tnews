@@ -21,7 +21,7 @@ export default function AuthorScreen() {
   const { colors: colorsTheme } = useTheme();
 
   return (
-    <Box bgColor={colors.greyscale[25]}>
+    <Box backgroundColor={colors.greyscale[25]}>
       <Box mt={16} mx={10}>
         {isLoadingAuthor ? (
           <Box flex={1} justifyContent='center' alignItems='center'>
@@ -39,7 +39,9 @@ export default function AuthorScreen() {
           ListEmptyComponent={
             isLoadingPosts ? (
               <ActivityIndicator color={colorsTheme.primary} />
-            ) : null
+            ) : (
+              <Text color={colors.greyscale[400]}>No posts yet</Text>
+            )
           }
           refreshControl={
             <RefreshControl

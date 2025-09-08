@@ -24,7 +24,7 @@ export const MOCK_POSTS = [
   {
     id: 'p2',
     postImageUrl: 'https://i.im.ge/2025/09/06/nqM0cS.post2.jpeg',
-    title: "Why Sport Psychology is Crucial for Elite Athletes ' Success",
+    title: 'Why Sport Psychology is Crucial for Elite Athletes \' Success',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 7 * 3).toISOString(),
     topic: 'sport',
   },

@@ -15,7 +15,7 @@ export default function Author(props: AuthorDetailProps) {
   const { t } = useTranslation('author');
 
   return (
-    <Box marginX={8}>
+    <Box mx={8}>
       <Box
         flexDirection='row'
         alignItems='center'
