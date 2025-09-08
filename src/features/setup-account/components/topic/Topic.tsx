@@ -1,14 +1,11 @@
 import React from 'react';
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
-import { Text } from '@/components/common/Text/Text';
-
-import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { TopicKey } from '../../types/setup-account';
+import type { TopicKey } from '../../types/setup-account';
 import TopicItem from './TopicItem';
 import { setupAccount } from '../../translations/setup-account.en';
 
@@ -20,7 +17,6 @@ const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
   const [selectedTopics, setSelectedTopics] = useState<TopicKey[]>([]);
 
   const handleChange = (topic: TopicKey) => {
-    console.log('topic: ', topic);
     setSelectedTopics(prev => {
       if (prev.includes(topic)) {
         return prev.filter(item => item !== topic);

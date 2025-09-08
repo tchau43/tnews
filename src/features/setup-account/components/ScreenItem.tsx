@@ -1,18 +1,17 @@
 import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import Button from '@/components/common/Button';
-import { Step } from '@/app/setup_account';
-import { Dimensions } from 'react-native';
+import { useWindowDimensions } from 'react-native';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
+import type { Step } from '../types/setup-account';
 
 export function ScreenItem({ item }: { item: Step }) {
   const { colors: themeColors } = useTheme();
-  const { width } = Dimensions.get('window');
+  const { width } = useWindowDimensions();
 
   return (
-    <Box width={width} paddingX={24.5}>
+    <Box width={width} paddingX={24}>
       <Text fontWeight='semibold' fontSize={24}>
         {item.title}
       </Text>

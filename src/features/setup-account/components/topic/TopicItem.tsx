@@ -5,7 +5,7 @@ import { BorderRadius } from '@/theme/borderRadius';
 import { colors } from '@/theme/colors';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
-import { TopicKey } from '../../types/setup-account';
+import type { TopicKey } from '../../types/setup-account';
 
 const TopicItem = ({
   isSelected,

@@ -3,19 +3,13 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import React, { useRef, useState, useCallback } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { StyleSheet, Dimensions, Animated, FlatList } from 'react-native';
+import { StyleSheet, Dimensions, Animated } from 'react-native';
+import type { FlatList, ViewToken } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { ScreenItem } from '@/features/setup-account/components/ScreenItem';
 import TopicsScreen from '@/features/setup-account/components/topic/Topic';
 import { useTranslation } from 'react-i18next';
-
-type Step = {
-  key: string;
-  title: string;
-  subTitle: string;
-  render: () => React.ReactNode;
-  canContinue?: () => boolean;
-};
+import { Step } from '@/features/setup-account/types/setup-account';
 
 export default function OnboardingPager() {
   const { colors } = useTheme();
@@ -30,7 +24,7 @@ export default function OnboardingPager() {
   const viewConfig = useRef({ viewAreaCoveragePercentThreshold: 60 }).current;
 
   const onViewableItemsChanged = useRef(
-    ({ viewableItems }: { viewableItems: any[] }) => {
+    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
       const activeIndex = viewableItems?.[0]?.index;
       if (typeof activeIndex === 'number') {
         setActiveIndex(activeIndex);
@@ -87,20 +81,17 @@ export default function OnboardingPager() {
   const total = steps.length;
 
   const goNext = useCallback(() => {
-    console.log('go next: ', activeIndex, total);
     if (activeIndex < total - 1) {
       listRef.current?.scrollToIndex({
         index: activeIndex + 1,
         animated: true,
       });
-    } else {
-      console.log('DONE');
     }
   }, [activeIndex, total]);
 
-  const progressPct = progress.interpolate({
+  const progressWidth = progress.interpolate({
     inputRange: [0, total - 1],
-    outputRange: [1 / total, 1],
+    outputRange: [width / total, width],
     extrapolate: 'clamp',
   });
 
@@ -112,7 +103,7 @@ export default function OnboardingPager() {
             style={[
               styles.progressFill,
               {
-                transform: [{ scaleX: progressPct }],
+                width: progressWidth,
                 backgroundColor: colors.primary,
               },
             ]}
@@ -145,15 +136,13 @@ export default function OnboardingPager() {
 }
 
 const DemoStep = ({ onNext }: { onNext: () => void }) => (
-  <Box width='100vw'>
+  <Box width='100%'>
     <Text>You’re ready to go 🎉</Text>
   </Box>
 );
 
 const styles = StyleSheet.create({
   progressFill: {
-    ...StyleSheet.absoluteFillObject,
-    transform: [{ scaleX: 0 }],
-    transformOrigin: 'left',
+    height: '100%',
   },
 });
