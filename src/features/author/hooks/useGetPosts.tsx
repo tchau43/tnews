@@ -3,7 +3,7 @@ import { getPosts } from '../api/post';
 
 export const useGetPosts = () => {
   return useQuery({
-    queryKey: ['posts'],
+    queryKey: ['posts', 'author'],
     queryFn: getPosts,
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,

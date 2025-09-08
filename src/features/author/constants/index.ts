@@ -1,5 +1,5 @@
-import { AuthorDetail } from '@/types/author';
-import { Post } from '@/types/post';
+import type { AuthorDetail } from '@/types/author';
+import type { Post } from '@/types/post';
 
 export const MOCK_AUTHOR_DETAIL: AuthorDetail = {
   id: 'au1',
@@ -17,7 +17,7 @@ export const MOCK_POSTS = [
   {
     id: 'p1',
     postImageUrl: 'https://i.im.ge/2025/09/06/nqMSG0.post1.jpeg',
-    title: 'Sport and Society: How Major Events Impact Global Culture a...',
+    title: 'Sport and Society: How Major Events Impact Global Culture ...',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
     topic: 'world',
   },
@@ -31,7 +31,7 @@ export const MOCK_POSTS = [
   {
     id: 'p3',
     postImageUrl: 'https://i.im.ge/2025/09/06/nqMtK8.post3.jpeg',
-    title: 'The Evolution of Sport: How Technolog is Shaping the Fut...',
+    title: 'The Evolution of Sport: How Technology is Shaping the Fut...',
     createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
     topic: 'tech',
   },

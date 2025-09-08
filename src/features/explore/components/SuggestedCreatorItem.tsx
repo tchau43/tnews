@@ -19,8 +19,17 @@ const SuggestedCreatorItem: FC<SuggestedCreatorItemProps> = ({
 }) => {
   const { colors } = useTheme();
 
+  const router = useRouter();
   return (
-    <Box alignItems='center'>
+    <Box
+      alignItems='center'
+      onPress={() =>
+        router.push({ pathname: '/explore/author', params: { username } })
+      }
+      accessibilityRole='button'
+      accessibilityLabel={`Open ${name}'s author page`}
+      hitSlop={8}
+    >
       <Image source={{ uri: avatar }} style={styles.creatorAvatar} />
 
       <Box flexDirection='row' gap={2} alignItems='center' mt={8}>

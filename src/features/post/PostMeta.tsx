@@ -11,7 +11,8 @@ interface PostMetaProps {
 }
 
 const PostMeta: React.FC<PostMetaProps> = ({ createdAt }) => {
-  const timeAgo = dayjs(createdAt).fromNow();
+  const d = dayjs(createdAt);
+  const timeAgo = d.isValid() ? d.fromNow() : '';
 
   return (
     <Text color={colors.greyscale[400]} style={{ marginRight: 2 }}>

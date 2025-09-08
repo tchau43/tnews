@@ -10,16 +10,15 @@ import { useTheme } from '@react-navigation/native';
 import { ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 
 export default function AuthorScreen() {
-  const {
-    data: authorData,
-    isLoading: isLoadingAuthor,
-    isRefetching,
-    refetch,
-  } = useGetAuthorDetail();
-  const { data: postsData, isLoading: isLoadingPosts } = useGetPosts();
-  const { colors: colorsTheme } = useTheme();
+  const { data: authorData, isLoading: isLoadingAuthor } = useGetAuthorDetail();
 
-  if (!authorData) return <Text>No author found</Text>;
+  const {
+    data: postsData,
+    isLoading: isLoadingPosts,
+    isRefetching: isRefetchingPosts,
+    refetch: refetchPosts,
+  } = useGetPosts();
+  const { colors: colorsTheme } = useTheme();
 
   return (
     <Box bgColor={colors.greyscale[25]}>
@@ -28,17 +27,25 @@ export default function AuthorScreen() {
           <Box flex={1} justifyContent='center' alignItems='center'>
             <ActivityIndicator size={'large'} color={colorsTheme.primary} />
           </Box>
-        ) : (
+        ) : authorData ? (
           <Author {...authorData} />
+        ) : (
+          <Text>No author found</Text>
         )}
         <FlatList
           data={postsData ?? []}
           keyExtractor={item => item.id}
           renderItem={({ item }) => <PostItem {...item} />}
-          extraData={postsData}
-          ListEmptyComponent={isLoadingPosts ? <ActivityIndicator /> : null}
+          ListEmptyComponent={
+            isLoadingPosts ? (
+              <ActivityIndicator color={colorsTheme.primary} />
+            ) : null
+          }
           refreshControl={
-            <RefreshControl refreshing={isRefetching} onRefresh={refetch} />
+            <RefreshControl
+              refreshing={isRefetchingPosts}
+              onRefresh={refetchPosts}
+            />
           }
         />
       </Box>

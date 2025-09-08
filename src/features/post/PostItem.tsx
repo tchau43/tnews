@@ -11,12 +11,18 @@ export default function PostItem(props: Post) {
     <Box backgroundColor={colors.greyscale[0]} m={8} borderRadius={12} p={12}>
       <Box alignItems='center' flexDirection='row'>
         <Image
-          style={{ width: 80, height: 80 }}
+          style={{ width: 80, height: 80, borderRadius: 8 }}
           source={{ uri: props.postImageUrl }}
-          borderRadius={8}
+          accessibilityLabel='Post image'
         />
         <Box flex={1} ml={8}>
-          <Text style={{ flexShrink: 1 }}>{props.title}</Text>
+          <Text
+            numberOfLines={2}
+            ellipsizeMode='tail'
+            style={{ flexShrink: 1 }}
+          >
+            {props.title}
+          </Text>
           <Box flexDirection={'row'} mt={8}>
             <PostMeta createdAt={props.createdAt} />
             <Text

@@ -30,6 +30,7 @@ export default function Author(props: AuthorDetailProps) {
               backgroundColor: colorsTheme.primary,
             }}
             source={require('@/assets/images/author.png')}
+            accessibilityLabel={`${props.displayName} avatar`}
           />
           <Box ml={10} justifyContent='center'>
             <Text fontWeight='bold'>{props.displayName}</Text>
@@ -42,7 +43,11 @@ export default function Author(props: AuthorDetailProps) {
           onPress={() => props.onFollow?.(props.id)}
         />
       </Box>
-      <Text color={colors.greyscale[400]} style={{ marginTop: 20 }}>
+      <Text
+        color={colors.greyscale[400]}
+        style={{ marginTop: 20 }}
+        numberOfLines={3}
+      >
         {props.description}
       </Text>
       <Box
@@ -57,7 +62,7 @@ export default function Author(props: AuthorDetailProps) {
       >
         <Box alignItems='center' pr={10}>
           <Text fontWeight='bold' fontSize={18}>
-            {props.storiesCount}
+            {props.storiesCount.toLocaleString()}
           </Text>
           <Text color={colors.greyscale[400]}>{t('stories')}</Text>
         </Box>
@@ -69,13 +74,13 @@ export default function Author(props: AuthorDetailProps) {
           px={30}
         >
           <Text fontWeight='bold' fontSize={18}>
-            {props.followersCount}
+            {props.followersCount.toLocaleString()}
           </Text>
           <Text color={colors.greyscale[400]}>{t('followers')}</Text>
         </Box>
         <Box alignItems='center'>
           <Text fontWeight='bold' fontSize={18}>
-            {props.followingCount}
+            {props.followingCount.toLocaleString()}
           </Text>
           <Text color={colors.greyscale[400]}>{t('following')}</Text>
         </Box>

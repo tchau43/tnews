@@ -1,4 +1,4 @@
-import { AuthorDetail } from '@/types/author';
+import type { AuthorDetail } from '@/types/author';
 import { MOCK_AUTHOR_DETAIL } from '../constants';
 
 export const getAuthorDetail = async (): Promise<AuthorDetail> => {
