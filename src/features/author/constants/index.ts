@@ -17,7 +17,7 @@ export const MOCK_POSTS = [
   {
     id: 'p1',
     postImageUrl: 'https://i.im.ge/2025/09/06/nqMSG0.post1.jpeg',
-    title: 'Sport and Society: How Major Events Impact Global Culture ...',
+    title: 'Sport and Society: How Major Events Impact Global Culture',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
     topic: 'world',
   },
@@ -31,7 +31,7 @@ export const MOCK_POSTS = [
   {
     id: 'p3',
     postImageUrl: 'https://i.im.ge/2025/09/06/nqMtK8.post3.jpeg',
-    title: 'The Evolution of Sport: How Technology is Shaping the Fut...',
+    title: 'The Evolution of Sport: How Technology is Shaping the Futủe',
     createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
     topic: 'tech',
   },

@@ -10,5 +10,6 @@ export const useGetPosts = () => {
     refetchOnMount: false,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
+    placeholderData: [],
   });
 };
