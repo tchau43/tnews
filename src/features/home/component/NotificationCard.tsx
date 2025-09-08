@@ -4,12 +4,12 @@ import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import type { NotificationItem } from '@/features/home/api/notification.api';
-import type { ViewStyle } from 'react-native';
+import type { ViewStyle, StyleProp } from 'react-native';
 
 type Props = {
   item: NotificationItem;
   onPress?: (item: NotificationItem) => void;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
 };
 
 export const NotificationItemCard = memo(function NotificationItemCard({

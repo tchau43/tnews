@@ -8,13 +8,11 @@ declare module 'i18next' {
     defaultNS: 'common';
     resources: {
       common: Translation<CommonKey>;
+      screens: (typeof EN)['screens'];
+      profile: (typeof EN)['profile'];
+      personalData: (typeof EN)['personalData'];
       explore: (typeof EN)['explore'];
-      home: Translation<HomeKey>
-      common: (typeof EN['common']);
-      screens: (typeof EN['screens']);
-      profile: (typeof EN['profile']);
-      personalData: (typeof EN['personalData']);
-      explore: (typeof EN['explore']);
+      home: Translation<HomeKey>;
     };
   }
 }

@@ -4,7 +4,7 @@ export type NotificationItem = {
   description: string;
   time: string;
   createdAt: string;
-  iconUri?: string
+  iconUri?: string;
 };
 
 export type NotificationSection = {
@@ -20,7 +20,7 @@ const MOCK_NOTIFICATIONS: NotificationItem[] = [
     id: '1',
     title: 'Notifications',
     description:
-      'Lorem Ipsum has been the industry"s standard dummy text ever since the...',
+      'Lorem Ipsum has been the industry’s standard dummy text ever since the...',
     time: '8.34 AM',
     createdAt: iso(now),
   },
@@ -28,7 +28,7 @@ const MOCK_NOTIFICATIONS: NotificationItem[] = [
     id: '2',
     title: 'Notifications',
     description:
-      'Lorem Ipsum has been the industry"s standard dummy text ever since the...',
+        'Lorem Ipsum has been the industry’s standard dummy text ever since the...',
     time: '10.12 AM',
     createdAt: iso(now),
   },
@@ -36,7 +36,7 @@ const MOCK_NOTIFICATIONS: NotificationItem[] = [
     id: '3',
     title: 'Notifications',
     description:
-      'Lorem Ipsum has been the industry"s standard dummy text ever since the...',
+        'Lorem Ipsum has been the industry’s standard dummy text ever since the...',
     time: '4.02 PM',
     createdAt: iso(now),
   },
@@ -77,7 +77,7 @@ function getSectionTitle(d: Date, today = new Date()): string {
     today.getDate(),
   );
   const ddUTC = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
-  const diffDays = Math.floor((tdUTC - ddUTC) / MS_PER_DAY);
+  const diffDays = Math.max(0, Math.floor((tdUTC - ddUTC) / MS_PER_DAY));
 
   if (diffDays === 0) return 'Today';
   if (diffDays === 1) return 'Yesterday';

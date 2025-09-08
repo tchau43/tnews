@@ -31,7 +31,7 @@ export const lightColors = {
   card: colors.greyscale[0],
   rankPrimary: colors.greyscale[200],
   rank1Bg: colors.blue[50],
-  timeText: colors.greyscale[0],
+  timeText: colors.greyscale[400],
   rank1: colors.error[50],
   rank2: colors.warning[100],
 };

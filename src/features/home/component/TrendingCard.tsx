@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, TouchableOpacity } from 'react-native';
+import { Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
@@ -61,10 +61,12 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank }) => {
               width={20}
               height={20}
               borderRadius={10}
-              flex={1}
               overflow='hidden'
             >
-              <Image source={{ uri: item.authorAvatar }} style={{ flex: 1 }} />
+              <Image
+                source={{ uri: item.authorAvatar }}
+                style={styles.imageContainer}
+              />
             </Box>
             <Text
               numberOfLines={1}
@@ -104,3 +106,11 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank }) => {
 };
 
 export default TrendingCard;
+
+const styles = StyleSheet.create({
+  imageContainer: {
+    flex: 1,
+    width: 20,
+    height: 20,
+  },
+});
