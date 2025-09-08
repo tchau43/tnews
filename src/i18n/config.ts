@@ -21,6 +21,8 @@ const initI18n = () => {
     fallbackLng: 'en',
     debug: true,
     resources: newResources,
+    defaultNS: 'common',
+    ns: ['common', 'onboarding', 'getStarted'],
   });
 };
 

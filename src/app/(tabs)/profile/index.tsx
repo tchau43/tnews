@@ -34,7 +34,7 @@ export default function ProfileScreen() {
                 <Item
                   icon='UserCircle'
                   label={t('items.personalData')}
-                  href='/personal-data'
+                  href='/profile/personal-data'
                 />
                 {/* <Item
                 icon='key'
@@ -47,12 +47,12 @@ export default function ProfileScreen() {
                 <Item
                   icon='QuestionCircle'
                   label={t('items.supportCenter')}
-                  href='/support-center'
+                  href='/profile/support-center'
                 />
                 <Item
                   icon='Locked'
                   label={t('items.privacyPolicy')}
-                  href='/privacy-policy'
+                  href='/profile/privacy-policy'
                 />
                 {/* <Item icon='InformationCircle' label={t('items.aboutApp')} href='/about' /> */}
               </Section>
@@ -61,12 +61,12 @@ export default function ProfileScreen() {
                 <Item
                   icon='Globe'
                   label={t('items.language')}
-                  href='/language'
+                  href='/profile/language'
                 />
                 <Item
                   icon='Bell01'
                   label={t('items.pushNotification')}
-                  href='/push-notification'
+                  href='/profile/push-notification'
                 />
                 <Item
                   icon='Trash05'
@@ -80,7 +80,7 @@ export default function ProfileScreen() {
                 <Item
                   icon='BlockSquare'
                   label={t('items.deleteAccount')}
-                  href='/delete-account'
+                  href='/profile/delete-account'
                 />
               </Section>
             </Box>
