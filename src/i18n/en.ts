@@ -1,4 +1,5 @@
 import { explore } from '@/features/explore/translations/explore.en';
+import { topic } from '@/features/topics/translation/topic.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
 
 export const en = {
@@ -45,7 +46,6 @@ export const en = {
     title: 'Stay updated with just one tap on our platform.',
     description: 'From all over the world, you’ll never miss a lot.',
   },
-  explore,
   screens: {
     profile: 'Profile',
     personalData: 'Personal Data',
@@ -118,5 +118,8 @@ export const en = {
     },
   },
   explore,
+  topic,
   setupAccount,
 };
+
+export default en;
