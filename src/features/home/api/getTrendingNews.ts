@@ -54,13 +54,4 @@ export const trendingNews: TrendingNewsItem[] = [
     timeText: '5 hours ago',
     category: 'Entertainment',
   },
-  {
-    id: 't6',
-    rank: 6,
-    author: 'Nora Hassan',
-    authorAvatar: 'https://i.pravatar.cc/100?img=6',
-    title: 'Global leaders meet to discuss climate adaptation funding',
-    timeText: '3 hours ago',
-    category: 'World',
-  },
 ];
