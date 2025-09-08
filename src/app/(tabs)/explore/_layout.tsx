@@ -8,10 +8,10 @@ export default function ExploreLayout() {
   return (
     <Stack
       screenOptions={{
-        headerShown: false,
         ...(Platform.OS === 'ios'
           ? { animation: 'simple_push', animationDuration: 300 }
           : { animation: 'slide_from_right' }),
+        headerTitleAlign: 'center',
       }}
     >
       <Stack.Screen name='index' options={{ headerShown: false }} />

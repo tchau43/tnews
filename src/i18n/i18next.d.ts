@@ -4,6 +4,8 @@ import 'i18next';
 import type en from './en';
 
 type Translation<Key> = Record<Key, string>;
+type CommonKey = keyof typeof en.common;
+type TopicKey = keyof typeof en.topic;
 
 declare module 'i18next' {
   export interface CustomTypeOptions {
@@ -15,5 +17,3 @@ declare module 'i18next' {
     };
   }
 }
-
-type CommonKey = keyof typeof en.common;
