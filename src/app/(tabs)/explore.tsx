@@ -76,9 +76,10 @@ const ExploreScreen = () => {
 
         <Box marginTop={28}>
           <Box
-            flexDirection='row'
-            alignItems='center'
-            justifyContent='space-between'
+            onPress={() => router.push('/explore/topics')}
+            accessibilityRole='button'
+            accessibilityLabel={t('trendingTopics')}
+            hitSlop={8}
           >
             <Text fontWeight='semibold' fontSize={16}>
               {t('trendingTopics')}

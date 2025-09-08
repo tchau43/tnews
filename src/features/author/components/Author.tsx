@@ -15,7 +15,7 @@ export default function Author(props: AuthorDetailProps) {
   const { t } = useTranslation('author');
 
   return (
-    <Box>
+    <Box marginX={8}>
       <Box
         flexDirection='row'
         alignItems='center'
@@ -29,7 +29,7 @@ export default function Author(props: AuthorDetailProps) {
               borderRadius: 50,
               backgroundColor: colorsTheme.primary,
             }}
-            source={require('@/assets/images/author.png')}
+            source={{ uri: props.avatarUrl }}
             accessibilityLabel={`${props.displayName} avatar`}
           />
           <Box ml={10} justifyContent='center'>
@@ -45,7 +45,7 @@ export default function Author(props: AuthorDetailProps) {
       </Box>
       <Text
         color={colors.greyscale[400]}
-        style={{ marginTop: 20 }}
+        style={{ marginTop: 8 }}
         numberOfLines={3}
       >
         {props.description}
@@ -55,8 +55,8 @@ export default function Author(props: AuthorDetailProps) {
         justifyContent='space-around'
         alignItems='center'
         p={20}
-        mt={20}
-        mb={24}
+        mt={8}
+        mb={12}
         borderBottom={1}
         borderColor={colors.greyscale[100]}
       >

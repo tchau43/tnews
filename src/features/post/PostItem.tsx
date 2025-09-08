@@ -8,7 +8,13 @@ import PostMeta from './PostMeta';
 
 export default function PostItem(props: Post) {
   return (
-    <Box backgroundColor={colors.greyscale[0]} m={8} borderRadius={12} p={12}>
+    <Box
+      backgroundColor={colors.greyscale[0]}
+      m={8}
+      mt={4}
+      borderRadius={12}
+      p={12}
+    >
       <Box alignItems='center' flexDirection='row'>
         <Image
           style={{ width: 80, height: 80, borderRadius: 8 }}

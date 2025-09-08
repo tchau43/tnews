@@ -3,7 +3,7 @@ import type { Post } from '@/types/post';
 
 export const MOCK_AUTHOR_DETAIL: AuthorDetail = {
   id: 'au1',
-  avatarUrl: 'src/assets/images/author.png',
+  avatarUrl: 'https://i.im.ge/2025/09/08/ns6wAf.author.png',
   displayName: 'Jane Smith',
   username: '@janesmith',
   description:
@@ -31,7 +31,7 @@ export const MOCK_POSTS = [
   {
     id: 'p3',
     postImageUrl: 'https://i.im.ge/2025/09/06/nqMtK8.post3.jpeg',
-    title: 'The Evolution of Sport: How Technology is Shaping the Futủe',
+    title: 'The Evolution of Sport: How Technology is Shaping the Future',
     createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
     topic: 'tech',
   },

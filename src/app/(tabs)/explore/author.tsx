@@ -22,7 +22,7 @@ export default function AuthorScreen() {
 
   return (
     <Box bgColor={colors.greyscale[25]}>
-      <Box mt={18} mx={10}>
+      <Box mt={16} mx={10}>
         {isLoadingAuthor ? (
           <Box flex={1} justifyContent='center' alignItems='center'>
             <ActivityIndicator size={'large'} color={colorsTheme.primary} />
