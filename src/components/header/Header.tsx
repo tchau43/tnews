@@ -6,12 +6,9 @@ import { MoreButton } from './HeaderMoreButton';
 
 type HeaderProps = {
   title?: string;
-  onBack?: () => void;
-  onMorePress?: () => void;
   showBack?: boolean;
   showMore?: boolean;
   rightSlot?: React.ReactNode;
-  leftSlot?: React.ReactNode;
 };
 
 export const Header: React.FC<HeaderProps> = ({
