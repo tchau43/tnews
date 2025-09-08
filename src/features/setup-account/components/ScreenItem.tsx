@@ -16,13 +16,15 @@ export function ScreenItem({ item }: { item: Step }) {
         {item.title}
       </Text>
       <Text
-        style={{ flexWrap: 'wrap', marginTop: 4 }}
+        style={{ marginTop: 4 }}
         fontSize={FontSize.MEDIUM}
         color={themeColors.textSecondary}
       >
         {item.subTitle}
       </Text>
-      <Box flex={1}>{item.render()}</Box>
+      <Box flex={1}>
+        <item.render />
+      </Box>
     </Box>
   );
 }

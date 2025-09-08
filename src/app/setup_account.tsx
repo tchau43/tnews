@@ -1,21 +1,21 @@
 import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import React, { useRef, useState, useCallback } from 'react';
+import React, { useRef, useState, useCallback, useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { StyleSheet, Dimensions, Animated } from 'react-native';
+import { StyleSheet, Animated, useWindowDimensions } from 'react-native';
 import type { FlatList, ViewToken } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { ScreenItem } from '@/features/setup-account/components/ScreenItem';
 import TopicsScreen from '@/features/setup-account/components/topic/Topic';
 import { useTranslation } from 'react-i18next';
-import { Step } from '@/features/setup-account/types/setup-account';
+import type { Step } from '@/features/setup-account/types/setup-account';
 
 export default function OnboardingPager() {
   const { colors } = useTheme();
   const { t } = useTranslation('setupAccount');
 
-  const { width } = Dimensions.get('window');
+  const { width } = useWindowDimensions();
   const { top } = useSafeAreaInsets();
   const [activeIndex, setActiveIndex] = useState(0);
   const listRef = useRef<FlatList<Step>>(null);
@@ -41,45 +41,6 @@ export default function OnboardingPager() {
     }
   }, [activeIndex]);
 
-  const steps: Step[] = [
-    {
-      key: '1',
-      title: 'Pick your interests',
-      subTitle:
-        'Choose your country to help us show news and content relevant to your region',
-      render: () => <DemoStep onNext={goNext} />,
-    },
-    {
-      key: '2',
-      title: t('topics.title'),
-      subTitle: t('topics.subTitle'),
-      render: () => <TopicsScreen onNext={goNext} />,
-    },
-    {
-      key: '3',
-      title: 'All set!',
-      subTitle:
-        'Choose your country to help us show news and content relevant to your region',
-      render: () => <DemoStep onNext={goNext} />,
-    },
-    {
-      key: '4',
-      title: 'All set!',
-      subTitle:
-        'Choose your country to help us show news and content relevant to your region',
-      render: () => <DemoStep onNext={goNext} />,
-    },
-    {
-      key: '5',
-      title: 'All set!',
-      subTitle:
-        'Choose your country to help us show news and content relevant to your region',
-      render: () => <DemoStep onNext={goNext} />,
-    },
-  ];
-
-  const total = steps.length;
-
   const goNext = useCallback(() => {
     if (activeIndex < total - 1) {
       listRef.current?.scrollToIndex({
@@ -87,7 +48,49 @@ export default function OnboardingPager() {
         animated: true,
       });
     }
-  }, [activeIndex, total]);
+  }, [activeIndex]);
+
+  const steps: Step[] = useMemo(
+    () => [
+      {
+        key: '1',
+        title: 'Pick your interests',
+        subTitle:
+          'Choose your country to help us show news and content relevant to your region',
+        render: () => <DemoStep onNext={goNext} />,
+      },
+      {
+        key: '2',
+        title: t('topics.title'),
+        subTitle: t('topics.subTitle'),
+        render: () => <TopicsScreen onNext={goNext} />,
+      },
+      {
+        key: '3',
+        title: 'All set!',
+        subTitle:
+          'Choose your country to help us show news and content relevant to your region',
+        render: () => <DemoStep onNext={goNext} />,
+      },
+      {
+        key: '4',
+        title: 'All set!',
+        subTitle:
+          'Choose your country to help us show news and content relevant to your region',
+        render: () => <DemoStep onNext={goNext} />,
+      },
+      {
+        key: '5',
+        title: 'All set!',
+        subTitle:
+          'Choose your country to help us show news and content relevant to your region',
+        render: () => <DemoStep onNext={goNext} />,
+      },
+    ],
+    [goNext, t],
+  );
+
+  const total = steps.length;
 
   const progressWidth = progress.interpolate({
     inputRange: [0, total - 1],
@@ -123,6 +126,11 @@ export default function OnboardingPager() {
         bounces={false}
         showsHorizontalScrollIndicator={false}
         renderItem={({ item }) => <ScreenItem item={item} />}
+        getItemLayout={(_, index) => ({
+          length: width,
+          offset: width * index,
+          index,
+        })}
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { x: scrollX } } }],
           { useNativeDriver: false },

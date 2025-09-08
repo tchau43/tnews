@@ -1,10 +1,11 @@
+import { ReactNode } from 'react';
 import type { setupAccount } from '../translations/setup-account.en';
 
 export type Step = {
   key: string;
   title: string;
   subTitle: string;
-  render: () => React.ReactNode;
+  render: () => ReactNode;
   canContinue?: () => boolean;
 };
 
