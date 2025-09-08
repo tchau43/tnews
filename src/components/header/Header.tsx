@@ -16,7 +16,7 @@ export const Header: React.FC<HeaderProps> = ({
   showMore = true,
 }) => {
   return (
-    <Box flexDirection='row' alignItems='center' height={56}>
+    <Box flexDirection='row' alignItems='center' height={56} paddingX={24}>
       <Box>{showBack && <GoBackButton />}</Box>
       <Box flex={1} justifyContent='center' alignItems='center'>
         <Text numberOfLines={1} fontSize={18} fontWeight='semibold'>

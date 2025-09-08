@@ -24,7 +24,7 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
   const { t } = useTranslation('home');
 
   return (
-    <Box>
+    <Box padding={24}>
       {title && (
         <Box
           flexDirection='row'
@@ -46,7 +46,6 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
         data={data}
         keyExtractor={it => it.id}
         scrollEnabled={false}
-        ItemSeparatorComponent={() => <Box height={10} />}
         renderItem={({ item }) => (
           <RecentNewsCard item={item} onPress={onPressItem} />
         )}

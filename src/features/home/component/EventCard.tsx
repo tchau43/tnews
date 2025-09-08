@@ -24,65 +24,67 @@ export const EventCard: React.FC<Props> = ({
   const { colors } = useTheme();
 
   return (
-    <TouchableOpacity
-      activeOpacity={0.85}
-      accessibilityRole='button'
-      accessibilityLabel={title}
-      onPress={onPress}
-      style={styles.card}
-    >
-      <Box borderRadius={16} overflow='hidden'>
-        <ImageBackground
-          source={{ uri: imageUrl }}
-          style={styles.image}
-          resizeMode='cover'
-        >
-          <Box p={14} gap={8} flex={1}>
-            <Box
-              alignSelf='flex-start'
-              position='absolute'
-              top={20}
-              left={10}
-              px={10}
-              py={6}
-              borderRadius={15}
-              backgroundColor='rgba(255, 255, 255, 0.32)'
-            >
-              <Text
-                fontSize={12}
-                fontWeight='semibold'
-                color={colors.onPrimary}
-              >
-                {category}
-              </Text>
-            </Box>
-            <Text
-              numberOfLines={2}
-              fontSize={16}
-              fontWeight='bold'
-              color={colors.onPrimary}
-              style={styles.title}
-            >
-              {title}
-            </Text>
-            <Box mt={2} flexDirection='row' alignItems='center' gap={8}>
-              <Text fontSize={12} color={colors.timeText}>
-                {timeText}
-              </Text>
+    <Box paddingX={24}>
+      <TouchableOpacity
+        activeOpacity={0.85}
+        accessibilityRole='button'
+        accessibilityLabel={title}
+        onPress={onPress}
+        style={styles.card}
+      >
+        <Box borderRadius={16} overflow='hidden'>
+          <ImageBackground
+            source={{ uri: imageUrl }}
+            style={styles.image}
+            resizeMode='cover'
+          >
+            <Box p={14} gap={8} flex={1}>
               <Box
-                width={4}
-                height={4}
-                borderRadius={2}
-                backgroundColor={colors.timeText}
-              />
-              <Text fontSize={12} color={colors.timeText}>
-                {readTimeText}
+                alignSelf='flex-start'
+                position='absolute'
+                top={20}
+                left={10}
+                px={10}
+                py={6}
+                borderRadius={15}
+                backgroundColor='rgba(255, 255, 255, 0.32)'
+              >
+                <Text
+                  fontSize={12}
+                  fontWeight='semibold'
+                  color={colors.onPrimary}
+                >
+                  {category}
+                </Text>
+              </Box>
+              <Text
+                numberOfLines={2}
+                fontSize={16}
+                fontWeight='bold'
+                color={colors.onPrimary}
+                style={styles.title}
+              >
+                {title}
               </Text>
+              <Box mt={2} flexDirection='row' alignItems='center' gap={8}>
+                <Text fontSize={12} color={colors.timeText}>
+                  {timeText}
+                </Text>
+                <Box
+                  width={4}
+                  height={4}
+                  borderRadius={2}
+                  backgroundColor={colors.timeText}
+                />
+                <Text fontSize={12} color={colors.timeText}>
+                  {readTimeText}
+                </Text>
+              </Box>
             </Box>
-          </Box>
-        </ImageBackground>
-      </Box>
-    </TouchableOpacity>
+          </ImageBackground>
+        </Box>
+      </TouchableOpacity>
+    </Box>
   );
 };
 

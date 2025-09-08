@@ -7,15 +7,17 @@ import { NotificationSection } from '@/features/home/component/NotificationSecti
 import { useNotificationSections } from '@/features/home/hooks/useNotificationSections';
 import { Header } from '@/components/header/Header';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function NotificationScreen() {
   const { colors } = useTheme();
+  const { top } = useSafeAreaInsets();
   const { data: sections, isLoading, isError } = useNotificationSections();
   const { t } = useTranslation('home');
 
   if (isLoading) {
     return (
-      <Box padding={16} backgroundColor={colors.background}>
+      <Box padding={top} backgroundColor={colors.background}>
         <Text>Loading</Text>
       </Box>
     );
@@ -23,14 +25,14 @@ export default function NotificationScreen() {
 
   if (isError || !sections) {
     return (
-      <Box padding={16} backgroundColor={colors.background}>
+      <Box padding={top} backgroundColor={colors.background}>
         <Text>Error</Text>
       </Box>
     );
   }
 
   return (
-    <Box backgroundColor={colors.background} padding={16}>
+    <Box backgroundColor={colors.background} paddingTop={top}>
       <Header title={t('notification')} />
       <FlatList
         contentContainerStyle={styles.content}
@@ -46,6 +48,6 @@ export default function NotificationScreen() {
 
 const styles = StyleSheet.create({
   content: {
-    padding: 16,
+    padding: 24,
   },
 });

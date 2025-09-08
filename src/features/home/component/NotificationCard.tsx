@@ -33,7 +33,6 @@ export const NotificationItemCard = memo(function NotificationItemCard({
       <Box
         marginRight={15}
         borderRadius={50}
-        backgroundColor={colors.primary}
         width={48}
         height={48}
         alignItems='center'
@@ -43,7 +42,7 @@ export const NotificationItemCard = memo(function NotificationItemCard({
           source={
             item.iconUri
               ? { uri: item.iconUri }
-              : require('@/assets/images/icon.png')
+              : require('@/assets/images/NotificationDemo.png')
           }
           style={styles.avatar}
         />
@@ -76,14 +75,17 @@ export const NotificationItemCard = memo(function NotificationItemCard({
 const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
-    padding: 12,
+    paddingVertical: 16,
+    paddingHorizontal: 14,
     marginVertical: 5,
-    alignItems: 'center',
+    alignItems: 'flex-start',
     minHeight: 96, 
+    borderRadius: 16
+
   },
   avatar: {
-    width: 32,
-    height: 32,
+    width: 48,
+    height: 48,
     borderRadius: 32,
   },
 });

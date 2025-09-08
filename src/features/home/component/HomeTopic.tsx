@@ -4,7 +4,6 @@ import {
   FlatList,
   TouchableOpacity,
   StyleSheet,
-  View,
   type ListRenderItem,
 } from 'react-native';
 import { useTheme } from '@react-navigation/native';
@@ -50,15 +49,12 @@ export const HomeTopic: FC<Props> = ({ data, selectedId, onChange }) => {
       horizontal
       showsHorizontalScrollIndicator={false}
       keyExtractor={item => item.id}
-      contentContainerStyle={styles.container}
       style={styles.list}
       renderItem={renderItem}
-      ItemSeparatorComponent={Separator}
     />
   );
 };
 
-const Separator = () => <View style={styles.separator} />;
 
 const styles = StyleSheet.create({
   list: {
@@ -66,17 +62,12 @@ const styles = StyleSheet.create({
     flexGrow: 0,
     marginBottom: 16,
   },
-  container: {
-    paddingHorizontal: 16,
-  },
   chip: {
     height: 34,
     paddingHorizontal: 14,
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  separator: {
-    width: 10,
+    marginRight: 10
   },
 });

@@ -34,74 +34,76 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank }) => {
   }
 
   return (
-    <TouchableOpacity activeOpacity={0.9} onPress={() => onPress?.(item)}>
-      <Box
-        flexDirection='row'
-        backgroundColor={backgroundColor}
-        borderRadius={20}
-        alignItems='stretch'
-        gap={10}
-        paddingY={8}
-      >
+    <Box paddingX={24} marginBottom={16}>
+      <TouchableOpacity activeOpacity={0.9} onPress={() => onPress?.(item)}>
         <Box
-          width={42}
-          borderRadius={12}
-          paddingTop={12}
-          alignItems='center'
-          justifyContent='flex-start'
+          flexDirection='row'
+          backgroundColor={backgroundColor}
+          borderRadius={20}
+          alignItems='stretch'
+          gap={10}
+          paddingY={8}
         >
-          <Text fontSize={20} fontWeight='bold' color={textColor}>
-            {item.rank.toString().padStart(2, '0')}
-          </Text>
-        </Box>
+          <Box
+            width={42}
+            borderRadius={12}
+            paddingTop={12}
+            alignItems='center'
+            justifyContent='flex-start'
+          >
+            <Text fontSize={20} fontWeight='bold' color={textColor}>
+              {item.rank.toString().padStart(2, '0')}
+            </Text>
+          </Box>
 
-        <Box flex={1} padding={12}>
-          <Box flexDirection='row' alignItems='center' marginBottom={6} gap={8}>
+          <Box flex={1} padding={12}>
             <Box
-              width={20}
-              height={20}
-              borderRadius={10}
-              overflow='hidden'
+              flexDirection='row'
+              alignItems='center'
+              marginBottom={6}
+              gap={8}
             >
-              <Image
-                source={{ uri: item.authorAvatar }}
-                style={styles.imageContainer}
-              />
+              <Box width={20} height={20} borderRadius={10} overflow='hidden'>
+                <Image
+                  source={{ uri: item.authorAvatar }}
+                  style={styles.imageContainer}
+                />
+              </Box>
+              <Text
+                numberOfLines={1}
+                fontSize={13}
+                fontWeight='semibold'
+                color={colors.textSecondary}
+              >
+                {item.author}
+              </Text>
             </Box>
-            <Text
-              numberOfLines={1}
-              fontSize={13}
-              fontWeight='semibold'
-              color={colors.textSecondary}
-            >
-              {item.author}
-            </Text>
-          </Box>
 
-          <Box marginBottom={8}>
-            <Text numberOfLines={2} fontSize={16} fontWeight='bold'>
-              {item.title}
-            </Text>
-          </Box>
+            <Box marginBottom={8}>
+              <Text numberOfLines={2} fontSize={16} fontWeight='bold'>
+                {item.title}
+              </Text>
+            </Box>
 
-          <Box flexDirection='row' alignItems='center'>
-            <Text fontSize={12} color={colors.textSecondary}>
-              {item.timeText}
-            </Text>
-            <Box
-              width={4}
-              height={4}
-              borderRadius={10}
-              backgroundColor={colors.textSecondary}
-              marginX={6}
-            />
-            <Text fontSize={12} color={colors.textSecondary}>
-              {item.category}
-            </Text>
+            <Box flexDirection='row' alignItems='center'>
+              <Text fontSize={12} color={colors.textSecondary}>
+                {item.timeText}
+              </Text>
+              <Box
+                width={4}
+                height={4}
+                borderRadius={10}
+                backgroundColor={colors.textSecondary}
+                marginX={6}
+              />
+              <Text fontSize={12} color={colors.textSecondary}>
+                {item.category}
+              </Text>
+            </Box>
           </Box>
         </Box>
-      </Box>
-    </TouchableOpacity>
+      </TouchableOpacity>
+    </Box>
   );
 };
 

@@ -26,34 +26,37 @@ const HomeScreen = () => {
   const { t } = useTranslation('home');
 
   return (
-    <Box paddingTop={top} paddingX={16} backgroundColor={colors.background}>
+    <Box paddingTop={top} backgroundColor={colors.background} flex={1}>
       <HeaderHome
         name='Polina Shemanova'
         greeting={t('greetings')}
         hasNotification
         onPressNotification={() => router.push('/notification')}
       />
-      <Box
-        flexDirection='row'
-        alignItems='center'
-        backgroundColor={colors.card}
-        borderRadius={24}
-        paddingX={16}
-        height={52}
-        marginY={10}
-      >
-        <IconSearch color={colors.textSecondary} width={18} height={18} />
-        <TextInput
-          placeholder={'search'}
-          placeholderTextColor={colors.textSecondary}
-          style={[styles.searchInput, { color: colors.text }]}
+      <Box paddingX={24}>
+        <Box
+          flexDirection='row'
+          alignItems='center'
+          backgroundColor={colors.card}
+          borderRadius={24}
+          paddingX={16}
+          height={52}
+          marginY={10}
+        >
+          <IconSearch color={colors.textSecondary} width={18} height={18} />
+          <TextInput
+            placeholder={'search'}
+            placeholderTextColor={colors.textSecondary}
+            style={[styles.searchInput, { color: colors.text }]}
+          />
+        </Box>
+        <HomeTopic
+          data={categories}
+          selectedId={selected}
+          onChange={setSelected}
         />
       </Box>
-      <HomeTopic
-        data={categories}
-        selectedId={selected}
-        onChange={setSelected}
-      />
+
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <EventCard
           imageUrl={featuredEvent.imageUrl}

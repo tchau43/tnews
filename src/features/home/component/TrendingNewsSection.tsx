@@ -21,6 +21,7 @@ export function TrendingNewsSection({
         alignItems='center'
         justifyContent='space-between'
         marginY={18}
+        paddingX={24}
       >
         <Text fontSize={18} fontWeight='semibold' color={colors.text}>
           {title}
@@ -38,8 +39,8 @@ export function TrendingNewsSection({
         </Box>
       </Box>
       <Box>
-        {data.map((item, idx) => (
-          <Box key={item.id} marginBottom={idx === data.length - 1 ? 0 : 10}>
+        {data.map((item) => (
+          <Box key={item.id}>
             <TrendingCard item={item} onPress={onPressItem} />
           </Box>
         ))}

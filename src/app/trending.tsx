@@ -6,17 +6,19 @@ import { trendingNews } from '@/features/home/api';
 import { FlatList, StyleSheet } from 'react-native';
 import { Header } from '@/components/header/Header';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 
 const TrendingScreen = ({ data = trendingNews }: TrendingItemProps) => {
   const { t } = useTranslation('home');
+  const { top } = useSafeAreaInsets();
   return (
-    <Box marginTop={5} padding={16}>
+    <Box paddingTop={top}>
       <Header title={t('trendingNews')} />
       <FlatList
         data={data}
         keyExtractor={item => item.id.toString()}
         renderItem={({ item }) => <TrendingCard item={item} rank />}
-        ItemSeparatorComponent={() => <Box style={styles.separator} />}
         contentContainerStyle={styles.content}
       />
     </Box>
@@ -28,6 +30,7 @@ export default TrendingScreen;
 const styles = StyleSheet.create({
   content: {
     paddingBottom: 10,
+    marginTop: 28,
   },
   separator: {
     height: 10,

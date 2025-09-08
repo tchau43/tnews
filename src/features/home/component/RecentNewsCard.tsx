@@ -28,6 +28,7 @@ export const RecentNewsCard = memo(function RecentNewsCard({
       paddingY={16}
       borderRadius={10}
       style={style}
+      marginBottom={16}
     >
       <TouchableOpacity
         onPress={handlePress}

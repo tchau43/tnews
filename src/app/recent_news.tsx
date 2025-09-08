@@ -5,12 +5,14 @@ import { RecentNewsSection } from '@/features/home/component/RecentNews';
 import { useRouter } from 'expo-router';
 import { Header } from '@/components/header/Header';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const RecentNewsScreen = () => {
   const router = useRouter();
   const { t } = useTranslation('home');
+  const { top } = useSafeAreaInsets();
   return (
-    <Box marginTop={5} padding={16}>
+    <Box paddingTop={top}>
       <Header title={t('recentNews')} />
       <RecentNewsSection
         data={recentNews}
