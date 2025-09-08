@@ -16,5 +16,11 @@ export const profile = {
     deleteAccount: 'Xóa tài khoản',
     cacheSize: '{{size}} MB',
   },
-  logout: 'Đăng xuất',
+  logout: {
+    title: 'Đăng xuất',
+    message: 'Bạn có chắc chắn muốn đăng xuất không? Bạn sẽ cần đăng nhập lại để truy cập tài khoản của bạn.',
+    cancel: 'Hủy',
+    confirm: 'Đăng xuất',
+  },
+
 } as const;

@@ -16,5 +16,10 @@ export const profile = {
     deleteAccount: 'Delete Account',
     cacheSize: '{{size}} MB',
   },
-  logout: 'Logout',
+  logout: {
+    title: 'Logout',
+    message: 'Are you sure you want to log out? You will need to sign in again to access your account.',
+    cancel: 'Cancel',
+    confirm: 'Logout',
+  },
 } as const;
