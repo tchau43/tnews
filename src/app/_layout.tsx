@@ -71,14 +71,18 @@ export default function RootLayout() {
       />
       <QueryClientProvider client={queryClient}>
         <ThemeProvider value={colorScheme === 'dark' ? darkTheme : lightTheme}>
-            <Stack screenOptions={{ headerShown: false }}>
-              <Stack.Screen name="index" />
-              <Stack.Screen name="onboarding" />
-              <Stack.Screen name="get-started" />
-              <Stack.Screen name="(auth)" />
-              <Stack.Screen name="(tabs)" />
-              <Stack.Screen name="+not-found" />
-            </Stack>
+          <Stack
+            screenOptions={{ headerShown: false }}
+            initialRouteName='setup_account'
+          >
+            <Stack.Screen name='index' />
+            <Stack.Screen name='onboarding' />
+            <Stack.Screen name='get-started' />
+            <Stack.Screen name='setup_account' />
+            <Stack.Screen name='(auth)' />
+            <Stack.Screen name='(tabs)' />
+            <Stack.Screen name='+not-found' />
+          </Stack>
         </ThemeProvider>
       </QueryClientProvider>
     </Suspense>
