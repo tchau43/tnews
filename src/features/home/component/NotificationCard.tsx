@@ -64,7 +64,7 @@ export const NotificationItemCard = memo(function NotificationItemCard({
           </Text>
         </Box>
 
-        <Text fontSize={15} numberOfLines={2}>
+        <Text fontSize={15} numberOfLines={2} style={styles.text}>
           {item.description}
         </Text>
       </Box>
@@ -88,4 +88,7 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: 32,
   },
+  text: {
+    lineHeight: 16 * 1.55
+  }
 });
