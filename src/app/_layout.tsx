@@ -1,6 +1,5 @@
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { StatusBar } from 'expo-status-bar';
 import React, { Suspense, useEffect } from 'react';
 import 'react-native-reanimated';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -74,6 +73,15 @@ export default function RootLayout() {
         fontFamily='Inter-BoldItalic'
       />
       <QueryClientProvider client={queryClient}>
+        <ThemeProvider value={colorScheme === 'dark' ? darkTheme : lightTheme}>
+            <Stack screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="index" />
+              <Stack.Screen name="onboarding" />
+              <Stack.Screen name="get-started" />
+              <Stack.Screen name="(auth)" />
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen name="+not-found" />
+            </Stack>
         <ThemeProvider value={theme}>
           <Stack
             screenOptions={{
