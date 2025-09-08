@@ -1,4 +1,5 @@
 import { explore } from '@/features/explore/translations/explore.en';
+import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
 
 export const en = {
   common: {
@@ -36,7 +37,8 @@ export const en = {
     },
     page3: {
       title: 'Get ready to explore the world of news!',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
   },
   getStarted: {
@@ -116,4 +118,5 @@ export const en = {
     },
   },
   explore,
+  setupAccount,
 };
