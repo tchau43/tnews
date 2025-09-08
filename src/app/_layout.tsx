@@ -11,6 +11,7 @@ import { useColorScheme } from 'react-native';
 import { AsyncFont } from '@/components/common/AsyncFont/AsyncFont';
 import { GoBackButton } from '@/components/header/HeaderGoBack';
 import { MoreButton } from '@/components/header/HeaderMoreButton';
+import { StatusBar } from 'expo-status-bar';
 
 initI18n();
 SplashScreen.preventAutoHideAsync();
@@ -73,15 +74,6 @@ export default function RootLayout() {
         fontFamily='Inter-BoldItalic'
       />
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider value={colorScheme === 'dark' ? darkTheme : lightTheme}>
-            <Stack screenOptions={{ headerShown: false }}>
-              <Stack.Screen name="index" />
-              <Stack.Screen name="onboarding" />
-              <Stack.Screen name="get-started" />
-              <Stack.Screen name="(auth)" />
-              <Stack.Screen name="(tabs)" />
-              <Stack.Screen name="+not-found" />
-            </Stack>
         <ThemeProvider value={theme}>
           <Stack
             screenOptions={{
@@ -95,40 +87,12 @@ export default function RootLayout() {
               headerShadowVisible: false,
             }}
           >
-            <Stack.Screen name='(tabs)' options={{ headerShown: false }} />
-            <Stack.Screen
-              name='notification'
-              options={{
-                headerShown: true,
-                title: 'Notification',
-                headerLeft: () => <GoBackButton />,
-                headerRight: () => (
-                  <MoreButton onPress={() => console.log('More pressed')} />
-                ),
-              }}
-            />
-            <Stack.Screen
-              name='trending'
-              options={{
-                headerShown: true,
-                title: 'Trending',
-                headerLeft: () => <GoBackButton />,
-                headerRight: () => (
-                  <MoreButton onPress={() => console.log('More pressed')} />
-                ),
-              }}
-            />
-            <Stack.Screen
-              name='recent_news'
-              options={{
-                headerShown: true,
-                title: 'Recent News',
-                headerLeft: () => <GoBackButton />,
-                headerRight: () => (
-                  <MoreButton onPress={() => console.log('More pressed')} />
-                ),
-              }}
-            />
+            <Stack.Screen name='(tabs)' />
+            <Stack.Screen name='notification' />
+            <Stack.Screen name='trending' />
+            <Stack.Screen name='recent_news' />
+            <Stack.Screen name='onboarding' />
+            <Stack.Screen name='get-started' />
             <Stack.Screen name='+not-found' />
           </Stack>
           <StatusBar style='auto' />

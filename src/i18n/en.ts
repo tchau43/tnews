@@ -2,8 +2,6 @@ import { home } from '@/features/home/translation/home.en';
 
 import { explore } from '@/features/explore/translations/explore.en';
 
-import { explore } from '@/features/explore/translations/explore.en';
-
 export const en = {
   common: {
     appName: 'Teaser News',
@@ -40,7 +38,8 @@ export const en = {
     },
     page3: {
       title: 'Get ready to explore the world of news!',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
   },
   getStarted: {
@@ -101,4 +100,3 @@ export const en = {
     },
   },
 };
-
