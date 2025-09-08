@@ -18,7 +18,7 @@ export default function TermsAndConditionsScreen() {
   const { colors } = useTheme();
   const { bottom } = useSafeAreaInsets();
   const { t } = useTranslation('common');
-  const { t: tTerms, i18n } = useTranslation<'terms'>('terms');
+  const { t, i18n } = useTranslation('terms');
 
   // Build sections data (ids are stable for keys)
   const data = useMemo<PrivacyPolicyData>(() => ({

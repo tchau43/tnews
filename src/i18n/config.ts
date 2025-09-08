@@ -22,7 +22,16 @@ const initI18n = () => {
     debug: true,
     resources: newResources,
     defaultNS: 'common',
-    ns: ['common', 'onboarding', 'getStarted'],
+    ns: [
+      'common',
+      'onboarding',
+      'getStarted',
+      'screens',
+      'profile',
+      'personalData',
+      'explore',
+      'topic',
+    ],
   });
 };
 
