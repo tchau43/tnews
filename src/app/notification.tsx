@@ -5,7 +5,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { NotificationSection } from '@/features/home/component/NotificationSection';
 import { useNotificationSections } from '@/features/home/hooks/useNotificationSections';
-import { Header } from '@/components/header/Header';
+import { Header } from '@/components/common/Header/HeaderBar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -33,7 +33,7 @@ export default function NotificationScreen() {
 
   return (
     <Box backgroundColor={colors.background} paddingTop={top}>
-      <Header title={t('notification')} />
+      <Header title={t('notification')} showMore={false} />
       <FlatList
         contentContainerStyle={styles.content}
         data={sections}

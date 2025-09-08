@@ -9,8 +9,6 @@ import { ThemeProvider } from '@react-navigation/native';
 import { queryClient } from '@/lib/react-query';
 import { useColorScheme } from 'react-native';
 import { AsyncFont } from '@/components/common/AsyncFont/AsyncFont';
-import { GoBackButton } from '@/components/header/HeaderGoBack';
-import { MoreButton } from '@/components/header/HeaderMoreButton';
 import { StatusBar } from 'expo-status-bar';
 
 initI18n();

@@ -43,9 +43,9 @@ const HomeScreen = () => {
           height={52}
           marginY={10}
         >
-          <IconSearch color={colors.textSecondary} width={18} height={18} />
+          <IconSearch color={colors.textSecondary} size={18} />
           <TextInput
-            placeholder={'search'}
+            placeholder={t('search')}
             placeholderTextColor={colors.textSecondary}
             style={[styles.searchInput, { color: colors.text }]}
           />

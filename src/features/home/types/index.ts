@@ -27,9 +27,7 @@ export type TrendingItemProps = {
 };
 
 export type IconProps = {
-  width?: number;
-  height?: number;
+  size?: number;
   color?: string;
   strokeWidth?: number;
-  style?: StyleProp<ViewStyle>;
 };

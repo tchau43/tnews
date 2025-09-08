@@ -17,13 +17,17 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   return (
     <Box flexDirection='row' alignItems='center' height={56} paddingX={24}>
-      <Box>{showBack && <GoBackButton />}</Box>
+      <Box position='absolute' left={24}>
+        {showBack && <GoBackButton />}
+      </Box>
       <Box flex={1} justifyContent='center' alignItems='center'>
         <Text numberOfLines={1} fontSize={18} fontWeight='semibold'>
           {title}
         </Text>
       </Box>
-      <Box>{showMore && <MoreButton />}</Box>
+      <Box position='absolute' right={24}>
+        {showMore && <MoreButton />}
+      </Box>
     </Box>
   );
 };

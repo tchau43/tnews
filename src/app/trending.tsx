@@ -4,17 +4,16 @@ import React from 'react';
 import type { TrendingItemProps } from '@/features/home/types';
 import { trendingNews } from '@/features/home/api';
 import { FlatList, StyleSheet } from 'react-native';
-import { Header } from '@/components/header/Header';
+import { Header } from '@/components/common/Header/HeaderBar';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
 
 const TrendingScreen = ({ data = trendingNews }: TrendingItemProps) => {
   const { t } = useTranslation('home');
   const { top } = useSafeAreaInsets();
   return (
     <Box paddingTop={top}>
-      <Header title={t('trendingNews')} />
+      <Header title={t('trendingNews')} showMore={false} />
       <FlatList
         data={data}
         keyExtractor={item => item.id.toString()}

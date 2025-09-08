@@ -1,29 +1,33 @@
 import React from 'react';
+import { useRouter } from 'expo-router';
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import { useTheme } from '@react-navigation/native';
-import IconMoreDetail from '@/assets/icons/IconMoreDetail';
+import IconGoBack from '@/assets/icons/IconGoBack';
 
-type Props = {
-  onPress?: () => void;
+type GoBackButtonProps = {
+  size?: number;
+  onBack?: () => void;
 };
 
-export function MoreButton({ onPress }: Props) {
+export function GoBackButton({ size = 17, onBack }: GoBackButtonProps) {
+  const router = useRouter();
   const { colors } = useTheme();
+
   return (
     <TouchableOpacity
       style={[styles.container, { backgroundColor: colors.card }]}
-      onPress={onPress}
+      onPress={onBack ?? router.back} 
       activeOpacity={0.7}
     >
-      <IconMoreDetail width={25} height={25} color={colors.text} />
+      <IconGoBack size={size} color={colors.text} />
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    width: 44,
-    height: 44,
+    width: 40,
+    height: 40,
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
