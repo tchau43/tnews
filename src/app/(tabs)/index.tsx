@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, ScrollView, TextInput } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -24,6 +24,10 @@ const HomeScreen = () => {
   const [selected, setSelected] = useState('all');
   const { colors } = useTheme();
   const { t } = useTranslation('home');
+
+  useEffect(() => {
+    router.replace('/setup_account')
+  }, [])
 
   return (
     <Box paddingTop={top} backgroundColor={colors.background} flex={1}>

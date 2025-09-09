@@ -3,14 +3,17 @@ import { useTheme } from '@react-navigation/native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CountryItem, CountryPicker } from 'react-native-country-codes-picker';
+import {
+  type CountryItem,
+  CountryPicker,
+} from 'react-native-country-codes-picker';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { StyleSheet, TouchableOpacity } from 'react-native';
 import { FontSize } from '@/theme/fonts';
 import Button from '@/components/common/Button';
-import { BorderRadius } from '@/theme/borderRadius';
 import ChevronDownIcon from '@/assets/icons/ChevronDownIcon';
+import i18next from 'i18next';
 
 const Country = ({ onNext }: { onNext: () => void }) => {
   const [show, setShow] = useState(false);
@@ -64,11 +67,13 @@ const Country = ({ onNext }: { onNext: () => void }) => {
                 {country?.flag}
               </Text>
               <Text color={themeColors.textSecondary}>
-                {country?.name['en'] || t('country.selectCountry')}
+                {country.name[i18next.language] ?? country.name.en}
               </Text>
             </Box>
           ) : (
-            <Text color={themeColors.textSecondary}>Select your country</Text>
+            <Text color={themeColors.textSecondary}>
+              {t('country.selectCountry')}
+            </Text>
           )}
 
           <ChevronDownIcon />
