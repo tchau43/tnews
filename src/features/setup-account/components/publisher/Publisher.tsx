@@ -1,12 +1,12 @@
 import React, { useCallback, useState } from 'react';
-import { FlatList, StyleSheet, TouchableOpacity } from 'react-native';
+import { FlatList, StyleSheet } from 'react-native';
 import type { ListRenderItemInfo } from 'react-native';
 import UserItem from './UserItem';
 import { Box } from '@/components/common/Layout/Box';
-import { Text } from '@/components/common/Text/Text';
 import type { User } from '../../types/setup-account';
-import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import Button from '@/components/common/Button';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const MOCK_USERS: User[] = new Array(20).fill(null).map((_, i) => ({
   id: String(i + 1),
@@ -15,7 +15,7 @@ const MOCK_USERS: User[] = new Array(20).fill(null).map((_, i) => ({
 }));
 
 export default function PublisherScreen({ onNext }: { onNext: () => void }) {
-  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
   const { t } = useTranslation('setupAccount');
   const [people, setPeople] = useState<User[]>(() =>
     MOCK_USERS.map(u => ({ ...u, isFollowed: false })),
@@ -44,44 +44,23 @@ export default function PublisherScreen({ onNext }: { onNext: () => void }) {
         contentContainerStyle={styles.container}
       />
 
-      <Box
-        left={0}
-        right={0}
-        bottom={0}
-        paddingY={16}
-        position='absolute'
-        backgroundColor={colors.surface}
-      >
-        <TouchableOpacity
+      <Box paddingBottom={insets.bottom + 6} paddingTop={12}>
+        <Button
+          text={t('topics.continue')}
+          contentStyle={{ paddingHorizontal: 13.5 }}
+          textStyle={styles.buttonTitle}
           onPress={onNext}
-          accessibilityRole='button'
-          style={[styles.cta, { backgroundColor: colors.primary }]}
-        >
-          <Text
-            color={colors.onPrimary}
-            fontSize={16}
-            fontWeight='semibold'
-            style={styles.buttonTitle}
-          >
-            {t('topics.continue')}
-          </Text>
-        </TouchableOpacity>
+        />
       </Box>
     </Box>
   );
 }
 
 const styles = StyleSheet.create({
-  cta: {
-    height: 52,
-    borderRadius: 26,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 12,
-  },
   container: { paddingBottom: 15 },
   buttonTitle: {
+    fontWeight: 'semibold',
+    fontSize: 16,
     width: 100,
-    textAlign: 'center'
-  }
+  },
 });
