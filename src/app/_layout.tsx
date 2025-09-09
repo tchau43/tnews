@@ -1,7 +1,7 @@
+import 'react-native-reanimated';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import React, { Suspense, useEffect } from 'react';
-import 'react-native-reanimated';
 import { QueryClientProvider } from '@tanstack/react-query';
 import initI18n from '@/i18n/config';
 import { darkTheme, lightTheme } from '@/theme';
@@ -9,7 +9,6 @@ import { ThemeProvider } from '@react-navigation/native';
 import { queryClient } from '@/lib/react-query';
 import { useColorScheme } from 'react-native';
 import { AsyncFont } from '@/components/common/AsyncFont/AsyncFont';
-
 
 initI18n();
 SplashScreen.preventAutoHideAsync();
