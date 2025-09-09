@@ -3,5 +3,5 @@ export type Post = {
   postImageUrl: string;
   title: string;
   createdAt: string;
-  topic?: string;
+  readMins: number;
 };

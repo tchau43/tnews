@@ -34,7 +34,7 @@ export default function Author(props: AuthorDetailProps) {
           />
           <Box ml={10} justifyContent='center'>
             <Text fontWeight='bold'>{props.displayName}</Text>
-            <Text color={colors.greyscale[400]}>{props.username}</Text>
+            <Text color={colors.greyscale[400]}>{`@${props.username}`}</Text>
           </Box>
         </Box>
         <Button

@@ -21,21 +21,20 @@ export default function PostItem(props: Post) {
           source={{ uri: props.postImageUrl }}
           accessibilityLabel='Post image'
         />
-        <Box flex={1} ml={8}>
+        <Box flex={1} ml={12}>
           <Text
             numberOfLines={2}
             ellipsizeMode='tail'
             style={{ flexShrink: 1 }}
+            color={colors.greyscale[900]}
           >
             {props.title}
           </Text>
-          <Box flexDirection={'row'} mt={8}>
+          <Box flexDirection={'row'} mt={8} gap={6}>
             <PostMeta createdAt={props.createdAt} />
-            <Text
-              color={colors.greyscale[400]}
-              style={{ textTransform: 'capitalize' }}
-            >
-              {props.topic ? `• ${props.topic}` : ''}
+            <Text color={colors.greyscale[400]}>•</Text>
+            <Text color={colors.greyscale[400]}>
+              {`${props.readMins} min reads`}
             </Text>
           </Box>
         </Box>
