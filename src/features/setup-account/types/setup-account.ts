@@ -10,4 +10,12 @@ export type Step = {
   canContinue?: () => boolean;
 };
 
+export type User = {
+  id: string;
+  name: string;
+  handle: string;
+  avatarUrl?: string;
+  isFollowed?: boolean;
+};
+
 export type TopicKey = keyof SetupAccount['topics']['topicList'];

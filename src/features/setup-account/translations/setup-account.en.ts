@@ -24,6 +24,12 @@ export const setupAccount = {
     },
     continue: 'Continue',
     skip: 'Skip',
+    follow: 'Follow',
+    following: 'Following',
+  },
+  publisher: {
+    title: 'Follow some official publisher',
+    subTitle: 'Stay updated by following trusted publishers and news sources.',
   },
   country: {
     welcome: 'Welcome',
