@@ -32,7 +32,7 @@ const initI18n = () => {
       'explore',
       'topic',
       'setupAccount',
-      'home'
+      'home',
       'auth',
     ],
   });
