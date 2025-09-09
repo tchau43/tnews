@@ -1,0 +1,27 @@
+export const setupAccount = {
+  topics: {
+    title: 'Customize your news feed',
+    subTitle: 'Select topics you’re interested in to get a tailored news feed.',
+    topicList: {
+      politics: 'Politics',
+      technology: 'Technology',
+      arts: 'Arts',
+      science: 'Science',
+      wellness: 'Wellness',
+      health: 'Health',
+      travel: 'Travel',
+      adventure: 'Adventure',
+      lifestyle: 'Lifestyle',
+      investment: 'Investment',
+      finance: 'Finance',
+      sports: 'Sports',
+      activism: 'Activism',
+      fashion: 'Fashion',
+      beauty: 'Beauty',
+      entertainment: 'Entertainment',
+      entrepreneurship: 'Entrepreneurship',
+    },
+    continue: 'Continue',
+    skip: 'Skip',
+  },
+};

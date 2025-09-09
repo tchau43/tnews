@@ -1,21 +1,28 @@
-// import the original type declarations
 import 'i18next';
-// import all namespaces (for the default language, only)
 import type en from './en';
 
-type Translation<Key> = Record<Key, string>;
+type RecursiveKeyOf<T> = T extends object
+  ? {
+      [K in keyof T]: `${Exclude<K, symbol>}${'' | `.${RecursiveKeyOf<T[K]>}`}`;
+    }[keyof T]
+  : never;
+
+type Translation<Key> = Record<RecursiveKeyOf<Key>, string>;
 
 declare module 'i18next' {
-  // Extend CustomTypeOptions
   export interface CustomTypeOptions {
-    // custom namespace type, if you changed it
     defaultNS: 'common';
     // custom resources type
     resources: {
-      common: Translation<CommonKey>;
-      explore: (typeof en)['explore'];
+      common: Translation<typeof en.common>;
+      onboarding: Translation<typeof en.onboarding>;
+      getStarted: Translation<typeof en.getStarted>;
+      screens: Translation<typeof en.screens>;
+      profile: Translation<typeof en.profile>;
+      personalData: Translation<typeof en.personalData>;
+      explore: Translation<typeof en.explore>;
+      topic: Translation<typeof en.topic>;
+      setupAccount: Translation<typeof en.setupAccount>;
     };
   }
 }
-
-type CommonKey = keyof typeof en.common;

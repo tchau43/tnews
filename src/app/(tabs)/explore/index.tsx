@@ -6,11 +6,10 @@ import TrendingTopicItem from '@/features/explore/components/TrendingTopicItem';
 import { useSuggestedCreators } from '@/features/explore/hooks/useSuggestedCreators';
 import { useTrendingTopics } from '@/features/explore/hooks/useTrendingTopics';
 import { BorderRadius } from '@/theme/borderRadius';
-import { colors } from '@/theme/colors';
 import { FontSize } from '@/theme/fonts';
-import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
-import React, { useRef, useState } from 'react';
+import { useRouter } from 'expo-router';
+import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,9 +20,23 @@ const ExploreScreen = () => {
   const { colors: themeColors } = useTheme();
 
   const inputRef = useRef<TextInput>(null);
+  const router = useRouter();
 
   const { data: suggestedCreators } = useSuggestedCreators();
   const { data: trendingTopics } = useTrendingTopics();
+
+  const handleSearch = useCallback(() => {
+    const q = searchText.trim();
+
+    if (!q) return;
+
+    router.push({
+      pathname: '/explore/search',
+      params: {
+        searchText: q,
+      },
+    });
+  }, [searchText, router]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: themeColors.surface }}>
@@ -53,14 +66,20 @@ const ExploreScreen = () => {
               placeholder={t('searchPlaceholder')}
               value={searchText}
               onChangeText={setSearchText}
+              onSubmitEditing={handleSearch}
             />
           </Box>
         </Box>
 
         <Box marginTop={28}>
-          <Text fontWeight='semibold' fontSize={16}>
-            {t('trendingTopics')}
-          </Text>
+          <Box
+            onPress={() => router.push('/explore/topics')}
+            accessibilityRole='button'
+          >
+            <Text fontWeight='semibold' fontSize={16}>
+              {t('trendingTopics')}
+            </Text>
+          </Box>
 
           <Box flexDirection='row' flexWrap='wrap' gap={10} marginTop={16}>
             {trendingTopics?.map(topic => {
