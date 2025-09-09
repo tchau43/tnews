@@ -5,8 +5,10 @@ import { colors } from '@/theme/colors';
 import type { Post } from '@/features/author/types/post';
 import { Image } from 'react-native';
 import PostMeta from './PostMeta';
+import { useTranslation } from 'react-i18next';
 
 export default function PostItem(props: Post) {
+  const { t } = useTranslation('post');
   return (
     <Box
       backgroundColor={colors.greyscale[0]}
@@ -34,7 +36,7 @@ export default function PostItem(props: Post) {
             <PostMeta createdAt={props.createdAt} />
             <Text color={colors.greyscale[400]}>•</Text>
             <Text color={colors.greyscale[400]}>
-              {`${props.readMins} min reads`}
+              {props.readMins} {t('readMins')}
             </Text>
           </Box>
         </Box>

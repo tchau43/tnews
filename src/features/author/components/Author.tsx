@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { colors } from '@/theme/colors';
@@ -8,12 +8,15 @@ import Button from '@/components/common/Button';
 import type { AuthorDetail } from '@/features/author/types/author';
 import { useTranslation } from 'react-i18next';
 
-type AuthorDetailProps = AuthorDetail & { onFollow?: (id: string) => void };
-
-export default function Author(props: AuthorDetailProps) {
+export default function Author(props: AuthorDetail) {
   const { colors: colorsTheme } = useTheme();
   const { t } = useTranslation('author');
+  const [isFollowed, setIsFollowed] = useState(false);
+  const isAuthenticated = true;
 
+  const handleFollow = () => {
+    isAuthenticated && setIsFollowed(prev => !prev);
+  };
   return (
     <Box mx={8}>
       <Box
@@ -38,9 +41,22 @@ export default function Author(props: AuthorDetailProps) {
           </Box>
         </Box>
         <Button
-          text={t(props.isFollowed ? 'following' : 'follow')}
+          text={t(isFollowed ? 'following' : 'follow')}
           size='small'
-          onPress={() => props.onFollow?.(props.id)}
+          onPress={handleFollow}
+          textStyle={{
+            color: isFollowed && isAuthenticated ? colors.black : colors.white,
+          }}
+          variant={isFollowed && isAuthenticated ? 'secondary' : 'primary'}
+          contentStyle={{
+            paddingVertical: 8,
+            paddingHorizontal: 16,
+            borderColor:
+              isFollowed && isAuthenticated
+                ? colors.greyscale[100]
+                : 'transparent',
+            borderWidth: 1,
+          }}
         />
       </Box>
       <Text
