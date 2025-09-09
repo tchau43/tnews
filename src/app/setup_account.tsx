@@ -10,6 +10,7 @@ import { ScreenItem } from '@/features/setup-account/components/ScreenItem';
 import TopicsScreen from '@/features/setup-account/components/topic/Topic';
 import { useTranslation } from 'react-i18next';
 import type { Step } from '@/features/setup-account/types/setup-account';
+import Country from '@/features/setup-account/components/country/Country';
 
 export default function OnboardingPager() {
   const { colors } = useTheme();
@@ -54,10 +55,7 @@ export default function OnboardingPager() {
     () => [
       {
         key: '1',
-        title: 'Pick your interests',
-        subTitle:
-          'Choose your country to help us show news and content relevant to your region',
-        render: () => <DemoStep onNext={goNext} />,
+        render: () => <Country onNext={goNext} />,
       },
       {
         key: '2',

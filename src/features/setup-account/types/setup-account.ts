@@ -4,8 +4,8 @@ type SetupAccount =
 
 export type Step = {
   key: string;
-  title: string;
-  subTitle: string;
+  title?: string;
+  subTitle?: string;
   render: () => ReactNode;
   canContinue?: () => boolean;
 };

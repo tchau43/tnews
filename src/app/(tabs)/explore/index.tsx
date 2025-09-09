@@ -97,14 +97,6 @@ const ExploreScreen = () => {
             <Text fontWeight='semibold' fontSize={16}>
               {t('suggestedCreator')}
             </Text>
-
-            <Text
-              fontWeight='semibold'
-              color={themeColors.primary}
-              fontSize={14}
-            >
-              {t('seeAll')}
-            </Text>
           </Box>
 
           <FlatList

@@ -1,4 +1,5 @@
 export const setupAccount = {
+  welcome: 'welcome',
   topics: {
     title: 'Customize your news feed',
     subTitle: 'Select topics you’re interested in to get a tailored news feed.',
@@ -23,5 +24,13 @@ export const setupAccount = {
     },
     continue: 'Continue',
     skip: 'Skip',
+  },
+  country: {
+    welcome: 'Welcome',
+    title: 'Tell us a about yourself',
+    subTitle:
+      'Choose your country to help us show news and content relevant to your region.',
+    country: 'Country',
+    selectCountry: 'Select Country',
   },
 };
