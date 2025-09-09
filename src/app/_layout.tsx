@@ -76,9 +76,7 @@ export default function RootLayout() {
             <Stack.Screen name='onboarding' />
             <Stack.Screen name='get-started' />
             <Stack.Screen name='setup_account' />
-            <Stack.Screen name='(auth)' />
             <Stack.Screen name='(tabs)' />
-            <Stack.Screen name='+not-found' />
           </Stack>
         </ThemeProvider>
       </QueryClientProvider>
