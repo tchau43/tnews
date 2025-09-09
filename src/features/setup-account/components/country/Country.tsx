@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CountryItem, CountryPicker } from 'react-native-country-codes-picker';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import { TouchableOpacity } from 'react-native';
+import { StyleSheet, TouchableOpacity } from 'react-native';
 import { FontSize } from '@/theme/fonts';
 import Button from '@/components/common/Button';
 import { BorderRadius } from '@/theme/borderRadius';
@@ -50,17 +50,13 @@ const Country = ({ onNext }: { onNext: () => void }) => {
 
         <TouchableOpacity
           onPress={() => setShow(true)}
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            marginTop: 6,
-            padding: 12,
-            backgroundColor: themeColors.background,
-            justifyContent: 'space-between',
-            borderWidth: 1,
-            borderColor: themeColors.border,
-            borderRadius: BorderRadius.MEDIUM,
-          }}
+          style={[
+            styles.countryButton,
+            {
+              backgroundColor: themeColors.background,
+              borderColor: themeColors.border,
+            },
+          ]}
         >
           {country ? (
             <Box flexDirection='row' alignItems='center' gap={8}>
@@ -114,3 +110,14 @@ const Country = ({ onNext }: { onNext: () => void }) => {
 };
 
 export default Country;
+
+const styles = StyleSheet.create({
+  countryButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 6,
+    padding: 12,
+    justifyContent: 'space-between',
+    borderWidth: 1,
+  },
+});
