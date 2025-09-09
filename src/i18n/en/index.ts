@@ -7,6 +7,7 @@ import { accountSetting } from '@/features/accountSetting/translation/accountSet
 import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.en';
 import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
+import { auth } from '@/features/auth/translation/auth.en';
 
 export const en = {
   common: {
@@ -29,6 +30,7 @@ export const en = {
     createAccount: 'Create an Account',
     maybeLater: 'Maybe later',
     select: 'Select',
+    continue: 'Continue',
   },
   onboarding: {
     skip: 'Skip',
@@ -101,6 +103,7 @@ export const en = {
   },
   topic,
   setupAccount,
+  auth,
 };
 
 export default en;

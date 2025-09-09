@@ -33,5 +33,3 @@ const InformationCircle: React.FC<InformationCircleProps> = ({
 };
 
 export default React.memo(InformationCircle);
-
-
