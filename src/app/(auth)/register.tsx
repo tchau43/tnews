@@ -25,7 +25,7 @@ export default function RegisterScreen() {
   const { t } = useTranslation('auth');
   const authSchema = z
     .object({
-      email: z.string().email(t('error.emailError')),
+      email: z.email(t('error.emailError')),
       password: z.string().min(6, t('error.passwordError')),
       confirmPassword: z.string().min(6, t('error.passwordError')),
     })
