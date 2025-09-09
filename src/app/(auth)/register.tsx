@@ -47,15 +47,6 @@ export default function RegisterScreen() {
     defaultValues: { email: '', password: '', confirmPassword: '' },
   });
 
-  const mutation = useMutation({
-    mutationFn: data => axios.post('https://api.example.com/login', data),
-    onSuccess: () => router.push('/'),
-  });
-
-  //   const onSubmit = (data) => {
-  //     mutation.mutate(data);
-  //   };
-
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
       <Box mt={16} mb={10} px={24} backgroundColor={colors.surface}>
@@ -151,7 +142,7 @@ export default function RegisterScreen() {
         </Box>
 
         <Box px={24} mt={16} alignItems='center'>
-          <Text fontSize={FontSize.MEDIUM}>By registering you agree to</Text>
+          <Text fontSize={FontSize.MEDIUM}>{t('login.signup.byRegistering')}</Text>
           <Box flexDirection='row' alignItems='center' justifyContent='center'>
             <TouchableOpacity onPress={() => {}}>
               <Text color={colors.palette.blue[500]} fontWeight='semibold'>

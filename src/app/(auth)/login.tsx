@@ -40,15 +40,6 @@ export default function LoginScreen() {
     defaultValues: { email: '', password: '' },
   });
 
-  const mutation = useMutation({
-    mutationFn: data => axios.post('https://api.example.com/login', data),
-    onSuccess: () => router.push('/'),
-  });
-
-  //   const onSubmit = (data) => {
-  //     mutation.mutate(data);
-  //   };
-
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
       <Box mt={16} mb={32} px={24} backgroundColor={colors.surface}>
