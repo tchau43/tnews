@@ -22,7 +22,6 @@ import { FontSize } from '@/theme/fonts';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
-
 export default function RegisterScreen() {
   const { colors } = useTheme();
   const router = useRouter();
@@ -33,9 +32,7 @@ export default function RegisterScreen() {
     .object({
       email: z.string().email(t('error.emailError')),
       password: z.string().min(6, t('error.passwordError')),
-      confirmPassword: z
-        .string()
-        .min(6, t('error.passwordError')),
+      confirmPassword: z.string().min(6, t('error.passwordError')),
     })
     .refine(data => data.password === data.confirmPassword, {
       message: t('error.confirmPasswordError'),
@@ -68,9 +65,7 @@ export default function RegisterScreen() {
           </Text>
         </Box>
         <Box height={48}>
-          <Text fontSize={14}>
-            {t('login.signup.description')}
-          </Text>
+          <Text fontSize={14}>{t('login.signup.description')}</Text>
         </Box>
       </Box>
 
@@ -89,6 +84,10 @@ export default function RegisterScreen() {
             placeholder={t('login.signup.yourEmail')}
             keyboardType='email-address'
             autoCapitalize='none'
+            autoCorrect={false}
+            autoComplete='email'
+            textContentType='emailAddress'
+            error={errors.email?.message}
             innerInputWrapper={{ borderRadius: 10, marginTop: 6 }}
           />
         </Box>
@@ -219,7 +218,6 @@ export default function RegisterScreen() {
           </Box>
         </Box>
 
-        {/* Register Link */}
         <Box
           alignItems='center'
           mb={6}

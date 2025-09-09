@@ -19,10 +19,10 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <Box flexDirection='row' alignItems='center' height={56} backgroundColor={colors.surface}>
       <Box position='absolute' left={0} >
-        {showBack && <GoBackButton size={24} onBack={() => router.back()} />}
+        {showBack && <GoBackButton onBack={() => router.back()} />}
       </Box>
       <Box flex={1} justifyContent='center' alignItems='center'>
-        <Text numberOfLines={1} fontSize={18} fontWeight='semibold'>
+        <Text numberOfLines={1} fontSize={18} fontWeight='bold'>
           {title}
         </Text>
       </Box>

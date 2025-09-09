@@ -6,7 +6,7 @@ import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { useTheme } from '@react-navigation/native';
 import { router } from 'expo-router';
-import Letter from '@/components/common/Icons/Letter';
+import Letter from '@/assets/icons/Letter';
 import { Header } from '@/components/common/Header/Header';
 import { useTranslation } from 'react-i18next';
 
@@ -15,20 +15,23 @@ export default function OTPScreen() {
   const [otp, setOtp] = useState(Array(otpLength).fill(''));
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
-  const inputs = Array.from({ length: otpLength }, () =>
-    useRef<TextInput>(null),
-  );
+  const inputRefs = useRef<Array<TextInput | null>>([]);
+  const isComplete = otp.every(d => d.length === 1);
 
   const handleChange = (text: string, idx: number) => {
-    if (/^\d*$/.test(text)) {
-      const newOtp = [...otp];
-      newOtp[idx] = text;
+    if (!/^\d*$/.test(text)) return;
+    const chars = text.split('').slice(0, otpLength - idx);
+    const newOtp = [...otp];
+    if (chars.length > 1) {
+      for (let i = 0; i < chars.length; i++) newOtp[idx + i] = chars[i];
       setOtp(newOtp);
-
-      if (text && idx < otpLength - 1) {
-        inputs[idx + 1].current?.focus();
-      }
+      const next = Math.min(idx + chars.length, otpLength - 1);
+      inputRefs.current[next]?.focus();
+      return;
     }
+    newOtp[idx] = text;
+    setOtp(newOtp);
+    if (text && idx < otpLength - 1) inputRefs.current[idx + 1]?.focus();
   };
 
   const handleResend = () => {
@@ -36,6 +39,7 @@ export default function OTPScreen() {
   };
 
   const handleVerify = () => {
+    if (!isComplete) return;
     router.push('/(auth)/new-password');
   };
 
@@ -96,10 +100,19 @@ export default function OTPScreen() {
             {otp.map((digit, idx) => (
               <TextInput
                 key={idx}
-                ref={inputs[idx]}
+                ref={el => {
+                  inputRefs.current[idx] = el;
+                }}
                 value={digit}
                 onChangeText={text => handleChange(text, idx)}
                 keyboardType='number-pad'
+                textContentType='oneTimeCode'
+                autoComplete='sms-otp'
+                onKeyPress={({ nativeEvent: { key } }) => {
+                  if (key === 'Backspace' && !otp[idx] && idx > 0) {
+                    inputRefs.current[idx - 1]?.focus();
+                  }
+                }}
                 maxLength={1}
                 style={{
                   width: 52,

@@ -8,12 +8,13 @@ export default function AuthLayout() {
       screenOptions={{
         headerShown: false,
         animation: 'simple_push',
-        animationDuration: 300,
       }}
     >
       <Stack.Screen name="login" />
       <Stack.Screen name="register" />
       <Stack.Screen name="forgot-password" />
+      <Stack.Screen name="OTP" />
+      <Stack.Screen name="new-password" />
     </Stack>
   );
 }

@@ -29,7 +29,7 @@ export default function ForgotPasswordScreen() {
     defaultValues: { email: '' },
   });
 
-  const handleContinue = () => {
+  const handleContinue = (_data: { email: string }) => {
     router.push('/(auth)/OTP');
   };
 
@@ -58,7 +58,7 @@ export default function ForgotPasswordScreen() {
           <Text
             fontSize={14}
             color={colors.textSecondary}
-            style={{ gap: 8, lineHeight: 22 }}
+            style={{ lineHeight: 22 }}
           >
             {t('login.forgotPasswordScreen.description')}
           </Text>
@@ -81,7 +81,7 @@ export default function ForgotPasswordScreen() {
           <Button
             text={t('login.forgotPasswordScreen.continue')}
             variant='primary'
-            onPress={handleContinue}
+            onPress={handleSubmit(handleContinue)}
             rounded
             textStyle={{
               paddingVertical: 4,

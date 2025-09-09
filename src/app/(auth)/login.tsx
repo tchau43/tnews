@@ -2,7 +2,7 @@
 /* eslint-disable react-native/no-color-literals */
 /* eslint-disable react-native/no-unused-styles */
 import React, { useState } from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -58,10 +58,7 @@ export default function LoginScreen() {
           </Text>
         </Box>
         <Box mt={2} height={48}>
-          <Text fontSize={14}>
-            {t('login.description')}
-            your credentials to get started.
-          </Text>
+          <Text fontSize={14}>{t('login.description')}</Text>
         </Box>
       </Box>
 
@@ -70,7 +67,6 @@ export default function LoginScreen() {
         borderTopRightRadius={24}
         backgroundColor={colors.background}
         flex={1}
-        // padding={16}
       >
         <Box mt={32} mb={16} px={24}>
           <Input

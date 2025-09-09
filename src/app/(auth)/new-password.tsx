@@ -41,7 +41,7 @@ export default function NewPasswordScreen() {
     defaultValues: { password: '', confirmPassword: '' },
   });
 
-  const handleContinue = () => {
+  const handleContinue = (_data: { password: string; confirmPassword: string }) => {
     router.replace('/(auth)/login');
   };
 
@@ -88,6 +88,9 @@ export default function NewPasswordScreen() {
                 borderRadius: 10,
                 marginTop: 6,
               }}
+              autoCapitalize='none'
+              autoCorrect={false}
+              textContentType='newPassword'
               secureTextEntry={!showPassword}
               right={
                 <TouchableOpacity onPress={() => setShowPassword(v => !v)}>
@@ -114,6 +117,9 @@ export default function NewPasswordScreen() {
                   borderRadius: 10,
                   marginTop: 6,
                 }}
+                autoCapitalize='none'
+                autoCorrect={false}
+                textContentType='newPassword'
                 secureTextEntry={!showConfirmPassword}
                 right={
                   <TouchableOpacity
@@ -138,7 +144,7 @@ export default function NewPasswordScreen() {
             text={t('login.forgotPasswordScreen.submit')}
             variant='primary'
             rounded
-            onPress={handleContinue}
+            onPress={handleSubmit(handleContinue)}
             textStyle={{
               paddingVertical: 4,
               fontSize: 16,
