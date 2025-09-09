@@ -67,9 +67,8 @@ export default function OnboardingPager() {
       },
       {
         key: '3',
-        title: 'Follow some official publisher',
-        subTitle:
-          'Stay updated by following trusted publishers and news sources.',
+        title: t('publisher.title'),
+        subTitle: t('publisher.subTitle'),
         render: () => <PublisherScreen onNext={goNext} />,
       },
       {

@@ -28,7 +28,7 @@ export const setupAccount = {
     following: 'Following',
   },
   publisher: {
-    title: 'Follow some official publisher',
+    title: 'Follow official publishers',
     subTitle: 'Stay updated by following trusted publishers and news sources.',
   },
   country: {
