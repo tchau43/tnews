@@ -14,13 +14,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Header } from '@/components/common/Header/Header';
 
-const schema = z.object({
-  email: z.string().email('ⓘ Please check the format and try again'),
-});
-
 export default function ForgotPasswordScreen() {
   const { colors } = useTheme();
-  const { t } = useTranslation('common');
+  const { t } = useTranslation('auth');
+  const schema = z.object({
+    email: z.string().email(t('error.emailError')),
+  });
   const {
     control,
     handleSubmit,
@@ -42,7 +41,7 @@ export default function ForgotPasswordScreen() {
       }}
     >
       <Box px={24} pt={16}>
-        <Header title='Forgot Password' />
+        <Header title={t('login.forgotPasswordScreen.title')} />
       </Box>
       <Box
         mt={28}
@@ -54,15 +53,14 @@ export default function ForgotPasswordScreen() {
       >
         <Box pt={32} p={4}>
           <Text fontSize={FontSize.EXTRA_EXTRA_LARGE} fontWeight='bold'>
-            Enter Your Email
+            {t('login.forgotPasswordScreen.enterEmail')}
           </Text>
           <Text
             fontSize={14}
             color={colors.textSecondary}
             style={{ gap: 8, lineHeight: 22 }}
           >
-            Please enter the email address associated with your account. We’ll
-            send you a link to reset your password and regain access.
+            {t('login.forgotPasswordScreen.description')}
           </Text>
         </Box>
         <Box mt={24} flex={1}>
@@ -70,7 +68,7 @@ export default function ForgotPasswordScreen() {
             as={TextField}
             control={control}
             name='email'
-            label='Email'
+            label={t('login.forgotPasswordScreen.email')}
             placeholder='johndoe@example.com'
             keyboardType='email-address'
             autoCapitalize='none'
@@ -81,7 +79,7 @@ export default function ForgotPasswordScreen() {
 
         <Box mb={6}>
           <Button
-            text={t('continue')}
+            text={t('login.forgotPasswordScreen.continue')}
             variant='primary'
             onPress={handleContinue}
             rounded

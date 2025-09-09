@@ -19,16 +19,17 @@ import TextField from '@/components/common/TextField/TextField';
 import DiscordIcon from '@/assets/icons/DiscordIcon';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-
-const authSchema = z.object({
-  email: z.email('ⓘ Please check the format and try again'),
-  password: z.string().min(6, 'ⓘ Password must be at least 6 characters'),
-});
+import { useTranslation } from 'react-i18next';
 
 export default function LoginScreen() {
   const { colors } = useTheme();
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const { t } = useTranslation('auth');
+  const authSchema = z.object({
+    email: z.email(t('error.emailError')),
+    password: z.string().min(6, t('error.passwordError')),
+  });
 
   const {
     control,
@@ -53,12 +54,12 @@ export default function LoginScreen() {
       <Box mt={16} mb={32} px={24} backgroundColor={colors.surface}>
         <Box mb={2} height={40}>
           <Text fontSize={24} fontWeight='bold'>
-            Welcome Back!
+            {t('login.title')}
           </Text>
         </Box>
         <Box mt={2} height={48}>
           <Text fontSize={14}>
-            Log in to access your account and continue where you left off. Enter
+            {t('login.description')}
             your credentials to get started.
           </Text>
         </Box>
@@ -76,8 +77,8 @@ export default function LoginScreen() {
             as={TextField}
             control={control}
             name='email'
-            label='Email'
-            placeholder='Enter your Email'
+            label={t('login.enterEmail')}
+            placeholder={t('login.enterEmail')}
             error={errors.email?.message}
             keyboardType='email-address'
             autoCapitalize='none'
@@ -92,8 +93,8 @@ export default function LoginScreen() {
             as={TextField}
             control={control}
             name='password'
-            label='Password'
-            placeholder='Enter your password'
+            label={t('login.password')}
+            placeholder={t('login.password')}
             error={errors.password?.message}
             innerInputWrapper={{
               borderRadius: 10,
@@ -119,13 +120,13 @@ export default function LoginScreen() {
               color={colors.palette.blue[500]}
               fontWeight='semibold'
             >
-              Forgot Password?
+              {t('login.forgotPassword')}
             </Text>
           </TouchableOpacity>
         </Box>
         <Box px={24} height={52}>
           <Button
-            text='Login'
+            text={t('login.login')}
             variant='primary'
             rounded
             textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 4 }}
@@ -147,7 +148,7 @@ export default function LoginScreen() {
               color={colors.textSecondary}
               style={{ marginHorizontal: 16 }}
             >
-              Or
+              {t('login.or')}
             </Text>
             <Box
               flex={1}
@@ -175,11 +176,11 @@ export default function LoginScreen() {
                 router.push('/');
               }}
             >
-              <View style={{ marginRight: 10 }}>
+              <Box style={{ marginRight: 10 }}>
                 <DiscordIcon />
-              </View>
+              </Box>
               <Text fontSize={16} fontWeight='semibold'>
-                Continue with Discord
+                {t('login.continueWithDiscord')}
               </Text>
             </TouchableOpacity>
           </Box>
@@ -193,7 +194,7 @@ export default function LoginScreen() {
           gap={4}
         >
           <Text fontSize={14} color={colors.textSecondary}>
-            Don't have an account?{' '}
+            {t('login.noAccount')}{' '}
           </Text>
           <TouchableOpacity
             onPress={() => {
@@ -205,7 +206,7 @@ export default function LoginScreen() {
               color={colors.palette.blue[500]}
               fontWeight='semibold'
             >
-              Register
+              {t('login.register')}
             </Text>
           </TouchableOpacity>
         </Box>

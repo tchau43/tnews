@@ -1,6 +1,7 @@
 import { explore } from '@/features/explore/translations/explore.en';
 import { topic } from '@/features/topics/translation/topic.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
+import { auth } from '@/features/auth/translation/auth.en';
 
 export const en = {
   common: {
@@ -121,6 +122,7 @@ export const en = {
   explore,
   topic,
   setupAccount,
+  auth,
 };
 
 export default en;

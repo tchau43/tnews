@@ -20,26 +20,27 @@ import DiscordIcon from '@/assets/icons/DiscordIcon';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FontSize } from '@/theme/fonts';
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 
-const authSchema = z
-  .object({
-    email: z.string().email('ⓘ Please check the format and try again'),
-    password: z.string().min(6, 'ⓘ Password must be at least 6 characters'),
-    confirmPassword: z
-      .string()
-      .min(6, 'ⓘ Password must be at least 6 characters'),
-  })
-  .refine(data => data.password === data.confirmPassword, {
-    message: 'ⓘ Passwords do not match',
-    path: ['confirmPassword'],
-  });
 
 export default function RegisterScreen() {
   const { colors } = useTheme();
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
+  const { t } = useTranslation('auth');
+  const authSchema = z
+    .object({
+      email: z.string().email(t('error.emailError')),
+      password: z.string().min(6, t('error.passwordError')),
+      confirmPassword: z
+        .string()
+        .min(6, t('error.passwordError')),
+    })
+    .refine(data => data.password === data.confirmPassword, {
+      message: t('error.confirmPasswordError'),
+      path: ['confirmPassword'],
+    });
   const {
     control,
     handleSubmit,
@@ -63,13 +64,12 @@ export default function RegisterScreen() {
       <Box mt={16} mb={10} px={24} backgroundColor={colors.surface}>
         <Box height={40}>
           <Text fontSize={24} fontWeight='bold'>
-            Join Us Today!
+            {t('login.signup.title')}
           </Text>
         </Box>
         <Box height={48}>
           <Text fontSize={14}>
-            Create your account in a few simple steps and unlock access to
-            exclusive features.
+            {t('login.signup.description')}
           </Text>
         </Box>
       </Box>
@@ -85,8 +85,8 @@ export default function RegisterScreen() {
             as={TextField}
             control={control}
             name='email'
-            label='Email'
-            placeholder='Your email'
+            label={t('login.signup.email')}
+            placeholder={t('login.signup.yourEmail')}
             keyboardType='email-address'
             autoCapitalize='none'
             innerInputWrapper={{ borderRadius: 10, marginTop: 6 }}
@@ -97,8 +97,8 @@ export default function RegisterScreen() {
             as={TextField}
             control={control}
             name='password'
-            label='Password'
-            placeholder='Your password'
+            label={t('login.signup.password')}
+            placeholder={t('login.signup.yourPassword')}
             error={errors.password?.message}
             innerInputWrapper={{
               borderRadius: 10,
@@ -122,8 +122,8 @@ export default function RegisterScreen() {
             as={TextField}
             control={control}
             name='confirmPassword'
-            label='Confirm Password'
-            placeholder='Your password'
+            label={t('login.signup.confirmPassword')}
+            placeholder={t('login.signup.yourPassword')}
             error={errors.confirmPassword?.message}
             innerInputWrapper={{
               borderRadius: 10,
@@ -144,7 +144,7 @@ export default function RegisterScreen() {
 
         <Box px={24} height={52} mt={40}>
           <Button
-            text='Register'
+            text={t('login.signup.register')}
             variant='primary'
             rounded
             textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 4 }}
@@ -154,16 +154,16 @@ export default function RegisterScreen() {
         <Box px={24} mt={16} alignItems='center'>
           <Text fontSize={FontSize.MEDIUM}>By registering you agree to</Text>
           <Box flexDirection='row' alignItems='center' justifyContent='center'>
-            <TouchableOpacity onPress={() => router.push('/term-privacy')}>
+            <TouchableOpacity onPress={() => {}}>
               <Text color={colors.palette.blue[500]} fontWeight='semibold'>
-                Terms & Conditions{' '}
+                {t('login.signup.termsAndConditions')}{' '}
               </Text>
             </TouchableOpacity>
-            <Text fontSize={FontSize.MEDIUM}>and</Text>
-            <TouchableOpacity onPress={() => router.push('/term-privacy')}>
+            <Text fontSize={FontSize.MEDIUM}>{t('login.signup.and')}</Text>
+            <TouchableOpacity onPress={() => {}}>
               <Text color={colors.palette.blue[500]} fontWeight='semibold'>
                 {' '}
-                Privacy Policy
+                {t('login.signup.privacyPolicy')}
               </Text>
             </TouchableOpacity>
           </Box>
@@ -181,7 +181,7 @@ export default function RegisterScreen() {
               color={colors.textSecondary}
               style={{ marginHorizontal: 16 }}
             >
-              Or
+              {t('login.or')}
             </Text>
             <Box
               flex={1}
@@ -213,7 +213,7 @@ export default function RegisterScreen() {
                 <DiscordIcon />
               </Box>
               <Text fontSize={16} fontWeight='semibold'>
-                Continue with Discord
+                {t('login.continueWithDiscord')}
               </Text>
             </TouchableOpacity>
           </Box>
@@ -228,11 +228,11 @@ export default function RegisterScreen() {
           gap={4}
         >
           <Text fontSize={14} color={colors.textSecondary}>
-            Already have an account?{' '}
+            {t('login.signup.alreadyHaveAccount')}{' '}
           </Text>
           <TouchableOpacity onPress={() => router.push('/login')}>
             <Text fontSize={14} color={colors.primary} fontWeight='semibold'>
-              Login
+              {t('login.signup.login')}
             </Text>
           </TouchableOpacity>
         </Box>

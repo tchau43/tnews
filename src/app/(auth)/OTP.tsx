@@ -8,11 +8,13 @@ import { useTheme } from '@react-navigation/native';
 import { router } from 'expo-router';
 import Letter from '@/components/common/Icons/Letter';
 import { Header } from '@/components/common/Header/Header';
+import { useTranslation } from 'react-i18next';
 
 export default function OTPScreen() {
   const otpLength = 5;
   const [otp, setOtp] = useState(Array(otpLength).fill(''));
   const { colors } = useTheme();
+  const { t } = useTranslation('auth');
   const inputs = Array.from({ length: otpLength }, () =>
     useRef<TextInput>(null),
   );
@@ -45,7 +47,7 @@ export default function OTPScreen() {
       }}
     >
       <Box px={24} pt={16}>
-        <Header title='Forgot Password' />
+        <Header title={t('login.forgotPasswordScreen.title')} />
       </Box>
       <Box
         mt={28}
@@ -78,7 +80,7 @@ export default function OTPScreen() {
             </Box>
           </Box>
           <Text fontSize={20} fontWeight='bold' style={{ marginBottom: 8 }}>
-            OTP Verification
+            {t('login.forgotPasswordScreen.otp')}
           </Text>
           <Text
             fontSize={14}
@@ -86,8 +88,7 @@ export default function OTPScreen() {
             align='center'
             style={{ marginBottom: 32 }}
           >
-            Enter the OTP sent to your email to verify your identity. Once
-            verified, you can proceed to reset your password.
+            {t('login.forgotPasswordScreen.enterOtp')}
           </Text>
 
           {/* OTP Input */}
@@ -125,19 +126,19 @@ export default function OTPScreen() {
             gap={4}
           >
             <Text fontSize={14} color={colors.textSecondary} align='center'>
-              Haven&#39;t received the code?{' '}
+              {t('login.forgotPasswordScreen.zeroCode')}{' '}
             </Text>
 
             <TouchableOpacity onPress={handleResend}>
               <Text color={colors.primary} fontWeight='semibold'>
-                Resend
+                {t('login.forgotPasswordScreen.resend')}
               </Text>
             </TouchableOpacity>
           </Box>
         </Box>
         <Box mb={6} flex={1} justifyContent='flex-end'>
           <Button
-            text='Verify'
+            text={t('login.forgotPasswordScreen.verify')}
             variant='primary'
             rounded
             onPress={handleVerify}

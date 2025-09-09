@@ -13,24 +13,25 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
+import { useTranslation } from 'react-i18next';
 
-const authSchema = z
-  .object({
-    password: z.string().min(6, 'ⓘ Password must be at least 6 characters'),
-    confirmPassword: z
-      .string()
-      .min(6, 'ⓘ Password must be at least 6 characters'),
-  })
-  .refine(data => data.password === data.confirmPassword, {
-    message: 'ⓘ Passwords do not match',
-    path: ['confirmPassword'],
-  });
 
 export default function NewPasswordScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { colors } = useTheme();
-
+  const { t } = useTranslation('auth');
+  const authSchema = z
+    .object({
+      password: z.string().min(6, t('error.passwordError')),
+      confirmPassword: z
+        .string()
+        .min(6, t('error.passwordError')),
+    })
+    .refine(data => data.password === data.confirmPassword, {
+      message: t('error.confirmPasswordError'),
+      path: ['confirmPassword'],
+    });
   const {
     control,
     handleSubmit,
@@ -38,7 +39,6 @@ export default function NewPasswordScreen() {
   } = useForm({
     resolver: zodResolver(authSchema),
     defaultValues: { password: '', confirmPassword: '' },
-    mode: 'onBlur',
   });
 
   const handleContinue = () => {
@@ -53,7 +53,7 @@ export default function NewPasswordScreen() {
       }}
     >
       <Box px={24} pt={16}>
-        <Header title='Forgot Password' />
+        <Header title={t('login.forgotPasswordScreen.title')} />
       </Box>
       <Box
         mt={28}
@@ -65,16 +65,14 @@ export default function NewPasswordScreen() {
       >
         <Box pt={32} p={4}>
           <Text fontSize={20} fontWeight='bold'>
-            Create New Password
+            {t('login.forgotPasswordScreen.createPassword')}
           </Text>
           <Text
             fontSize={14}
             color={colors.textSecondary}
             style={{ marginTop: 8, lineHeight: 20 }}
           >
-            Choose a strong new password for your account. Make sure it’s unique
-            and different from your previous passwords to keep your account
-            secure.
+            {t('login.forgotPasswordScreen.descriptionNewPassword')}
           </Text>
         </Box>
         <Box mt={32} flex={1}>
@@ -83,8 +81,8 @@ export default function NewPasswordScreen() {
               as={TextField}
               control={control}
               name='password'
-              label='Password'
-              placeholder='Enter your password'
+              label={t('login.forgotPasswordScreen.password')}
+              placeholder={t('login.forgotPasswordScreen.enterPassword')}
               error={errors.password?.message}
               innerInputWrapper={{
                 borderRadius: 10,
@@ -109,8 +107,8 @@ export default function NewPasswordScreen() {
                 as={TextField}
                 control={control}
                 name='confirmPassword'
-                label='Confirm Password'
-                placeholder='Your password'
+                label={t('login.forgotPasswordScreen.confirmPassword')}
+                placeholder={t('login.forgotPasswordScreen.yourPassword')}
                 error={errors.confirmPassword?.message}
                 innerInputWrapper={{
                   borderRadius: 10,
@@ -137,7 +135,7 @@ export default function NewPasswordScreen() {
 
         <Box mb={6}>
           <Button
-            text='Submit'
+            text={t('login.forgotPasswordScreen.submit')}
             variant='primary'
             rounded
             onPress={handleContinue}
