@@ -1,10 +1,11 @@
 import { Box } from '@/components/common/Layout/Box';
 import { useTheme } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import { Image, TouchableOpacity } from 'react-native';
 import NewsDetailText from '../Text/NewsDetailText';
 import { UpNextItemType } from './UpNextList';
-
 const UpNextItem = (item: UpNextItemType) => {
+  const { t } = useTranslation('newsdetails');
   const theme = useTheme();
 
   const colors = {
@@ -17,7 +18,7 @@ const UpNextItem = (item: UpNextItemType) => {
     overlay: (theme.colors as any).overlay,
   };
 
-  const { image, title, timeAgo, category } = item;
+  const { image, title, timeAgo, category, timeRead } = item;
   return (
     <TouchableOpacity>
       <Box
@@ -45,7 +46,7 @@ const UpNextItem = (item: UpNextItemType) => {
             </NewsDetailText>
           </Box>
           <NewsDetailText color={colors.textSecondary} fontSize={12}>
-            {timeAgo} • {category}
+            {timeAgo} {t('time')} • {timeRead} {t('minsRead')}
           </NewsDetailText>
         </Box>
       </Box>

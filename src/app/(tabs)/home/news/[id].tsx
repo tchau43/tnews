@@ -1,11 +1,14 @@
 // app/(tabs)/home/news/[id].tsx
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
 import ListBackground from '@/features/news/components/DisplaySetting/ListBackground';
 import ListFont from '@/features/news/components/DisplaySetting/ListFont';
 import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
 import type { UpNextItemType } from '@/features/news/components/UpNextList/UpNextList';
 import UpNextList from '@/features/news/components/UpNextList/UpNextList';
+import { useNewsDetailZustand } from '@/store/newsDetailZustand';
+import { darkTheme, lightTheme } from '@/theme';
 import type { FontKey } from '@/types/fonts';
 import { Ionicons } from '@expo/vector-icons';
 import type { BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
@@ -14,9 +17,6 @@ import {
   BottomSheetModal,
   BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
-
-import { useNewsDetailZustand } from '@/store/newsDetailZustand';
-import { darkTheme, lightTheme } from '@/theme';
 import Slider from '@react-native-community/slider';
 import {
   ThemeProvider,
@@ -32,10 +32,16 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { Image, ScrollView, useWindowDimensions } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import RenderHtml from 'react-native-render-html';
+import { useTranslation } from 'react-i18next';
 
+import {
+  Alert,
+  Image,
+  ScrollView,
+  Share,
+  useWindowDimensions,
+} from 'react-native';
+import RenderHtml from 'react-native-render-html';
 const NewsDetailsScreen = () => {
   const { colorScheme } = useNewsDetailZustand();
   const localTheme = useMemo(
@@ -62,7 +68,7 @@ const NewsDetailsContent = () => {
     setColorScheme,
     reset,
   } = useNewsDetailZustand();
-
+  const { t } = useTranslation('newsdetails');
   // UI controls
   const [value, setValue] = useState(16 * fontScale);
   const [currentValue, setCurrentValue] = useState(value);
@@ -93,8 +99,6 @@ const NewsDetailsContent = () => {
     overlay: theme.colors.overlay,
   };
 
-  console.log(theme.colors.background);
-  console.log(theme.colors.surface);
   const navigation = useNavigation();
 
   useLayoutEffect(() => {
@@ -106,10 +110,7 @@ const NewsDetailsContent = () => {
   const isAuthentication = false;
   const [showMenu, setShowMenu] = useState(false);
   const [showModalLogin, setShowModalLogin] = useState(false);
-  const [showShare, setShowShare] = useState(false);
-  const [showDisplay, setShowDisplay] = useState(false);
   const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
-  const [tempValue, setTempValue] = useState(value);
   const min = 10;
   const max = 20;
   const upNextMock: UpNextItemType[] = [
@@ -117,30 +118,30 @@ const NewsDetailsContent = () => {
       id: 'nx-1',
       title: 'Elon Musk may be on the brink of achieving the impossible: S...',
       image: require('@/assets/images/upNext1.png'),
-      timeAgo: '2 hours ago',
+      timeAgo: '2',
       category: 'World',
+      timeRead: '6',
     },
     {
       id: 'nx-2',
       title: 'The US now considers these cartels and gangs terrorist gro...',
       image: require('@/assets/images/upNext2.png'),
-      timeAgo: '11 hours ago',
+      timeAgo: '11',
       category: 'World',
+      timeRead: '6',
     },
     {
       id: 'nx-3',
       title: 'Barcelona player Mapi León denies ‘touching the private pa...',
       image: require('@/assets/images/upNext3.png'),
-      timeAgo: '23 hours ago',
+      timeAgo: '23',
       category: 'World',
+      timeRead: '6',
     },
   ];
-  const fontSizeHtml = fontScale;
   const displaySheetRef = useRef<BottomSheetModal>(null);
   const displaySnapPoints = useMemo(() => ['65%'], []);
 
-  const shareSheetRef = useRef<BottomSheetModal>(null);
-  const shareSnapPoints = useMemo(() => ['55%'], []);
   const [social, setSocial] = useState({
     heart: false,
     like: false,
@@ -177,7 +178,6 @@ const NewsDetailsContent = () => {
   };
 
   const handleShowDisplay = useCallback(() => {
-    console.log(font);
     // setFont(fontFamily);
     setShowMenu(false);
 
@@ -189,11 +189,6 @@ const NewsDetailsContent = () => {
     // dự phòng nếu máy chậm
     setTimeout(() => displaySheetRef.current?.snapToIndex(0), 65);
   }, []);
-
-  const handleShowShare = () => {
-    setShowMenu(false);
-    shareSheetRef.current?.present();
-  };
 
   const closeDisplay = useCallback(() => {
     displaySheetRef.current?.dismiss();
@@ -222,7 +217,6 @@ const NewsDetailsContent = () => {
 
   const handleApply = () => {
     setFontFamily(font);
-    console.log('🚀 ~ handleApply ~ font:', font);
     setBackgroundColor(bg);
     setValue(currentValue);
     const selectedTheme = colorToThemeMap[bg as keyof typeof colorToThemeMap];
@@ -236,6 +230,36 @@ const NewsDetailsContent = () => {
   useEffect(() => {
     setFontScale(value / 16);
   }, [value]);
+
+  const newsData = {
+    title: 'News Article',
+    url: 'https://example.com',
+  };
+
+  const onShare = async () => {
+    try {
+      const result = await Share.share({
+        message: `Check out this news: ${newsData?.title || 'News Article'}`,
+        url: newsData?.url || 'https://example.com',
+        title: newsData?.title || 'News Article',
+      });
+
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+          // shared with activity type of result.activityType
+          console.log('Shared with activity type:', result.activityType);
+        } else {
+          // shared
+          console.log('Shared successfully');
+        }
+      } else if (result.action === Share.dismissedAction) {
+        // dismissed
+        console.log('Share dismissed');
+      }
+    } catch (error: any) {
+      Alert.alert('Error', error.message);
+    }
+  };
 
   return (
     <>
@@ -271,9 +295,13 @@ const NewsDetailsContent = () => {
               />
             </Box>
 
-            <NewsDetailText fontSize={25} fontWeight='bold' color={colors.text}>
-              News Detail
-            </NewsDetailText>
+            {/* <NewsDetailText fontSize={25} fontWeight='bold' color={colors.text}>
+              News Details
+              {title}
+            </NewsDetailText> */}
+            <Text fontSize={25} fontWeight='bold' color={colors.text}>
+              {t('newsDetails')}
+            </Text>
 
             <Box
               onPress={handleShowMenu}
@@ -323,13 +351,16 @@ const NewsDetailsContent = () => {
                     </NewsDetailText>
                   </Box>
                   <Box>
-                    <NewsDetailText
+                    {/* <NewsDetailText
                       fontSize={16}
                       fontWeight='bold'
                       color={colors.link}
                     >
-                      Following
-                    </NewsDetailText>
+                      {t('following')}
+                    </NewsDetailText> */}
+                    <Text fontSize={16} fontWeight='bold' color={colors.link}>
+                      {t('following')}
+                    </Text>
                   </Box>
                 </Box>
                 <Box>
@@ -383,7 +414,7 @@ const NewsDetailsContent = () => {
                 fontWeight='bold'
                 color={colors.text}
               >
-                Up Next
+                {t('upNext')}
               </NewsDetailText>
               <Box w='100%' mt={16}>
                 <UpNextList items={upNextMock} />
@@ -422,7 +453,8 @@ const NewsDetailsContent = () => {
                 }}
               >
                 <Box
-                  onPress={handleShowShare}
+                  onPress={onShare}
+                  // onPress={handleShowShare}
                   flexDirection='row'
                   alignItems='center'
                   gap={8}
@@ -435,7 +467,7 @@ const NewsDetailsContent = () => {
                     color={colors.text}
                   />
                   <NewsDetailText fontSize={16} color={colors.text}>
-                    Share
+                    {t('share')}
                   </NewsDetailText>
                 </Box>
 
@@ -455,7 +487,7 @@ const NewsDetailsContent = () => {
                     color={colors.text}
                   />
                   <NewsDetailText fontSize={16} color={colors.text}>
-                    Display
+                    {t('display')}
                   </NewsDetailText>
                 </Box>
 
@@ -471,7 +503,7 @@ const NewsDetailsContent = () => {
                 >
                   <Ionicons name='close' size={20} color={colors.text} />
                   <NewsDetailText fontSize={16} color={colors.text}>
-                    Report
+                    {t('report')}
                   </NewsDetailText>
                 </Box>
               </Box>
@@ -521,21 +553,21 @@ const NewsDetailsContent = () => {
                 align='center'
                 color={colors.text}
               >
-                Unlock more features
+                {t('unlockMore')}
               </NewsDetailText>
               <NewsDetailText
                 color={colors.textSecondary}
                 fontSize={16}
                 align='center'
               >
-                To access this feature, please sign in to your account
+                {t('toAccessThis')}
               </NewsDetailText>
 
               <Box w='100%' mt={8} gap={12}>
-                <Button text='Sign in' />
+                <Button text={t('signIn')} />
                 <Button
                   variant='secondary'
-                  text='Maybe later'
+                  text={t('mayBeLater')}
                   onPress={() => setShowModalLogin(false)}
                 />
               </Box>
@@ -564,39 +596,37 @@ const NewsDetailsContent = () => {
         <BottomSheetScrollView contentContainerStyle={{ padding: 24, gap: 24 }}>
           <Box alignItems='center'>
             <NewsDetailText fontSize={25} fontWeight='bold' color={colors.text}>
-              Display Settings
+              {t('displaySettings')}
             </NewsDetailText>
           </Box>
 
           <Box>
             <NewsDetailText fontSize={16} fontWeight='bold' color={colors.text}>
-              Font
+              {t('font')}
             </NewsDetailText>
             <ListFont value={font} onChange={setFont} />
           </Box>
 
           <Box>
             <NewsDetailText fontSize={16} fontWeight='bold' color={colors.text}>
-              Font Size
+              {t('font')}
             </NewsDetailText>
-            <GestureHandlerRootView>
-              <Slider
-                style={{ width: '100%', height: 40 }}
-                minimumValue={min}
-                maximumValue={max}
-                step={1}
-                value={value}
-                minimumTrackTintColor='#56CBF5'
-                maximumTrackTintColor='#E5E5E5'
-                thumbTintColor='#56CBF5'
-                onSlidingComplete={setCurrentValue}
-              />
-            </GestureHandlerRootView>
+            <Slider
+              style={{ width: '100%', height: 40 }}
+              minimumValue={min}
+              maximumValue={max}
+              step={1}
+              value={value}
+              minimumTrackTintColor='#56CBF5'
+              maximumTrackTintColor='#E5E5E5'
+              thumbTintColor='#56CBF5'
+              onSlidingComplete={setCurrentValue}
+            />
           </Box>
 
           <Box>
             <NewsDetailText fontSize={16} fontWeight='bold' color={colors.text}>
-              Background Color
+              {t('backgroundColor')}
             </NewsDetailText>
             <ListBackground value={bg} onChange={setBg} />
           </Box>
@@ -604,7 +634,7 @@ const NewsDetailsContent = () => {
           <Box flexDirection='row' gap={16} h={48}>
             <Box flex={1}>
               <Button
-                text='Reset'
+                text={t('reset')}
                 variant='secondary'
                 onPress={() => {
                   setFontFamily('Inter');
@@ -619,13 +649,17 @@ const NewsDetailsContent = () => {
               />
             </Box>
             <Box flex={1}>
-              <Button text='Apply' variant='primary' onPress={handleApply} />
+              <Button
+                text={t('apply')}
+                variant='primary'
+                onPress={handleApply}
+              />
             </Box>
           </Box>
         </BottomSheetScrollView>
       </BottomSheetModal>
 
-      <BottomSheetModal
+      {/* <BottomSheetModal
         ref={shareSheetRef}
         snapPoints={shareSnapPoints}
         enablePanDownToClose
@@ -637,7 +671,6 @@ const NewsDetailsContent = () => {
         handleIndicatorStyle={{ backgroundColor: colors.separator }}
       >
         <BottomSheetScrollView contentContainerStyle={{ padding: 16 }}>
-          {/* Preview */}
           <Box
             flexDirection='row'
             alignItems='center'
@@ -679,7 +712,6 @@ const NewsDetailsContent = () => {
             </Box>
           </Box>
           <Box h={1} bgColor={colors.separator} />
-          {/* People horizontal */}
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -758,7 +790,6 @@ const NewsDetailsContent = () => {
             ))}
           </ScrollView>
           <Box h={1} bgColor={colors.separator} />
-          {/* Apps grid */}
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -830,7 +861,6 @@ const NewsDetailsContent = () => {
               </Box>
             ))}
           </ScrollView>
-          {/* Actions */}
           <Box rounded={12} overflow='hidden'>
             <Box
               flexDirection='row'
@@ -887,7 +917,10 @@ const NewsDetailsContent = () => {
             </Box>
           </Box>
         </BottomSheetScrollView>
-      </BottomSheetModal>
+      </BottomSheetModal> */}
+
+      {/*  */}
+
       {/* Floating Action Bar */}
       <Box
         position='absolute'
@@ -919,7 +952,7 @@ const NewsDetailsContent = () => {
           <Ionicons
             name='heart'
             size={24}
-            color={social.heart ? 'red' : 'black'}
+            color={social.heart ? 'red' : colors.text}
           />
           <NewsDetailText color={colors.text}>764</NewsDetailText>
         </Box>
@@ -927,7 +960,7 @@ const NewsDetailsContent = () => {
           <Ionicons
             name='bookmark'
             size={24}
-            color={social.like ? '#F4AE0F' : 'black'}
+            color={social.like ? '#F4AE0F' : colors.text}
           />
         </Box>
       </Box>

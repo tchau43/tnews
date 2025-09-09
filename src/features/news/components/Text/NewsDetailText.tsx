@@ -51,6 +51,8 @@ export default function NewsDetailText({
   ...props
 }: NewsDetailTextProps) {
   const { fontScale, fontFamily: storeFontFamily } = useNewsDetailZustand();
+
+  // Sử dụng fontFamily từ props hoặc từ store
   const finalFontFamily = fontFamily ?? storeFontFamily;
 
   // Tạo actualFontFamily dựa trên fontWeight và fontFamily được chọn

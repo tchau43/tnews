@@ -1,7 +1,7 @@
 import { explore } from '@/features/explore/translations/explore.en';
-import { topic } from '@/features/topics/translation/topic.en';
+import { newsdetails } from '@/features/news/translations/newsdetails.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
-
+import { topic } from '@/features/topics/translation/topic.en';
 export const en = {
   common: {
     appName: 'Teaser News',
@@ -47,6 +47,9 @@ export const en = {
     description: 'From all over the world, you’ll never miss a lot.',
   },
   screens: {
+    home: 'Home',
+    save: 'Save',
+    explore: 'Explore',
     profile: 'Profile',
     personalData: 'Personal Data',
     accountSecurity: 'Account Security',
@@ -120,6 +123,7 @@ export const en = {
   explore,
   topic,
   setupAccount,
+  newsdetails,
 };
 
 export default en;
