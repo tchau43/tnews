@@ -26,11 +26,8 @@ function SplashFallback() {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
-  const theme = colorScheme === 'dark' ? darkTheme : lightTheme;
-  const { colors } = theme;
   return (
     <Suspense fallback={<SplashFallback />}>
-      {/* Load fonts in suspense */}
       <AsyncFont
         src={require('../assets/fonts/Inter-Light.ttf')}
         fontFamily='Inter-Light'
@@ -75,7 +72,6 @@ export default function RootLayout() {
         <ThemeProvider value={colorScheme === 'dark' ? darkTheme : lightTheme}>
           <Stack
             screenOptions={{ headerShown: false }}
-            initialRouteName='setup_account'
           >
             <Stack.Screen name='index' />
             <Stack.Screen name='onboarding' />
