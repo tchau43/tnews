@@ -1,7 +1,8 @@
 import { supportCenter } from '@/features/support-center/translation/support-center.vi';
 import { personalData } from '@/features/personal-data/translation/personal-data.vi';
 import { accountSetting } from '@/features/accountSetting/translation/accountSetting.vi';
-import { privacyPolicy  } from '@/features/privacy-policy/translation/privacy-policy.vi';
+import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.vi';
+import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.vi';
 
 export const vi = {
   common: {
@@ -31,11 +32,13 @@ export const vi = {
     privacyPolicy: 'Chính sách bảo mật',
     language: 'Ngôn ngữ',
     pushNotification: 'Thông báo đẩy',
+    termsAndConditions: 'Điều khoản và điều kiện',
   },
   accountSetting,
   personalData,
   privacyPolicy,
   supportCenter,
+  termAndConditions,
   language: {
     title: 'Ngôn ngữ được đề xuất',
     languages: {

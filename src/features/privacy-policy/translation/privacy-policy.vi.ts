@@ -6,56 +6,29 @@ export const privacyPolicy = {
     informationWeCollect: {
       title: '1. Thông tin chúng tôi thu thập',
       content:
-        'Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'Chúng tôi thu thập thông tin bạn cung cấp trực tiếp cho chúng tôi, chẳng hạn như khi bạn tạo tài khoản, sử dụng dịch vụ hoặc liên hệ hỗ trợ.',
     },
     howWeUseInformation: {
       title: '2. Cách chúng tôi sử dụng thông tin',
       content:
-        'Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'Chúng tôi sử dụng thông tin của bạn để cung cấp, duy trì và cải thiện dịch vụ, giao tiếp với bạn và đảm bảo an toàn cho nền tảng.',
     },
     dataSharing: {
       title: '3. Chia sẻ và tiết lộ dữ liệu',
       content:
-        'Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'Chúng tôi không bán thông tin cá nhân của bạn. Chúng tôi có thể chia sẻ thông tin trong một số trường hợp hạn chế như được mô tả trong chính sách này.',
     },
     dataProtectionRights: {
       title: '4. Quyền bảo vệ dữ liệu',
       content:
-        'Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    dataSecurity: {
-      title: '5. Bảo mật dữ liệu',
-      content:
-        'Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    cookiesAndTracking: {
-      title: '6. Cookie và công nghệ theo dõi',
-      content:
-        'Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    thirdPartyServices: {
-      title: '7. Dịch vụ bên thứ ba',
-      content:
-        'Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    childrensPrivacy: {
-      title: '8. Quyền riêng tư của trẻ em',
-      content:
-        'Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    changesToPolicy: {
-      title: '9. Thay đổi chính sách',
-      content:
-        'Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'Bạn có quyền truy cập, cập nhật hoặc xóa thông tin cá nhân của mình. Bạn cũng có thể yêu cầu chuyển giao dữ liệu hoặc phản đối việc xử lý nhất định.',
     },
     contactUs: {
-      title: '10. Liên hệ với chúng tôi',
+      title: '5. Liên hệ với chúng tôi',
       content:
-        'Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'Nếu bạn có bất kỳ câu hỏi nào về Chính sách bảo mật này, vui lòng liên hệ với chúng tôi thông qua ứng dụng hoặc email hỗ trợ.',
     },
   },
 } as const;
 
 export default privacyPolicy;
-
-

@@ -15,6 +15,7 @@ import Locked from '@/assets/icons/svg/Locked';
 import ChevronRight from '@/assets/icons/svg/ChevronRight';
 import QuestionCircle from '@/assets/icons/svg/QuestionCircle';
 import DocumentKey from '@/assets/icons/svg/DocumentKey20';
+import Logout05 from '@/assets/icons/svg/Logout05';
 
 const icons = {
   UserCircle,
@@ -25,8 +26,9 @@ const icons = {
   Trash05,
   Locked,
   ChevronRight,
-  QuestionCircle, 
+  QuestionCircle,
   DocumentKey,
+  Logout05,
 };
 
 type IconName = Exclude<keyof typeof icons, 'ChevronRight'>;
@@ -37,6 +39,8 @@ export type ItemProps = {
   href?: Href;
   onPress?: LinkProps['onPress'];
   rightExtra?: React.ReactNode;
+  labelColor?: string;
+  iconColor?: string;
 };
 
 export const Item: React.FC<ItemProps> = ({
@@ -45,23 +49,29 @@ export const Item: React.FC<ItemProps> = ({
   href,
   onPress,
   rightExtra,
+  labelColor,
+  iconColor,
 }) => {
   const { colors } = useTheme();
-  const navigable = Boolean(href || onPress);
+  const navigable = Boolean(href); // Only show chevron when navigating to new screen
 
   const content = (
     <TouchableOpacity
       style={styles.listItem}
       onPress={!href ? onPress : undefined}
       disabled={!onPress && !href}
-      accessibilityRole="button"
+      accessibilityRole='button'
       accessibilityState={{ disabled: !onPress && !href }}
       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
     >
       <Box style={styles.itemIcon}>
-        {React.createElement(icons[icon], { color: colors.text })}
+        {React.createElement(icons[icon], { color: iconColor || colors.text })}
       </Box>
-      <Text fontSize={FontSize.LARGE} style={{ flex: 1 }}>
+      <Text
+        fontSize={FontSize.LARGE}
+        style={{ flex: 1 }}
+        color={labelColor || colors.text}
+      >
         {label}
       </Text>
       {rightExtra}

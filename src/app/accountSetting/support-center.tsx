@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 
 export default function SupportCenterScreen() {
   const { colors } = useTheme();
-  const { t, i18n } = useTranslation(['supportCenter']);
+  const { t, i18n } = useTranslation('supportCenter');
   const { bottom } = useSafeAreaInsets();
   const [searchText, setSearchText] = useState('');
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());

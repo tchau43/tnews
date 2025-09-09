@@ -9,6 +9,7 @@ export const accountSetting = {
     accountSecurity: 'Bảo mật tài khoản',
     supportCenter: 'Trung tâm hỗ trợ',
     privacyPolicy: 'Chính sách bảo mật',
+    termsAndConditions: 'Điều khoản và điều kiện',
     aboutApp: 'Giới thiệu ứng dụng',
     language: 'Ngôn ngữ',
     pushNotification: 'Thông báo đẩy',
@@ -18,7 +19,8 @@ export const accountSetting = {
   },
   logout: {
     title: 'Đăng xuất',
-    message: 'Bạn có chắc chắn muốn đăng xuất không? Bạn sẽ cần đăng nhập lại để truy cập tài khoản của bạn.',
+    message:
+      'Bạn có chắc chắn muốn đăng xuất không? Bạn sẽ cần đăng nhập lại để truy cập tài khoản của bạn.',
     cancel: 'Hủy',
     confirm: 'Đăng xuất',
   },

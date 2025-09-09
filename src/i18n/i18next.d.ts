@@ -22,6 +22,12 @@ declare module 'i18next' {
       personalData: Translation<typeof en.personalData>;
       explore: Translation<typeof en.explore>;
       topic: Translation<typeof en.topic>;
+      termAndConditions: Translation<typeof en.termAndConditions>;
+      supportCenter: Translation<typeof en.supportCenter>;
+      privacyPolicy: Translation<typeof en.privacyPolicy>;
+      language: Translation<typeof en.language>;
+      topic: Translation<typeof en.topic>;
+      explore: Translation<typeof en.explore>;
     };
   }
 }

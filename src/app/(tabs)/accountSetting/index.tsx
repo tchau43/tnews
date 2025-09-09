@@ -8,19 +8,32 @@ import { useTranslation } from 'react-i18next';
 import { UserProfile } from '@/features/accountSetting/components/UserProfile';
 import { Section } from '@/features/accountSetting/components/Section';
 import { Item } from '@/features/accountSetting/components/Item';
-import { LogoutButton } from '@/features/accountSetting/components/LogoutButton';
 import { useTheme } from '@react-navigation/native';
-import ToggleSwitch from '@/components/common/Toggle /ToggleButton';
+import ToggleSwitch from '@/components/common/Toggle/ToggleButton';
+import { LogoutDialog } from '@/features/accountSetting/components/LogoutDialog';
 
 export default function ProfileScreen() {
   const { colors } = useTheme();
-  const { top, bottom } = useSafeAreaInsets();
+  const { top } = useSafeAreaInsets();
   const { t } = useTranslation('accountSetting');
-  const handleLogout = useCallback(async () => {
+  const [showLogoutDialog, setShowLogoutDialog] = React.useState(false);
+
+  const handleLogout = useCallback(() => {
+    setShowLogoutDialog(true);
+  }, []);
+
+  const handleConfirmLogout = useCallback(async () => {
     try {
+      setShowLogoutDialog(false);
+      // Add your logout logic here
+      console.log('User logged out');
     } catch (e) {
       console.warn('Logout failed', e);
     }
+  }, []);
+
+  const handleCancelLogout = useCallback(() => {
+    setShowLogoutDialog(false);
   }, []);
 
   return (
@@ -44,26 +57,25 @@ export default function ProfileScreen() {
                   label={t('items.personalData')}
                   href='/accountSetting/personal-data'
                 />
-                
               </Section>
 
-            <Section title={t('sections.about')}>
-              <Item
-                icon='QuestionCircle'
-                label={t('items.supportCenter')}
-                href='/accountSetting/support-center'
-              />
-              <Item
-                icon='Locked'
-                label={t('items.privacyPolicy')}
-                href='/accountSetting/privacy-policy'
-              />
-              {/* <Item
-                icon='DocumentKey'
-                label={t('items.termsAndConditions')}
-                href='/accountSetting/terms-and-conditions'
-              /> */}
-            </Section>
+              <Section title={t('sections.about')}>
+                <Item
+                  icon='QuestionCircle'
+                  label={t('items.supportCenter')}
+                  href='/accountSetting/support-center'
+                />
+                <Item
+                  icon='Locked'
+                  label={t('items.privacyPolicy')}
+                  href='/accountSetting/privacy-policy'
+                />
+                <Item
+                  icon='DocumentKey'
+                  label={t('items.termsAndConditions')}
+                  href='/accountSetting/terms-and-conditions'
+                />
+              </Section>
 
               <Section title={t('sections.general')}>
                 <Item
@@ -77,7 +89,7 @@ export default function ProfileScreen() {
                   rightExtra={
                     <ToggleSwitch
                       containerStyle={{ width: 44, height: 24 }}
-                      circleStyle={{ width: 20, height: 20, marginRight : 20 }}
+                      circleStyle={{ width: 20, height: 20, marginRight: 20 }}
                       activeColor={colors.primary}
                       inactiveColor={colors.border}
                       value={true}
@@ -89,8 +101,11 @@ export default function ProfileScreen() {
                   icon='Trash05'
                   label={t('items.clearCache')}
                   rightExtra={
-                    <Text fontSize={FontSize.MEDIUM}>
-                      {t('items.cacheSize', { size: 88 })}
+                    <Text
+                      fontSize={FontSize.MEDIUM}
+                      color={colors.textSecondary}
+                    >
+                      88 MB
                     </Text>
                   }
                 />
@@ -99,12 +114,24 @@ export default function ProfileScreen() {
                   label={t('items.deleteAccount')}
                   href='/accountSetting/delete-account'
                 />
+                <Item
+                  icon='Logout05'
+                  label='Logout'
+                  onPress={handleLogout}
+                  labelColor={colors.error}
+                  iconColor={colors.error}
+                />
               </Section>
             </Box>
           </Box>
-          <LogoutButton onPress={handleLogout} />
         </Box>
       </ScrollView>
+
+      <LogoutDialog
+        visible={showLogoutDialog}
+        onClose={handleCancelLogout}
+        onConfirm={handleConfirmLogout}
+      />
     </Box>
   );
 }

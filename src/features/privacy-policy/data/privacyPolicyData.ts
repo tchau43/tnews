@@ -15,13 +15,13 @@ export const SECTION_KEYS = [
   'contactUs',
 ] as const;
 
-export type SectionKey = typeof SECTION_KEYS[number];
+export type SectionKey = (typeof SECTION_KEYS)[number];
 
 export const getPrivacyPolicyData = (
   t: TFunction<'privacyPolicy'>,
 ): PrivacyPolicyData => {
   return {
-    sections: SECTION_KEYS.map((key) => ({
+    sections: SECTION_KEYS.map(key => ({
       id: key,
       title: t(`sections.${key}.title`),
       content: t(`sections.${key}.content`),

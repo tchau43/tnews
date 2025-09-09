@@ -9,6 +9,7 @@ export const accountSetting = {
     accountSecurity: 'Account Security',
     supportCenter: 'Support Center',
     privacyPolicy: 'Privacy & Policy',
+    termsAndConditions: 'Terms and Conditions',
     aboutApp: 'About App',
     language: 'Language',
     pushNotification: 'Push Notifications',
