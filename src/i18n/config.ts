@@ -37,6 +37,7 @@ const initI18n = () => {
       'supportCenter',
       'privacyPolicy',
       'language',
+      'setupAccount',
     ],
   });
 };
