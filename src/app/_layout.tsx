@@ -73,7 +73,7 @@ export default function RootLayout() {
         <ThemeProvider value={colorScheme === 'dark' ? darkTheme : lightTheme}>
           <Stack
             screenOptions={{ headerShown: false }}
-            initialRouteName='setup_account'
+            initialRouteName='index'
           >
             <Stack.Screen name='index' />
             <Stack.Screen name='onboarding' />
