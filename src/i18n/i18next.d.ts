@@ -22,7 +22,7 @@ declare module 'i18next' {
       personalData: Translation<typeof en.personalData>;
       explore: Translation<typeof en.explore>;
       topic: Translation<typeof en.topic>;
-      home: Translation<typeof en.home>
+      setupAccount: Translation<typeof en.setupAccount>;
     };
   }
 }

@@ -31,6 +31,7 @@ const initI18n = () => {
       'personalData',
       'explore',
       'topic',
+      'setupAccount',
       'home'
     ],
   });

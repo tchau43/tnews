@@ -2,6 +2,7 @@ import { home } from '@/features/home/translation/home.en';
 
 import { explore } from '@/features/explore/translations/explore.en';
 import { topic } from '@/features/topics/translation/topic.en';
+import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
 
 export const en = {
   common: {
@@ -121,6 +122,7 @@ export const en = {
     },
   },
   topic,
+  setupAccount,
 };
 
 export default en;

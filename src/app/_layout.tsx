@@ -72,28 +72,19 @@ export default function RootLayout() {
         fontFamily='Inter-BoldItalic'
       />
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider value={theme}>
+        <ThemeProvider value={colorScheme === 'dark' ? darkTheme : lightTheme}>
           <Stack
-            screenOptions={{
-              headerShown: false,
-              animation: 'simple_push',
-              animationDuration: 300,
-              headerStyle: {
-                backgroundColor: colors.background,
-              },
-              headerTitleAlign: 'center',
-              headerShadowVisible: false,
-            }}
+            screenOptions={{ headerShown: false }}
+            initialRouteName='setup_account'
           >
-            <Stack.Screen name='(tabs)' />
-            <Stack.Screen name='notification' />
-            <Stack.Screen name='trending' />
-            <Stack.Screen name='recent_news' />
+            <Stack.Screen name='index' />
             <Stack.Screen name='onboarding' />
             <Stack.Screen name='get-started' />
+            <Stack.Screen name='setup_account' />
+            <Stack.Screen name='(auth)' />
+            <Stack.Screen name='(tabs)' />
             <Stack.Screen name='+not-found' />
           </Stack>
-          <StatusBar style='auto' />
         </ThemeProvider>
       </QueryClientProvider>
     </Suspense>
