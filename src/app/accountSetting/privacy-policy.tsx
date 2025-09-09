@@ -32,7 +32,7 @@ export default function TermPrivacyScreen() {
         contentContainerStyle={{ marginHorizontal: 24, marginTop: 20 }}
       >
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginBottom: 16, color: colors.textSecondary }}
         >
           {t('header.title')} (
@@ -60,13 +60,13 @@ export default function TermPrivacyScreen() {
         <Box mb={16}>
           <Box flexDirection='row' alignItems='flex-start' mb={8}>
             <Text
-              fontSize={14}
+              fontSize={FontSize.MEDIUM}
               style={{ marginRight: 6, color: colors.textSecondary }}
             >
               •
             </Text>
             <Text
-              fontSize={14}
+              fontSize={FontSize.MEDIUM}
               style={{ flex: 1, color: colors.textSecondary }}
             >
               {t('header.bulletPoints.website')}
@@ -74,13 +74,13 @@ export default function TermPrivacyScreen() {
           </Box>
           <Box flexDirection='row' alignItems='flex-start' mb={8}>
             <Text
-              fontSize={14}
+              fontSize={FontSize.MEDIUM}
               style={{ marginRight: 6, color: colors.textSecondary }}
             >
               •
             </Text>
             <Text
-              fontSize={14}
+              fontSize={FontSize.MEDIUM}
               style={{ flex: 1, color: colors.textSecondary }}
             >
               {t('header.bulletPoints.services')}
@@ -88,24 +88,24 @@ export default function TermPrivacyScreen() {
           </Box>
           <Box flexDirection='row' alignItems='flex-start'>
             <Text
-              fontSize={14}
+              fontSize={FontSize.MEDIUM}
               style={{ marginRight: 6, color: colors.textSecondary }}
             >
               •
             </Text>
             <Text
-              fontSize={14}
+              fontSize={FontSize.MEDIUM}
               style={{ flex: 1, color: colors.textSecondary }}
             >
               {t('header.bulletPoints.engagement')}
             </Text>
           </Box>
         </Box>
-        <Text fontSize={14} style={{ color: colors.textSecondary }}>
+        <Text fontSize={FontSize.MEDIUM} style={{ color: colors.textSecondary }}>
           {t('header.questions')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('header.lastUpdated')}
@@ -118,61 +118,61 @@ export default function TermPrivacyScreen() {
           {t('summary.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('summary.description')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('summary.whatPersonalInfo')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('summary.sensitiveInfo')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('summary.thirdPartyInfo')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('summary.howProcess')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('summary.shareInfo')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('summary.keepSafe')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('summary.yourRights')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('summary.exerciseRights')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('summary.learnMore')}
@@ -201,7 +201,7 @@ export default function TermPrivacyScreen() {
               }}
             >
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ color: colors.primary, fontWeight: 'medium' }}
               >
                 {item.num}. {item.title}
@@ -225,23 +225,23 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
 
-        <Text fontSize={16} fontWeight='bold' style={{ marginTop: 16, color: colors.text }}>
+        <Text fontSize={FontSize.LARGE} fontWeight='bold' style={{ marginTop: 16, color: colors.text }}>
           {t('section1.personalInfo.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section1.personalInfo.short')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section1.personalInfo.description')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section1.personalInfo.details')}
@@ -250,13 +250,13 @@ export default function TermPrivacyScreen() {
           {(t('section1.personalInfo.items', { returnObjects: true }) as unknown as string[]).map((item: string, index: number) => (
             <Box key={index} flexDirection='row' alignItems='flex-start' mb={6}>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ marginRight: 6, color: colors.textSecondary }}
               >
                 •
               </Text>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ flex: 1, color: colors.textSecondary }}
               >
                 {item}
@@ -265,35 +265,35 @@ export default function TermPrivacyScreen() {
           ))}
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section1.personalInfo.sensitive')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section1.personalInfo.accuracy')}
         </Text>
 
-        <Text fontSize={16} fontWeight='bold' style={{ marginTop: 16, color: colors.text }}>
+        <Text fontSize={FontSize.LARGE} fontWeight='bold' style={{ marginTop: 16, color: colors.text }}>
           {t('section1.autoCollected.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section1.autoCollected.short')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section1.autoCollected.description')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section1.autoCollected.description')}
@@ -302,13 +302,13 @@ export default function TermPrivacyScreen() {
           {(t('section1.autoCollected.items', { returnObjects: true }) as unknown as string[]).map((item: string, index: number) => (
             <Box key={index} flexDirection='row' alignItems='flex-start' mb={6}>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ marginRight: 6, color: colors.textSecondary }}
               >
                 •
               </Text>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ flex: 1, color: colors.textSecondary }}
               >
                 {item}
@@ -333,13 +333,13 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section2.short')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section2.description')}
@@ -348,13 +348,13 @@ export default function TermPrivacyScreen() {
           {(t('section2.items', { returnObjects: true }) as unknown as string[]).map((item: string, index: number) => (
             <Box key={index} flexDirection='row' alignItems='flex-start' mb={6}>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ marginRight: 6, color: colors.textSecondary }}
               >
                 •
               </Text>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ flex: 1, color: colors.textSecondary }}
               >
                 {item}
@@ -379,13 +379,13 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section3.short')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section3.description')}
@@ -407,13 +407,13 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section4.short')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section4.businessTransfers')}
@@ -434,7 +434,7 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           fontWeight='medium'
           style={{ marginTop: 16, color: colors.text }}
         >
@@ -442,42 +442,42 @@ export default function TermPrivacyScreen() {
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section5.description')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section5.thirdParty')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section5.optOut')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section5.cookieNotice')}
         </Text>
 
         <Text
-          fontSize={16}
+          fontSize={FontSize.LARGE}
           fontWeight='bold'
           style={{ marginTop: 20, color: colors.text }}
         >
           {t('section5.googleAnalytics.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section5.googleAnalytics.description')}
@@ -498,7 +498,7 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           fontWeight='medium'
           style={{ marginTop: 16, color: colors.text }}
         >
@@ -506,14 +506,14 @@ export default function TermPrivacyScreen() {
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section6.description')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section6.deletion')}
@@ -535,7 +535,7 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           fontWeight='medium'
           style={{ marginTop: 16, color: colors.text }}
         >
@@ -543,14 +543,14 @@ export default function TermPrivacyScreen() {
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section7.description')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section7.risk')}
@@ -572,7 +572,7 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           fontWeight='medium'
           style={{ marginTop: 16, color: colors.text }}
         >
@@ -580,21 +580,21 @@ export default function TermPrivacyScreen() {
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section8.description')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section8.deactivation')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section8.contact')}
@@ -616,7 +616,7 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           fontWeight='medium'
           style={{ marginTop: 16, color: colors.text }}
         >
@@ -624,21 +624,21 @@ export default function TermPrivacyScreen() {
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
                 {t('section9.title')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section9.regions')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section9.automated')}
@@ -646,49 +646,49 @@ export default function TermPrivacyScreen() {
 
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
                 {t('section9.compliance')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section9.yourRights')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section9.switzerland')}
         </Text>
 
         <Text
-          fontSize={16}
+          fontSize={FontSize.LARGE}
           fontWeight='bold'
           style={{ marginTop: 20, color: colors.text }}
         >
           {t('section9.withdrawing.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section9.withdrawing.description')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section9.withdrawing.effect')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section9.withdrawing.contact')}
@@ -709,7 +709,7 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           fontWeight='medium'
           style={{ marginTop: 16, color: colors.text }}
         >
@@ -717,21 +717,21 @@ export default function TermPrivacyScreen() {
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section10.description')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section10.standard')}
         </Text>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary, lineHeight: 22 }}
         >
           {t('section10.future')}
@@ -754,28 +754,28 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           fontWeight='bold'
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('section11.short')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.description')}
         </Text>
 
         <Text
-          fontSize={16}
+          fontSize={FontSize.LARGE}
           fontWeight='bold'
           style={{ marginTop: 24, color: colors.text }}
         >
           {t('section11.categories.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.categories.description')}
@@ -808,7 +808,7 @@ export default function TermPrivacyScreen() {
                 borderRightColor: colors.border,
               }}
             >
-              <Text fontSize={14} fontWeight='bold' color={colors.text}>
+              <Text fontSize={FontSize.MEDIUM} fontWeight='bold' color={colors.text}>
                 {t('section11.categories.table.headers.category')}
               </Text>
             </Box>
@@ -820,12 +820,12 @@ export default function TermPrivacyScreen() {
                 borderRightColor: colors.border,
               }}
             >
-              <Text fontSize={14} fontWeight='bold' color={colors.text}>
+              <Text fontSize={FontSize.MEDIUM} fontWeight='bold' color={colors.text}>
                 {t('section11.categories.table.headers.examples')}
               </Text>
             </Box>
             <Box style={{ padding: 12, minWidth: 70 }}>
-              <Text fontSize={14} fontWeight='bold' color={colors.text}>
+              <Text fontSize={FontSize.MEDIUM} fontWeight='bold' color={colors.text}>
                 {t('section11.categories.table.headers.collected')}
               </Text>
             </Box>
@@ -849,7 +849,7 @@ export default function TermPrivacyScreen() {
                   borderRightColor: colors.border,
                 }}
               >
-                <Text fontSize={14} color={colors.text}>
+                <Text fontSize={FontSize.MEDIUM} color={colors.text}>
                   {row.category}
                 </Text>
               </Box>
@@ -861,13 +861,13 @@ export default function TermPrivacyScreen() {
                   borderRightColor: colors.border,
                 }}
               >
-                <Text fontSize={14} color={colors.textSecondary}>
+                <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
                   {row.example}
                 </Text>
               </Box>
               <Box style={{ padding: 12, minWidth: 70, alignItems: 'center' }}>
                 <Text
-                  fontSize={14}
+                  fontSize={FontSize.MEDIUM}
                   fontWeight='bold'
                   color={
                     row.collected === 'YES'
@@ -883,7 +883,7 @@ export default function TermPrivacyScreen() {
         </Box>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('section11.otherInfo')}
@@ -892,13 +892,13 @@ export default function TermPrivacyScreen() {
           {(t('section11.otherInfoItems', { returnObjects: true }) as unknown as string[]).map((item: string, index: number) => (
             <Box key={index} flexDirection='row' alignItems='flex-start' mb={6}>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ marginRight: 6, color: colors.primary }}
               >
                 •
               </Text>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ flex: 1, color: colors.textSecondary }}
               >
                 {item}
@@ -908,7 +908,7 @@ export default function TermPrivacyScreen() {
         </Box>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('section11.retention')}
@@ -917,13 +917,13 @@ export default function TermPrivacyScreen() {
           {(t('section11.retentionItems', { returnObjects: true }) as unknown as string[]).map((item: string, index: number) => (
             <Box key={index} flexDirection='row' alignItems='flex-start' mb={6}>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ marginRight: 6, color: colors.primary }}
               >
                 •
               </Text>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ flex: 1, color: colors.textSecondary }}
               >
                 {item}
@@ -933,68 +933,68 @@ export default function TermPrivacyScreen() {
         </Box>
 
         <Text
-          fontSize={16}
+          fontSize={FontSize.LARGE}
           fontWeight='bold'
           style={{ marginTop: 24, color: colors.text }}
         >
           {t('section11.sources.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.sources.description')}
         </Text>
 
         <Text
-          fontSize={16}
+          fontSize={FontSize.LARGE}
           fontWeight='bold'
           style={{ marginTop: 24, color: colors.text }}
         >
                 {t('section11.usage.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
                 {t('section11.usage.description')}
         </Text>
 
         <Text
-          fontSize={16}
+          fontSize={FontSize.LARGE}
           fontWeight='bold'
           style={{ marginTop: 16, color: colors.text }}
         >
           {t('section11.sharing.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.sharing.description')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.sharing.business')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.sharing.noSelling')}
         </Text>
 
         <Text
-          fontSize={16}
+          fontSize={FontSize.LARGE}
           fontWeight='bold'
           style={{ marginTop: 24, color: colors.text }}
         >
           {t('section11.rights.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.rights.description')}
@@ -1003,13 +1003,13 @@ export default function TermPrivacyScreen() {
           {(t('section11.rights.items', { returnObjects: true }) as unknown as string[]).map((right: string, index: number) => (
             <Box key={index} flexDirection='row' alignItems='flex-start' mb={6}>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ marginRight: 6, color: colors.primary }}
               >
                 •
               </Text>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ flex: 1, color: colors.textSecondary }}
               >
                 {right}
@@ -1019,7 +1019,7 @@ export default function TermPrivacyScreen() {
         </Box>
 
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.rights.additional')}
@@ -1028,13 +1028,13 @@ export default function TermPrivacyScreen() {
           {(t('section11.rights.additionalItems', { returnObjects: true }) as unknown as string[]).map((right: string, index: number) => (
             <Box key={index} flexDirection='row' alignItems='flex-start' mb={6}>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ marginRight: 6, color: colors.primary }}
               >
                 •
               </Text>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 style={{ flex: 1, color: colors.textSecondary }}
               >
                 {right}
@@ -1044,14 +1044,14 @@ export default function TermPrivacyScreen() {
         </Box>
 
         <Text
-          fontSize={16}
+          fontSize={FontSize.LARGE}
           fontWeight='bold'
           style={{ marginTop: 24, color: colors.text }}
         >
           {t('section11.exercise.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.exercise.description')}{' '}
@@ -1073,55 +1073,55 @@ export default function TermPrivacyScreen() {
           {t('section11.exercise.descriptionEnd')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.exercise.agent')}
         </Text>
 
         <Text
-          fontSize={16}
+          fontSize={FontSize.LARGE}
           fontWeight='bold'
           style={{ marginTop: 24, color: colors.text }}
         >
           {t('section11.verification.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.verification.description')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.verification.agent')}
         </Text>
 
         <Text
-          fontSize={16}
+          fontSize={FontSize.LARGE}
           fontWeight='bold'
           style={{ marginTop: 24, color: colors.text }}
         >
           {t('section11.appeals.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.appeals.description')}
         </Text>
 
         <Text
-          fontSize={16}
+          fontSize={FontSize.LARGE}
           fontWeight='bold'
           style={{ marginTop: 24, color: colors.text }}
         >
           {t('section11.shineTheLight.title')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section11.shineTheLight.description')}{' '}
@@ -1149,20 +1149,20 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           fontWeight='bold'
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('section12.short')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section12.description')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section12.description')}
@@ -1183,31 +1183,31 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary }}
         >
           {t('section13.description')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 16, color: colors.textSecondary }}
         >
           {t('section13.company')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 4, color: colors.textSecondary }}
         >
           {t('section13.address.0')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 4, color: colors.textSecondary }}
         >
           {t('section13.address.1')}
         </Text>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 4, color: colors.textSecondary }}
         >
           {t('section13.address.2')}
@@ -1228,7 +1228,7 @@ export default function TermPrivacyScreen() {
           </Text>
         </Box>
         <Text
-          fontSize={14}
+          fontSize={FontSize.MEDIUM}
           style={{ marginTop: 8, color: colors.textSecondary, paddingBottom: 16 }}
         >
           {t('section14.description')}{' '}
