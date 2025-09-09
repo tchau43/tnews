@@ -29,5 +29,4 @@ export type TrendingItemProps = {
 export type IconProps = {
   size?: number;
   color?: string;
-  strokeWidth?: number;
 };

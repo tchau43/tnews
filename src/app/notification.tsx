@@ -38,7 +38,7 @@ export default function NotificationScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
         data={sections}
-        keyExtractor={item => item.title}
+         keyExtractor={(item, index) => `${item.title}-${index}`}
         renderItem={({ item }) => (
           <NotificationSection title={item.title} data={item.data} />
         )}

@@ -3,19 +3,8 @@ import * as React from 'react';
 import Svg, { Path } from 'react-native-svg';
 import type { IconProps } from '@/features/home/types';
 
-const MoreCircleIcon = ({
-  width = 24,
-  height = 24,
-  color = '#FFFFFF',
-  style,
-}: IconProps) => (
-  <Svg
-    width={width}
-    height={height}
-    viewBox='0 0 24 24'
-    fill='none'
-    style={style}
-  >
+const MoreCircleIcon = ({ size, color = '#FFFFFF' }: IconProps) => (
+  <Svg width={size} height={size} viewBox='0 0 24 24' fill='none'>
     <Path
       fillRule='evenodd'
       clipRule='evenodd'

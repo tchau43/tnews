@@ -1,3 +1,4 @@
+import { home } from '@/features/home/translation/home.en';
 import 'i18next';
 import type en from './en';
 
@@ -23,6 +24,7 @@ declare module 'i18next' {
       explore: Translation<typeof en.explore>;
       topic: Translation<typeof en.topic>;
       setupAccount: Translation<typeof en.setupAccount>;
+      home: Translation<typeof en.home>;
     };
   }
 }
