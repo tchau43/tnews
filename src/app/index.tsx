@@ -12,22 +12,21 @@ export default function Index() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (hasSeenOnboarding) {
-        router.replace('/get-started');
-      } else {
-        router.replace('/onboarding');
-      }
+      router.replace('/(internal)/overtime/otRequest');
+      // if (hasSeenOnboarding) {
+      //   router.replace('/get-started');
+      // } else {
+      //   router.replace('/onboarding');
+      // }
     }, 100);
 
     return () => clearTimeout(timer);
   }, [hasSeenOnboarding, router]);
 
   // Loading screen
-return (
+  return (
     <SafeAreaView>
-      <Box flex={1} justifyContent="center" alignItems="center">
-      </Box>
-
+      <Box flex={1} justifyContent='center' alignItems='center'></Box>
     </SafeAreaView>
   );
 }

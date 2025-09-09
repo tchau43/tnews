@@ -7,8 +7,11 @@ import {
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
-import Input from '@/components/common/TextField/Input';
-import TextField from '@/components/common/TextField/TextField';
+import {
+  Input,
+  TextAreaWithCounter,
+  TextField,
+} from '@/components/common/TextField';
 import Button from '@/components/common/Button/Button';
 import { Text } from '@/components/common/Text/Text';
 import Avatars from '@/assets/icons/svg/Avatars';
@@ -32,8 +35,6 @@ export default function SetupAccountScreen() {
     },
   });
 
-  const bioValue = watch('bio');
-  const bioCharCount = bioValue?.length || 0;
   const maxBioLength = 200;
 
   const onSubmit = (data: SetupAccountForm) => {
@@ -96,37 +97,17 @@ export default function SetupAccountScreen() {
               }}
             />
 
-            <Box mb={16}>
-              <Box position='relative'>
-                <Input
-                  as={TextField}
-                  control={control}
-                  name='bio'
-                  label='Bio'
-                  placeholder='Add a bio to your profile'
-                  multiline
-                  numberOfLines={4}
-                  textAlignVertical='top'
-                  maxLength={maxBioLength}
-                  innerInputWrapper={{
-                    backgroundColor: colors.background,
-                    borderRadius: 12,
-                    height: 120,
-                    alignItems: 'flex-start',
-                    paddingBottom: 20, // Tạo space cho counter
-                  }}
-                />
-                <Box
-                  position='absolute'
-                  bottom={24}
-                  left={12}
-                >
-                  <Text fontSize={12} color={colors.textSecondary}>
-                    {bioCharCount}/{maxBioLength}
-                  </Text>
-                </Box>
-              </Box>
-            </Box>
+            <Input
+              as={TextAreaWithCounter}
+              control={control}
+              name='bio'
+              label='Bio'
+              placeholder='Add a bio to your profile'
+              maxLength={maxBioLength}
+              counterPosition='bottom-left'
+              showCounter={true}
+              counterColor={colors.textSecondary}
+            />
           </ScrollView>
 
           <Box mx={20} mb={bottom + 24}>
