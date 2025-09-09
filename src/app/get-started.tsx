@@ -1,5 +1,3 @@
-/* eslint-disable react-native/no-inline-styles */
-/* eslint-disable react-native/no-color-literals */
 import React from 'react';
 import { ImageBackground } from 'react-native';
 import { useTheme } from '@react-navigation/native';
