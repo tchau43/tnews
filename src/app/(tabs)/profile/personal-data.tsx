@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
+import { StyleSheet, ScrollView, Image } from 'react-native';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
@@ -47,7 +42,9 @@ export default function PersonalDataScreen() {
 
   return (
     <Box backgroundColor={colors.surface}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} >
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <ScrollView
           contentContainerStyle={{
             paddingHorizontal: 20,
@@ -151,7 +148,7 @@ export default function PersonalDataScreen() {
   );
 }
 
-const styles = StyleSheet.create({  
+const styles = StyleSheet.create({
   avatar: {
     width: 40,
     height: 40,

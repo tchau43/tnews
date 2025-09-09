@@ -1,10 +1,9 @@
+import 'react-native-reanimated';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import React, { Suspense, useEffect } from 'react';
-import 'react-native-reanimated';
 import { QueryClientProvider } from '@tanstack/react-query';
 import initI18n from '@/i18n/config';
-
 import { darkTheme, lightTheme } from '@/theme';
 import { ThemeProvider } from '@react-navigation/native';
 import { queryClient } from '@/lib/react-query';
@@ -23,12 +22,11 @@ function SplashFallback() {
   );
   return null;
 }
+
 export default function RootLayout() {
   const colorScheme = useColorScheme();
-
   return (
     <Suspense fallback={<SplashFallback />}>
-      {/* Load fonts in suspense */}
       <AsyncFont
         src={require('../assets/fonts/Inter-Light.ttf')}
         fontFamily='Inter-Light'
@@ -73,15 +71,12 @@ export default function RootLayout() {
         <ThemeProvider value={colorScheme === 'dark' ? darkTheme : lightTheme}>
           <Stack
             screenOptions={{ headerShown: false }}
-            initialRouteName='setup_account'
           >
             <Stack.Screen name='index' />
             <Stack.Screen name='onboarding' />
             <Stack.Screen name='get-started' />
             <Stack.Screen name='setup_account' />
-            <Stack.Screen name='(auth)' />
             <Stack.Screen name='(tabs)' />
-            <Stack.Screen name='+not-found' />
           </Stack>
         </ThemeProvider>
       </QueryClientProvider>
