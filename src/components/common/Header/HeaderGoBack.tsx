@@ -5,10 +5,9 @@ import IconGoBack from '@/assets/icons/IconGoBack';
 
 type GoBackButtonProps = {
   onBack?: () => void;
-  size: number
 };
 
-export function GoBackButton({ onBack, size }: GoBackButtonProps) {
+export function GoBackButton({ onBack }: GoBackButtonProps) {
   const { colors } = useTheme();
 
   const handlePress = () => {
@@ -25,7 +24,7 @@ export function GoBackButton({ onBack, size }: GoBackButtonProps) {
       accessibilityRole='button'
       accessibilityLabel='Go back'
     >
-      <IconGoBack color={colors.text} />
+      <IconGoBack width={14} height={14} color={colors.text} />
     </TouchableOpacity>
   );
 }

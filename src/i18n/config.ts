@@ -13,7 +13,7 @@ const newResources = Object.keys(resources).reduce(
     acc[key] = { ...resources[key] };
     return acc;
   },
-  {} as Record<keyof typeof resources, ResourceLanguage>
+  {} as Record<keyof typeof resources, ResourceLanguage>,
 );
 
 const initI18n = () => {
@@ -21,6 +21,18 @@ const initI18n = () => {
     fallbackLng: 'en',
     debug: true,
     resources: newResources,
+    defaultNS: 'common',
+    ns: [
+      'common',
+      'onboarding',
+      'getStarted',
+      'screens',
+      'profile',
+      'personalData',
+      'explore',
+      'topic',
+      'setupAccount',
+    ],
   });
 };
 
