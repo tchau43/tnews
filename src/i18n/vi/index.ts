@@ -6,6 +6,7 @@ import { termAndConditions } from '@/features/termAndConditions/translation/term
 
 export const vi = {
   common: {
+    goBackHint: 'Quay lại màn hình trước',
     appName: '',
     ok: 'OK',
     cancel: 'Hủy',

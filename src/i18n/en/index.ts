@@ -9,6 +9,7 @@ import { setupAccount } from '@/features/setup-account/translations/setup-accoun
 
 export const en = {
   common: {
+    goBackHint: 'Go back to the previous screen',
     appName: 'Teaser News',
     ok: 'OK',
     cancel: 'Cancel',

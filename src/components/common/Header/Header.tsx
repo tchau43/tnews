@@ -26,7 +26,7 @@ export const Header: React.FC<HeaderProps> = ({
   const { colors } = useTheme();
   const router = useRouter();
   const { top } = useSafeAreaInsets();
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
 
   const handleBackPress = () => {
     if (onBackPress) {

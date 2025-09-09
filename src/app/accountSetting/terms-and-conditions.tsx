@@ -60,7 +60,7 @@ export default function TermsAndConditionsScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={['bottom']}>
       <Box flex={1}>
         <TermsAndConditionsContent data={data} />
       </Box>

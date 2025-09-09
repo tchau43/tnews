@@ -26,7 +26,7 @@ export default function TermPrivacyScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface, paddingBottom: 24 }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={['bottom']}>
       <ScrollView
         ref={scrollViewRef}
         contentContainerStyle={{ marginHorizontal: 24, marginTop: 20 }}
