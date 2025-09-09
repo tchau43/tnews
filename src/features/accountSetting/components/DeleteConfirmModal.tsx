@@ -19,7 +19,7 @@ const DeleteConfirmModal = ({
   onCancel: () => void;
   onDelete: () => void;
 }) => {
-  const { t } = useTranslation('profile');
+  const { t } = useTranslation('accountSetting');
   const { colors: themeColors } = useTheme();
 
   return (
