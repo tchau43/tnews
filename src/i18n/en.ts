@@ -15,6 +15,7 @@ export const en = {
     next: 'Next',
     submit: 'Submit',
     select: 'Select',
+    continue: 'Continue',
   },
   screens: {
     profile: 'Profile',
