@@ -69,7 +69,7 @@ const HomeScreen = () => {
           data={recentNews.slice(0, 3)}
           title={t('recentNews')}
           onPressSeeAll={() => router.push('/recent_news')}
-          virtualized={false}
+          scrollEnable={false}
         />
         <TrendingNewsSection
           data={trendingNews.slice(0, 3)}

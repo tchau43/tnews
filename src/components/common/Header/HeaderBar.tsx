@@ -7,14 +7,12 @@ import { MoreButton } from './HeaderMoreButton';
 type HeaderProps = {
   title?: string;
   showBack?: boolean;
-  showMore?: boolean;
   onMorePress?: () => void;
 };
 
 export const Header: React.FC<HeaderProps> = ({
   title = 'Trending',
   showBack = true,
-  showMore = true,
   onMorePress
 }) => {
   return (
@@ -34,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({
         </Text>
       </Box>
       <Box width={44} alignItems='flex-end'>
-        {showMore && <MoreButton onPress={onMorePress} />}
+        {onMorePress && <MoreButton onPress={onMorePress} />}
       </Box>
     </Box>
   );

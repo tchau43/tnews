@@ -10,25 +10,25 @@ type Props = {
   item: TrendingItem;
   onPress?: (item: TrendingItem) => void;
   rank?: boolean;
+  index: number;
 };
 
-const TrendingCard: React.FC<Props> = ({ item, onPress, rank }) => {
+const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
   const { colors } = useTheme();
-
   let backgroundColor = colors.card;
   if (rank) {
-    if (item.rank === 1) {
+    if (index === 0) {
       backgroundColor = colors.rank1Bg;
-    } else if (item.rank === 2) {
+    } else if (index === 1) {
       backgroundColor = withOpacity(colors.rank1Bg, 0.3);
     }
   }
 
   let textColor = colors.rankPrimary;
   if (rank) {
-    if (item.rank === 1) {
+    if (index === 0) {
       textColor = colors.rank1;
-    } else if (item.rank === 2) {
+    } else if (index === 1) {
       textColor = colors.rank2;
     }
   }
@@ -52,7 +52,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank }) => {
             justifyContent='flex-start'
           >
             <Text fontSize={20} fontWeight='bold' color={textColor}>
-              {item.rank.toString().padStart(2, '0')}
+              {index + 1}
             </Text>
           </Box>
 

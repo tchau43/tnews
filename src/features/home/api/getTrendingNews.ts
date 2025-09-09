@@ -1,12 +1,4 @@
-export interface TrendingNewsItem {
-  id: string;
-  rank: number;
-  author: string;
-  authorAvatar: string;
-  title: string;
-  timeText: string;
-  category: string;
-}
+import type { TrendingNewsItem } from '../types';
 
 export const trendingNews: TrendingNewsItem[] = [
   {

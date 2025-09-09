@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import type { NotificationItem as ApiNotificationItem } from '@/features/home/api/notification.api';
+import type { NotificationItem as ApiNotificationItem } from '@/features/home/types';
 import { NotificationItemCard } from './NotificationCard';
 import { useTheme } from '@react-navigation/native';
 

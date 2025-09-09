@@ -1,10 +1,4 @@
-export type RecentNewsItem = {
-  id: string;
-  title: string;
-  imageUrl: string;
-  timeText: string;
-  category: string;
-};
+import type { RecentNewsItem } from '../types';
 
 export const recentNews: RecentNewsItem[] = [
   {

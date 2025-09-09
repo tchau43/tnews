@@ -1,16 +1,4 @@
-export type NotificationItem = {
-  id: string;
-  title: string;
-  description: string;
-  time: string;
-  createdAt: string;
-  iconUri?: string;
-};
-
-export type NotificationSection = {
-  title: string;
-  data: NotificationItem[];
-};
+import type { NotificationItem, NotificationSection } from '../types';
 
 const now = new Date();
 const iso = (d: Date) => d.toISOString();
@@ -28,7 +16,7 @@ const MOCK_NOTIFICATIONS: NotificationItem[] = [
     id: '2',
     title: 'Notifications',
     description:
-        'Lorem Ipsum has been the industry’s standard dummy text ever since the...',
+      'Lorem Ipsum has been the industry’s standard dummy text ever since the...',
     time: '10.12 AM',
     createdAt: iso(now),
   },
@@ -36,7 +24,7 @@ const MOCK_NOTIFICATIONS: NotificationItem[] = [
     id: '3',
     title: 'Notifications',
     description:
-        'Lorem Ipsum has been the industry’s standard dummy text ever since the...',
+      'Lorem Ipsum has been the industry’s standard dummy text ever since the...',
     time: '4.02 PM',
     createdAt: iso(now),
   },

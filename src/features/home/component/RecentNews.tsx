@@ -4,7 +4,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import type { RecentNewsItem } from '../api/getRecentNews';
+import type { RecentNewsItem } from '../types';
 import { RecentNewsCard } from './RecentNewsCard';
 
 type SectionProps = {
@@ -12,7 +12,7 @@ type SectionProps = {
   onPressItem?: (item: RecentNewsItem) => void;
   onPressSeeAll?: () => void;
   title?: string;
-  virtualized?: boolean;
+  scrollEnable?: boolean;
 };
 
 export const RecentNewsSection: React.FC<SectionProps> = ({
@@ -20,7 +20,7 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
   onPressSeeAll,
   title,
   onPressItem,
-  virtualized = true,
+  scrollEnable = true,
 }) => {
   const { colors } = useTheme();
   const { t } = useTranslation('home');
@@ -44,22 +44,15 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
           </Box>
         </Box>
       )}
-      {virtualized ? (
-        <FlatList
-          data={data}
-          keyExtractor={(it) => it.id}
-          showsVerticalScrollIndicator={false}
-          renderItem={({ item }) => (
-            <RecentNewsCard item={item} onPress={onPressItem} />
-          )}
-        />
-      ) : (
-        <>
-          {data.map((item) => (
-            <RecentNewsCard key={item.id} item={item} onPress={onPressItem} />
-          ))}
-        </>
-      )}
+      <FlatList
+        data={data}
+        scrollEnabled={scrollEnable}
+        keyExtractor={it => it.id}
+        showsVerticalScrollIndicator={false}
+        renderItem={({ item }) => (
+          <RecentNewsCard item={item} onPress={onPressItem} />
+        )}
+      />
     </Box>
   );
 };

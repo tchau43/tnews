@@ -1,10 +1,4 @@
-export interface EventCardItem {
-  imageUrl: string;
-  category: string;
-  title: string;
-  timeText: string;
-  readTimeText: string;
-}
+import type { EventCardItem } from '../types';
 
 export const featuredEvent: EventCardItem = {
   imageUrl: 'https://images.pexels.com/photos/269948/pexels-photo-269948.jpeg',

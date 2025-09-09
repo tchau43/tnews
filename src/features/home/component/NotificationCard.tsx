@@ -3,8 +3,8 @@ import { Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import type { NotificationItem } from '@/features/home/api/notification.api';
 import type { ViewStyle, StyleProp } from 'react-native';
+import type { NotificationItem } from '../types';
 
 type Props = {
   item: NotificationItem;
@@ -79,9 +79,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     marginVertical: 5,
     alignItems: 'flex-start',
-    minHeight: 96, 
-    borderRadius: 16
-
+    minHeight: 96,
+    borderRadius: 16,
   },
   avatar: {
     width: 48,
@@ -89,6 +88,6 @@ const styles = StyleSheet.create({
     borderRadius: 32,
   },
   text: {
-    lineHeight: 16 * 1.55
-  }
+    lineHeight: 16 * 1.55,
+  },
 });

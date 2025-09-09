@@ -17,7 +17,7 @@ const TrendingScreen = ({ data = trendingNews }: TrendingItemProps) => {
       <FlatList
         data={data}
         keyExtractor={item => item.id.toString()}
-        renderItem={({ item }) => <TrendingCard item={item} rank />}
+        renderItem={({ item,index }) => <TrendingCard item={item} rank index={index} />}
         contentContainerStyle={styles.content}
       />
     </Box>

@@ -39,9 +39,9 @@ export function TrendingNewsSection({
         </Box>
       </Box>
       <Box>
-        {data.map((item) => (
+        {data.map((item, index) => (
           <Box key={item.id}>
-            <TrendingCard item={item} onPress={onPressItem} />
+            <TrendingCard item={item} onPress={onPressItem} index={index} />
           </Box>
         ))}
       </Box>

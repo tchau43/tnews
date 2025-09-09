@@ -3,7 +3,7 @@ import { Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import type { RecentNewsItem } from '../api/getRecentNews';
+import type { RecentNewsItem } from '../types';
 import type { ViewStyle } from 'react-native';
 
 type Props = {
@@ -18,7 +18,6 @@ export const RecentNewsCard = memo(function RecentNewsCard({
   style,
 }: Props) {
   const { colors } = useTheme();
-
   const handlePress = useCallback(() => onPress?.(item), [onPress, item]);
 
   return (

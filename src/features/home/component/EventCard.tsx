@@ -3,13 +3,9 @@ import { ImageBackground, StyleSheet, TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
+import type { EventCardItem } from '../types';
 
-type Props = {
-  imageUrl: string;
-  category: string;
-  title: string;
-  timeText: string;
-  readTimeText: string;
+type Props = EventCardItem & {
   onPress?: () => void;
 };
 
