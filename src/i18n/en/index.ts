@@ -5,6 +5,7 @@ import { personalData } from '@/features/personal-data/translation/personal-data
 import { accountSetting } from '@/features/accountSetting/translation/accountSetting.en';
 import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.en';
 import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.en';
+import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
 
 export const en = {
   common: {
@@ -82,6 +83,7 @@ export const en = {
   },
   topic,
   explore,
+  setupAccount,
 };
 
 export default en;
