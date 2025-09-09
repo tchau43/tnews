@@ -1,3 +1,4 @@
+import { home } from '@/features/home/translation/home.en';
 import { explore } from '@/features/explore/translations/explore.en';
 import { topic } from '@/features/topics/translation/topic.en';
 import { supportCenter } from '@/features/support-center/translation/support-center.en';
@@ -52,6 +53,8 @@ export const en = {
     title: 'Stay updated with just one tap on our platform.',
     description: 'From all over the world, you’ll never miss a lot.',
   },
+  explore,
+  home,
   screens: {
     home: 'Home',
     explore: 'Explore',
@@ -86,9 +89,17 @@ export const en = {
         nativeName: 'Tiếng Việt (Vietnamese)',
       },
     },
+    placeholders: {
+      fullName: 'Enter your full name',
+      phoneNumber: 'Enter your phone number',
+      email: 'Enter your email',
+      dateOfBirth: 'Select date of birth',
+    },
+    actions: {
+      saveChanges: 'Save Changes',
+    },
   },
   topic,
-  explore,
   setupAccount,
 };
 

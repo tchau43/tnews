@@ -38,6 +38,7 @@ const initI18n = () => {
       'privacyPolicy',
       'language',
       'setupAccount',
+      'home'
     ],
   });
 };

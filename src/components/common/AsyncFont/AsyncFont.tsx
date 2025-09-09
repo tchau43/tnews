@@ -15,7 +15,7 @@ function wrapPromise<T>(promise: Promise<T>) {
       //   console.log("font error", e);
       status = 'error';
       result = e;
-    }
+    },
   );
   return {
     read(): T {

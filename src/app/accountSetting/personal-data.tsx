@@ -164,7 +164,7 @@ export default function PersonalDataScreen() {
   );
 }
 
-const styles = StyleSheet.create({  
+const styles = StyleSheet.create({
   avatar: {
     width: 80,
     height: 80,
