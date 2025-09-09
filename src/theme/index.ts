@@ -9,7 +9,7 @@ export const lightColors = {
   primaryVariant3: colors.blue[200],
 
   // background
-  background: colors.greyscale[0],
+  background: colors.greyscale[25],
   surface: colors.greyscale[25],
   error: colors.error[100],
 
@@ -24,8 +24,16 @@ export const lightColors = {
   onError: colors.white,
   placeholder: colors.greyDarker,
 
-  // insert the colors as pelette
+  // insert the colors as palette
   palette: colors,
+
+  // card
+  card: colors.greyscale[0],
+  rankPrimary: colors.greyscale[200],
+  rank1Bg: colors.blue[50],
+  timeText: colors.greyscale[400],
+  rank1: colors.error[50],
+  rank2: colors.warning[100],
 };
 
 export const darkColors: ColorType = {
@@ -35,8 +43,8 @@ export const darkColors: ColorType = {
   primaryVariant3: colors.blue[200],
 
   // background
-  background: colors.black,
-  surface: colors.grey[50],
+  background: colors.greyscale[900],
+  surface: colors.greyscale[800],
   error: colors.error[100],
 
   // border
@@ -50,8 +58,16 @@ export const darkColors: ColorType = {
   onError: colors.white,
   placeholder: colors.greyDarker,
 
-  // insert the colors as pelette
+  // insert the colors as palette
   palette: colors,
+
+  // card
+  card: colors.greyscale[800],
+  rankPrimary: colors.greyscale[200],
+  timeText: colors.greyscale[400],
+  rank1Bg: colors.blue[600],
+  rank1: colors.error[50],
+  rank2: colors.warning[100],
 };
 
 export const lightTheme = {
