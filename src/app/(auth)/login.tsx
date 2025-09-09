@@ -1,6 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
-/* eslint-disable react-native/no-color-literals */
-/* eslint-disable react-native/no-unused-styles */
 import React, { useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { useForm } from 'react-hook-form';
@@ -8,9 +5,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-// import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import { useMutation } from '@tanstack/react-query';
-import axios from 'axios';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button/Button';
@@ -27,7 +21,7 @@ export default function LoginScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const { t } = useTranslation('auth');
   const authSchema = z.object({
-    email: z.email(t('error.emailError')),
+    email: z.string().email(t('error.emailError')),
     password: z.string().min(6, t('error.passwordError')),
   });
 
@@ -117,9 +111,8 @@ export default function LoginScreen() {
             variant='primary'
             rounded
             textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 4 }}
-            onPress={() => {
-              router.replace('/(auth)/login');
-            }}
+            onPress={handleSubmit(() => {router.replace('/(tabs)');})}
+            disabled
           />
         </Box>
         {/* Discord Login */}

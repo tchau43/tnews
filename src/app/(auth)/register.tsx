@@ -1,6 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
-/* eslint-disable react-native/no-color-literals */
-/* eslint-disable react-native/no-unused-styles */
 import React, { useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { useForm } from 'react-hook-form';
@@ -9,8 +6,6 @@ import { z } from 'zod';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 // import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import { useMutation } from '@tanstack/react-query';
-import axios from 'axios';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button/Button';
