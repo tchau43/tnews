@@ -18,5 +18,3 @@ const ChevronRight: React.FC<ChevronRightProps> = ({
 );
 
 export default React.memo(ChevronRight);
-
-
