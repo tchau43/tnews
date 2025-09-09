@@ -94,7 +94,7 @@ function Button({
         accessibilityRole={disabled ? 'text' : 'link'}
         suppressHighlighting
         underline
-        fontWeight="bold"
+        fontWeight='bold'
         color={textColor}
         style={textStyle}
         onPress={onPress}
