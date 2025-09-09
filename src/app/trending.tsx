@@ -13,7 +13,7 @@ const TrendingScreen = ({ data = trendingNews }: TrendingItemProps) => {
   const { top } = useSafeAreaInsets();
   return (
     <Box paddingTop={top} flex={1}>
-      <Header title={t('trendingNews')} showMore={false} />
+      <Header title={t('trendingNews')}  />
       <FlatList
         data={data}
         keyExtractor={item => item.id.toString()}
