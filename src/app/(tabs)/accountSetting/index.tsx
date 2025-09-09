@@ -116,7 +116,7 @@ export default function ProfileScreen() {
                 />
                 <Item
                   icon='Logout05'
-                  label='Logout'
+                  label={t('items.logout')}
                   onPress={handleLogout}
                   labelColor={colors.error}
                   iconColor={colors.error}

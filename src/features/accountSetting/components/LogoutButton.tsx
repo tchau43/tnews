@@ -14,7 +14,7 @@ export interface LogoutButtonProps {
 
 export const LogoutButton: React.FC<LogoutButtonProps> = ({ onPress }) => {
   const { colors } = useTheme();
-  const { t } = useTranslation('profile');
+  const { t } = useTranslation('accountSetting');
   const [showDialog, setShowDialog] = useState(false);
 
   const handleLogout = () => {
@@ -37,6 +37,7 @@ export const LogoutButton: React.FC<LogoutButtonProps> = ({ onPress }) => {
           style={[styles.logoutButton, { borderColor: colors.error }]}
           onPress={handleLogout}
           accessibilityRole="button"
+          accessibilityLabel={t('logout.title')}
         >
           <Box flexDirection="row" alignItems="center" gap={8}>
             <Logout05 size={20} color={colors.error} />

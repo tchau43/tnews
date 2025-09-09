@@ -16,6 +16,7 @@ export const accountSetting = {
     clearCache: 'Xóa bộ nhớ đệm',
     deleteAccount: 'Xóa tài khoản',
     cacheSize: '{{size}} MB',
+    logout: 'Đăng xuất',
   },
   logout: {
     title: 'Đăng xuất',

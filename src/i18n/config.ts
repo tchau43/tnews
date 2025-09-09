@@ -21,7 +21,7 @@ const newResources = Object.keys(resources).reduce(
 const initI18n = () => {
   i18n.use(initReactI18next).init({
     fallbackLng: 'en',
-    debug: true,
+    debug: process.env.NODE_ENV !== 'production',
     resources: newResources,
     defaultNS: 'common',
     ns: [
@@ -37,8 +37,6 @@ const initI18n = () => {
       'supportCenter',
       'privacyPolicy',
       'language',
-      'topic',
-      'explore',
     ],
   });
 };

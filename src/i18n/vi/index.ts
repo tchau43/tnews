@@ -23,6 +23,11 @@ export const vi = {
     select: 'Chọn',
   },
   screens: {
+    home: 'Trang chủ',
+    explore: 'Khám phá',
+    notifications: 'Thông báo',
+    messages: 'Tin nhắn',
+    settings: 'Cài đặt',
     profile: 'Hồ sơ',
     personalData: 'Dữ liệu cá nhân',
     accountSecurity: 'Bảo mật tài khoản',

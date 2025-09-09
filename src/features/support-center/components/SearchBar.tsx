@@ -56,7 +56,6 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           flex: 1,
           fontSize: 16,
           color: colors.text,
-          fontFamily: 'Inter-Regular',
         }}
       />
       {value.length > 0 && (

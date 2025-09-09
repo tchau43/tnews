@@ -52,6 +52,11 @@ export const en = {
     description: 'From all over the world, you’ll never miss a lot.',
   },
   screens: {
+    home: 'Home',
+    explore: 'Explore',
+    notifications: 'Notifications',
+    messages: 'Messages',
+    settings: 'Settings',
     profile: 'Profile',
     personalData: 'Personal Data',
     accountSecurity: 'Account Security',

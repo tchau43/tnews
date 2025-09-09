@@ -28,7 +28,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
   onToggle,
 }) => {
   const { colors } = useTheme();
-  const animation = useSharedValue(0);
+  const animation = useSharedValue(isExpanded ? 1 : 0);
   const [contentHeight, setContentHeight] = React.useState(0);
 
   React.useEffect(() => {
@@ -97,6 +97,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
           position='absolute'
           left={0}
           right={0}
+          top={0}
         >
           <Text
             fontSize={14}

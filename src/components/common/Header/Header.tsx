@@ -1,5 +1,5 @@
 import React from 'react';
-import { useRouter } from 'expo-router';
+import { useRouter, type Href } from 'expo-router';
 import { Pressable } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -13,6 +13,7 @@ export interface HeaderProps {
   showBackButton?: boolean;
   onBackPress?: () => void;
   rightComponent?: React.ReactNode;
+  fallbackRoute?: Href;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -20,6 +21,7 @@ export const Header: React.FC<HeaderProps> = ({
   showBackButton = true,
   onBackPress,
   rightComponent,
+  fallbackRoute = '/',
 }) => {
   const { colors } = useTheme();
   const router = useRouter();
@@ -32,7 +34,7 @@ export const Header: React.FC<HeaderProps> = ({
     } else if (router.canGoBack()) {
       router.back();
     } else {
-      router.replace('/');
+      router.replace(fallbackRoute);
     }
   };
 
@@ -54,7 +56,8 @@ export const Header: React.FC<HeaderProps> = ({
             <Pressable
               onPress={handleBackPress}
               accessibilityRole="button"
-              accessibilityLabel={t('back')}
+              accessibilityLabel={t('back', { defaultValue: 'Back' })}
+              accessibilityHint={t('goBackHint', { defaultValue: 'Go back to the previous screen' })}
               hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
               style={{ flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 22 }}
             >
@@ -73,6 +76,9 @@ export const Header: React.FC<HeaderProps> = ({
             fontWeight="semibold"
             color={colors.text}
             align="center"
+            accessibilityRole="header"
+            numberOfLines={1}
+            ellipsizeMode="tail"
           >
             {title}
           </Text>

@@ -16,6 +16,7 @@ export const accountSetting = {
     clearCache: 'Clear Cache',
     deleteAccount: 'Delete Account',
     cacheSize: '{{size}} MB',
+    logout: 'Logout',
   },
   logout: {
     title: 'Logout',
