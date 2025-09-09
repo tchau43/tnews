@@ -43,12 +43,12 @@ export default function RootLayout() {
               <BottomSheetModalProvider>
                 <Stack
                   screenOptions={{ headerShown: false }}
-                  initialRouteName='setup_account'
+                  // initialRouteName='setup_account'
                 >
                   <Stack.Screen name='index' />
                   <Stack.Screen name='onboarding' />
                   <Stack.Screen name='get-started' />
-                  <Stack.Screen name='setup_account' />
+                  {/* <Stack.Screen name='setup_account' /> */}
                   <Stack.Screen name='(auth)' />
                   <Stack.Screen name='(tabs)' />
                   <Stack.Screen name='+not-found' />

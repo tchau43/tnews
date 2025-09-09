@@ -1,19 +1,43 @@
 // src/features/news/components/Text/NewsDetailText.tsx
-import { getFontFamily } from '@/components/common/Text/Text'; // ← Thêm import này
 import { useNewsDetailZustand } from '@/store/newsDetailZustand';
+import { fonts } from '@/theme/fonts';
 import type { FontKey } from '@/types/fonts';
 import React from 'react';
 import { Text as RNText, TextProps as RNTextProps } from 'react-native';
 
 interface NewsDetailTextProps extends RNTextProps {
   fontSize?: number;
-  fontFamily?: FontKey; // ← Đổi từ string thành FontKey
+  fontFamily?: FontKey;
   fontWeight?: 'normal' | 'bold' | 'light' | 'medium' | 'semibold';
   color?: string;
   align?: 'left' | 'center' | 'right';
   underline?: boolean;
   children: React.ReactNode;
 }
+
+// Hàm getFontFamily cho NewsDetailText
+const getNewsDetailFontFamily = (
+  fontWeight: 'normal' | 'bold' | 'light' | 'medium' | 'semibold' = 'normal',
+  italic = false,
+  fontFamily: FontKey = 'Inter',
+): string => {
+  const fontMap = fonts[fontFamily];
+
+  switch (fontWeight) {
+    case 'light':
+      return italic ? fontMap.LightItalic : fontMap.Light;
+    case 'normal':
+      return italic ? fontMap.Italic : fontMap.Regular;
+    case 'medium':
+      return italic ? fontMap.MediumItalic : fontMap.Medium;
+    case 'semibold':
+      return italic ? fontMap.SemiBoldItalic : fontMap.SemiBold;
+    case 'bold':
+      return italic ? fontMap.BoldItalic : fontMap.Bold;
+    default:
+      return italic ? fontMap.Italic : fontMap.Regular;
+  }
+};
 
 export default function NewsDetailText({
   fontSize,
@@ -27,17 +51,19 @@ export default function NewsDetailText({
   ...props
 }: NewsDetailTextProps) {
   const { fontScale, fontFamily: storeFontFamily } = useNewsDetailZustand();
-
-  // Ưu tiên fontFamily từ props, fallback về store
   const finalFontFamily = fontFamily ?? storeFontFamily;
 
-  // Sử dụng getFontFamily để lấy font file thực tế
-  const actualFontFamily = getFontFamily(fontWeight, false, finalFontFamily);
+  // Tạo actualFontFamily dựa trên fontWeight và fontFamily được chọn
+  const actualFontFamily = getNewsDetailFontFamily(
+    fontWeight,
+    false,
+    finalFontFamily,
+  );
 
   return (
     <RNText
       style={[
-        { fontFamily: actualFontFamily }, // ← Dùng actualFontFamily thay vì finalFontFamily
+        { fontFamily: actualFontFamily }, // ← Sử dụng actualFontFamily
         { color },
         { textAlign: align },
         { textDecorationLine: underline ? 'underline' : 'none' },

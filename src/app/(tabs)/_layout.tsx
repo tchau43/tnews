@@ -13,9 +13,12 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
+        tabBarHideOnKeyboard: true,
         tabBarStyle: Platform.select({
           ios: {
             position: 'absolute',
+            backgroundColor: colors.card,
+            borderTopWidth: 0,
           },
           default: {},
         }),
@@ -38,8 +41,8 @@ export default function TabLayout() {
         name='explore'
         options={{
           title: 'Explore',
-          tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name='code' color={color} />
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons size={size} name='code' color={color} />
           ),
         }}
       />
@@ -55,11 +58,11 @@ export default function TabLayout() {
       <Tabs.Screen
         name='saved'
         options={{
-          title: 'Saved',
+          title: 'saved',
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? 'bookmark' : 'bookmark-outline'}
-              size={size ?? 28}
+              size={size}
               color={color}
             />
           ),

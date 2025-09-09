@@ -222,6 +222,7 @@ const NewsDetailsContent = () => {
 
   const handleApply = () => {
     setFontFamily(font);
+    console.log('🚀 ~ handleApply ~ font:', font);
     setBackgroundColor(bg);
     setValue(currentValue);
     const selectedTheme = colorToThemeMap[bg as keyof typeof colorToThemeMap];
