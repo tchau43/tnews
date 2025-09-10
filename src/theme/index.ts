@@ -72,10 +72,10 @@ export const darkColors: ColorType = {
 
 // Internal theme colors (Orange-based)
 export const lightColorsInternal: ColorType = {
-  primary: colors.orange[500],
-  primaryVariant: colors.orange[600],
-  primaryVariant2: colors.orange[400],
-  primaryVariant3: colors.orange[200],
+  primary: colors.orange[1],
+  primaryVariant: colors.orange[2],
+  primaryVariant2: colors.orange[3],
+  primaryVariant3: colors.orange[4],
 
   // background
   background: colors.greyscale[0],
@@ -99,17 +99,17 @@ export const lightColorsInternal: ColorType = {
   // card
   card: colors.greyscale[0],
   rankPrimary: colors.greyscale[200],
-  rank1Bg: colors.orange[50],
+  rank1Bg: colors.orange[6],
   timeText: colors.greyscale[400],
   rank1: colors.error[50],
   rank2: colors.warning[100],
 };
 
 export const darkColorsInternal: ColorType = {
-  primary: colors.orange[500],
-  primaryVariant: colors.orange[600],
-  primaryVariant2: colors.orange[400],
-  primaryVariant3: colors.orange[200],
+  primary: colors.orange[1],
+  primaryVariant: colors.orange[2],
+  primaryVariant2: colors.orange[3],
+  primaryVariant3: colors.orange[4],
 
   // background
   background: colors.greyscale[900],
@@ -134,7 +134,7 @@ export const darkColorsInternal: ColorType = {
   card: colors.greyscale[800],
   rankPrimary: colors.greyscale[200],
   timeText: colors.greyscale[400],
-  rank1Bg: colors.orange[600],
+  rank1Bg: colors.orange[6],
   rank1: colors.error[50],
   rank2: colors.warning[100],
 };
