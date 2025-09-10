@@ -45,3 +45,23 @@ export interface TextFieldProps extends Omit<TextInputProps, 'onChange'> {
   toolTip?: React.ReactElement<unknown> | React.ComponentType<unknown> | null;
   onPressToolTip?: () => void;
 }
+
+export type CounterPosition =
+  | 'bottom-left'
+  | 'bottom-right'
+  | 'top-left'
+  | 'top-right';
+
+export interface TextAreaWithCounterProps
+  extends Omit<
+    TextFieldProps,
+    'multiline' | 'numberOfLines' | 'textAlignVertical' | 'innerInputWrapper'
+  > {
+  maxLength?: number;
+  counterPosition?: CounterPosition;
+  showCounter?: boolean;
+  textAreaStyle?: ViewStyle;
+  counterStyle?: TextStyle;
+  counterColor?: string;
+  backgroundColor?: string;
+}

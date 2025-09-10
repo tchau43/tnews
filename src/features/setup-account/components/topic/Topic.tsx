@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { TopicKey } from '../../types/setup-account';
 import TopicItem from './TopicItem';
 import { setupAccount } from '../../translations/setup-account.en';
+import { router } from 'expo-router';
 
 const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
   const insets = useSafeAreaInsets();
@@ -66,6 +67,7 @@ const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
           text={t('topics.skip')}
           contentStyle={{ paddingHorizontal: 13.5 }}
           textStyle={{ fontWeight: 'semibold', fontSize: 16 }}
+          onPress={() => router.push('/(tabs)/explore')}
         />
       </Box>
     </Box>

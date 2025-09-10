@@ -1,0 +1,48 @@
+export const account = {
+  sections: {
+    personalInfo: 'Personal Info',
+    about: 'About',
+    general: 'General',
+  },
+  items: {
+    personalData: 'Personal Data',
+    accountSecurity: 'Account Security',
+    supportCenter: 'Support Center',
+    privacyPolicy: 'Privacy & Policy',
+    termsAndConditions: 'Terms and Conditions',
+    aboutApp: 'About App',
+    language: 'Language',
+    pushNotification: 'Push Notifications',
+    clearCache: 'Clear Cache',
+    deleteAccount: 'Delete Account',
+    cacheSize: '{{size}} MB',
+    logout: 'Logout',
+  },
+  logout: {
+    title: 'Logout',
+    message: 'Are you sure you want to log out? You will need to sign in again to access your account.',
+    cancel: 'Cancel',
+    confirm: 'Logout',
+  },
+  deleteAccount: {
+    title: 'Delete Account',
+    subTitle:
+      'If you need to delete an account and you’re prompted to provide a reason.',
+    deleteReasons: {
+      noLongerUsing: 'No longer using the service/platform',
+      foundABetter: 'Found a better alternative',
+      privacyConcerns: 'Privacy concerns',
+      tooManyEmailNoti: 'Too many emails/notifications',
+      difficultyNavigating: 'Difficulty navigating the platform',
+      securityConcerns: 'Account security concerns',
+      personalReasons: 'Personal reasons',
+      other: 'Other',
+    },
+    otherReasonPlaceholder: 'Write a message here',
+    areYouSure: 'Are you sure?',
+    warning: 'Deleting your account is permanent and cannot be undone',
+    keepAccount: 'Keep Account',
+    delete: 'Delete Account',
+    confirmDelete: 'Delete',
+  },
+} as const;

@@ -2,9 +2,11 @@ import type { ResourceLanguage } from 'i18next';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { en } from './en';
+import { vi } from './vi';
 
 const resources = {
   en,
+  vi,
 } as const;
 
 const newResources = Object.keys(resources).reduce(
@@ -19,7 +21,7 @@ const newResources = Object.keys(resources).reduce(
 const initI18n = () => {
   i18n.use(initReactI18next).init({
     fallbackLng: 'en',
-    debug: true,
+    debug: process.env.NODE_ENV !== 'production',
     resources: newResources,
     defaultNS: 'common',
     ns: [
@@ -27,11 +29,17 @@ const initI18n = () => {
       'onboarding',
       'getStarted',
       'screens',
-      'profile',
+      'account',
       'personalData',
       'explore',
       'topic',
+      'termAndConditions',
+      'supportCenter',
+      'privacyPolicy',
+      'language',
       'setupAccount',
+      'home',
+      'auth',
     ],
   });
 };
