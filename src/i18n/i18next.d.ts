@@ -31,6 +31,7 @@ declare module 'i18next' {
       setupAccount: Translation<typeof en.setupAccount>;
       home: Translation<typeof en.home>;
       auth: Translation<typeof en.auth>;
+      overtime: Translation<typeof en.overtime>;
     };
   }
 }

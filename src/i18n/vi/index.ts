@@ -3,6 +3,7 @@ import { personalData } from '@/features/personal-data/translation/personal-data
 import { accountSetting } from '@/features/accountSetting/translation/accountSetting.vi';
 import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.vi';
 import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.vi';
+import { overtime } from '@/features/overtime/translations/overtime.vi';
 
 export const vi = {
   common: {
@@ -45,6 +46,7 @@ export const vi = {
   privacyPolicy,
   supportCenter,
   termAndConditions,
+  overtime: overtime,
   language: {
     title: 'Ngôn ngữ được đề xuất',
     languages: {

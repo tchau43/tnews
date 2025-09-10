@@ -12,7 +12,7 @@ export default function Index() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      router.replace('/(internal)/overtime/otRequest');
+      router.replace('/(internal)/overtime/otRequestHistory');
       // if (hasSeenOnboarding) {
       //   router.replace('/get-started');
       // } else {

@@ -11,10 +11,12 @@ import Button from '@/components/common/Button/Button';
 import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import { TextAreaWithCounter } from '@/components/common/TextField';
+import { useTranslation } from 'react-i18next';
 
 export default function OTRequestScreen() {
   const router = useRouter();
   const { colors } = useTheme();
+  const { t } = useTranslation('overtime');
 
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [startTime, setStartTime] = useState<Date | undefined>(undefined);
@@ -42,26 +44,26 @@ export default function OTRequestScreen() {
   };
 
   const validateForm = () => {
-    if (!selectedDate) {
-      Alert.alert('Lỗi', 'Vui lòng chọn ngày');
-      return false;
-    }
-    if (!startTime) {
-      Alert.alert('Lỗi', 'Vui lòng chọn giờ bắt đầu');
-      return false;
-    }
-    if (!endTime) {
-      Alert.alert('Lỗi', 'Vui lòng chọn giờ kết thúc');
-      return false;
-    }
-    if (startTime >= endTime) {
-      Alert.alert('Lỗi', 'Giờ kết thúc phải sau giờ bắt đầu');
-      return false;
-    }
-    if (!reason.trim()) {
-      Alert.alert('Lỗi', 'Vui lòng nhập lý do làm thêm giờ');
-      return false;
-    }
+    // if (!selectedDate) {
+    //   Alert.alert('Lỗi', 'Vui lòng chọn ngày');
+    //   return false;
+    // }
+    // if (!startTime) {
+    //   Alert.alert('Lỗi', 'Vui lòng chọn giờ bắt đầu');
+    //   return false;
+    // }
+    // if (!endTime) {
+    //   Alert.alert('Lỗi', 'Vui lòng chọn giờ kết thúc');
+    //   return false;
+    // }
+    // if (startTime >= endTime) {
+    //   Alert.alert('Lỗi', 'Giờ kết thúc phải sau giờ bắt đầu');
+    //   return false;
+    // }
+    // if (!reason.trim()) {
+    //   Alert.alert('Lỗi', 'Vui lòng nhập lý do làm thêm giờ');
+    //   return false;
+    // }
     return true;
   };
 
@@ -95,7 +97,7 @@ export default function OTRequestScreen() {
         <GoBackButton onBack={() => router.back()} />
         <Box flex={1} alignItems='center' mr={40}>
           <Text fontSize={18} fontWeight='semibold' color={colors.text}>
-            Create OT request
+            {t('title.createOTRequest')}
           </Text>
         </Box>
       </Box>
@@ -117,8 +119,7 @@ export default function OTRequestScreen() {
               </Box>
               <Box flex={1}>
                 <Text fontSize={14} color='#966422' style={{ lineHeight: 20 }}>
-                  This form goes to Teaser Fox. Don't share passwords or
-                  sensitive info
+                  {t('warning')}
                 </Text>
               </Box>
             </Box>
@@ -132,7 +133,7 @@ export default function OTRequestScreen() {
                 color={colors.text}
                 style={{ marginBottom: 6 }}
               >
-                Date <Text color='#DF1C41'>*</Text>
+                {t('date')} <Text color='#DF1C41'>*</Text>
               </Text>
               <Box
                 style={[styles.inputContainer, { borderColor: colors.border }]}
@@ -143,7 +144,9 @@ export default function OTRequestScreen() {
                   color={selectedDate ? colors.text : colors.placeholder}
                   style={styles.inputText}
                 >
-                  {selectedDate ? formatDate(selectedDate) : 'DD/MM/YYYY'}
+                  {selectedDate
+                    ? formatDate(selectedDate)
+                    : t('datePlaceholder')}
                 </Text>
                 <ChevronDown size={20} color={colors.text} />
               </Box>
@@ -156,7 +159,7 @@ export default function OTRequestScreen() {
                 color={colors.text}
                 style={{ marginBottom: 6 }}
               >
-                Start time <Text color='#DF1C41'>*</Text>
+                {t('startTime')} <Text color='#DF1C41'>*</Text>
               </Text>
               <Box
                 style={[styles.inputContainer, { borderColor: colors.border }]}
@@ -167,7 +170,7 @@ export default function OTRequestScreen() {
                   color={startTime ? colors.text : colors.placeholder}
                   style={styles.inputText}
                 >
-                  {startTime ? formatTime(startTime) : '--:-- --'}
+                  {startTime ? formatTime(startTime) : t('timePlaceholder')}
                 </Text>
                 <ChevronDown size={20} color={colors.text} />
               </Box>
@@ -180,7 +183,7 @@ export default function OTRequestScreen() {
                 color={colors.text}
                 style={{ marginBottom: 6 }}
               >
-                End time <Text color='#DF1C41'>*</Text>
+                {t('endTime')} <Text color='#DF1C41'>*</Text>
               </Text>
               <Box
                 style={[styles.inputContainer, { borderColor: colors.border }]}
@@ -191,7 +194,7 @@ export default function OTRequestScreen() {
                   color={endTime ? colors.text : colors.placeholder}
                   style={styles.inputText}
                 >
-                  {endTime ? formatTime(endTime) : '--:-- --'}
+                  {endTime ? formatTime(endTime) : t('timePlaceholder')}
                 </Text>
                 <ChevronDown size={20} color={colors.text} />
               </Box>
@@ -199,15 +202,15 @@ export default function OTRequestScreen() {
 
             <TextAreaWithCounter
               backgroundColor={colors.card}
-              label='Reason for OT'
-              placeholder='What is your reason for this request?'
+              label={t('reasonForOT')}
+              placeholder={t('reasonPlaceholder')}
               value={reason}
               onChangeText={setReason}
             />
           </Box>
 
           <Button
-            text='Submit'
+            text={t('submit')}
             variant='primary'
             onPress={handleSubmit}
             loading={isSubmitting}

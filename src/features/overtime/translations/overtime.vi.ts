@@ -1,0 +1,66 @@
+export const overtime = {
+  // Screen Titles
+  title: {
+    createOTRequest: 'Tạo yêu cầu làm thêm giờ',
+    otRequestHistory: 'Lịch sử yêu cầu làm thêm giờ',
+  },
+
+  // Warning Message
+  warning:
+    'Form này gửi đến Teaser Fox. Không chia sẻ mật khẩu hoặc thông tin nhạy cảm',
+
+  // Form Fields
+  date: 'Ngày',
+  startTime: 'Giờ bắt đầu',
+  endTime: 'Giờ kết thúc',
+  reasonForOT: 'Lý do làm thêm giờ',
+
+  // Placeholders
+  datePlaceholder: 'DD/MM/YYYY',
+  timePlaceholder: '--:-- --',
+  reasonPlaceholder: 'Lý do yêu cầu này của bạn là gì?',
+
+  // Buttons
+  submit: 'Gửi',
+
+  // Validation Messages
+  errors: {
+    dateRequired: 'Vui lòng chọn ngày',
+    startTimeRequired: 'Vui lòng chọn giờ bắt đầu',
+    endTimeRequired: 'Vui lòng chọn giờ kết thúc',
+    endTimeInvalid: 'Giờ kết thúc phải sau giờ bắt đầu',
+    reasonRequired: 'Vui lòng nhập lý do làm thêm giờ',
+  },
+
+  // Success/Error Messages
+  submitSuccess: 'Yêu cầu làm thêm giờ đã được gửi thành công!',
+  submitError: 'Có lỗi xảy ra khi gửi yêu cầu. Vui lòng thử lại.',
+
+  // Status Filters
+  pending: 'Đang chờ',
+  approved: 'Đã duyệt',
+  rejected: 'Từ chối',
+
+  // Time Period Filter
+  thisMonth: 'Tháng này',
+
+  // History Item Fields
+  time: 'Thời gian',
+  reason: 'Lý do',
+
+  // Character Counter
+  characterCount: '0/200',
+
+  // Common
+  ok: 'OK',
+  cancel: 'Hủy',
+
+  // Approval/Rejection Info
+  approvedBy: 'Được duyệt bởi',
+  rejectedBy: 'Từ chối bởi',
+
+  // Sample Reasons (từ hình ảnh)
+  taskReason: 'Task: EH-6464, EH-6465, EH-6566',
+  workFromHomeReason: 'Work from home do thời tiết',
+  remoteMorningReason: 'Remote buổi sáng do đường đến công ty bị ngập',
+};

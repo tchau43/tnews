@@ -8,6 +8,7 @@ import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-pol
 import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
 import { auth } from '@/features/auth/translation/auth.en';
+import { overtime } from '@/features/overtime/translations/overtime.en';
 
 export const en = {
   common: {
@@ -104,6 +105,7 @@ export const en = {
   topic,
   setupAccount,
   auth,
+  overtime: overtime,
 };
 
 export default en;

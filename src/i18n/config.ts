@@ -40,6 +40,7 @@ const initI18n = () => {
       'setupAccount',
       'home',
       'auth',
+      'overtime',
     ],
   });
 };
