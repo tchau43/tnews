@@ -64,7 +64,7 @@ export default function OTRequestScreen() {
               style={[styles.warningBox, { backgroundColor: '#FFF6E0' }]}
               mb={24}
             >
-              <Box flexDirection='row' alignItems='flex-start' position='relative'>
+              <Box flexDirection='row' alignItems='center' gap={8}>
                 <Ionicons name='alert-circle-outline' size={20} color='#966422' />
                 <Box flex={1}>
                   <Text
