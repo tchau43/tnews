@@ -9,7 +9,7 @@ export const lightColors = {
   primaryVariant3: colors.blue[200],
 
   // background
-  background: colors.greyscale[25],
+  background: colors.greyscale[0],
   surface: colors.greyscale[25],
   error: colors.error[100],
 
@@ -44,8 +44,6 @@ export const lightColors = {
   rank1: colors.error[50],
   rank2: colors.warning[100],
 };
-
-export type ColorType = typeof lightColors;
 
 export const darkColors: ColorType = {
   primary: colors.blue[500],
@@ -91,6 +89,96 @@ export const darkColors: ColorType = {
   rank2: colors.warning[100],
 };
 
+// Internal theme colors (Orange-based)
+export const lightColorsInternal: ColorType = {
+  primary: colors.orange[1],
+  primaryVariant: colors.orange[2],
+  primaryVariant2: colors.orange[3],
+  primaryVariant3: colors.orange[4],
+
+  // background
+  background: colors.greyscale[0],
+  surface: colors.greyscale[25],
+  error: colors.error[100],
+
+  // border
+  border: colors.greyscale[100],
+  separator: colors.greyscale[100], // Thêm
+
+  // text
+  text: colors.greyscale[900], // #0D0D12 (đen)
+  textSecondary: colors.greyscale[400], // #818898 (xám)
+  textTertiary: colors.greyscale[300],
+  onPrimary: colors.white,
+  onError: colors.white,
+  placeholder: colors.greyDarker,
+
+  // Thêm các màu quan trọng
+  link: colors.success[100], // #40C4AA (xanh)
+  overlay: 'rgba(0,0,0,0.5)', // nền mờ
+  font: colors.blue[500],
+  fontBg: colors.blue[50],
+  notFontBg: colors.greyscale[25],
+  backgroundNews: colors.greyscale[25],
+  iconNews: colors.greyscale[0],
+  iconUnselected: colors.greyscale[400],
+  palette: colors,
+
+  // card
+  card: colors.greyscale[0],
+  rankPrimary: colors.greyscale[200],
+  rank1Bg: colors.orange[6],
+  timeText: colors.greyscale[400],
+  rank1: colors.error[50],
+  rank2: colors.warning[100],
+};
+
+export const darkColorsInternal: ColorType = {
+  primary: colors.orange[1],
+  primaryVariant: colors.orange[2],
+  primaryVariant2: colors.orange[3],
+  primaryVariant3: colors.orange[4],
+
+  // background
+  background: colors.greyscale[900],
+  surface: colors.greyscale[800],
+  error: colors.error[100],
+
+  // border
+  border: colors.greyscale[700],
+  separator: colors.greyscale[700], // Thêm
+
+  // text
+  text: colors.greyscale[0],
+  textSecondary: colors.greyscale[400],
+  textTertiary: colors.greyscale[300],
+  onPrimary: colors.white,
+  onError: colors.white,
+  placeholder: colors.greyDarker,
+
+  // Thêm các màu quan trọng
+  link: colors.greyscale[0], // #FFFFFF (trắng) - chữ xanh → trắng
+  overlay: 'rgba(0,0,0,0.8)', // nền mờ đậm hơn
+  font: colors.white,
+  fontBg: colors.blue[900],
+  notFontBg: colors.greyscale[25],
+  backgroundNews: colors.greyscale[900],
+  iconNews: colors.greyscale[800],
+  iconUnselected: colors.greyscale[400],
+  // insert the colors as palette
+  palette: colors,
+
+  // card
+  card: colors.greyscale[800],
+  rankPrimary: colors.greyscale[200],
+  timeText: colors.greyscale[400],
+  rank1Bg: colors.orange[6],
+  rank1: colors.error[50],
+  rank2: colors.warning[100],
+};
+
+// Internal theme colors (Orange-based)
+
 export const lightTheme = {
   ...DefaultTheme,
   colors: { ...DefaultTheme.colors, ...lightColors },
@@ -102,3 +190,29 @@ export const darkTheme = {
   colors: { ...DarkTheme.colors, ...darkColors },
   components: { button: button(darkColors) },
 };
+
+// Internal themes (Orange-based)
+export const lightThemeInternal = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    ...lightColorsInternal,
+  },
+  components: {
+    button: button(lightColorsInternal),
+  },
+};
+
+export const darkThemeInternal = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    ...darkColorsInternal,
+  },
+  components: {
+    button: button(darkColorsInternal),
+  },
+};
+
+export type ColorType = typeof lightColors;
+export type ComponentThemeType = typeof lightTheme.components;

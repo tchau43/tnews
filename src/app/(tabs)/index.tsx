@@ -13,7 +13,8 @@ import { RecentNewsSection } from '@/features/home/component/RecentNews';
 import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSection';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+// import { default as React, default as React, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -24,6 +25,10 @@ const HomeScreen = () => {
   const [selected, setSelected] = useState('all');
   const { colors } = useTheme();
   const { t } = useTranslation('home');
+
+  // useEffect(() => {
+  //   router.replace('/setup_account')
+  // }, [])
 
   return (
     <Box paddingTop={top} backgroundColor={colors.background} flex={1}>
