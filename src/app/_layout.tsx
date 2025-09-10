@@ -76,9 +76,8 @@ export default function RootLayout() {
               <Stack.Screen name="(auth)" />
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="+not-found" />
-              <Stack.Screen name="account" />
               <Stack.Screen name='setup_account' />
-            <Stack.Screen name='(internal)' />
+              <Stack.Screen name='(internal)' />
               <Stack.Screen name="account" />
           </Stack>
         </ThemeProvider>

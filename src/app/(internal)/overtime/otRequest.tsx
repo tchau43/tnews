@@ -45,33 +45,15 @@ export default function OTRequestScreen() {
     return `${hours}:${minutes}`;
   };
 
-  const validateForm = () => {
-    // if (!selectedDate) {
-    //   Alert.alert('Lỗi', 'Vui lòng chọn ngày');
-    //   return false;
-    // }
-    // if (!startTime) {
-    //   Alert.alert('Lỗi', 'Vui lòng chọn giờ bắt đầu');
-    //   return false;
-    // }
-    // if (!endTime) {
-    //   Alert.alert('Lỗi', 'Vui lòng chọn giờ kết thúc');
-    //   return false;
-    // }
-    // if (startTime >= endTime) {
-    //   Alert.alert('Lỗi', 'Giờ kết thúc phải sau giờ bắt đầu');
-    //   return false;
-    // }
-    // if (!reason.trim()) {
-    //   Alert.alert('Lỗi', 'Vui lòng nhập lý do làm thêm giờ');
-    //   return false;
-    // }
-    return true;
-  };
+  const isFormValid =
+    selectedDate &&
+    startTime &&
+    endTime &&
+    reason.trim() &&
+    (startTime && endTime ? startTime < endTime : false);
 
   const handleSubmit = async () => {
-    if (!validateForm()) return;
-
+    if (!isFormValid) return;
     setIsSubmitting(true);
     try {
       await new Promise(resolve => setTimeout(resolve, 1000));
@@ -97,10 +79,12 @@ export default function OTRequestScreen() {
     <SafeAreaView style={[{ flex: 1 }, { backgroundColor: colors.background }]}>
       <Header title={t('title.createOTRequest')} />
 
-      <Box>
-        <Box paddingX={24} paddingY={20} margin={16}>
+      <Box flex={1} justifyContent='space-between'>
+        <Box paddingY={20} margin={24}>
           <Box
-            style={[styles.warningBox, { backgroundColor: colors.warning }]}
+            bgColor={colors.warning}
+            padding={16}
+            borderRadius={16}
             mb={24}
           >
             <Box flexDirection='row' alignItems='center'>
@@ -115,7 +99,7 @@ export default function OTRequestScreen() {
             </Box>
           </Box>
 
-          <Box bgColor={colors.surface} gap={16} paddingTop={16} paddingX={16}>
+          <Box bgColor={colors.surface} gap={16} paddingTop={16} paddingX={16} borderRadius={12}>
             <Box>
               <Text
                 fontSize={14}
@@ -126,13 +110,19 @@ export default function OTRequestScreen() {
                 {t('date')} <Text color='#DF1C41'>*</Text>
               </Text>
               <Box
-                style={[styles.inputContainer, { borderColor: colors.border }]}
+                flexDirection='row'
+                alignItems='center'
+                justifyContent='space-between'
+                height={48}
+                paddingX={12}
+                borderRadius={6}
+                bgColor={'#FFFFFF'}
+                borderColor={colors.border}
                 onPress={() => setShowDatePicker(true)}
               >
                 <Text
                   fontSize={16}
                   color={selectedDate ? colors.text : colors.placeholder}
-                  style={styles.inputText}
                 >
                   {selectedDate
                     ? formatDate(selectedDate)
@@ -152,13 +142,19 @@ export default function OTRequestScreen() {
                 {t('startTime')} <Text color='#DF1C41'>*</Text>
               </Text>
               <Box
-                style={[styles.inputContainer, { borderColor: colors.border }]}
+                flexDirection='row'
+                alignItems='center'
+                justifyContent='space-between'
+                height={48}
+                paddingX={12}
+                borderRadius={6}
+                bgColor={'#FFFFFF'}
+                borderColor={colors.border}
                 onPress={() => setShowStartTimePicker(true)}
               >
                 <Text
                   fontSize={16}
                   color={startTime ? colors.text : colors.placeholder}
-                  style={styles.inputText}
                 >
                   {startTime ? formatTime(startTime) : t('timePlaceholder')}
                 </Text>
@@ -176,13 +172,19 @@ export default function OTRequestScreen() {
                 {t('endTime')} <Text color='#DF1C41'>*</Text>
               </Text>
               <Box
-                style={[styles.inputContainer, { borderColor: colors.border }]}
+                flexDirection='row'
+                alignItems='center'
+                justifyContent='space-between'
+                height={48}
+                paddingX={12}
+                borderRadius={6}
+                bgColor={'#FFFFFF'}
+                borderColor={colors.border}
                 onPress={() => setShowEndTimePicker(true)}
               >
                 <Text
                   fontSize={16}
                   color={endTime ? colors.text : colors.placeholder}
-                  style={styles.inputText}
                 >
                   {endTime ? formatTime(endTime) : t('timePlaceholder')}
                 </Text>
@@ -196,19 +198,24 @@ export default function OTRequestScreen() {
               placeholder={t('reasonPlaceholder')}
               value={reason}
               onChangeText={setReason}
+              textAreaStyle={{ borderWidth: 0, borderColor: 'transparent' }}
             />
           </Box>
 
-          <Button
-          style={{marginHorizontal: 16}}
-            text={t('submit')}
-            variant='primary'
-            onPress={handleSubmit}
-            loading={isSubmitting}
-            disabled={isSubmitting}
-            contentStyle={{paddingVertical: 16}}
-          />
         </Box>
+        <Button
+          style={{ marginHorizontal: 24, marginBottom: 24 }}
+          text={t('submit')}
+          variant='primary'
+          onPress={handleSubmit}
+          loading={isSubmitting}
+          disabled={isSubmitting || !isFormValid}
+          contentStyle={{
+            paddingVertical: 20,
+            backgroundColor: !isFormValid ? colors.primaryVariant2 : undefined,
+          }}
+        />
+
       </Box>
 
       {showDatePicker && (
@@ -255,54 +262,3 @@ export default function OTRequestScreen() {
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  header: {
-    borderBottomWidth: 1,
-    borderBottomColor: '#ECEFF3',
-  },
-  warningBox: {
-    borderRadius: 8,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: '#FAEDCC',
-  },
-  warningIcon: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 2,
-  },
-  inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    height: 48,
-    paddingHorizontal: 12,
-    borderWidth: 1,
-    borderRadius: 6,
-    backgroundColor: '#FFFFFF',
-  },
-  inputText: {
-    flex: 1,
-  },
-  textAreaContainer: {
-    borderWidth: 1,
-    borderRadius: 6,
-    minHeight: 120,
-    position: 'relative',
-  },
-  textAreaFieldContainer: {
-    marginBottom: 0,
-  },
-  textArea: {
-    paddingBottom: 30,
-  },
-  textAreaInput: {
-    textAlignVertical: 'top',
-    paddingTop: 12,
-    minHeight: 80,
-  },
-});
