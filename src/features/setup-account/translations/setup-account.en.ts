@@ -33,4 +33,9 @@ export const setupAccount = {
     country: 'Country',
     selectCountry: 'Select Country',
   },
+  profile: {
+    title: 'Create your profile',
+    subTitle:
+      'Fill in your basic information so your account feels more personal and recognizable.',
+  },
 };

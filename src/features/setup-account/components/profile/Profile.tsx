@@ -21,7 +21,7 @@ type ProfileForm = {
   bio: string;
 };
 
-export default function ProfileScreen({ onNext }: { onNext: () => void }) {
+export default function ProfileScreen() {
   const { colors } = useTheme();
   const { bottom } = useSafeAreaInsets();
   const router = useRouter();
@@ -42,8 +42,7 @@ export default function ProfileScreen({ onNext }: { onNext: () => void }) {
     if (__DEV__) {
       console.log('submit setup account data', data);
     }
-    // onNext();
-    router.push('/get-started');
+    router.replace('/get-started');
   };
 
   return (
@@ -129,18 +128,15 @@ export default function ProfileScreen({ onNext }: { onNext: () => void }) {
             </Box>
           </ScrollView>
 
-          {/* <Box mx={20} mb={bottom + 24}> */}
           <Button
             text='Continue'
             onPress={handleSubmit(onSubmit)}
             style={{
-              backgroundColor: colors.palette.blue[500],
+              backgroundColor: colors.primary,
               borderRadius: 40,
-              // paddingVertical: 4,
               height: 56,
               alignItems: 'center',
               justifyContent: 'center',
-              // marginHorizontal: 20,
               marginBottom: bottom,
             }}
             textStyle={{
@@ -149,7 +145,6 @@ export default function ProfileScreen({ onNext }: { onNext: () => void }) {
               fontWeight: 'bold',
             }}
           />
-          {/* </Box> */}
         </KeyboardAvoidingView>
       </Box>
     </SafeAreaView>

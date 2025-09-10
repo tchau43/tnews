@@ -80,10 +80,9 @@ export default function OnboardingPager() {
       },
       {
         key: '5',
-        title: 'Create your profile',
-        subTitle:
-          'Fill in your basic information so your account feels more personal and recognizable.',
-        render: () => <ProfileScreen onNext={goNext} />,
+        title: t('profile.title'),
+        subTitle: t('profile.subTitle'),
+        render: () => <ProfileScreen />,
       },
     ],
     [goNext, t],
