@@ -1,5 +1,5 @@
-import React from 'react';
-import { StyleSheet, Animated, useEffect } from 'react-native';
+import React, { useEffect } from 'react';
+import { StyleSheet, Animated } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 
