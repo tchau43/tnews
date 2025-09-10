@@ -25,9 +25,9 @@ const HomeScreen = () => {
   const { colors } = useTheme();
   const { t } = useTranslation('home');
 
-  useEffect(() => {
-    router.replace('/setup_account')
-  }, [])
+  // useEffect(() => {
+  //   router.replace('/setup_account')
+  // }, [])
 
   return (
     <Box paddingTop={top} backgroundColor={colors.background} flex={1}>
