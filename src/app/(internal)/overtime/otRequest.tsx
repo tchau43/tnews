@@ -8,10 +8,12 @@ import { Platform } from 'react-native';
 import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
 import Button from '@/components/common/Button/Button';
-import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
+import { Header } from '@/components/common/Header/HeaderBar';
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
+import InformationCircle from '@/assets/icons/svg/InformationCircle';
 import { TextAreaWithCounter } from '@/components/common/TextField';
 import { useTranslation } from 'react-i18next';
+import { FontSize } from '@/theme/fonts';
 
 export default function OTRequestScreen() {
   const router = useRouter();
@@ -93,39 +95,27 @@ export default function OTRequestScreen() {
 
   return (
     <SafeAreaView style={[{ flex: 1 }, { backgroundColor: colors.background }]}>
-      <Box flexDirection='row' alignItems='center' paddingX={16} paddingY={12}>
-        <GoBackButton onBack={() => router.back()} />
-        <Box flex={1} alignItems='center' mr={40}>
-          <Text fontSize={18} fontWeight='semibold' color={colors.text}>
-            {t('title.createOTRequest')}
-          </Text>
-        </Box>
-      </Box>
+      <Header title={t('title.createOTRequest')} />
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        <Box paddingX={16} paddingY={20} margin={16}>
+      <Box>
+        <Box paddingX={24} paddingY={20} margin={16}>
           <Box
-            style={[styles.warningBox, { backgroundColor: '#FFF6E0' }]}
+            style={[styles.warningBox, { backgroundColor: colors.warning }]}
             mb={24}
           >
-            <Box flexDirection='row' alignItems='flex-start'>
-              <Box
-                style={[styles.warningIcon, { backgroundColor: '#FFBE4C' }]}
-                mr={12}
-              >
-                <Text fontSize={12} fontWeight='bold' color='#FFFFFF'>
-                  !
-                </Text>
+            <Box flexDirection='row' alignItems='center'>
+              <Box mr={12}>
+                <InformationCircle size={24} color={colors.warning[100]} />
               </Box>
               <Box flex={1}>
-                <Text fontSize={14} color='#966422' style={{ lineHeight: 20 }}>
+                <Text fontSize={FontSize.SMALL} color={colors.warningText} fontWeight='light'>
                   {t('warning')}
                 </Text>
               </Box>
             </Box>
           </Box>
 
-          <Box bgColor={colors.card} gap={16} paddingTop={16} paddingX={16}>
+          <Box bgColor={colors.surface} gap={16} paddingTop={16} paddingX={16}>
             <Box>
               <Text
                 fontSize={14}
@@ -219,7 +209,7 @@ export default function OTRequestScreen() {
             contentStyle={{paddingVertical: 16}}
           />
         </Box>
-      </ScrollView>
+      </Box>
 
       {showDatePicker && (
         <DateTimePicker
@@ -270,9 +260,6 @@ const styles = StyleSheet.create({
   header: {
     borderBottomWidth: 1,
     borderBottomColor: '#ECEFF3',
-  },
-  content: {
-    flex: 1,
   },
   warningBox: {
     borderRadius: 8,

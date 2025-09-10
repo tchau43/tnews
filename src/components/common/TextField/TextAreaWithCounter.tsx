@@ -37,14 +37,14 @@ const TextAreaWithCounter = forwardRef<any, TextAreaWithCounterProps>(
 
       switch (counterPosition) {
         case 'bottom-right':
-          return { ...baseStyle, bottom: 24, right: 12 };
+          return { ...baseStyle, bottom: 28, right: 12 };
         case 'top-left':
-          return { ...baseStyle, top: 24, left: 12 };
+          return { ...baseStyle, top: 28, left: 12 };
         case 'top-right':
-          return { ...baseStyle, top: 24, right: 12 };
+          return { ...baseStyle, top: 28, right: 12 };
         case 'bottom-left':
         default:
-          return { ...baseStyle, bottom: 24, left: 12 };
+          return { ...baseStyle, bottom: 28, left: 12 };
       }
     };
 
@@ -67,6 +67,7 @@ const TextAreaWithCounter = forwardRef<any, TextAreaWithCounterProps>(
               borderRadius: 12,
               height: 120,
               alignItems: 'flex-start',
+              paddingTop: 4,
               paddingBottom: showCounter ? 20 : 12, // Tạo space cho counter
               ...textAreaStyle,
             }}

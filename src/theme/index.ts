@@ -32,8 +32,12 @@ export const lightColors = {
   rankPrimary: colors.greyscale[200],
   rank1Bg: colors.blue[50],
   timeText: colors.greyscale[400],
-  rank1: colors.error[50],
+  rank1: colors.error[50],  
   rank2: colors.warning[100],
+
+  // warning
+  warning: colors.warning[0],
+  warningText: colors.warning[200],
 };
 
 export const darkColors: ColorType = {
@@ -68,6 +72,10 @@ export const darkColors: ColorType = {
   rank1Bg: colors.blue[600],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  // warning
+  warning: colors.warning[0],
+  warningText: colors.warning[200],
 };
 
 // Internal theme colors (Orange-based)
@@ -103,6 +111,10 @@ export const lightColorsInternal: ColorType = {
   timeText: colors.greyscale[400],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  // warning
+  warning: colors.warning[0],
+  warningText: colors.warning[200],
 };
 
 export const darkColorsInternal: ColorType = {
@@ -137,6 +149,10 @@ export const darkColorsInternal: ColorType = {
   rank1Bg: colors.orange[6],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  // warning
+  warning: colors.warning[0],
+  warningText: colors.warning[200],
 };
 
 export const lightTheme = {
