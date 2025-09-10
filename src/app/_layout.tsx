@@ -77,6 +77,7 @@ export default function RootLayout() {
             <Stack.Screen name='get-started' />
             <Stack.Screen name='setup_account' />
             <Stack.Screen name='(tabs)' />
+            <Stack.Screen name='(internal)' />
           </Stack>
         </ThemeProvider>
       </QueryClientProvider>
