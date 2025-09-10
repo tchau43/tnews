@@ -13,7 +13,8 @@ export default function Index() {
   useEffect(() => {
     const timer = setTimeout(() => {
       if (hasSeenOnboarding) {
-        router.replace('/get-started');
+        // router.replace('/get-started');
+        router.replace('/setup_account');
       } else {
         router.replace('/onboarding');
       }
@@ -23,11 +24,9 @@ export default function Index() {
   }, [hasSeenOnboarding, router]);
 
   // Loading screen
-return (
+  return (
     <SafeAreaView>
-      <Box flex={1} justifyContent="center" alignItems="center">
-      </Box>
-
+      <Box flex={1} justifyContent='center' alignItems='center'></Box>
     </SafeAreaView>
   );
 }

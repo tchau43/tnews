@@ -13,18 +13,20 @@ import Button from '@/components/common/Button/Button';
 import { Text } from '@/components/common/Text/Text';
 import Avatars from '@/assets/icons/svg/Avatars';
 import { FontSize } from '@/theme/fonts';
+import { useRouter } from 'expo-router';
 
-type SetupAccountForm = {
+type ProfileForm = {
   fullName: string;
   username: string;
   bio: string;
 };
 
-export default function SetupAccountScreen() {
+export default function ProfileScreen({ onNext }: { onNext: () => void }) {
   const { colors } = useTheme();
   const { bottom } = useSafeAreaInsets();
+  const router = useRouter();
 
-  const { control, handleSubmit, watch } = useForm<SetupAccountForm>({
+  const { control, handleSubmit, watch } = useForm<ProfileForm>({
     defaultValues: {
       fullName: '',
       username: '',
@@ -36,10 +38,12 @@ export default function SetupAccountScreen() {
   const bioCharCount = bioValue?.length || 0;
   const maxBioLength = 200;
 
-  const onSubmit = (data: SetupAccountForm) => {
+  const onSubmit = (data: ProfileForm) => {
     if (__DEV__) {
       console.log('submit setup account data', data);
     }
+    // onNext();
+    router.push('/get-started');
   };
 
   return (
@@ -116,11 +120,7 @@ export default function SetupAccountScreen() {
                     paddingBottom: 20, // Tạo space cho counter
                   }}
                 />
-                <Box
-                  position='absolute'
-                  bottom={24}
-                  left={12}
-                >
+                <Box position='absolute' bottom={24} left={12}>
                   <Text fontSize={12} color={colors.textSecondary}>
                     {bioCharCount}/{maxBioLength}
                   </Text>
@@ -129,25 +129,27 @@ export default function SetupAccountScreen() {
             </Box>
           </ScrollView>
 
-          <Box mx={20} mb={bottom + 24}>
-            <Button
-              text='Continue'
-              onPress={handleSubmit(onSubmit)}
-              style={{
-                backgroundColor: colors.palette.blue[500],
-                borderRadius: 40,
-                // paddingVertical: 4,
-                height: 56,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              textStyle={{
-                color: colors.onPrimary,
-                fontSize: FontSize.LARGE,
-                fontWeight: 'bold',
-              }}
-            />
-          </Box>
+          {/* <Box mx={20} mb={bottom + 24}> */}
+          <Button
+            text='Continue'
+            onPress={handleSubmit(onSubmit)}
+            style={{
+              backgroundColor: colors.palette.blue[500],
+              borderRadius: 40,
+              // paddingVertical: 4,
+              height: 56,
+              alignItems: 'center',
+              justifyContent: 'center',
+              // marginHorizontal: 20,
+              marginBottom: bottom,
+            }}
+            textStyle={{
+              color: colors.onPrimary,
+              fontSize: FontSize.LARGE,
+              fontWeight: 'bold',
+            }}
+          />
+          {/* </Box> */}
         </KeyboardAvoidingView>
       </Box>
     </SafeAreaView>

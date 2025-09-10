@@ -11,6 +11,7 @@ import TopicsScreen from '@/features/setup-account/components/topic/Topic';
 import { useTranslation } from 'react-i18next';
 import type { Step } from '@/features/setup-account/types/setup-account';
 import Country from '@/features/setup-account/components/country/Country';
+import ProfileScreen from '@/features/setup-account/components/profile/Profile';
 
 export default function OnboardingPager() {
   const { colors } = useTheme();
@@ -79,10 +80,10 @@ export default function OnboardingPager() {
       },
       {
         key: '5',
-        title: 'All set!',
+        title: 'Create your profile',
         subTitle:
-          'Choose your country to help us show news and content relevant to your region',
-        render: () => <DemoStep onNext={goNext} />,
+          'Fill in your basic information so your account feels more personal and recognizable.',
+        render: () => <ProfileScreen onNext={goNext} />,
       },
     ],
     [goNext, t],
