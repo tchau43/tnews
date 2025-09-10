@@ -54,7 +54,7 @@ export default function GetStarted() {
             text={t('signin')}
             variant='primary'
             onPress={() => {
-              // router.push('/(auth)/login');
+              router.push('/(auth)/login');
             }}
             rounded
             textStyle={{
