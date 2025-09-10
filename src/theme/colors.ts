@@ -84,4 +84,12 @@ export const colors = {
   brown: {
     100: '#391900',
   },
+  orange: {
+    1: '#D86024',
+    2: '#FBD9C2',
+    3: '#FFF0E7',
+    4: '#FDEED5',
+    5: '#FFF7E9',
+    6: '#FDF9F8',
+  },
 };
