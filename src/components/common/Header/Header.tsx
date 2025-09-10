@@ -14,9 +14,7 @@ export interface HeaderProps {
   onBackPress?: () => void;
   rightComponent?: React.ReactNode;
   fallbackRoute?: Href;
-  showBack?: boolean;
   showMore?: boolean;
-  onShow: (event: any) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -25,9 +23,7 @@ export const Header: React.FC<HeaderProps> = ({
   onBackPress,
   rightComponent,
   fallbackRoute = '/',
-  showBack = true,
   showMore = true,
-  onShow,
 }) => {
   const { colors } = useTheme();
   const router = useRouter();

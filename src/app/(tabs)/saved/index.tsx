@@ -111,7 +111,7 @@ const SearchNewsScreen = () => {
   }>();
   const [searchText, setSearchText] = useState(initSearchText);
   const [inputSearchText, setInputSearchText] = useState(initSearchText);
-  const { colors: themeColors } = useTheme();
+  const { colors } = useTheme();
 
   const inputRef = useRef<TextInput>(null);
   const { mutate, data: searchedNews, isPending } = useSearchNewsMutation();
@@ -130,13 +130,7 @@ const SearchNewsScreen = () => {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#F6F8FA' }}>
-      <Header
-        showBackButton={false}
-        title={t('saved')}
-        showMore={false}
-        showBack={false}
-        onShow={() => {}}
-      />
+      <Header showBackButton={false} title={t('saved')} showMore={false} />
       <Box px={24} paddingTop={10}>
         <Box
           flexDirection='row'
@@ -145,8 +139,6 @@ const SearchNewsScreen = () => {
           py={8}
           marginTop={20}
           backgroundColor='white'
-          //   border={1}
-          //   borderColor={themeColors.primary}
           borderRadius={BorderRadius.FULL}
         >
           <SearchIcon />
@@ -170,8 +162,8 @@ const SearchNewsScreen = () => {
           contentContainerStyle={{ marginTop: 24, paddingBottom: 60 }}
           data={allNews ?? []}
           keyExtractor={item => item.id.toString()}
-          showsVerticalScrollIndicator={false} // ẩn thanh cuộn dọc
-          showsHorizontalScrollIndicator={false} // ẩn thanh cuộn ngang
+          showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}
           renderItem={({ item }) => (
             <NewsCard news={item} searchText={searchText} />
           )}

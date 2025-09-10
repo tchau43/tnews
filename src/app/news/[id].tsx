@@ -237,10 +237,9 @@ const NewsDetailsContent = () => {
       <Box pb={20} pt={40} px={24} backgroundColor={colors.backgroundNews}>
         <Header
           title='News Details'
-          showBack={true}
+          showBackButton={true}
           showMore={true}
           rightComponent={<MoreButton onPressIn={handleShowMenu} />}
-          onShow={() => {}}
         />
       </Box>
       {showMenu && (

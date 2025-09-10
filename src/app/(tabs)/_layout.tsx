@@ -21,7 +21,11 @@ export default function TabLayout() {
             backgroundColor: colors.card,
             borderTopWidth: 0,
           },
-          default: {},
+          default: {
+            backgroundColor: colors.card,
+            borderTopWidth: 0,
+            elevation: 0,
+          },
         }),
       }}
     >
@@ -52,8 +56,8 @@ export default function TabLayout() {
         name='account'
         options={{
           title: t('profile'),
-          tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name='person' color={color} />
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons size={size ?? 28} name='code' color={color} />
           ),
         }}
       />
@@ -64,7 +68,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? 'bookmark' : 'bookmark-outline'}
-              size={size}
+              size={size ?? 24}
               color={color}
             />
           ),
