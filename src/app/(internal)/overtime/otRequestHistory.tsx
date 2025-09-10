@@ -9,7 +9,6 @@ import { useTranslation } from 'react-i18next';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import OTRequestItem from '@/features/overtime/components/OTRequestItem';
-import OTHeader from '@/features/overtime/components/OTHeader';
 import StatusTabBar from '@/features/overtime/components/StatusTabBar';
 import TimeFilter from '@/features/overtime/components/TimeFilter';
 import LoadingPlaceholder from '@/features/overtime/components/LoadingPlaceholder';
@@ -19,6 +18,7 @@ import { useOTRequests } from '@/features/overtime/hooks/useOTRequests';
 
 // Types
 import type { OTRequest } from '@/features/overtime/types';
+import { Header } from '@/components/common/Header/HeaderBar';
 
 export default function OTRequestHistoryScreen() {
   const router = useRouter();
@@ -54,7 +54,8 @@ export default function OTRequestHistoryScreen() {
       style={[styles.container, { backgroundColor: colors.background }]}
     >
       {/* Header */}
-      <OTHeader onBack={() => router.back()} />
+      {/* <OTHeader onBack={() => router.back()} /> */}
+      <Header title={t('title.otRequestHistory')} />
 
       <Box style={styles.content}>
         {/* Status Filter Tabs */}

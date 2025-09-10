@@ -60,7 +60,7 @@ export default function OTRequestItem({
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-GB'); // Format: DD/MM/YYYY
+    return date.toLocaleDateString('en-GB');
   };
 
   const formatTime = (timeString: string) => {
