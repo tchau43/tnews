@@ -5,7 +5,7 @@ import { useTheme } from '@react-navigation/native';
 import { useRouter, type Href } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable } from 'react-native';
+import { Pressable, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export interface HeaderProps {
@@ -41,22 +41,16 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <Box backgroundColor={colors.backgroundNews}>
+    <Box backgroundColor={colors.surface} pt={top + 16} px={20} pb={28}>
       <Box
         flexDirection='row'
         alignItems='center'
         justifyContent='space-between'
         // minHeight={44}
       >
-        <Box
-          width={44}
-          height={44}
-          borderRadius={22}
-          backgroundColor={colors.background}
-          // alignSelf='flex-start'
-        >
+        <Box>
           {showBackButton && (
-            <Pressable
+            <TouchableOpacity
               onPress={handleBackPress}
               accessibilityRole='button'
               accessibilityLabel={t('back', { defaultValue: 'Back' })}
@@ -64,15 +58,18 @@ export const Header: React.FC<HeaderProps> = ({
                 defaultValue: 'Go back to the previous screen',
               })}
               hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
-              style={{
-                flex: 1,
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: 22,
-              }}
             >
-              <ChevronLeft size={20} color={colors.text} />
-            </Pressable>
+              <Box
+                width={44}
+                height={44}
+                borderRadius={22}
+                backgroundColor={colors.background}
+                alignItems='center'
+                justifyContent='center'
+              >
+                <ChevronLeft size={20} color={colors.text} />
+              </Box>
+            </TouchableOpacity>
           )}
         </Box>
 

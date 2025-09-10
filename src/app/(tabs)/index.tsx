@@ -31,7 +31,7 @@ const HomeScreen = () => {
   // }, [])
 
   return (
-    <Box paddingTop={top} backgroundColor={colors.background} flex={1}>
+    <Box paddingTop={top} backgroundColor={colors.surface} flex={1}>
       <HeaderHome
         name='Polina Shemanova'
         greeting={t('greetings')}

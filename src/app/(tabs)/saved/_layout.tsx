@@ -6,17 +6,6 @@ export default function SavedLayout() {
     <Stack
       screenOptions={{
         ...defaultStackScreenOptions,
-        headerShown: false,
-        headerTitleAlign: 'center',
-        headerTitle: 'Save',
-        headerStyle: {
-          backgroundColor: '#F6F8FA', // đổi màu nền header
-        },
-        headerTitleStyle: {
-          fontWeight: 'bold',
-          fontSize: 20,
-          color: 'black', // màu chữ title
-        },
       }}
     >
       <Stack.Screen name='saved' />

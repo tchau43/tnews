@@ -10,7 +10,7 @@ import { useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, StyleSheet, TextInput } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+
 const allNews: INews[] = [
   {
     id: 1,
@@ -129,7 +129,7 @@ const SearchNewsScreen = () => {
   }, [searchText, mutate]);
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#F6F8FA' }}>
+    <Box style={{ flex: 1, backgroundColor: colors.surface }}>
       <Header showBackButton={false} title={t('saved')} showMore={false} />
       <Box px={24} paddingTop={10}>
         <Box
@@ -170,7 +170,7 @@ const SearchNewsScreen = () => {
           ItemSeparatorComponent={() => <Box h={16} />}
         />
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 };
 
