@@ -1,0 +1,48 @@
+export const account = {
+  sections: {
+    personalInfo: 'Thông tin cá nhân',
+    about: 'Giới thiệu',
+    general: 'Chung',
+  },
+  items: {
+    personalData: 'Dữ liệu cá nhân',
+    accountSecurity: 'Bảo mật tài khoản',
+    supportCenter: 'Trung tâm hỗ trợ',
+    privacyPolicy: 'Chính sách bảo mật',
+    termsAndConditions: 'Điều khoản và điều kiện',
+    aboutApp: 'Giới thiệu ứng dụng',
+    language: 'Ngôn ngữ',
+    pushNotification: 'Thông báo đẩy',
+    clearCache: 'Xóa bộ nhớ đệm',
+    deleteAccount: 'Xóa tài khoản',
+    cacheSize: '{{size}} MB',
+    logout: 'Đăng xuất',
+  },
+  logout: {
+    title: 'Đăng xuất',
+    message:
+      'Bạn có chắc chắn muốn đăng xuất không? Bạn sẽ cần đăng nhập lại để truy cập tài khoản của bạn.',
+    cancel: 'Hủy',
+    confirm: 'Đăng xuất',
+  },
+  deleteAccount: {
+    title: 'Xóa tài khoản',
+    subTitle: 'Nếu bạn cần xóa tài khoản và được yêu cầu cung cấp lý do.',
+    deleteReasons: {
+      noLongerUsing: 'Không còn sử dụng dịch vụ/nền tảng',
+      foundABetter: 'Tìm được lựa chọn tốt hơn',
+      privacyConcerns: 'Quan ngại về quyền riêng tư',
+      tooManyEmailNoti: 'Quá nhiều email/thông báo',
+      difficultyNavigating: 'Khó sử dụng/điều hướng',
+      securityConcerns: 'Quan ngại về bảo mật tài khoản',
+      personalReasons: 'Lý do cá nhân',
+      other: 'Khác',
+    },
+    otherReasonPlaceholder: 'Viết lời nhắn tại đây',
+    areYouSure: 'Bạn có chắc không?',
+    warning: 'Việc xóa tài khoản là vĩnh viễn và không thể khôi phục',
+    keepAccount: 'Giữ tài khoản',
+    delete: 'Xóa tài khoản',
+    confirmDelete: 'Xóa',
+  },
+} as const;

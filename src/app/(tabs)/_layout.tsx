@@ -26,7 +26,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name='index'
         options={{
-          title: 'Home',
+          title: t('home'),
           tabBarIcon: ({ color, focused }) => (
             <Ionicons
               size={28}
@@ -36,17 +36,18 @@ export default function TabLayout() {
           ),
         }}
       />
+      
       <Tabs.Screen
         name='explore'
         options={{
-          title: 'Explore',
+          title: t('explore'),
           tabBarIcon: ({ color }) => (
             <Ionicons size={28} name="code" color={color} />
           ),
         }}
       />
       <Tabs.Screen
-        name='profile'
+        name='account'
         options={{
           title: t('profile'),
           tabBarIcon: ({ color }) => (

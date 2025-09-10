@@ -1,0 +1,61 @@
+import { supportCenter } from '@/features/support-center/translation/support-center.vi';
+import { personalData } from '@/features/personal-data/translation/personal-data.vi';
+import { account } from '@/features/account/translation/account.vi';
+import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.vi';
+import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.vi';
+
+export const vi = {
+  common: {
+    goBackHint: 'Quay lại màn hình trước',
+    appName: '',
+    ok: 'OK',
+    cancel: 'Hủy',
+    yes: 'Có',
+    no: 'Không',
+    close: 'Đóng',
+    confirm: 'Xác nhận',
+    save: 'Lưu',
+    search: 'Tìm kiếm...',
+    edit: 'Chỉnh sửa',
+    delete: 'Xóa',
+    back: 'Quay lại',
+    next: 'Tiếp theo',
+    submit: 'Gửi',
+    select: 'Chọn',
+  },
+  screens: {
+    home: 'Trang chủ',
+    explore: 'Khám phá',
+    notifications: 'Thông báo',
+    messages: 'Tin nhắn',
+    settings: 'Cài đặt',
+    profile: 'Hồ sơ',
+    personalData: 'Dữ liệu cá nhân',
+    accountSecurity: 'Bảo mật tài khoản',
+    deleteAccount: 'Xóa tài khoản',
+    about: 'Giới thiệu',
+    supportCenter: 'Trung tâm hỗ trợ',
+    privacyPolicy: 'Chính sách bảo mật',
+    language: 'Ngôn ngữ',
+    pushNotification: 'Thông báo đẩy',
+    termsAndConditions: 'Điều khoản và điều kiện',
+  },
+  account,
+  personalData,
+  privacyPolicy,
+  supportCenter,
+  termAndConditions,
+  language: {
+    title: 'Ngôn ngữ được đề xuất',
+    languages: {
+      en: {
+        name: 'English',
+        nativeName: 'English',
+      },
+      vi: {
+        name: 'Vietnamese',
+        nativeName: 'Tiếng Việt',
+      },
+    },
+  },
+};

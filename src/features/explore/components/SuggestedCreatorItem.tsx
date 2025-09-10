@@ -1,6 +1,6 @@
 import React from 'react';
 import type { FC } from 'react';
-import VerifiedBadgeIcon from '@/assets/icons/VerifiedBadgeIcon';
+import VerifiedBadgeIcon from '@/assets/icons/svg/VerifiedBadgeIcon';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { colors } from '@/theme/colors';

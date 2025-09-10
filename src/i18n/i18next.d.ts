@@ -18,10 +18,16 @@ declare module 'i18next' {
       onboarding: Translation<typeof en.onboarding>;
       getStarted: Translation<typeof en.getStarted>;
       screens: Translation<typeof en.screens>;
-      profile: Translation<typeof en.profile>;
+      account: Translation<typeof en.account>;
       personalData: Translation<typeof en.personalData>;
       explore: Translation<typeof en.explore>;
       topic: Translation<typeof en.topic>;
+      termAndConditions: Translation<typeof en.termAndConditions>;
+      supportCenter: Translation<typeof en.supportCenter>;
+      privacyPolicy: Translation<typeof en.privacyPolicy>;
+      language: Translation<typeof en.language>;
+      topic: Translation<typeof en.topic>;
+      explore: Translation<typeof en.explore>;
       setupAccount: Translation<typeof en.setupAccount>;
       home: Translation<typeof en.home>;
       auth: Translation<typeof en.auth>;
