@@ -1,6 +1,6 @@
 import SearchIcon from '@/assets/icons/SearchIcon';
+import { Header } from '@/components/common/Header/Header';
 import { Box } from '@/components/common/Layout/Box';
-import { Text } from '@/components/common/Text/Text';
 import type { INews } from '@/features/explore/types';
 import NewsCard from '@/features/saved/components/NewsCard';
 import { useSearchNewsMutation } from '@/features/saved/hooks/useSearchNewsMutation';
@@ -130,16 +130,12 @@ const SearchNewsScreen = () => {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#F6F8FA' }}>
-      <Box
-        justifyContent='center'
-        align-items='center'
-        flexDirection='row'
-        mt={40}
-      >
-        <Text fontSize={20} fontWeight='bold'>
-          {t('saved')}
-        </Text>
-      </Box>
+      <Header
+        title={t('saved')}
+        showMore={false}
+        showBack={false}
+        onShow={() => {}}
+      />
       <Box px={24} paddingTop={10}>
         <Box
           flexDirection='row'

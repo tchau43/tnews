@@ -33,9 +33,7 @@ export const lightColors = {
   notFontBg: colors.greyscale[25],
   backgroundNews: colors.greyscale[25],
   iconNews: colors.greyscale[0],
-  iconUnSelect: colors.greyscale[400],
-  // insert the colors as palette
-  // insert the colors as palette
+  iconUnselected: colors.greyscale[400],
   palette: colors,
 
   // card
@@ -80,7 +78,7 @@ export const darkColors: ColorType = {
   notFontBg: colors.greyscale[25],
   backgroundNews: colors.greyscale[900],
   iconNews: colors.greyscale[800],
-  iconUnSelect: colors.greyscale[400],
+  iconUnselected: colors.greyscale[400],
   // insert the colors as palette
   palette: colors,
 

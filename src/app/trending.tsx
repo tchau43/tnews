@@ -1,11 +1,11 @@
-import { Box } from '@/components/common/Layout/Box';
-import TrendingCard from '@/features/home/component/TrendingCard';
-import React from 'react';
-import type { TrendingItemProps } from '@/features/home/types';
-import { trendingNews } from '@/features/home/api';
-import { FlatList, StyleSheet } from 'react-native';
 import { Header } from '@/components/common/Header/HeaderBar';
+import { Box } from '@/components/common/Layout/Box';
+import { trendingNews } from '@/features/home/api';
+import TrendingCard from '@/features/home/component/TrendingCard';
+import type { TrendingItemProps } from '@/features/home/types';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { FlatList, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const TrendingScreen = ({ data = trendingNews }: TrendingItemProps) => {
@@ -13,11 +13,13 @@ const TrendingScreen = ({ data = trendingNews }: TrendingItemProps) => {
   const { top } = useSafeAreaInsets();
   return (
     <Box paddingTop={top} flex={1}>
-      <Header title={t('trendingNews')} showMore={false} />
+      <Header title={t('trendingNews')} />
       <FlatList
         data={data}
         keyExtractor={item => item.id.toString()}
-        renderItem={({ item,index }) => <TrendingCard item={item} rank index={index} />}
+        renderItem={({ item, index }) => (
+          <TrendingCard item={item} rank index={index} />
+        )}
         contentContainerStyle={styles.content}
       />
     </Box>

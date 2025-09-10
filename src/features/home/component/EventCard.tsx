@@ -1,12 +1,13 @@
-import React from 'react';
-import { ImageBackground, StyleSheet, TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
+import { router } from 'expo-router';
+import React from 'react';
+import { ImageBackground, StyleSheet, TouchableOpacity } from 'react-native';
 import type { EventCardItem } from '../types';
 
 type Props = EventCardItem & {
-  onPress?: () => void;
+  onPress?: (id: string) => void;
 };
 
 export const EventCard: React.FC<Props> = ({
@@ -15,9 +16,12 @@ export const EventCard: React.FC<Props> = ({
   title,
   timeText,
   readTimeText,
-  onPress,
 }) => {
   const { colors } = useTheme();
+
+  const onPressCard = (id: string) => {
+    router.push(`/news/${id}`);
+  };
 
   return (
     <Box paddingX={24}>
@@ -25,7 +29,7 @@ export const EventCard: React.FC<Props> = ({
         activeOpacity={0.85}
         accessibilityRole='button'
         accessibilityLabel={title}
-        onPress={onPress}
+        onPress={onPressCard}
         style={styles.card}
       >
         <Box borderRadius={16} overflow='hidden'>

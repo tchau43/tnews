@@ -36,7 +36,7 @@ const UpNextItem = (item: UpNextItemType) => {
             </NewsDetailText>
           </Box>
           <NewsDetailText color={colors.textSecondary} fontSize={12}>
-            {timeAgo} {t('hoursAgo_other')} • {timeRead} `{t('minsRead_other')}
+            {timeAgo} {t('hoursAgo_other')} • {timeRead} {t('minsRead_other')}
           </NewsDetailText>
         </Box>
       </Box>

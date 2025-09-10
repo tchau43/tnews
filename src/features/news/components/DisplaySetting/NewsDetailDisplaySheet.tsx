@@ -8,6 +8,7 @@ import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import Slider from '@react-native-community/slider';
 import { useTheme } from '@react-navigation/native';
 import React, { forwardRef } from 'react';
+import { ExploreThemeBg } from '../../types/type';
 
 type Props = {
   min: number;
@@ -16,8 +17,8 @@ type Props = {
   onValueCommit: (v: number) => void;
   font: string;
   onChangeFont: (f: any) => void;
-  bg: string;
-  onChangeBg: (hex: string) => void;
+  bg: ExploreThemeBg;
+  onChangeBg: (hex: ExploreThemeBg) => void;
 
   onDismiss?: () => void;
   onReset: () => void;

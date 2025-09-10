@@ -1,15 +1,16 @@
-import React from 'react';
-import { TouchableOpacity, StyleSheet } from 'react-native';
-import { useTheme } from '@react-navigation/native';
 import IconMoreDetail from '@/assets/icons/IconMoreDetail';
+import { useTheme } from '@react-navigation/native';
+import React from 'react';
+import { StyleSheet, TouchableOpacity } from 'react-native';
 
 type Props = {
-  onPress?: () => void;
+  onPress?: (event: any) => void;
   size?: number;
 };
 
 export function MoreButton({ onPress, size }: Props) {
   const { colors } = useTheme();
+
   return (
     <TouchableOpacity
       style={[styles.container, { backgroundColor: colors.card }]}

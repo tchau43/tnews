@@ -1,6 +1,5 @@
 // app/(tabs)/home/news/[id].tsx
-import ChevronLeft from '@/assets/svg/newsDetailsSVG/ChevronLeft';
-import DotCircle from '@/assets/svg/newsDetailsSVG/DotCircle';
+import { Header } from '@/components/common/Header/Header';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import FloatingActionBar from '@/features/news/components/ActionBar/FloatingActionBar';
@@ -134,6 +133,7 @@ const NewsDetailsContent = () => {
     router.back();
   };
   const handleShowMenu = (event: any) => {
+    console.log('heelo');
     event.target.measure(
       (
         x: number,
@@ -249,40 +249,12 @@ const NewsDetailsContent = () => {
           pb={20}
           position='relative'
         >
-          {/* Top navigation */}
-          <Box
-            flexDirection='row'
-            justifyContent='space-between'
-            alignItems='center'
-            mb={27}
-            bgColor='transparent'
-          >
-            <Box
-              onPress={handleBack}
-              backgroundColor={colors.iconNews}
-              padding={10}
-              rounded={50}
-            >
-              <ChevronLeft width={24} height={24} color={colors.text} />
-            </Box>
-
-            {/* <NewsDetailText fontSize={25} fontWeight='bold' color={colors.text}>
-              News Details
-              {title}
-            </NewsDetailText> */}
-            <Text fontSize={25} fontWeight='bold' color={colors.text}>
-              {t('newsDetails')}
-            </Text>
-
-            <Box
-              onPress={handleShowMenu}
-              backgroundColor={colors.surface}
-              padding={10}
-              rounded={50}
-            >
-              <DotCircle width={24} height={24} color={colors.text} />
-            </Box>
-          </Box>
+          <Header
+            title='News Details'
+            showBack={true}
+            showMore={true}
+            onShow={handleShowMenu}
+          />
 
           {/* Content */}
           <Box>
