@@ -8,6 +8,8 @@ const HomeScreen = () => {
     router.push(`/home/news/${id}`);
   };
 
+  // hỏi lại cái này
+
   return (
     <Box flex={1} alignItems='center' justifyContent='center'>
       <Text fontSize={30} fontWeight='bold'>

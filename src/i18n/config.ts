@@ -33,6 +33,7 @@ const initI18n = () => {
       'topic',
       'setupAccount',
       'newsdetails',
+      'saved',
     ],
   });
 };

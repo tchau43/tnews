@@ -1,5 +1,6 @@
 import { explore } from '@/features/explore/translations/explore.en';
 import { newsdetails } from '@/features/news/translations/newsdetails.en';
+import { saved } from '@/features/saved/translations/saved.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
 import { topic } from '@/features/topics/translation/topic.en';
 export const en = {
@@ -47,6 +48,7 @@ export const en = {
     description: 'From all over the world, you’ll never miss a lot.',
   },
   screens: {
+    search: 'Search',
     home: 'Home',
     save: 'Save',
     explore: 'Explore',
@@ -124,6 +126,7 @@ export const en = {
   topic,
   setupAccount,
   newsdetails,
+  saved,
 };
 
 export default en;

@@ -6,19 +6,9 @@ import NewsDetailText from '../Text/NewsDetailText';
 import { UpNextItemType } from './UpNextList';
 const UpNextItem = (item: UpNextItemType) => {
   const { t } = useTranslation('newsdetails');
-  const theme = useTheme();
+  const { colors } = useTheme();
 
-  const colors = {
-    background: theme.colors.background,
-    surface: (theme.colors as any).surface,
-    text: theme.colors.text,
-    textSecondary: theme.colors.textSecondary,
-    link: (theme.colors as any).link,
-    separator: (theme.colors as any).separator,
-    overlay: (theme.colors as any).overlay,
-  };
-
-  const { image, title, timeAgo, category, timeRead } = item;
+  const { image, title, timeAgo, timeRead } = item;
   return (
     <TouchableOpacity>
       <Box
@@ -46,7 +36,7 @@ const UpNextItem = (item: UpNextItemType) => {
             </NewsDetailText>
           </Box>
           <NewsDetailText color={colors.textSecondary} fontSize={12}>
-            {timeAgo} {t('time')} • {timeRead} {t('minsRead')}
+            {timeAgo} {t('hoursAgo_other')} • {timeRead} `{t('minsRead_other')}
           </NewsDetailText>
         </Box>
       </Box>

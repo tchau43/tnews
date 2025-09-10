@@ -1,5 +1,5 @@
-import { useMutation } from '@tanstack/react-query';
 import { searchNews } from '../api/searchNews';
+import { useMutation } from '@tanstack/react-query';
 import type { INews } from '../types';
 
 export function useSearchNewsMutation() {

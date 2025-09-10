@@ -1,28 +1,49 @@
+import Button from '@/components/common/Button/Button';
+import { Box } from '@/components/common/Layout/Box';
+import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
+import { useTheme } from '@react-navigation/native';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { Modal, Pressable, View } from 'react-native';
 
-const ModalAuthentication = () => {
+type Props = {
+  visible: boolean;
+  onClose: () => void;
+};
+
+const ModalAuthentication: React.FC<Props> = ({ visible, onClose }) => {
+  const { colors } = useTheme();
+  const { t } = useTranslation('newsdetails');
+
   return (
-    <>
-      <Box
-        position='absolute'
-        top={0}
-        right={0}
-        bottom={0}
-        left={0}
-        backgroundColor={colors.overlay}
-        zIndex={100}
-        onPress={() => setShowModalLogin(false)}
+    <Modal
+      visible={visible}
+      transparent
+      animationType='fade'
+      onRequestClose={onClose}
+      statusBarTranslucent
+    >
+      {/* Backdrop */}
+      <Pressable
+        style={{
+          position: 'absolute',
+          top: 0,
+          right: 0,
+          bottom: 0,
+          left: 0,
+          backgroundColor: colors.overlay,
+        }}
+        onPress={onClose}
       />
 
-      <Box
-        position='absolute'
-        top={0}
-        right={0}
-        bottom={0}
-        left={0}
-        zIndex={200}
-        alignItems='center'
-        justifyContent='center'
+      {/* Content */}
+      <View
+        style={{
+          flex: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 24,
+        }}
         pointerEvents='box-none'
       >
         <Box
@@ -41,27 +62,28 @@ const ModalAuthentication = () => {
             align='center'
             color={colors.text}
           >
-            Unlock more features
+            {t('unlockMore')}
           </NewsDetailText>
+
           <NewsDetailText
             color={colors.textSecondary}
             fontSize={16}
             align='center'
           >
-            To access this feature, please sign in to your account
+            {t('toAccessThis')}
           </NewsDetailText>
 
           <Box w='100%' mt={8} gap={12}>
-            <Button text='Sign in' />
+            <Button text={t('signIn')} />
             <Button
               variant='secondary'
-              text='Maybe later'
-              onPress={() => setShowModalLogin(false)}
+              text={t('mayBeLater')}
+              onPress={onClose}
             />
           </Box>
         </Box>
-      </Box>
-    </>
+      </View>
+    </Modal>
   );
 };
 

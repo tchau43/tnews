@@ -16,7 +16,7 @@ const NewsCard = ({
   searchText?: string;
 }) => {
   const { colors: themeColors } = useTheme();
-  const { t } = useTranslation('explore');
+  const { t } = useTranslation('saved');
 
   const { authorName, imageUrl, readMins, title } = news;
 
@@ -55,7 +55,7 @@ const NewsCard = ({
           </Text>
 
           <Text fontSize={12} color={themeColors.textSecondary}>
-            {readMins} mins read
+            {readMins} {t('minsRead_other')}
           </Text>
         </Box>
       </Box>

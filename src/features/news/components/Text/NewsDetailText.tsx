@@ -21,7 +21,7 @@ const getNewsDetailFontFamily = (
   italic = false,
   fontFamily: FontKey = 'Inter',
 ): string => {
-  const fontMap = fonts[fontFamily];
+  const fontMap = fonts[fontFamily] ?? fonts.Inter;
 
   switch (fontWeight) {
     case 'light':
@@ -75,7 +75,7 @@ export default function NewsDetailText({
               lineHeight: fontSize * fontScale * 1.25,
             }
           : undefined,
-        style,
+        style,  
       ]}
       {...props}
     >

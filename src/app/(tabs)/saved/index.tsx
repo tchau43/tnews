@@ -104,7 +104,7 @@ const allNews: INews[] = [
 ];
 
 const SearchNewsScreen = () => {
-  const { t } = useTranslation('explore');
+  const { t } = useTranslation('saved');
 
   const { searchText: initSearchText } = useLocalSearchParams<{
     searchText?: string;
@@ -137,7 +137,7 @@ const SearchNewsScreen = () => {
         mt={40}
       >
         <Text fontSize={20} fontWeight='bold'>
-          Saved
+          {t('saved')}
         </Text>
       </Box>
       <Box px={24} paddingTop={10}>
@@ -162,7 +162,7 @@ const SearchNewsScreen = () => {
               },
               styles.input,
             ]}
-            placeholder={t('Search')}
+            placeholder={t('search')}
             value={inputSearchText}
             onChangeText={setInputSearchText}
             onSubmitEditing={handleSearch}

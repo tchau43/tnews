@@ -20,23 +20,7 @@ const DEFAULT_FONTS: FontKey[] = [
 ];
 
 function ListFont({ value, onChange, fonts = DEFAULT_FONTS }: Props) {
-  const theme = useTheme();
-  const colors = {
-    notFontBg: theme.colors.notFontBg,
-    fontBg: theme.colors.fontBg,
-    font: theme.colors.font,
-    backgroundSecondary: theme.colors.backgroundSecondary,
-    background: theme.colors.background,
-    surface: (theme.colors as any).surface,
-    text: theme.colors.text,
-    textSecondary: theme.colors.textSecondary,
-    link: (theme.colors as any).link,
-    separator: (theme.colors as any).separator,
-    overlay: (theme.colors as any).overlay,
-  };
-
-  console.log(colors.font);
-  console.log(colors.fontBg);
+  const { colors } = useTheme();
 
   return (
     <Box
