@@ -1,10 +1,7 @@
 import React from 'react';
-import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
+import dayjs from '@/lib/dayjs';
 import { Text } from '@/components/common/Text/Text';
 import { colors } from '@/theme/colors';
-
-dayjs.extend(relativeTime);
 
 interface PostMetaProps {
   createdAt: string;

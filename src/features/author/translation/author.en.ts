@@ -3,5 +3,5 @@ export const author = {
   stories: 'Stories',
   followers: 'Followers',
   following: 'Following',
-  authorTitle: 'Author',
+  publisherTitle: 'Publisher',
 } as const;

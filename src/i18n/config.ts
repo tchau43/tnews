@@ -43,6 +43,7 @@ const initI18n = () => {
       'home',
       'auth',
       'publishers',
+      'publisher',
       'post',
     ],
   });
