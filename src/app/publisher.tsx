@@ -25,7 +25,7 @@ export default function AuthorScreen() {
   return (
     <Box backgroundColor={colors.greyscale[25]}>
       <Header title={t('publisherTitle')} />
-      <Box mt={16} mx={10}>
+      <Box mx={10}>
         {isLoadingAuthor ? (
           <Box flex={1} justifyContent='center' alignItems='center'>
             <ActivityIndicator size={'large'} color={colorsTheme.primary} />
