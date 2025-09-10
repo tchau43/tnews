@@ -1,13 +1,15 @@
-import { home } from '@/features/home/translation/home.en';
-import { explore } from '@/features/explore/translations/explore.en';
-import { topic } from '@/features/topics/translation/topic.en';
-import { supportCenter } from '@/features/support-center/translation/support-center.en';
-import { personalData } from '@/features/personal-data/translation/personal-data.en';
 import { account } from '@/features/account/translation/account.en';
-import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.en';
-import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.en';
-import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
 import { auth } from '@/features/auth/translation/auth.en';
+import { explore } from '@/features/explore/translations/explore.en';
+import { home } from '@/features/home/translation/home.en';
+import { newsdetails } from '@/features/news/translations/newsdetails.en';
+import { personalData } from '@/features/personal-data/translation/personal-data.en';
+import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.en';
+import { saved } from '@/features/saved/translations/saved.en';
+import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
+import { supportCenter } from '@/features/support-center/translation/support-center.en';
+import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.en';
+import { topic } from '@/features/topics/translation/topic.en';
 
 export const en = {
   common: {
@@ -58,6 +60,8 @@ export const en = {
   explore,
   home,
   screens: {
+    search: 'Search',
+    save: 'Save',
     home: 'Home',
     explore: 'Explore',
     notifications: 'Notifications',
@@ -103,6 +107,8 @@ export const en = {
   },
   topic,
   setupAccount,
+  newsdetails,
+  saved,
   auth,
 };
 

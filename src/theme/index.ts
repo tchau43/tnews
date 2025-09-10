@@ -1,6 +1,6 @@
-import { DarkTheme, DefaultTheme } from '@react-navigation/native';
 import button from '@/theme/button';
 import { colors } from '@/theme/colors';
+import { DarkTheme, DefaultTheme } from '@react-navigation/native';
 
 export const lightColors = {
   primary: colors.blue[500],
@@ -8,26 +8,33 @@ export const lightColors = {
   primaryVariant2: colors.blue[400],
   primaryVariant3: colors.blue[200],
 
-  // background
   background: colors.greyscale[0],
   surface: colors.greyscale[25],
   error: colors.error[100],
 
-  // border
   border: colors.greyscale[100],
+  separator: colors.greyscale[100],
 
-  // text
-  text: colors.greyscale[900],
-  textSecondary: colors.greyscale[400],
+  text: colors.greyscale[900], // #0D0D12
+  textSecondary: colors.greyscale[400], // #818898
   textTertiary: colors.greyscale[300],
   onPrimary: colors.white,
   onError: colors.white,
   placeholder: colors.greyDarker,
 
-  // insert the colors as palette
+  link: colors.success[100], // #40C4AA
+  overlay: 'rgba(0,0,0,0.5)',
+  font: colors.blue[500],
+  fontBg: colors.blue[50],
+  notFontBg: colors.greyscale[25],
+  backgroundNews: colors.greyscale[25],
+  iconNews: colors.greyscale[0],
+  iconUnselected: colors.greyscale[400],
+  iconHeart: colors.error[100],
+  iconBookMark: colors.warning[100],
+  borderBackground: colors.blue[500],
   palette: colors,
 
-  // card
   card: colors.greyscale[0],
   rankPrimary: colors.greyscale[200],
   rank1Bg: colors.blue[50],
@@ -42,26 +49,33 @@ export const darkColors: ColorType = {
   primaryVariant2: colors.blue[400],
   primaryVariant3: colors.blue[200],
 
-  // background
   background: colors.greyscale[900],
   surface: colors.greyscale[800],
   error: colors.error[100],
 
-  // border
-  border: colors.greyscale[100],
+  border: colors.greyscale[700],
+  separator: colors.greyscale[700],
 
-  // text
-  text: colors.greyscale[0],
-  textSecondary: colors.greyscale[400],
-  textTertiary: colors.greyscale[300],
+  text: colors.greyscale[0], // #FFFFFF
+  textSecondary: colors.greyscale[300], // #A4ACB9
+  textTertiary: colors.greyscale[200],
   onPrimary: colors.white,
   onError: colors.white,
   placeholder: colors.greyDarker,
 
-  // insert the colors as palette
+  link: colors.greyscale[0], // #FFFFFF
+  overlay: 'rgba(0,0,0,0.8)',
+  font: colors.white,
+  fontBg: colors.blue[900],
+  notFontBg: colors.greyscale[25],
+  backgroundNews: colors.greyscale[900],
+  iconNews: colors.greyscale[800],
+  iconUnselected: colors.greyscale[400],
+  iconHeart: colors.error[100],
+  iconBookMark: colors.warning[100],
+  borderBackground: colors.blue[500],
   palette: colors,
 
-  // card
   card: colors.greyscale[800],
   rankPrimary: colors.greyscale[200],
   timeText: colors.greyscale[400],
@@ -70,33 +84,39 @@ export const darkColors: ColorType = {
   rank2: colors.warning[100],
 };
 
-// Internal theme colors (Orange-based)
 export const lightColorsInternal: ColorType = {
   primary: colors.orange[1],
   primaryVariant: colors.orange[2],
   primaryVariant2: colors.orange[3],
   primaryVariant3: colors.orange[4],
 
-  // background
   background: colors.greyscale[0],
   surface: colors.greyscale[25],
   error: colors.error[100],
 
-  // border
   border: colors.greyscale[100],
+  separator: colors.greyscale[100],
 
-  // text
-  text: colors.greyscale[900],
-  textSecondary: colors.greyscale[400],
+  text: colors.greyscale[900], // #0D0D12
+  textSecondary: colors.greyscale[400], // #818898
   textTertiary: colors.greyscale[300],
   onPrimary: colors.white,
   onError: colors.white,
   placeholder: colors.greyDarker,
 
-  // insert the colors as palette
+  link: colors.success[100], // #40C4AA
+  overlay: 'rgba(0,0,0,0.5)',
+  font: colors.blue[500],
+  fontBg: colors.blue[50],
+  notFontBg: colors.greyscale[25],
+  backgroundNews: colors.greyscale[25],
+  iconNews: colors.greyscale[0],
+  iconUnselected: colors.greyscale[400],
+  iconHeart: colors.error[100],
+  iconBookMark: colors.warning[100],
+  borderBackground: colors.blue[500],
   palette: colors,
 
-  // card
   card: colors.greyscale[0],
   rankPrimary: colors.greyscale[200],
   rank1Bg: colors.orange[6],
@@ -111,15 +131,13 @@ export const darkColorsInternal: ColorType = {
   primaryVariant2: colors.orange[3],
   primaryVariant3: colors.orange[4],
 
-  // background
   background: colors.greyscale[900],
   surface: colors.greyscale[800],
   error: colors.error[100],
 
-  // border
-  border: colors.greyscale[100],
+  border: colors.greyscale[700],
+  separator: colors.greyscale[700],
 
-  // text
   text: colors.greyscale[0],
   textSecondary: colors.greyscale[400],
   textTertiary: colors.greyscale[300],
@@ -127,10 +145,19 @@ export const darkColorsInternal: ColorType = {
   onError: colors.white,
   placeholder: colors.greyDarker,
 
-  // insert the colors as palette
+  link: colors.greyscale[0], // #FFFFFF
+  overlay: 'rgba(0,0,0,0.8)',
+  font: colors.white,
+  fontBg: colors.blue[900],
+  notFontBg: colors.greyscale[25],
+  backgroundNews: colors.greyscale[900],
+  iconNews: colors.greyscale[800],
+  iconUnselected: colors.greyscale[400],
+  iconHeart: colors.error[100],
+  iconBookMark: colors.warning[100],
+  borderBackground: colors.blue[500],
   palette: colors,
 
-  // card
   card: colors.greyscale[800],
   rankPrimary: colors.greyscale[200],
   timeText: colors.greyscale[400],
@@ -141,27 +168,16 @@ export const darkColorsInternal: ColorType = {
 
 export const lightTheme = {
   ...DefaultTheme,
-  colors: {
-    ...DefaultTheme.colors,
-    ...lightColors,
-  },
-  components: {
-    button: button(lightColors),
-  },
+  colors: { ...DefaultTheme.colors, ...lightColors },
+  components: { button: button(lightColors) },
 };
 
 export const darkTheme = {
   ...DarkTheme,
-  colors: {
-    ...DarkTheme.colors,
-    ...darkColors,
-  },
-  components: {
-    button: button(darkColors),
-  },
+  colors: { ...DarkTheme.colors, ...darkColors },
+  components: { button: button(darkColors) },
 };
 
-// Internal themes (Orange-based)
 export const lightThemeInternal = {
   ...DefaultTheme,
   colors: {

@@ -1,6 +1,6 @@
+import type { ColorType } from '@/theme';
 import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
-import type { ColorType } from '@/theme';
 
 export default (colors: ColorType) => ({
   typography: {
@@ -22,7 +22,6 @@ export default (colors: ColorType) => ({
       labelDisabled: colors.onPrimary,
     },
     secondary: {
-      border: colors.primary,
       borderHighlight: colors.primary,
       borderDisabled: colors.primaryVariant,
       background: colors.onPrimary,
