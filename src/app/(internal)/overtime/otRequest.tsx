@@ -210,12 +210,13 @@ export default function OTRequestScreen() {
           </Box>
 
           <Button
+          style={{marginHorizontal: 16}}
             text={t('submit')}
             variant='primary'
             onPress={handleSubmit}
             loading={isSubmitting}
             disabled={isSubmitting}
-            style={[styles.submitButton, { backgroundColor: '#D2691E' }]}
+            contentStyle={{paddingVertical: 16}}
           />
         </Box>
       </ScrollView>
@@ -316,9 +317,5 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
     paddingTop: 12,
     minHeight: 80,
-  },
-  submitButton: {
-    marginTop: 20,
-    borderRadius: 8,
   },
 });
