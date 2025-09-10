@@ -21,14 +21,14 @@ export default function EnableNotifications({
         <Button
           text={`${t('enableNotifications.enableNotifications')}`}
           contentStyle={{ paddingHorizontal: 13.5 }}
-          textStyle={{ fontWeight: 'semibold', fontSize: 16 }}
+          textStyle={{ fontWeight: 600, fontSize: 16 }}
           onPress={onNext}
         />
         <Button
           variant='text'
           text={t('enableNotifications.noThanks')}
           contentStyle={{ paddingHorizontal: 13.5 }}
-          textStyle={{ fontWeight: 'semibold', fontSize: 16 }}
+          textStyle={{ fontWeight: 600, fontSize: 16 }}
         />
       </Box>
     </Box>
