@@ -12,16 +12,21 @@ export function ScreenItem({ item }: { item: Step }) {
 
   return (
     <Box width={width} paddingX={24}>
-      <Text fontWeight='semibold' fontSize={24}>
-        {item.title}
-      </Text>
-      <Text
-        style={{ marginTop: 4 }}
-        fontSize={FontSize.MEDIUM}
-        color={themeColors.textSecondary}
-      >
-        {item.subTitle}
-      </Text>
+      {item?.title && (
+        <Text fontWeight='semibold' fontSize={24}>
+          {item.title}
+        </Text>
+      )}
+      {item?.subTitle && (
+        <Text
+          style={{ marginTop: 4 }}
+          fontSize={FontSize.MEDIUM}
+          color={themeColors.textSecondary}
+        >
+          {item.subTitle}
+        </Text>
+      )}
+      
       <Box flex={1}>
         <item.render />
       </Box>

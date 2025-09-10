@@ -1,0 +1,63 @@
+export const auth = {
+  error: {
+    emailError: 'ⓘ Please check the format and try again',
+    passwordError: 'ⓘ Password must be at least 6 characters',
+    confirmPasswordError: 'ⓘ Passwords do not match',
+  },
+  login: {
+    title: 'Welcome Back!',
+    description:
+      'Log in to access your account and continue where you left off. Enter your credentials to get started.',
+    enterEmail: 'Enter your Email',
+    enterPassword: 'Enter your password',
+    forgotPassword: 'Forgot Password?',
+    password: 'Password',
+    email: 'Email',
+    login: 'Log In',
+    noAccount: 'Don\'t have an account?',
+    register: 'Register',
+    or: 'Or',
+    continueWithDiscord: 'Continue with Discord',
+    signup: {
+      title: 'Join Us Today!',
+      description:
+        'Create your account in a few simple steps and unlock access to exclusive features.',
+      email: 'Email',
+      password: 'Password',
+      confirmPassword: 'Confirm Password',
+      yourEmail: 'Your email',
+      yourPassword: 'Your password',
+      register: 'Register',
+      alreadyHaveAccount: 'Already have an account?',
+      login: 'Log In',
+      or: 'Or',
+      continueWithDiscord: 'Continue with Discord',
+      byRegistering: 'By registering you agree to',
+      termsAndConditions: 'Terms & Conditions',
+      privacyPolicy: 'Privacy Policy',
+      and: 'and',
+    },
+    forgotPasswordScreen: {
+      title: 'Forgot Password',
+      enterEmail: 'Enter Your Email',
+      description:
+        'Please enter the email address associated with your account. We’ll send you a link to reset your password and regain access.',
+      email: 'Email',
+      otp: 'OTP Verification',
+      enterOtp:
+        'Enter the OTP sent to your email to verify your identity. Once verified, you can proceed to reset your password.',
+      resend: 'Resend',
+      zeroCode: 'Haven\'t received the code?',
+      verify: 'Verify',
+      continue: 'Continue',
+      createPassword: 'Create New Password',
+      descriptionNewPassword:
+        'Choose a strong new password for your account. Make sure it’s unique and different from your previous passwords to keep your account secure.',
+      password: 'Password',
+      confirmPassword: 'Confirm Password',
+      enterPassword: 'Enter your password',
+      yourPassword: 'Your password',
+      submit: 'Submit',
+    },
+  },
+};

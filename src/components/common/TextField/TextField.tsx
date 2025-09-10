@@ -139,7 +139,18 @@ const TextField = forwardRef<any, TextFieldProps>(
           gap={8}
           style={[
             styles.containerInput,
-            { borderColor: !!error ? colors.error : colors.border },
+            {
+              borderColor: error
+                ? colors.error
+                : isFocused
+                ? colors.primary 
+                : colors.border,
+              backgroundColor: error
+                ? colors.palette.error[0] 
+                : isFocused
+                ? colors.palette.blue[50] 
+                : undefined,
+            },
             innerInputWrapper,
           ]}
         >
