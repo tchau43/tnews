@@ -6,6 +6,7 @@ import { Box } from '@/components/common/Layout/Box';
 import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 type Props = {
   visible: boolean;
   top: number;
@@ -24,7 +25,7 @@ const NewsDetailMenu: React.FC<Props> = ({
   onShowReport,
 }) => {
   const { colors } = useTheme();
-
+  const { t } = useTranslation('newsdetails');
   if (!visible) return null;
 
   return (
@@ -70,7 +71,7 @@ const NewsDetailMenu: React.FC<Props> = ({
           {/* <Ionicons name='share-outline' size={20} color={colors.text} /> */}
 
           <NewsDetailText fontSize={16} color={colors.text}>
-            Share
+            {t('share')}
           </NewsDetailText>
         </Box>
 
@@ -88,7 +89,7 @@ const NewsDetailMenu: React.FC<Props> = ({
         >
           <Display width={24} height={24} color={colors.text} />
           <NewsDetailText fontSize={16} color={colors.text}>
-            Display
+            {t('display')}
           </NewsDetailText>
         </Box>
 
@@ -106,7 +107,7 @@ const NewsDetailMenu: React.FC<Props> = ({
         >
           <Report width={24} height={24} color={colors.text} />
           <NewsDetailText fontSize={16} color={colors.text}>
-            Report
+            {t('report')}
           </NewsDetailText>
         </Box>
       </Box>

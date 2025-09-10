@@ -30,13 +30,14 @@ const UpNextItem = (item: UpNextItemType) => {
               ellipsizeMode='tail'
               fontWeight='bold'
               fontSize={16}
-              color={colors.textSecondary}
+              color={colors.text}
             >
               {title}
             </NewsDetailText>
           </Box>
           <NewsDetailText color={colors.textSecondary} fontSize={12}>
-            {timeAgo} {t('hoursAgo_other')} • {timeRead} {t('minsRead_other')}
+            {t('hoursAgo', { count: timeAgo })} •{' '}
+            {t('minsRead', { count: timeRead })}
           </NewsDetailText>
         </Box>
       </Box>

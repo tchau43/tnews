@@ -2,8 +2,9 @@ export const newsdetails = {
   following: 'Following',
   upNext: 'Up Next',
   newsDetails: 'News Details',
-  hoursAgo_one: 'hour ago',
-  hoursAgo_other: 'hours ago',
+
+  hoursAgo_one: '{{count}} hour ago',
+  hoursAgo_other: '{{count}} hours ago',
   world: 'World',
   share: 'Share',
   report: 'Report',
@@ -14,8 +15,9 @@ export const newsdetails = {
   backgroundColor: 'Background Color',
   reset: 'Reset',
   apply: 'Apply',
-  minsRead_one: 'min read',
-  minsRead_other: 'mins read',
+
+  minsRead_one: '{{count}} min read',
+  minsRead_other: '{{count}} mins read',
   signIn: 'Sign in',
   mayBeLater: 'Maybe later',
   unlockMore: 'Unlock more features',

@@ -1,6 +1,6 @@
 import initI18n from '@/i18n/config';
 import { queryClient } from '@/lib/react-query';
-import { lightTheme } from '@/theme';
+import { darkTheme, lightTheme } from '@/theme';
 import { ThemeProvider } from '@react-navigation/native';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
@@ -37,7 +37,9 @@ export default function RootLayout() {
         <GestureHandlerRootView style={{ flex: 1 }}>
           <SafeAreaProvider>
             <QueryClientProvider client={queryClient}>
-              <ThemeProvider value={lightTheme}>
+              <ThemeProvider
+                value={colorScheme === 'dark' ? darkTheme : lightTheme}
+              >
                 <BottomSheetModalProvider>
                   <Stack
                     screenOptions={{ headerShown: false }}
