@@ -1,14 +1,5 @@
-// components/navigation/CustomTabBar.tsx
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
-import {
-  StyleSheet,
-  TouchableOpacity,
-  Animated,
-  Image,
-  Dimensions,
-  View,
-  Platform,
-} from 'react-native';
+import { StyleSheet, TouchableOpacity, Animated, Image } from 'react-native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useTheme } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,11 +8,11 @@ import { Text } from '@/components/common/Text/Text';
 import HomeIcon from '@/assets/icons/HomeIcon';
 import RequestIcon from '@/assets/icons/RequestIcon';
 import BottomTopBar from '@/assets/svg/BottombarInternal';
-import BottomTopBarInactive from '@/assets/svg/BottomTopBarInactive';
+import IconHistory from '@/assets/icons/IconHistory';
+import IconProfile from '@/assets/icons/IconProfile';
+
 const indexIcon = require('@/assets/images/fingerprint.png');
 const indexIconActive = require('@/assets/images/fingerprint-active.png');
-
-const { width } = Dimensions.get('window');
 
 type TabCfg =
   | {
@@ -70,12 +61,12 @@ export default function CustomTabBar({
       history: {
         type: 'icon',
         label: 'History',
-        render: (c, s = 24) => <RequestIcon color={c} size={s} />,
+        render: (c, s = 24) => <IconHistory color={c} size={s} />,
       },
       profile: {
         type: 'icon',
         label: 'Profile',
-        render: (c, s = 24) => <RequestIcon color={c} size={s} />,
+        render: (c, s = 24) => <IconProfile color={c} size={s} />,
       },
     }),
     [],
@@ -118,14 +109,16 @@ export default function CustomTabBar({
           target: route.key,
           canPreventDefault: true,
         });
+
         if (!isFocused && !event.defaultPrevented) {
           navigation.navigate(route.name);
         }
       };
 
       const item = cfg[route.name];
-      const inactive = (colors as any).tabIconInactive ?? '#9BA1A6';
-      const color = isFocused ? '#D86024' : inactive;
+      const inactiveColor = (colors as any).textSecondary;
+      const activeColor = (colors as any).primary;
+      const color = isFocused ? activeColor : inactiveColor;
 
       if (route.name === specialTabName && item?.type === 'image') {
         const src =
@@ -177,9 +170,11 @@ export default function CustomTabBar({
             <Box h={40} alignItems='center' justifyContent='center'>
               {item.render(color, 24)}
               {!!item.label && (
-                <Text fontSize={10} style={{ color }}>
-                  {item.label}
-                </Text>
+                <Box marginTop={4}>
+                  <Text fontSize={10} color={color}>
+                    {item.label}
+                  </Text>
+                </Box>
               )}
             </Box>
           </TouchableOpacity>
@@ -199,15 +194,18 @@ export default function CustomTabBar({
     ],
   );
 
+  const dynamicStyles = StyleSheet.create({
+    bar: {
+      backgroundColor: colors.rank1Bg,
+      paddingBottom: Math.max(bottom, 10),
+    },
+    centerWrap: {
+      backgroundColor: colors.rank1Bg,
+    },
+  });
+
   return (
-    <Box
-      style={[
-        styles.bar,
-        {
-          paddingBottom: Math.max(bottom, 10),
-        },
-      ]}
-    >
+    <Box style={[styles.bar, dynamicStyles.bar]}>
       <Animated.View
         pointerEvents='none'
         style={[
@@ -232,22 +230,19 @@ export default function CustomTabBar({
 
 const styles = StyleSheet.create({
   bar: {
-  position: 'relative',
-  flexDirection: 'column',
-  justifyContent: 'flex-end',
-  borderTopLeftRadius: 16,
-  borderTopRightRadius: 16,
-  paddingTop: 8,
-  backgroundColor: '#FDF9F8',
-  overflow: 'visible',
-
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: -4 },
-  shadowOpacity: 0.2,
-  shadowRadius: 8,
-  elevation: 12,
-},
-
+    position: 'relative',
+    flexDirection: 'column',
+    justifyContent: 'flex-end',
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    paddingTop: 8,
+    overflow: 'visible',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 12,
+  },
   bottomBarBg: {
     position: 'absolute',
     left: 0,
@@ -279,6 +274,5 @@ const styles = StyleSheet.create({
     borderRadius: 32,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FDF9F8',
   },
 });
