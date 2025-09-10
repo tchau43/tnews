@@ -7,26 +7,13 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import HomeIcon from '@/assets/icons/HomeIcon';
 import RequestIcon from '@/assets/icons/RequestIcon';
-import BottomTopBar from '@/assets/svg/BottombarInternal';
+import BottomTopBar from '@/assets/svg/BottomBar';
 import IconHistory from '@/assets/icons/IconHistory';
 import IconProfile from '@/assets/icons/IconProfile';
+import type { TabCfg } from './types';
 
 const indexIcon = require('@/assets/images/fingerprint.png');
 const indexIconActive = require('@/assets/images/fingerprint-active.png');
-
-type TabCfg =
-  | {
-      type: 'icon';
-      label: string;
-      render: (c: string, s?: number) => JSX.Element;
-    }
-  | {
-      type: 'image';
-      label: string;
-      source: any;
-      sourceActive?: any;
-      tintable?: boolean;
-    };
 
 const CENTER_SIZE = 56;
 const BUMP_H = 48;
@@ -138,15 +125,13 @@ export default function CustomTabBar({
             <Animated.View
               style={[
                 styles.centerWrap,
-                {
-                  transform: [{ translateY }],
-                },
+                dynamicStyles.centerWrap,
+                { transform: [{ translateY }] },
               ]}
             >
               <Image
                 source={src}
                 resizeMode='contain'
-                style={styles.centerImage}
               />
             </Animated.View>
           </TouchableOpacity>
@@ -263,10 +248,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     height: 56,
     minWidth: CENTER_SIZE,
-  },
-  centerImage: {
-    width: 40,
-    height: 40,
   },
   centerWrap: {
     width: 64,
