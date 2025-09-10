@@ -18,7 +18,7 @@ declare module 'i18next' {
       onboarding: Translation<typeof en.onboarding>;
       getStarted: Translation<typeof en.getStarted>;
       screens: Translation<typeof en.screens>;
-      accountSetting: Translation<typeof en.accountSetting>;
+      account: Translation<typeof en.account>;
       personalData: Translation<typeof en.personalData>;
       explore: Translation<typeof en.explore>;
       topic: Translation<typeof en.topic>;

@@ -3,7 +3,7 @@ import { explore } from '@/features/explore/translations/explore.en';
 import { topic } from '@/features/topics/translation/topic.en';
 import { supportCenter } from '@/features/support-center/translation/support-center.en';
 import { personalData } from '@/features/personal-data/translation/personal-data.en';
-import { accountSetting } from '@/features/accountSetting/translation/accountSetting.en';
+import { account } from '@/features/account/translation/account.en';
 import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.en';
 import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
@@ -75,7 +75,7 @@ export const en = {
     pushNotification: 'Push Notifications',
     termsAndConditions: 'Terms and Conditions',
   },
-  accountSetting,
+  account,
   personalData,
   privacyPolicy,
   supportCenter,

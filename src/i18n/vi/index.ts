@@ -1,6 +1,6 @@
 import { supportCenter } from '@/features/support-center/translation/support-center.vi';
 import { personalData } from '@/features/personal-data/translation/personal-data.vi';
-import { accountSetting } from '@/features/accountSetting/translation/accountSetting.vi';
+import { account } from '@/features/account/translation/account.vi';
 import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.vi';
 import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.vi';
 import { overtime } from '@/features/overtime/translations/overtime.vi';
@@ -41,7 +41,7 @@ export const vi = {
     pushNotification: 'Thông báo đẩy',
     termsAndConditions: 'Điều khoản và điều kiện',
   },
-  accountSetting,
+  account,
   personalData,
   privacyPolicy,
   supportCenter,

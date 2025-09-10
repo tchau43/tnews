@@ -29,7 +29,7 @@ const initI18n = () => {
       'onboarding',
       'getStarted',
       'screens',
-      'accountSetting',
+      'account',
       'personalData',
       'explore',
       'topic',
