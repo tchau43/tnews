@@ -1,20 +1,40 @@
 import Button from '@/components/common/Button';
 import Spinner from '@/components/common/Button/Spinner';
 import { Box } from '@/components/common/Layout/Box';
-import { Text } from '@/components/common/Text/Text';
-import TextField from '@/components/common/TextField/TextField';
-import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { HeaderHome } from '@/features/home/component/HeaderHome';
+import { HomeTopic } from '@/features/home/component/HomeTopic';
+import { EventCard } from '@/features/home/component/EventCard';
+import { RecentNewsSection } from '@/features/home/component/RecentNews';
+import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSection';
 import { useTheme } from '@react-navigation/native';
-import React, { useState } from 'react';
+import {
+  categories,
+  featuredEvent,
+  recentNews,
+  trendingNews,
+} from '@/features/home/api';
+import IconSearch from '@/assets/icons/IconSearch';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-export default function HomeScreen() {
+const HomeScreen = () => {
+  const router = useRouter();
+  const { top } = useSafeAreaInsets();
+  const [selected, setSelected] = useState('all');
   const { colors } = useTheme();
+  const { t } = useTranslation('home');
   const { t } = useTranslation();
 
   const [value, setValue] = useState('Value');
 
   return (
+    <Box paddingTop={top} backgroundColor={colors.background} flex={1}>
+      <HeaderHome
+        name='Polina Shemanova'
+        greeting={t('greetings')}
+        hasNotification
+        onPressNotification={() => router.push('/notification')}
     <Box flex={1} gap={8} padding={8}>
       <Button
         text='text-inline'
@@ -23,6 +43,50 @@ export default function HomeScreen() {
           console.log('Press Text Inline Button');
         }}
       />
+      <Box paddingX={24}>
+        <Box
+          flexDirection='row'
+          alignItems='center'
+          backgroundColor={colors.card}
+          borderRadius={24}
+          paddingX={16}
+          height={52}
+          marginY={10}
+        >
+          <IconSearch color={colors.textSecondary} size={18} />
+          <TextInput
+            placeholder={t('search')}
+            placeholderTextColor={colors.textSecondary}
+            style={[styles.searchInput, { color: colors.text }]}
+          />
+        </Box>
+        <HomeTopic
+          data={categories}
+          selectedId={selected}
+          onChange={setSelected}
+        />
+      </Box>
+
+      <ScrollView contentContainerStyle={styles.scrollContainer}>
+        <EventCard
+          imageUrl={featuredEvent.imageUrl}
+          category={featuredEvent.category}
+          title={featuredEvent.title}
+          timeText={featuredEvent.timeText}
+          readTimeText={featuredEvent.readTimeText}
+        />
+        <RecentNewsSection
+          data={recentNews.slice(0, 3)}
+          title={t('recentNews')}
+          onPressSeeAll={() => router.push('/recent_news')}
+          scrollEnable={false}
+        />
+        <TrendingNewsSection
+          data={trendingNews.slice(0, 3)}
+          title={t('trendingNews')}
+          onPressSeeAll={() => router.push('/trending')}
+        />
+      </ScrollView>
       <TextField
         label='Email'
         placeholder='Your email'
@@ -95,4 +159,18 @@ export default function HomeScreen() {
       />
     </Box>
   );
-}
+};
+
+const styles = StyleSheet.create({
+  searchInput: {
+    flex: 1,
+    fontSize: 16,
+    paddingVertical: 0,
+    marginLeft: 8,
+  },
+  scrollContainer: {
+    gap: 12,
+  },
+});
+
+export default HomeScreen;

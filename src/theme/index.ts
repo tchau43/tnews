@@ -9,10 +9,9 @@ export const lightColors = {
   primaryVariant3: colors.blue[200],
 
   // background
-  backgroundSecondary: '#F6F8FA',
-  background: colors.greyscale[0], // #FFFFFF (trắng)
-  surface: '#F2F2F7', // #FFFFFF (trắng) - SỬA
-  error: '#F2F2F7',
+  background: colors.greyscale[25],
+  surface: colors.greyscale[25],
+  error: colors.error[100],
 
   // border
   border: colors.greyscale[100],
@@ -36,7 +35,16 @@ export const lightColors = {
   iconNews: colors.greyscale[0],
   iconUnSelect: colors.greyscale[400],
   // insert the colors as palette
+  // insert the colors as palette
   palette: colors,
+
+  // card
+  card: colors.greyscale[0],
+  rankPrimary: colors.greyscale[200],
+  rank1Bg: colors.blue[50],
+  timeText: colors.greyscale[400],
+  rank1: colors.error[50],
+  rank2: colors.warning[100],
 };
 
 export type ColorType = typeof lightColors;
@@ -48,9 +56,8 @@ export const darkColors: ColorType = {
   primaryVariant3: colors.blue[200],
 
   // background
-  backgroundSecondary: '#225162',
-  background: colors.greyscale[900], // #0D0D12 (đen)
-  surface: colors.greyscale[800], // #1A1B25 (đen) - SỬA
+  background: colors.greyscale[900],
+  surface: colors.greyscale[800],
   error: colors.error[100],
 
   // border
@@ -76,6 +83,14 @@ export const darkColors: ColorType = {
   iconUnSelect: colors.greyscale[400],
   // insert the colors as palette
   palette: colors,
+
+  // card
+  card: colors.greyscale[800],
+  rankPrimary: colors.greyscale[200],
+  timeText: colors.greyscale[400],
+  rank1Bg: colors.blue[600],
+  rank1: colors.error[50],
+  rank2: colors.warning[100],
 };
 
 export const lightTheme = {

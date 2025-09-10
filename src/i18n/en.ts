@@ -1,8 +1,12 @@
+import { home } from '@/features/home/translation/home.en';
+
+import { auth } from '@/features/auth/translation/auth.en';
 import { explore } from '@/features/explore/translations/explore.en';
 import { newsdetails } from '@/features/news/translations/newsdetails.en';
 import { saved } from '@/features/saved/translations/saved.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
 import { topic } from '@/features/topics/translation/topic.en';
+
 export const en = {
   common: {
     appName: 'Teaser News',
@@ -23,6 +27,7 @@ export const en = {
     createAccount: 'Create an Account',
     maybeLater: 'Maybe later',
     select: 'Select',
+    continue: 'Continue',
   },
   onboarding: {
     skip: 'Skip',
@@ -47,6 +52,8 @@ export const en = {
     title: 'Stay updated with just one tap on our platform.',
     description: 'From all over the world, you’ll never miss a lot.',
   },
+  explore,
+  home,
   screens: {
     search: 'Search',
     home: 'Home',
@@ -122,11 +129,11 @@ export const en = {
       saveChanges: 'Save Changes',
     },
   },
-  explore,
   topic,
   setupAccount,
   newsdetails,
   saved,
+  auth,
 };
 
 export default en;

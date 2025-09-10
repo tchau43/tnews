@@ -25,6 +25,8 @@ declare module 'i18next' {
       setupAccount: Translation<typeof en.setupAccount>;
       newsdetails: Translation<typeof en.newsdetails>;
       saved: Translation<typeof en.saved>;
+      home: Translation<typeof en.home>;
+      auth: Translation<typeof en.auth>;
     };
   }
 }

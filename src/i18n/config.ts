@@ -34,6 +34,8 @@ const initI18n = () => {
       'setupAccount',
       'newsdetails',
       'saved',
+      'home',
+      'auth',
     ],
   });
 };
