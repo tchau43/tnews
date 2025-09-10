@@ -76,15 +76,13 @@ const ExploreScreen = () => {
 
         <Box marginTop={28}>
           <Box
-            onPress={() => router.push('/explore/topics')}
-            accessibilityRole='button'
-            accessibilityLabel={t('trendingTopics')}
-            hitSlop={8}
+            flexDirection='row'
+            alignItems='center'
+            justifyContent='space-between'
           >
             <Text fontWeight='semibold' fontSize={16}>
               {t('trendingTopics')}
             </Text>
-
             <Button
               variant='text'
               text={t('seeAll')}
