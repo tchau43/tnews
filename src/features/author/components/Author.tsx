@@ -11,11 +11,11 @@ import { useTranslation } from 'react-i18next';
 export default function Author(props: AuthorDetail) {
   const { colors: colorsTheme } = useTheme();
   const { t } = useTranslation('author');
-  const [isFollowed, setIsFollowed] = useState(false);
+  const [isFollowed, setIsFollowed] = useState(!!props.isFollowed);
   const isAuthenticated = true;
 
   const handleFollow = () => {
-    isAuthenticated && setIsFollowed(prev => !prev);
+    if (isAuthenticated) setIsFollowed(prev => !prev);
   };
   return (
     <Box mx={8}>
@@ -32,7 +32,7 @@ export default function Author(props: AuthorDetail) {
               borderRadius: 50,
               backgroundColor: colorsTheme.primary,
             }}
-            source={{ uri: props.avatarUrl }}
+            source={props.avatarUrl ? { uri: props.avatarUrl } : undefined}
             accessibilityLabel={`${props.displayName} avatar`}
           />
           <Box ml={10} justifyContent='center'>
