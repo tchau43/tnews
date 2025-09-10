@@ -1,4 +1,4 @@
-import SearchIcon from '@/assets/icons/SearchIcon';
+import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { Header } from '@/components/common/Header/Header';
 import { Box } from '@/components/common/Layout/Box';
 import type { INews } from '@/features/explore/types';
@@ -131,6 +131,7 @@ const SearchNewsScreen = () => {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#F6F8FA' }}>
       <Header
+        showBackButton={false}
         title={t('saved')}
         showMore={false}
         showBack={false}

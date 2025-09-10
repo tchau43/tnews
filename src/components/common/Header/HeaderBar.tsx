@@ -1,6 +1,6 @@
-import React from 'react';
-import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
+import React from 'react';
 import { GoBackButton } from './HeaderGoBack';
 import { MoreButton } from './HeaderMoreButton';
 
@@ -13,7 +13,7 @@ type HeaderProps = {
 export const Header: React.FC<HeaderProps> = ({
   title = 'Trending',
   showBack = true,
-  onMorePress
+  onMorePress,
 }) => {
   return (
     <Box
@@ -32,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({
         </Text>
       </Box>
       <Box width={44} alignItems='flex-end'>
-        {onMorePress && <MoreButton onPress={onMorePress} />}
+        {onMorePress && <MoreButton onPressIn={onMorePress} />}
       </Box>
     </Box>
   );

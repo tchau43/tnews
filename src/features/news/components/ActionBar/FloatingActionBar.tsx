@@ -57,7 +57,7 @@ const FloatingActionBar: React.FC<Props> = ({
           flexDirection='row'
         >
           <HeartIcon
-            color={isLiked ? '#E44566' : colors.iconUnselected}
+            color={isLiked ? colors.iconHeart : colors.iconUnselected}
             width={30}
             height={30}
           />
@@ -69,7 +69,7 @@ const FloatingActionBar: React.FC<Props> = ({
         <BookMark1
           width={24}
           height={24}
-          color={isBookmarked ? '#F4AE0F' : colors.iconUnselected}
+          color={isBookmarked ? colors.iconBookMark : colors.iconUnselected}
         />
       </Box>
     </Box>

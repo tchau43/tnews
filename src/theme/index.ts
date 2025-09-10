@@ -34,6 +34,9 @@ export const lightColors = {
   backgroundNews: colors.greyscale[25],
   iconNews: colors.greyscale[0],
   iconUnselected: colors.greyscale[400],
+  iconHeart: colors.error[100],
+  iconBookMark: colors.warning[100],
+  borderBackground: colors.blue[500],
   palette: colors,
 
   // card
@@ -77,6 +80,9 @@ export const darkColors: ColorType = {
   backgroundNews: colors.greyscale[900],
   iconNews: colors.greyscale[800],
   iconUnselected: colors.greyscale[400],
+  iconHeart: colors.error[100],
+  iconBookMark: colors.warning[100],
+  borderBackground: colors.blue[500],
   // insert the colors as palette
   palette: colors,
 
@@ -122,6 +128,9 @@ export const lightColorsInternal: ColorType = {
   backgroundNews: colors.greyscale[25],
   iconNews: colors.greyscale[0],
   iconUnselected: colors.greyscale[400],
+  iconHeart: colors.error[100],
+  iconBookMark: colors.warning[100],
+  borderBackground: colors.blue[500],
   palette: colors,
 
   // card
@@ -165,6 +174,9 @@ export const darkColorsInternal: ColorType = {
   backgroundNews: colors.greyscale[900],
   iconNews: colors.greyscale[800],
   iconUnselected: colors.greyscale[400],
+  iconHeart: colors.error[100],
+  iconBookMark: colors.warning[100],
+  borderBackground: colors.blue[500],
   // insert the colors as palette
   palette: colors,
 

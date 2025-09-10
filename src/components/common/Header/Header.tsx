@@ -7,7 +7,6 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { MoreButton } from './HeaderMoreButton';
 
 export interface HeaderProps {
   title: string;
@@ -46,18 +45,19 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <Box backgroundColor={colors.surface} pt={top + 16} px={20} pb={28}>
+    <Box backgroundColor={colors.backgroundNews}>
       <Box
         flexDirection='row'
         alignItems='center'
         justifyContent='space-between'
-        minHeight={44}
+        // minHeight={44}
       >
         <Box
           width={44}
           height={44}
           borderRadius={22}
           backgroundColor={colors.background}
+          // alignSelf='flex-start'
         >
           {showBackButton && (
             <Pressable
@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </Box>
 
-        <Box flex={1} alignItems='center' mx={16}>
+        <Box alignItems='center' mx={16}>
           <Text
             fontSize={18}
             fontWeight='semibold'
@@ -94,12 +94,9 @@ export const Header: React.FC<HeaderProps> = ({
           </Text>
         </Box>
 
-        <Box width={44} alignItems='flex-end'>
+        <Box width={24} alignItems='flex-end'>
           {rightComponent}
         </Box>
-      </Box>
-      <Box position='absolute' right={0}>
-        {showMore && <MoreButton onPress={onShow} size={24} />}
       </Box>
     </Box>
   );

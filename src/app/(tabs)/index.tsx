@@ -1,4 +1,4 @@
-import IconSearch from '@/assets/icons/IconSearch';
+import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { Box } from '@/components/common/Layout/Box';
 import {
   categories,
@@ -48,7 +48,7 @@ const HomeScreen = () => {
           height={52}
           marginY={10}
         >
-          <IconSearch color={colors.textSecondary} size={18} />
+          <SearchIcon color={colors.textSecondary} size={18} />
           <TextInput
             placeholder={t('search')}
             placeholderTextColor={colors.textSecondary}

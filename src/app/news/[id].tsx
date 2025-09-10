@@ -1,5 +1,5 @@
-// app/(tabs)/home/news/[id].tsx
 import { Header } from '@/components/common/Header/Header';
+import { MoreButton } from '@/components/common/Header/HeaderMoreButton';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import FloatingActionBar from '@/features/news/components/ActionBar/FloatingActionBar';
@@ -29,6 +29,7 @@ import { useTranslation } from 'react-i18next';
 import {
   Alert,
   Image,
+  Pressable,
   ScrollView,
   Share,
   useWindowDimensions,
@@ -123,7 +124,7 @@ const NewsDetailsContent = () => {
   const handleChangeSocial = (name: keyof typeof social) => {
     if (name == 'heart' && social.heart == false) {
       setHeartCount(heartCount + 1);
-    } else {
+    } else if (name == 'heart' && social.heart == true) {
       setHeartCount(heartCount - 1);
     }
     setSocial(pre => ({ ...pre, [name]: !pre[name] }));
@@ -133,7 +134,6 @@ const NewsDetailsContent = () => {
     router.back();
   };
   const handleShowMenu = (event: any) => {
-    console.log('heelo');
     event.target.measure(
       (
         x: number,
@@ -221,15 +221,10 @@ const NewsDetailsContent = () => {
 
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
-          // shared with activity type of result.activityType
-          console.log('Shared with activity type:', result.activityType);
         } else {
-          // shared
           console.log('Shared successfully');
         }
       } else if (result.action === Share.dismissedAction) {
-        // dismissed
-        console.log('Share dismissed');
       }
       setShowMenu(false);
     } catch (error: any) {
@@ -239,23 +234,52 @@ const NewsDetailsContent = () => {
 
   return (
     <>
+      <Box pb={20} pt={40} px={24} backgroundColor={colors.backgroundNews}>
+        <Header
+          title='News Details'
+          showBack={true}
+          showMore={true}
+          rightComponent={<MoreButton onPressIn={handleShowMenu} />}
+          onShow={() => {}}
+        />
+      </Box>
+      {showMenu && (
+        <>
+          {/* Backdrop bắt click ra ngoài */}
+          <Pressable
+            style={{
+              position: 'absolute',
+              top: 0,
+              right: 0,
+              bottom: 0,
+              left: 0,
+              zIndex: 1000,
+            }}
+            onPress={() => setShowMenu(false)}
+          />
+
+          {/* Menu */}
+          <Box position='absolute' top={0} right={0} zIndex={1001}>
+            <NewsDetailMenu
+              visible
+              top={menuPosition.y}
+              onClose={() => setShowMenu(false)}
+              onShare={onShare}
+              onShowDisplay={handleShowDisplay}
+              onShowReport={handleShowReport}
+            />
+          </Box>
+        </>
+      )}
       <ScrollView>
         <Box
           bgColor={colors.backgroundNews}
           w='100%'
           h='100%'
           px={24}
-          py={60}
           pb={20}
           position='relative'
         >
-          <Header
-            title='News Details'
-            showBack={true}
-            showMore={true}
-            onShow={handleShowMenu}
-          />
-
           {/* Content */}
           <Box>
             <Box marginBottom={24}>
@@ -335,7 +359,6 @@ const NewsDetailsContent = () => {
                   textDecorationLine: 'underline',
                 },
               }}
-              // ← Thêm baseStyle để đảm bảo
               baseStyle={{
                 fontSize: 16 * fontScale,
                 lineHeight: 16 * fontScale * 1.5,
@@ -353,15 +376,6 @@ const NewsDetailsContent = () => {
               <UpNextList items={upNextMock} />
             </Box>
           </Box>
-
-          <NewsDetailMenu
-            visible={showMenu}
-            top={menuPosition.y}
-            onClose={() => setShowMenu(false)}
-            onShare={onShare}
-            onShowDisplay={handleShowDisplay}
-            onShowReport={handleShowReport}
-          />
         </Box>
       </ScrollView>
 

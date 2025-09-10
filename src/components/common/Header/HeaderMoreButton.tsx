@@ -4,20 +4,20 @@ import React from 'react';
 import { StyleSheet, TouchableOpacity } from 'react-native';
 
 type Props = {
-  onPress?: (event: any) => void;
+  onPressIn?: (event: any) => void;
   size?: number;
 };
 
-export function MoreButton({ onPress, size }: Props) {
+export function MoreButton({ onPressIn, size }: Props) {
   const { colors } = useTheme();
 
   return (
     <TouchableOpacity
       style={[styles.container, { backgroundColor: colors.card }]}
-      onPress={onPress}
+      onPressIn={onPressIn}
       activeOpacity={0.7}
     >
-      <IconMoreDetail size={size} color={colors.text} />
+      <IconMoreDetail size={24} color={colors.text} />
     </TouchableOpacity>
   );
 }
