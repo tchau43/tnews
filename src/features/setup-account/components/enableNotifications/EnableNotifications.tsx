@@ -1,3 +1,4 @@
+import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { EnableNotificationsImage } from '@/assets/svg/EnableNotificationsImage';
 import Button from '@/components/common/Button/Button';
@@ -6,8 +7,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function EnableNotifications({
   onNext,
+  onSkip,
 }: {
   onNext: () => void;
+  onSkip?: () => void;
 }) {
   const insets = useSafeAreaInsets();
   const { t } = useTranslation('setupAccount');
@@ -29,6 +32,7 @@ export default function EnableNotifications({
           text={t('enableNotifications.noThanks')}
           contentStyle={{ paddingHorizontal: 13.5 }}
           textStyle={{ fontWeight: 600, fontSize: 16 }}
+          onPress={onSkip ?? onNext}
         />
       </Box>
     </Box>
