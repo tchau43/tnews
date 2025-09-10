@@ -1,13 +1,14 @@
 import { Box } from '@/components/common/Layout/Box';
 import React from 'react';
+import { ExploreThemeBg } from '../../types/type';
 
 type Props = {
   value: string;
-  onChange: (hex: string) => void;
-  colors?: string[];
+  onChange: (hex: ExploreThemeBg) => void;
+  readonly colors?: ExploreThemeBg[];
 };
 
-const DEFAULT_COLORS = ['#FFFFFF', '#0D0D12'];
+const DEFAULT_COLORS: ExploreThemeBg[] = ['#FFFFFF', '#0D0D12'];
 
 export default function ListBackground({
   value,

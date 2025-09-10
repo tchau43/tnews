@@ -1,31 +1,26 @@
 // app/(tabs)/home/news/[id].tsx
-import BookMark1 from '@/assets/svg/newsDetailsSVG/BookMark1';
 import ChevronLeft from '@/assets/svg/newsDetailsSVG/ChevronLeft';
 import DotCircle from '@/assets/svg/newsDetailsSVG/DotCircle';
-import HeartIcon from '@/assets/svg/newsDetailsSVG/HeartIcon';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import FloatingActionBar from '@/features/news/components/ActionBar/FloatingActionBar';
 import NewsDetailDisplaySheet from '@/features/news/components/DisplaySetting/NewsDetailDisplaySheet';
 import NewsDetailMenu from '@/features/news/components/Menu/NewsDetailMenu';
 import ModalAuthentication from '@/features/news/components/Modal/ModalAuthentication';
 import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
 import type { UpNextItemType } from '@/features/news/components/UpNextList/UpNextList';
 import UpNextList from '@/features/news/components/UpNextList/UpNextList';
+import { ExploreThemeBg } from '@/features/news/types/type';
 import { useNewsDetailZustand } from '@/store/newsDetailZustand';
 import { darkTheme, lightTheme } from '@/theme';
 import type { FontKey } from '@/types/fonts';
 import type { BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
 import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
-import {
-  ThemeProvider,
-  useNavigation,
-  useTheme,
-} from '@react-navigation/native';
+import { ThemeProvider, useTheme } from '@react-navigation/native';
 import { router } from 'expo-router';
 import React, {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -70,9 +65,9 @@ const NewsDetailsContent = () => {
   // UI controls
   const [value, setValue] = useState(16 * fontScale);
   const [currentValue, setCurrentValue] = useState(value);
-  const [bg, setBg] = useState(backgroundColor);
+  const [bg, setBg] = useState<ExploreThemeBg>(backgroundColor);
   const [font, setFont] = useState<FontKey>(fontFamily);
-
+  const [heartCount, setHeartCount] = useState(764);
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
 
@@ -86,14 +81,6 @@ const NewsDetailsContent = () => {
 <p>"It's been a dream of mine since being a child, growing up with the red dream. I'm living the dream and I'm just super honored to be part of this team. I'm really, really looking forward to hopefully writing history alongside Lewis (Hamilton)."</p>
 <p>Preseason testing is set to begin in Bahrain on February 26, before the new season gets underway with the Australian Grand Prix on March 16.</p>
 `;
-
-  const navigation = useNavigation();
-
-  useLayoutEffect(() => {
-    const parent = navigation.getParent(); // Tabs navigator
-    parent?.setOptions({ tabBarStyle: { display: 'none' } });
-    return () => parent?.setOptions({ tabBarStyle: undefined });
-  }, [navigation]);
 
   const isAuthentication = false;
   const [showMenu, setShowMenu] = useState(false);
@@ -135,6 +122,11 @@ const NewsDetailsContent = () => {
   });
 
   const handleChangeSocial = (name: keyof typeof social) => {
+    if (name == 'heart' && social.heart == false) {
+      setHeartCount(heartCount + 1);
+    } else {
+      setHeartCount(heartCount - 1);
+    }
     setSocial(pre => ({ ...pre, [name]: !pre[name] }));
   };
 
@@ -169,12 +161,6 @@ const NewsDetailsContent = () => {
     setShowMenu(false);
 
     displaySheetRef.current?.present();
-    // ép về 65% sau khi render/interaction xong
-    requestAnimationFrame(() => {
-      displaySheetRef.current?.snapToIndex(0);
-    });
-    // dự phòng nếu máy chậm
-    setTimeout(() => displaySheetRef.current?.snapToIndex(0), 65);
   }, []);
 
   const closeDisplay = useCallback(() => {
@@ -194,19 +180,21 @@ const NewsDetailsContent = () => {
   );
 
   const colorToThemeMap = {
-    '#FFFFFF': 'light', // Trắng → light theme
-    '#0D0D12': 'dark', // Đen → dark theme
+    [colors.palette.greyscale[0]]: 'light', // Trắng → light theme
+    [colors.palette.greyscale[900]]: 'dark', // Đen → dark theme
   };
   const themeToColorMap = {
-    light: '#FFFFFF',
-    dark: '#0D0D12',
+    light: colors.palette.greyscale[0] as ExploreThemeBg,
+    dark: colors.palette.greyscale[900] as ExploreThemeBg,
   };
+
+  // hàm setBg yêu cầu type ExploreThemeBg =>  themToColorMap phải trả về ExploreThemBg anh à :<
 
   const handleApply = () => {
     setFontFamily(font);
     setBackgroundColor(bg);
     setValue(currentValue);
-    const selectedTheme = colorToThemeMap[bg as keyof typeof colorToThemeMap];
+    const selectedTheme = colorToThemeMap[bg];
     if (selectedTheme) {
       setColorScheme(selectedTheme as 'light' | 'dark');
     }
@@ -253,7 +241,7 @@ const NewsDetailsContent = () => {
     <>
       <ScrollView>
         <Box
-          bgColor={colors.background}
+          bgColor={colors.backgroundNews}
           w='100%'
           h='100%'
           px={24}
@@ -271,7 +259,7 @@ const NewsDetailsContent = () => {
           >
             <Box
               onPress={handleBack}
-              backgroundColor={colors.surface}
+              backgroundColor={colors.iconNews}
               padding={10}
               rounded={50}
             >
@@ -386,17 +374,11 @@ const NewsDetailsContent = () => {
 
           {/* List Post */}
           <Box>
-            <Box>
-              <NewsDetailText
-                fontSize={16}
-                fontWeight='bold'
-                color={colors.text}
-              >
-                {t('upNext')}
-              </NewsDetailText>
-              <Box w='100%' mt={16}>
-                <UpNextList items={upNextMock} />
-              </Box>
+            <NewsDetailText fontSize={16} fontWeight='bold' color={colors.text}>
+              {t('upNext')}
+            </NewsDetailText>
+            <Box w='100%' mt={16}>
+              <UpNextList items={upNextMock} />
             </Box>
           </Box>
 
@@ -428,7 +410,7 @@ const NewsDetailsContent = () => {
         onChangeBg={setBg}
         onDismiss={() => {
           setFont(fontFamily);
-          setBg(themeToColorMap[colorScheme]);
+          setBg(themeToColorMap[colorScheme] as ExploreThemeBg);
         }}
         onReset={() => {
           setFontFamily('Inter');
@@ -444,47 +426,13 @@ const NewsDetailsContent = () => {
       />
 
       {/* Floating Action Bar */}
-      <Box
-        position='absolute'
-        alignSelf='center'
-        w='40%'
-        bottom={40}
-        height={60}
-        flexDirection='row'
-        justifyContent='space-around'
-        alignItems='center'
-        backgroundColor={colors.surface}
-        borderTopColor={colors.separator}
-        borderRadius={12}
-        zIndex={50}
-        style={{
-          shadowColor: '#000',
-          shadowOpacity: 0.12,
-          shadowRadius: 12,
-          shadowOffset: { width: 0, height: 4 },
-          elevation: 2,
-        }}
-      >
-        <Box
-          flexDirection='row'
-          justifyContent='center'
-          alignItems='center'
-          onPress={() => handleChangeSocial('heart')}
-        >
-          <Box justifyContent='center' alignItems='center' flexDirection='row'>
-            <HeartIcon width={30} height={30} />
-            <NewsDetailText color={colors.text}>764</NewsDetailText>
-          </Box>
-        </Box>
-        <Box onPress={() => handleChangeSocial('like')}>
-          <BookMark1
-            width={24}
-            height={24}
-            // color={social.like ? '#F4AE0F' : colors.text}
-            color={'#F4AE0F'}
-          />
-        </Box>
-      </Box>
+      <FloatingActionBar
+        onHeartPress={() => handleChangeSocial('heart')}
+        onBookmarkPress={() => handleChangeSocial('like')}
+        heartCount={heartCount}
+        isLiked={social.heart}
+        isBookmarked={social.like}
+      />
     </>
   );
 };

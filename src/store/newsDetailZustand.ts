@@ -1,16 +1,17 @@
 // src/store/newsDetailZustand.ts
 import type { FontKey } from '@/types/fonts';
 import { create } from 'zustand';
+import { ExploreThemeBg, ExploreThemeColor } from '../features/news/types/type';
 
 interface NewsDetailState {
   fontScale: number;
   setFontScale: (scale: number) => void;
   fontFamily: FontKey;
   setFontFamily: (family: FontKey) => void;
-  backgroundColor: string;
-  setBackgroundColor: (color: string) => void;
-  colorScheme: 'light' | 'dark';
-  setColorScheme: (scheme: 'light' | 'dark') => void;
+  backgroundColor: ExploreThemeBg;
+  setBackgroundColor: (color: ExploreThemeBg) => void;
+  colorScheme: ExploreThemeColor;
+  setColorScheme: (scheme: ExploreThemeColor) => void;
 
   // Reset về mặc định
   reset: () => void;

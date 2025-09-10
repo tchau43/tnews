@@ -32,6 +32,9 @@ export const lightColors = {
   font: colors.blue[500],
   fontBg: colors.blue[50],
   notFontBg: colors.greyscale[25],
+  backgroundNews: colors.greyscale[25],
+  iconNews: colors.greyscale[0],
+  iconUnSelect: colors.greyscale[400],
   // insert the colors as palette
   palette: colors,
 };
@@ -68,6 +71,9 @@ export const darkColors: ColorType = {
   font: colors.white,
   fontBg: colors.blue[900],
   notFontBg: colors.greyscale[25],
+  backgroundNews: colors.greyscale[900],
+  iconNews: colors.greyscale[800],
+  iconUnSelect: colors.greyscale[400],
   // insert the colors as palette
   palette: colors,
 };

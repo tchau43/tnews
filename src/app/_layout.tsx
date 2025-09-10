@@ -10,8 +10,8 @@ import React, { Suspense, useEffect } from 'react';
 import 'react-native-reanimated';
 
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
-import { useNewsDetailZustand } from '@/store/newsDetailZustand';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+import { useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 initI18n();
@@ -28,7 +28,7 @@ function SplashFallback() {
 }
 
 export default function RootLayout() {
-  const { colorScheme } = useNewsDetailZustand();
+  const colorScheme = useColorScheme();
 
   return (
     <>

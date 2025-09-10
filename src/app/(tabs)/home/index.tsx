@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import React from 'react';
 const HomeScreen = () => {
   const navigateToNewsDetails = (id: string) => {
-    router.push(`/home/news/${id}`);
+    router.push(`/news/${id}`);
   };
 
   // hỏi lại cái này

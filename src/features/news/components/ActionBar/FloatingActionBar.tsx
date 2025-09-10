@@ -9,6 +9,7 @@ type Props = {
   onHeartPress: () => void;
   onBookmarkPress: () => void;
   heartCount?: number;
+  isLiked: boolean;
   isBookmarked?: boolean;
 };
 
@@ -16,6 +17,7 @@ const FloatingActionBar: React.FC<Props> = ({
   onHeartPress,
   onBookmarkPress,
   heartCount = 764,
+  isLiked = false,
   isBookmarked = false,
 }) => {
   const { colors } = useTheme();
@@ -48,8 +50,17 @@ const FloatingActionBar: React.FC<Props> = ({
         alignItems='center'
         onPress={onHeartPress}
       >
-        <Box justifyContent='center' alignItems='center' flexDirection='row'>
-          <HeartIcon width={30} height={30} />
+        <Box
+          onPress={onHeartPress}
+          justifyContent='center'
+          alignItems='center'
+          flexDirection='row'
+        >
+          <HeartIcon
+            color={isLiked ? '#E44566' : colors.iconUnSelect}
+            width={30}
+            height={30}
+          />
           <NewsDetailText color={colors.text}>{heartCount}</NewsDetailText>
         </Box>
       </Box>
@@ -58,7 +69,7 @@ const FloatingActionBar: React.FC<Props> = ({
         <BookMark1
           width={24}
           height={24}
-          color={isBookmarked ? '#F4AE0F' : colors.text}
+          color={isBookmarked ? '#F4AE0F' : colors.iconUnSelect}
         />
       </Box>
     </Box>
