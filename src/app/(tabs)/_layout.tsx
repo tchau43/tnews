@@ -38,17 +38,18 @@ export default function TabLayout() {
           ),
         }}
       />
+
       <Tabs.Screen
         name='explore'
         options={{
           title: t('explore'),
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons size={size} name='code' color={color} />
+          tabBarIcon: ({ color }) => (
+            <Ionicons size={28} name='code' color={color} />
           ),
         }}
       />
       <Tabs.Screen
-        name='profile'
+        name='account'
         options={{
           title: t('profile'),
           tabBarIcon: ({ color }) => (

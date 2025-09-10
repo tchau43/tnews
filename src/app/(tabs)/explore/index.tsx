@@ -1,4 +1,4 @@
-import SearchIcon from '@/assets/icons/SearchIcon';
+import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';

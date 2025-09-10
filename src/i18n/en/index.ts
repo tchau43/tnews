@@ -1,0 +1,115 @@
+import { account } from '@/features/account/translation/account.en';
+import { auth } from '@/features/auth/translation/auth.en';
+import { explore } from '@/features/explore/translations/explore.en';
+import { home } from '@/features/home/translation/home.en';
+import { newsdetails } from '@/features/news/translations/newsdetails.en';
+import { personalData } from '@/features/personal-data/translation/personal-data.en';
+import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.en';
+import { saved } from '@/features/saved/translations/saved.en';
+import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
+import { supportCenter } from '@/features/support-center/translation/support-center.en';
+import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.en';
+import { topic } from '@/features/topics/translation/topic.en';
+
+export const en = {
+  common: {
+    goBackHint: 'Go back to the previous screen',
+    appName: 'Teaser News',
+    ok: 'OK',
+    cancel: 'Cancel',
+    yes: 'Yes',
+    no: 'No',
+    close: 'Close',
+    confirm: 'Confirm',
+    save: 'Save',
+    search: 'Search...',
+    edit: 'Edit',
+    delete: 'Delete',
+    back: 'Back',
+    next: 'Next',
+    submit: 'Submit',
+    signin: 'Sign In',
+    createAccount: 'Create an Account',
+    maybeLater: 'Maybe later',
+    select: 'Select',
+    continue: 'Continue',
+  },
+  onboarding: {
+    skip: 'Skip',
+    continue: 'Continue',
+    page1: {
+      title: 'Welcome aboard, news enthusiast!',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    },
+    page2: {
+      title: 'Read news with only one app, Morning!',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    },
+    page3: {
+      title: 'Get ready to explore the world of news!',
+      description:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    },
+  },
+  getStarted: {
+    title: 'Stay updated with just one tap on our platform.',
+    description: 'From all over the world, you’ll never miss a lot.',
+  },
+  explore,
+  home,
+  screens: {
+    search: 'Search',
+    save: 'Save',
+    home: 'Home',
+    explore: 'Explore',
+    notifications: 'Notifications',
+    messages: 'Messages',
+    settings: 'Settings',
+    profile: 'Profile',
+    personalData: 'Personal Data',
+    accountSecurity: 'Account Security',
+    deleteAccount: 'Delete Account',
+    about: 'About',
+    supportCenter: 'Support Center',
+    privacyPolicy: 'Privacy Policy',
+    language: 'Language',
+    pushNotification: 'Push Notifications',
+    termsAndConditions: 'Terms and Conditions',
+  },
+  account,
+  personalData,
+  privacyPolicy,
+  supportCenter,
+  termAndConditions,
+  language: {
+    title: 'Suggested Languages',
+    languages: {
+      en: {
+        name: 'English',
+        nativeName: 'English',
+      },
+      vi: {
+        name: 'Vietnamese',
+        nativeName: 'Tiếng Việt (Vietnamese)',
+      },
+    },
+    placeholders: {
+      fullName: 'Enter your full name',
+      phoneNumber: 'Enter your phone number',
+      email: 'Enter your email',
+      dateOfBirth: 'Select date of birth',
+    },
+    actions: {
+      saveChanges: 'Save Changes',
+    },
+  },
+  topic,
+  setupAccount,
+  newsdetails,
+  saved,
+  auth,
+};
+
+export default en;
