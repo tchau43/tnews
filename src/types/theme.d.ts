@@ -5,6 +5,7 @@ declare global {
   namespace ReactNavigation {
     interface Theme extends NativeTheme {
       colors: NativeTheme['colors'] & ColorType;
+      colorsInternal: NativeTheme['colors'] & ColorType;
       components: ComponentThemeType;
     }
   }
