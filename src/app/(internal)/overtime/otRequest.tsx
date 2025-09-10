@@ -81,25 +81,30 @@ export default function OTRequestScreen() {
 
       <Box flex={1} justifyContent='space-between'>
         <Box paddingY={20} margin={24}>
-          <Box
-            bgColor={colors.warning}
-            padding={16}
-            borderRadius={16}
-            mb={24}
-          >
+          <Box bgColor={colors.warning} padding={16} borderRadius={16} mb={24}>
             <Box flexDirection='row' alignItems='center'>
               <Box mr={12}>
                 <InformationCircle size={24} color={colors.warning[100]} />
               </Box>
               <Box flex={1}>
-                <Text fontSize={FontSize.SMALL} color={colors.warningText} fontWeight='light'>
+                <Text
+                  fontSize={FontSize.SMALL}
+                  color={colors.warningText}
+                  fontWeight='light'
+                >
                   {t('warning')}
                 </Text>
               </Box>
             </Box>
           </Box>
 
-          <Box bgColor={colors.surface} gap={16} paddingTop={16} paddingX={16} borderRadius={12}>
+          <Box
+            bgColor={colors.surface}
+            gap={16}
+            paddingTop={16}
+            paddingX={16}
+            borderRadius={12}
+          >
             <Box>
               <Text
                 fontSize={14}
@@ -201,7 +206,6 @@ export default function OTRequestScreen() {
               textAreaStyle={{ borderWidth: 0, borderColor: 'transparent' }}
             />
           </Box>
-
         </Box>
         <Button
           style={{ marginHorizontal: 24, marginBottom: 24 }}
@@ -212,10 +216,11 @@ export default function OTRequestScreen() {
           disabled={isSubmitting || !isFormValid}
           contentStyle={{
             paddingVertical: 20,
-            backgroundColor: !isFormValid ? colors.primaryVariant2 : undefined,
+            backgroundColor: !isFormValid
+              ? colors.primaryVariant2
+              : colors.primary,
           }}
         />
-
       </Box>
 
       {showDatePicker && (
