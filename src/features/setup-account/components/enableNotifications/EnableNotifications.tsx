@@ -12,12 +12,12 @@ export default function EnableNotifications({
   const insets = useSafeAreaInsets();
   const { t } = useTranslation('setupAccount');
   return (
-    <Box mt={8} mx={24} flex={1} justifyContent='space-around'>
-      <Box>
+    <Box mt={8} mx={8} flex={1} justifyContent='space-around'>
+      <Box justifyContent='center' alignItems='center'>
         <EnableNotificationsImage />
       </Box>
 
-      <Box paddingBottom={insets.bottom + 6} gap={4}>
+      <Box paddingBottom={insets.bottom + 6} gap={4} width={'100%'}>
         <Button
           text={`${t('enableNotifications.enableNotifications')}`}
           contentStyle={{ paddingHorizontal: 13.5 }}
