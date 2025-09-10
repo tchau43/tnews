@@ -111,8 +111,9 @@ export default function LoginScreen() {
             variant='primary'
             rounded
             textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 4 }}
-            onPress={handleSubmit(() => {router.replace('/(tabs)');})}
-            disabled
+            onPress={() => {
+              router.replace('/setup_account');
+            }}
           />
         </Box>
         {/* Discord Login */}
