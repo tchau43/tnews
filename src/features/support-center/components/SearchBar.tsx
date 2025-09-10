@@ -32,14 +32,14 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       borderRadius={40}
       px={16}
       py={16}
-      borderWidth={1}
-      borderColor={colors.border}
+      // borderWidth={1}
+      // borderColor={colors.border}
       style={containerStyle}
     >
       <Search01
-        size={20}
+        size={28}
         color={colors.textSecondary}
-        style={{ marginRight: 12 }}
+        style={{ marginRight: 12, marginLeft: 4 }}
       />
       <TextInput
         ref={inputRef}

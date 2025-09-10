@@ -9,6 +9,7 @@ import Animated, {
 import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
 import { useTheme } from '@react-navigation/native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 export interface FAQItem {
   id: string;
@@ -20,12 +21,14 @@ interface FAQAccordionProps {
   item: FAQItem;
   isExpanded: boolean;
   onToggle: (id: string) => void;
+  isLast?: boolean;
 }
 
 export const FAQAccordion: React.FC<FAQAccordionProps> = ({
   item,
   isExpanded,
   onToggle,
+  isLast,
 }) => {
   const { colors } = useTheme();
   const animation = useSharedValue(isExpanded ? 1 : 0);
@@ -52,10 +55,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
   });
 
   return (
-    <Box
-      borderBottomWidth={1}
-      borderBottomColor={colors.border}
-    >
+    <Box>
       <TouchableOpacity
         accessibilityRole='button'
         accessibilityState={{ expanded: isExpanded }}
@@ -66,7 +66,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
           justifyContent: 'space-between',
           alignItems: 'center',
           paddingVertical: 16,
-          paddingHorizontal: 20,
+          paddingHorizontal: 16,
         }}
         activeOpacity={0.7}
       >
@@ -79,13 +79,11 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
           {item.question}
         </Text>
         <Animated.View style={iconAnimatedStyle}>
-          <Text
-            fontSize={16}
-            color={colors.textSecondary}
-            fontWeight='bold'
-          >
-            ▼
-          </Text>
+          <Ionicons
+            name="chevron-down"
+            size={20}
+            color={colors.textSecondary as string}
+          />
         </Animated.View>
       </TouchableOpacity>
 
@@ -108,6 +106,10 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
           </Text>
         </Box>
       </Animated.View>
+
+      {!isLast && (
+        <Box style={{ height: 1, backgroundColor: colors.border, marginHorizontal: 16 }} />
+      )}
     </Box>
   );
 };

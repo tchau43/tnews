@@ -57,20 +57,20 @@ export const TermsAndConditionsContent: React.FC<
   const { bottom } = useSafeAreaInsets();
 
   return (
-    <Box flex={1} backgroundColor={colors.surface} px={20} pb={40}>
+    <Box flex={1} backgroundColor={colors.surface} px={16} pb={24}>
       {/* Last Updated */}
-      <Box mb={16}>
+      <Box mb={8}>
         <Text fontSize={FontSize.SMALL} color={colors.textSecondary}>
           {data.lastUpdated}
         </Text>
       </Box>
 
       {/* Welcome Message */}
-      <Box mb={32}>
+      <Box mb={16}>
         <Text
           fontSize={FontSize.MEDIUM}
           color={colors.textSecondary}
-          style={{ lineHeight: 22 }}
+          style={{ lineHeight: 20 }}
         >
           {data.welcome}
         </Text>

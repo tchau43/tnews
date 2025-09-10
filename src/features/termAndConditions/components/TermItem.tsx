@@ -27,9 +27,9 @@ export const TermItem: React.FC<TermItemProps> = ({
   };
 
   return (
-    <Box mb={32}>
+    <Box mb={16}>
       {/* Title */}
-      <Box mb={16}>
+      <Box mb={8}>
         <Text
           fontSize={FontSize.LARGE}
           fontWeight='semibold'
@@ -41,11 +41,11 @@ export const TermItem: React.FC<TermItemProps> = ({
 
       {/* Content */}
       {content && (
-        <Box mb={email ? 8 : 0}>
+        <Box mb={email ? 6 : 0}>
           <Text
             fontSize={FontSize.MEDIUM}
             color={colors.textSecondary}
-            style={{ lineHeight: 22 }}
+            style={{ lineHeight: 20 }}
           >
             {content}
           </Text>
@@ -55,7 +55,7 @@ export const TermItem: React.FC<TermItemProps> = ({
       {/* Bullet Points */}
       {bullets &&
         bullets.map((bullet, index) => (
-          <Box key={index} flexDirection='row' mb={8} alignItems='flex-start'>
+          <Box key={index} flexDirection='row' mb={6} alignItems='flex-start'>
             <Text
               fontSize={FontSize.MEDIUM}
               color={colors.textSecondary}
@@ -66,7 +66,7 @@ export const TermItem: React.FC<TermItemProps> = ({
             <Text
               fontSize={FontSize.MEDIUM}
               color={colors.textSecondary}
-              style={{ flex: 1, lineHeight: 22 }}
+              style={{ flex: 1, lineHeight: 20 }}
             >
               {bullet}
             </Text>
