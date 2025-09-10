@@ -44,7 +44,7 @@ export default function RequestScreen() {
             </Box>
             <TouchableOpacity
               style={[styles.iconButton, { borderColor: colors.border }]}
-              onPress={() => router.push('/internals/(tabs)/request/leave-request/leave-request')}
+              onPress={() => router.push('/(internal)/(tabs)/leaveRequest/leave-request')}
             >
               <Pencil />
             </TouchableOpacity>

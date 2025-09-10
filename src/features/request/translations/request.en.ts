@@ -8,7 +8,7 @@ export const request = {
       'This form goes to Teaser Fox. Don’t share passwords or sensitive info',
     fromDate: 'From date',
     toDate: 'To date',
-    leaveType: 'Leave type',
+    leaveType: 'All day, Morning, Afternoon',
     reason: 'Reason for leave request',
     placeholderLeaveType: 'All day, Morning, Afternoon',
     placeholderReason: 'What is your reason for this request?',
