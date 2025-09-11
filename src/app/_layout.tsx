@@ -1,3 +1,4 @@
+import 'react-native-gesture-handler';
 import initI18n from '@/i18n/config';
 import { queryClient } from '@/lib/react-query';
 import { darkTheme, lightTheme } from '@/theme';
@@ -11,16 +12,15 @@ import { useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 initI18n();
-void SplashScreen.preventAutoHideAsync().catch(() => {});
+void SplashScreen.preventAutoHideAsync().catch(() => { });
 
 function SplashFallback() {
   useEffect(
     () => () => {
-      SplashScreen.hideAsync().catch(() => {});
+      SplashScreen.hideAsync().catch(() => { });
     },
     [],
   );
@@ -30,36 +30,34 @@ function SplashFallback() {
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
-    <>
-      <Suspense fallback={<SplashFallback />}>
-        <FontLoader />
-        <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
-        <GestureHandlerRootView style={{ flex: 1 }}>
-          <SafeAreaProvider>
-            <QueryClientProvider client={queryClient}>
-              <ThemeProvider
-                value={colorScheme === 'dark' ? darkTheme : lightTheme}
-              >
-                <BottomSheetModalProvider>
-                  <Stack
-                    screenOptions={{ headerShown: false }}
-                    // initialRouteName='setup_account'
+          <Suspense fallback={<SplashFallback />}>
+            <FontLoader />
+            <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+            <GestureHandlerRootView style={{ flex: 1 }}>
+              <SafeAreaProvider>
+                <QueryClientProvider client={queryClient}>
+                  <ThemeProvider
+                    value={colorScheme === 'dark' ? darkTheme : lightTheme}
                   >
-                    <Stack.Screen name='index' />
-                    <Stack.Screen name='onboarding' />
-                    <Stack.Screen name='get-started' />
-                    {/* <Stack.Screen name='setup_account' /> */}
-                    <Stack.Screen name='(auth)' />
-                    <Stack.Screen name='(tabs)' />
-                    <Stack.Screen name='+not-found' />
-                    <Stack.Screen name='account' />
-                  </Stack>
-                </BottomSheetModalProvider>
-              </ThemeProvider>
-            </QueryClientProvider>
-          </SafeAreaProvider>
-        </GestureHandlerRootView>
-      </Suspense>
-    </>
+                    <BottomSheetModalProvider>
+                      <Stack
+                        screenOptions={{ headerShown: false }}
+                      // initialRouteName='setup_account'
+                      >
+                        <Stack.Screen name='index' />
+                        <Stack.Screen name='onboarding' />
+                        <Stack.Screen name='get-started' />
+                        {/* <Stack.Screen name='setup_account' /> */}
+                        <Stack.Screen name='(auth)' />
+                        <Stack.Screen name='(tabs)' />
+                        <Stack.Screen name='+not-found' />
+                        <Stack.Screen name='account' />
+                      </Stack>
+                    </BottomSheetModalProvider>
+                  </ThemeProvider>
+                </QueryClientProvider>
+              </SafeAreaProvider>
+            </GestureHandlerRootView>
+          </Suspense>
   );
 }
