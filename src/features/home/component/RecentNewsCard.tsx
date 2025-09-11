@@ -5,6 +5,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import type { RecentNewsItem } from '../types';
 import type { ViewStyle } from 'react-native';
+import { timeAgo } from '@/utils/date';
 
 type Props = {
   item: RecentNewsItem;
@@ -38,7 +39,7 @@ export const RecentNewsCard = memo(function RecentNewsCard({
         <Image
           source={{ uri: item.imageUrl }}
           style={styles.thumb}
-          accessibilityLabel={item.title}
+          accessibilityLabel={item.content}
         />
 
         <Box flex={1} justifyContent='center'>
@@ -48,14 +49,14 @@ export const RecentNewsCard = memo(function RecentNewsCard({
             fontWeight='semibold'
             style={styles.title}
           >
-            {item.title}
+            {item.content}
           </Text>
 
           <Box flexDirection='row' alignItems='center'>
             <Text fontSize={12} color={colors.textSecondary}>
-              {item.timeText}
+              {timeAgo(item.updatedAt)}
             </Text>
-            {item.category ? (
+            {item.source ? (
               <>
                 <Box
                   width={4}
@@ -65,7 +66,7 @@ export const RecentNewsCard = memo(function RecentNewsCard({
                   mx={6}
                 />
                 <Text fontSize={12} color={colors.textSecondary}>
-                  {item.category}
+                  {item.source}
                 </Text>
               </>
             ) : null}

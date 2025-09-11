@@ -104,6 +104,13 @@ export const en = {
   topic,
   setupAccount,
   auth,
+  timeSince: {
+    justNow: 'Just now',
+    seconds: '{{count}} seconds ago',
+    minutes: '{{count}} minutes ago',
+    hours: '{{count}} hours ago',
+    days: '{{count}} days ago',
+  },
 };
 
 export default en;

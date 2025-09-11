@@ -19,8 +19,8 @@ export type TrendingItem = {
 
 export type TrendingItemProps = {
   title?: string;
-  data: TrendingItem[];
-  onPressItem?: (item: TrendingItem) => void;
+  data: RecentNewsItem[];
+  onPressItem?: (item: RecentNewsItem) => void;
   onPressSeeAll?: () => void;
 };
 
@@ -54,10 +54,17 @@ export type EventCardItem = {
 
 export type RecentNewsItem = {
   id: string;
-  title: string;
+  createdAt: string;
+  updatedAt: string;
+  content: string;
   imageUrl: string;
-  timeText: string;
-  category: string;
+  source: string;
+  sourceUrl: string;
+  sourceId: string;
+  originalAuthor: string;
+  originalAuthorUrl: string;
+  userId: string;
+  sourceLink: string;
 };
 
 export type TrendingNewsItem = {

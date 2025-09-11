@@ -8,15 +8,12 @@ import { EventCard } from '@/features/home/component/EventCard';
 import { RecentNewsSection } from '@/features/home/component/RecentNews';
 import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSection';
 import { useTheme } from '@react-navigation/native';
-import {
-  categories,
-  featuredEvent,
-  recentNews,
-  trendingNews,
-} from '@/features/home/api';
+import { categories, featuredEvent, trendingNews } from '@/features/home/api';
 import IconSearch from '@/assets/icons/IconSearch';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { useRecentNews } from '@/features/home/hooks/useRecentNews';
+import { useTrendingNews } from '@/features/home/hooks/useTrendingNews';
 
 const HomeScreen = () => {
   const router = useRouter();
@@ -28,6 +25,10 @@ const HomeScreen = () => {
   // useEffect(() => {
   //   router.replace('/setup_account')
   // }, [])
+
+  const { data: recentNews, isSuccess: isSucessRecentNews } = useRecentNews();
+  const { data: trendingNews, isSuccess: isSucessTrendingNews } =
+    useTrendingNews();
 
   return (
     <Box paddingTop={top} backgroundColor={colors.background} flex={1}>
@@ -69,17 +70,21 @@ const HomeScreen = () => {
           timeText={featuredEvent.timeText}
           readTimeText={featuredEvent.readTimeText}
         />
-        <RecentNewsSection
-          data={recentNews.slice(0, 3)}
-          title={t('recentNews')}
-          onPressSeeAll={() => router.push('/recent_news')}
-          scrollEnable={false}
-        />
-        <TrendingNewsSection
-          data={trendingNews.slice(0, 3)}
-          title={t('trendingNews')}
-          onPressSeeAll={() => router.push('/trending')}
-        />
+        {isSucessRecentNews && recentNews && (
+          <RecentNewsSection
+            data={recentNews.slice(0, 3)}
+            title={t('recentNews')}
+            onPressSeeAll={() => router.push('/recent_news')}
+            scrollEnable={false}
+          />
+        )}
+        {isSucessTrendingNews && (
+          <TrendingNewsSection
+            data={trendingNews.slice(0, 3)}
+            title={t('trendingNews')}
+            onPressSeeAll={() => router.push('/trending')}
+          />
+        )}
       </ScrollView>
     </Box>
   );

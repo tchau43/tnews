@@ -4,11 +4,12 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import { withOpacity } from '@/utils/colors';
-import type { TrendingItem } from '@/features/home/types';
+import type { RecentNewsItem } from '@/features/home/types';
+import { timeAgo } from '@/utils/date';
 
 type Props = {
-  item: TrendingItem;
-  onPress?: (item: TrendingItem) => void;
+  item: RecentNewsItem;
+  onPress?: (item: RecentNewsItem) => void;
   rank?: boolean;
   index: number;
 };
@@ -65,7 +66,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
             >
               <Box width={20} height={20} borderRadius={10} overflow='hidden'>
                 <Image
-                  source={{ uri: item.authorAvatar }}
+                  source={{ uri: item.originalAuthorUrl }}
                   style={styles.imageContainer}
                 />
               </Box>
@@ -75,19 +76,19 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
                 fontWeight='semibold'
                 color={colors.textSecondary}
               >
-                {item.author}
+                {item.originalAuthor}
               </Text>
             </Box>
 
             <Box marginBottom={8}>
               <Text numberOfLines={2} fontSize={16} fontWeight='bold'>
-                {item.title}
+                {item.content}
               </Text>
             </Box>
 
             <Box flexDirection='row' alignItems='center'>
               <Text fontSize={12} color={colors.textSecondary}>
-                {item.timeText}
+                {timeAgo(item.updatedAt)}
               </Text>
               <Box
                 width={4}
@@ -97,7 +98,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
                 marginX={6}
               />
               <Text fontSize={12} color={colors.textSecondary}>
-                {item.category}
+                {item.source}
               </Text>
             </Box>
           </Box>
