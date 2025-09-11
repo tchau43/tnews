@@ -18,7 +18,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { testHealth } from '@/features/home/api/getHealth';
 
 const HomeScreen = () => {
   const router = useRouter();
@@ -26,7 +25,6 @@ const HomeScreen = () => {
   const [selected, setSelected] = useState('all');
   const { colors } = useTheme();
   const { t } = useTranslation('home');
-  testHealth();
 
   return (
     <Box paddingTop={top} backgroundColor={colors.surface} flex={1}>

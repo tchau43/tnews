@@ -62,7 +62,7 @@ class APIManager {
           { headers: { 'Content-Type': 'application/json' }, timeout: 10000 },
         );
 
-      if (res.data?.success && res.data.data?.accessToken) {
+      if (res.data && res.data.data?.accessToken) {
         const { accessToken } = res.data.data;
         setAccessToken(accessToken);
         return accessToken;
@@ -156,12 +156,3 @@ const apiManager = new APIManager(
 );
 
 export default apiManager;
-
-export function unwrap<T>(g: APIGenericResponse<T>): APIGenericResponseData<T> {
-  if (g.response) return g.response;
-  const e = g.error ?? { message: 'Unknown error' };
-  const err = new Error(e.message) as Error & { status?: number; data?: any };
-  if (e.status) (err as any).status = e.status;
-  if (e.data) (err as any).data = e.data;
-  throw err;
-}
