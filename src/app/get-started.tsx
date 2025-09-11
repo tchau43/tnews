@@ -67,10 +67,9 @@ export default function GetStarted() {
         <Box mb={20} px={20}>
           <Button
             text={t('createAccount')}
-            variant={'secondary'}
+            variant={'text'}
             onPress={() => {
-              // setHasSeenOnboarding(true);
-              // router.replace("/login");
+              router.replace('/register');
             }}
             rounded
             textStyle={{
@@ -83,7 +82,7 @@ export default function GetStarted() {
         <Box px={24}>
           <Button
             text={t('maybeLater')}
-            variant={'secondary'}
+            variant={'text'}
             onPress={() => {
               router.replace('/(tabs)');
             }}
