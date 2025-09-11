@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { colors } from '@/theme/colors';
-import { useTheme } from '@react-navigation/native';
-import { Image, Pressable } from 'react-native';
+import { Image } from 'react-native';
 import Button from '@/components/common/Button';
 import { useTranslation } from 'react-i18next';
 import type { PublisherDetail } from '../types/publisher';
@@ -34,15 +33,26 @@ export default function PublisherItem(props: PublisherDetail) {
           }
         >
           <Box flexDirection='row' justifyContent='flex-start'>
-            <Image
-              style={{
-                width: 56,
-                height: 56,
-                borderRadius: 50,
-              }}
-              source={props.avatarUrl ? { uri: props.avatarUrl } : undefined}
-              accessibilityLabel={`${props.name} avatar`}
-            />
+            {props.avatarUrl ? (
+              <Image
+                style={{ width: 56, height: 56, borderRadius: 28 }}
+                source={{ uri: props.avatarUrl }}
+                accessibilityLabel={`${props.name} avatar`}
+              />
+            ) : (
+              <Box
+                width={56}
+                height={56}
+                borderRadius={28}
+                alignItems='center'
+                justifyContent='center'
+                bgColor={colors.greyscale[100]}
+                accessibilityLabel={`${props.name} avatar placeholder`}
+                accessible
+              >
+                <Text fontWeight='bold'>{props.name?.charAt(0)}</Text>
+              </Box>
+            )}
             <Box ml={10} justifyContent='center'>
               <Text fontWeight='bold'>{props.name}</Text>
             </Box>

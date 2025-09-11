@@ -9,17 +9,19 @@ import { ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { Header } from '@/components/common/Header/Header';
 import { useGetPublisherDetail } from '@/features/author/hooks/useGetPublisherDetail';
 import Publisher from '@/features/author/components/PublisherItem';
+import { useLocalSearchParams } from 'expo-router';
 
 export default function PublisherDetail() {
+  const { id } = useLocalSearchParams<{ id: string }>();
   const { data: publisherData, isLoading: isLoadingPublisher } =
-    useGetPublisherDetail();
+    useGetPublisherDetail(id);
   const {
     data: postsData,
     isFetching: isFetchingPosts,
     isPlaceholderData,
     isRefetching: isRefetchingPosts,
     refetch: refetchPosts,
-  } = useGetPosts();
+  } = useGetPosts(id);
   const { colors: colorsTheme } = useTheme();
 
   return (

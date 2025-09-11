@@ -2,7 +2,7 @@ import type { Post } from '@/features/author/types/post';
 import type { PublisherDetail } from '../types/publisher';
 
 export const MOCK_PUBLISHER_DETAIL: PublisherDetail = {
-  id: 'au1',
+  id: 'pu1',
   avatarUrl: 'https://i.im.ge/2025/09/10/naWHrF.pu1.jpeg',
   name: 'BBC News',
   storiesCount: 3,

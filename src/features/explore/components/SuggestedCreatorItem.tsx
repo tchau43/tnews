@@ -28,7 +28,7 @@ const SuggestedCreatorItem: FC<SuggestedCreatorItemProps> = ({
       onPress={() =>
         router.push({
           pathname: '/publisher/[id]',
-          params: { id: id },
+          params: { id },
         })
       }
       accessibilityRole='button'
