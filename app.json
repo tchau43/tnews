@@ -11,7 +11,6 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.teaser.teasernews",
-      "newArchitecture": true
     },
     "android": {
       "edgeToEdgeEnabled": true,
@@ -20,7 +19,6 @@
         "backgroundColor": "#ffffff"
       },
       "package": "com.teaser.teasernews",
-      "newArchitecture": true
     },
     "web": {
       "bundler": "metro",
