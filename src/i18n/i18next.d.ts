@@ -33,6 +33,7 @@ declare module 'i18next' {
       saved: Translation<typeof en.saved>;
       home: Translation<typeof en.home>;
       auth: Translation<typeof en.auth>;
+      publishers: Translation<typeof en.publishers>;
       overtime: Translation<typeof en.overtime>;
     };
   }

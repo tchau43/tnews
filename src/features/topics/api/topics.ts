@@ -1,4 +1,4 @@
-import type { TopicItemProps } from '@/types/topic';
+import type { TopicItemProps } from '../components/TopicItem';
 import { MOCK_TOPICS } from '../constants';
 
 export const getTopics = async (): Promise<readonly TopicItemProps[]> => {

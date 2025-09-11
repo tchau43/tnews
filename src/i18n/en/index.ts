@@ -9,6 +9,8 @@ import { saved } from '@/features/saved/translations/saved.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
 import { supportCenter } from '@/features/support-center/translation/support-center.en';
 import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.en';
+import { topic } from '@/features/topics/translation/topic.en';
+import { publishers } from '@/features/publishers/translation/publishers.en';
 import { overtime } from '@/features/overtime/translations/overtime.en';
 
 export const en = {
@@ -110,6 +112,7 @@ export const en = {
   saved,
   auth,
   overtime,
+  publishers,
 };
 
 export default en;
