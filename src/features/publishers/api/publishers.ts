@@ -1,4 +1,4 @@
-import { PublisherItemProps } from '../components/PublisherItem';
+import type { PublisherItemProps } from '../components/PublisherItem';
 import { MOCK_PUBLISHERS } from '../constants/publisher';
 
 export const getPublishers = async (): Promise<

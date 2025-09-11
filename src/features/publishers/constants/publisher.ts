@@ -1,4 +1,4 @@
-import { Publisher } from '../types/publishers';
+import type { Publisher } from '../types/publishers';
 
 export const MOCK_PUBLISHERS = [
   {

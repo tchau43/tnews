@@ -5,7 +5,7 @@ import { colors } from '@/theme/colors';
 import { useTranslation } from 'react-i18next';
 import { Text } from '@/components/common/Text/Text';
 import { formatCompact } from '@/utils/numberFormat';
-import { Publisher } from '../types/publishers';
+import type { Publisher } from '../types/publishers';
 import { Image } from 'react-native';
 
 export type PublisherItemProps = Publisher & {
