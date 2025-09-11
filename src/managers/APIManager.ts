@@ -113,13 +113,13 @@ class APIManager {
         params,
         timeout: 15000,
       });
-      if (res.data?.success) {
+      if (res.data) {
         return { response: res.data };
       }
       return {
         error: {
           status: res.status,
-          message: res.data?.message ?? 'API request failed',
+          message: res.data ?? 'API request failed',
           data: res.data,
         },
       };
