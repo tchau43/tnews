@@ -29,7 +29,6 @@ const DeleteAccountButton = ({ onDelete }: { onDelete: () => void }) => {
           variant={'tertiary'}
           contentStyle={{
             // paddingHorizontal: 11.5,
-            backgroundColor: themeColors.background,
             borderWidth: 1,
             borderColor: themeColors.error,
           }}

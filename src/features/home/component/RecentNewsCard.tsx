@@ -22,7 +22,7 @@ export const RecentNewsCard = memo(function RecentNewsCard({
 
   return (
     <Box
-      backgroundColor={colors.card}
+      backgroundColor={colors.background}
       padding={10}
       paddingY={12}
       borderRadius={10}
