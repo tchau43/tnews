@@ -146,7 +146,7 @@ const TextField = forwardRef<any, TextFieldProps>(
                   ? colors.primary
                   : colors.border,
               backgroundColor: error
-                ? colors.error
+                ? colors.errorInputBg
                 : isFocused
                   ? colors.fontBg
                   : undefined,

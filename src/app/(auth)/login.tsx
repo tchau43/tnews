@@ -32,6 +32,7 @@ export default function LoginScreen() {
   } = useForm({
     resolver: zodResolver(authSchema),
     defaultValues: { email: '', password: '' },
+    mode: 'onBlur',
   });
 
   return (

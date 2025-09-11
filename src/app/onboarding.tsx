@@ -69,6 +69,7 @@ export default function Onboarding() {
   };
 
   const handleSkip = () => {
+    console.log('skip');
     router.replace('/get-started');
     setHasSeenOnboarding(true);
   };
@@ -159,11 +160,10 @@ export default function Onboarding() {
         <Box flex={1}>
           <ProgressBar />
         </Box>
-
-        <TouchableOpacity
-          style={{ position: 'absolute', top: 89, right: 24 }}
-          onPress={handleSkip}
-        >
+      </Box>
+      
+      <Box flexDirection='row' mt={24} px={24} justifyContent='flex-end'>
+        <TouchableOpacity onPress={handleSkip}>
           <Text fontSize={14} color={colors.primary}>
             {t('skip')}
           </Text>
