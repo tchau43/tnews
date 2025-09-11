@@ -62,7 +62,6 @@ export default function OTRequestHistoryScreen() {
         <StatusTabBar
           selectedStatus={selectedStatus}
           onStatusChange={handleStatusChange}
-          statusCounts={statusStats}
         />
 
         {/* Time Period Filter */}
