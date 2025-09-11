@@ -8,7 +8,13 @@ import { useTheme } from '@react-navigation/native';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Platform, StyleSheet, TextInput } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  Platform,
+  StyleSheet,
+  TextInput,
+} from 'react-native';
 import {
   SafeAreaView,
   useSafeAreaInsets,
@@ -40,6 +46,8 @@ const SearchNewsScreen = () => {
       mutate({ searchText: searchText.toLowerCase() });
     }
   }, [searchText, mutate]);
+
+  console.log('is pending: ', isPending);
 
   return (
     <Box flex={1} bgColor={colors.surface} pt={insets.top}>
@@ -84,6 +92,9 @@ const SearchNewsScreen = () => {
             <NewsCard news={item} searchText={searchText} />
           )}
           ItemSeparatorComponent={() => <Box h={16} />}
+          ListEmptyComponent={
+            isPending ? <ActivityIndicator color={colors.primary} /> : null
+          }
         />
       </Box>
     </Box>
