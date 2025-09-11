@@ -10,7 +10,6 @@ export const getRecentNews = async (): Promise<RecentNewsItem[]> => {
       throw new Error(`HTTP error! status: ${res.status}`);
     }
     const data = await res.json();
-    console.log('data: ', data.data);
     return data.data;
   } catch (error) {
     console.error('Failed to fetch recent news:', error);

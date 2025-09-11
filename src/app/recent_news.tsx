@@ -2,6 +2,7 @@ import { Header } from '@/components/common/Header/HeaderBar';
 import { Box } from '@/components/common/Layout/Box';
 import { recentNews } from '@/features/home/api';
 import { RecentNewsSection } from '@/features/home/component/RecentNews';
+import { useRecentNews } from '@/features/home/hooks/useRecentNews';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,11 +13,13 @@ const RecentNewsScreen = () => {
   const { top } = useSafeAreaInsets();
   const { colors } = useTheme();
 
+  const { data: recentNews, isPending } = useRecentNews();
+
   return (
     <Box paddingTop={top} flex={1} backgroundColor={colors.surface}>
       <Header title={t('recentNews')} />
       <Box marginTop={28} flex={1}>
-        <RecentNewsSection data={recentNews} />
+        {recentNews && <RecentNewsSection data={recentNews} />}
       </Box>
     </Box>
   );

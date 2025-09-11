@@ -11,10 +11,12 @@ import { HeaderHome } from '@/features/home/component/HeaderHome';
 import { HomeTopic } from '@/features/home/component/HomeTopic';
 import { RecentNewsSection } from '@/features/home/component/RecentNews';
 import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSection';
+import { useRecentNews } from '@/features/home/hooks/useRecentNews';
+import { useTrendingNews } from '@/features/home/hooks/useTrendingNews';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 // import { default as React, default as React, useState } from 'react';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -25,14 +27,24 @@ const HomeScreen = () => {
   const [selected, setSelected] = useState('all');
   const { colors } = useTheme();
   const { t } = useTranslation('home');
-
-  // useEffect(() => {
-  //   router.replace('/setup_account')
-  // }, [])
+  const [query, setQuery] = useState('');
 
   const { data: recentNews, isSuccess: isSucessRecentNews } = useRecentNews();
   const { data: trendingNews, isSuccess: isSucessTrendingNews } =
     useTrendingNews();
+
+  const handleSearch = useCallback(() => {
+    const q = query.trim();
+
+    if (!q) return;
+
+    router.push({
+      pathname: '/explore/search',
+      params: {
+        searchText: q,
+      },
+    });
+  }, [query, router]);
 
   return (
     <Box paddingTop={top} backgroundColor={colors.surface} flex={1}>
@@ -54,9 +66,12 @@ const HomeScreen = () => {
         >
           <SearchIcon color={colors.textSecondary} size={18} />
           <TextInput
+            value={query}
+            onChangeText={text => setQuery(text)}
             placeholder={t('search')}
             placeholderTextColor={colors.textSecondary}
             style={[styles.searchInput, { color: colors.text }]}
+            onPress={handleSearch}
           />
         </Box>
         <HomeTopic
