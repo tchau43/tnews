@@ -38,6 +38,8 @@ const initI18n = () => {
       'privacyPolicy',
       'language',
       'setupAccount',
+      'newsdetails',
+      'saved',
       'home',
       'auth',
       'overtime',
