@@ -27,8 +27,11 @@ declare module 'i18next' {
       language: Translation<typeof en.language>;
       explore: Translation<typeof en.explore>;
       setupAccount: Translation<typeof en.setupAccount>;
+      newsdetails: Translation<typeof en.newsdetails>;
+      saved: Translation<typeof en.saved>;
       home: Translation<typeof en.home>;
       auth: Translation<typeof en.auth>;
+      publishers: Translation<typeof en.publishers>;
       timeSince: (typeof EN)['timeSince'];
     };
   }

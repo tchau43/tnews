@@ -16,7 +16,7 @@ type Props = {
 
 const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
   const { colors } = useTheme();
-  let backgroundColor = colors.card;
+  let backgroundColor = colors.background;
   if (rank) {
     if (index === 0) {
       backgroundColor = colors.rank1Bg;

@@ -1,0 +1,128 @@
+import Button from '@/components/common/Button';
+import { Box } from '@/components/common/Layout/Box';
+import AppBottomSheetModal from '@/features/news/components/BottomSheet/AppBottomSheetModal';
+import ListBackground from '@/features/news/components/DisplaySetting/ListBackground';
+import ListFont from '@/features/news/components/DisplaySetting/ListFont';
+import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
+import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import Slider from '@react-native-community/slider';
+import { useTheme } from '@react-navigation/native';
+import React, { forwardRef } from 'react';
+import { ExploreThemeBg } from '../../types/type';
+
+type Props = {
+  min: number;
+  max: number;
+  value: number;
+  onValueCommit: (v: number) => void;
+  font: string;
+  onChangeFont: (f: any) => void;
+  bg: ExploreThemeBg;
+  onChangeBg: (hex: ExploreThemeBg) => void;
+
+  onDismiss?: () => void;
+  onReset: () => void;
+  onApply: () => void;
+  backdropComponent?: any;
+};
+
+const NewsDetailDisplaySheet = forwardRef<BottomSheetModal, Props>(
+  (
+    {
+      min,
+      max,
+      value,
+      onValueCommit,
+      font,
+      onChangeFont,
+      bg,
+      onChangeBg,
+      onDismiss,
+      onReset,
+      onApply,
+      backdropComponent,
+    },
+    ref,
+  ) => {
+    const { colors } = useTheme();
+
+    return (
+      <AppBottomSheetModal
+        ref={ref}
+        enablePanDownToClose
+        enableOverDrag={false}
+        backdropComponent={backdropComponent}
+        enableContentPanningGesture={false}
+        onDismiss={onDismiss}
+      >
+        <BottomSheetView>
+          <Box padding={24} gap={24}>
+            <Box alignItems='center'>
+              <NewsDetailText
+                fontSize={25}
+                fontWeight='bold'
+                color={colors.text}
+              >
+                Display Settings
+              </NewsDetailText>
+            </Box>
+
+            <Box>
+              <NewsDetailText
+                fontSize={16}
+                fontWeight='bold'
+                color={colors.text}
+              >
+                Font
+              </NewsDetailText>
+              <ListFont value={font as any} onChange={onChangeFont as any} />
+            </Box>
+
+            <Box>
+              <NewsDetailText
+                fontSize={16}
+                fontWeight='bold'
+                color={colors.text}
+              >
+                Font Size
+              </NewsDetailText>
+              <Slider
+                style={{ width: '100%', height: 40 }}
+                minimumValue={min}
+                maximumValue={max}
+                step={1}
+                value={value}
+                minimumTrackTintColor='#56CBF5'
+                maximumTrackTintColor='#E5E5E5'
+                thumbTintColor='#56CBF5'
+                onSlidingComplete={onValueCommit}
+              />
+            </Box>
+
+            <Box>
+              <NewsDetailText
+                fontSize={16}
+                fontWeight='bold'
+                color={colors.text}
+              >
+                Background Color
+              </NewsDetailText>
+              <ListBackground value={bg} onChange={onChangeBg} />
+            </Box>
+
+            <Box flexDirection='row' gap={16} h={48}>
+              <Box flex={1}>
+                <Button text='Reset' variant='secondary' onPress={onReset} />
+              </Box>
+              <Box flex={1}>
+                <Button text='Apply' variant='primary' onPress={onApply} />
+              </Box>
+            </Box>
+          </Box>
+        </BottomSheetView>
+      </AppBottomSheetModal>
+    );
+  },
+);
+
+export default NewsDetailDisplaySheet;
