@@ -85,7 +85,7 @@ const ExploreScreen = () => {
             <Button
               variant='text'
               text={t('seeAll')}
-              onPress={() => router.push('/explore/topics')}
+              onPress={() => router.push('/topics')}
               textStyle={{
                 color: themeColors.primary,
                 fontSize: FontSize.MEDIUM,
@@ -113,7 +113,7 @@ const ExploreScreen = () => {
             <Button
               variant='text'
               text={t('seeAll')}
-              onPress={() => router.push('/explore/publisher')}
+              onPress={() => router.push('/publishers')}
               textStyle={{
                 color: themeColors.primary,
                 fontSize: FontSize.MEDIUM,

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Header } from '@/components/common/Header/Header';
 import { Box } from '@/components/common/Layout/Box';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +9,7 @@ import { useGetPublishers } from '@/features/publishers/hooks/useGetPublishers';
 import PublisherItem from '@/features/publishers/components/PublisherItem';
 import { Text } from '@/components/common/Text/Text';
 
-export default function Publisher() {
+export default function Publishers() {
   const { t } = useTranslation('publishers');
   const { colors } = useTheme();
   const [following, setFollowing] = useState<string[]>([]);
@@ -22,11 +22,18 @@ export default function Publisher() {
     isRefetching,
   } = useGetPublishers();
 
-  const handleToggleFollow = (id: string) => {
+  useEffect(() => {
+    if (publishersData && following.length === 0) {
+      setFollowing(publishersData.filter(p => p.isFollowing).map(p => p.id));
+    }
+  }, [publishersData]);
+
+  const handleToggleFollow = useCallback((id: string) => {
     setFollowing(prev =>
       prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id],
     );
-  };
+  }, []);
+
   return (
     <Box flex={1} bgColor={colors.surface}>
       <Header title={t('publishersTitle')} />
