@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, ScrollView, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTheme } from '@react-navigation/native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Platform } from 'react-native';
@@ -19,11 +19,39 @@ export default function OTRequestScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { t } = useTranslation('overtime');
+  const params = useLocalSearchParams<{
+    id?: string;
+    date?: string;
+    startTime?: string;
+    endTime?: string;
+    reason?: string;
+  }>();
 
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [startTime, setStartTime] = useState<Date | undefined>(undefined);
   const [endTime, setEndTime] = useState<Date | undefined>(undefined);
   const [reason, setReason] = useState('');
+  const [editingId, setEditingId] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    // Prefill when navigated from pending item
+    if (params) {
+      if (params.id) setEditingId(String(params.id));
+      if (params.date) {
+        const d = new Date(params.date);
+        if (!isNaN(d.getTime())) setSelectedDate(d);
+      }
+      if (params.startTime) {
+        const st = new Date(params.startTime);
+        if (!isNaN(st.getTime())) setStartTime(st);
+      }
+      if (params.endTime) {
+        const et = new Date(params.endTime);
+        if (!isNaN(et.getTime())) setEndTime(et);
+      }
+      if (typeof params.reason === 'string') setReason(params.reason);
+    }
+  }, [params]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -60,7 +88,7 @@ export default function OTRequestScreen() {
 
       Alert.alert(
         'Thành công',
-        'Yêu cầu làm thêm giờ đã được gửi thành công!',
+        editingId ? 'Đã cập nhật yêu cầu làm thêm giờ!' : 'Yêu cầu làm thêm giờ đã được gửi thành công!',
         [
           {
             text: 'OK',

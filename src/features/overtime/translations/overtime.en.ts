@@ -41,9 +41,6 @@ export const overtime = {
   approved: 'Approved',
   rejected: 'Rejected',
 
-  // Time Period Filter
-  thisMonth: 'This month',
-
   // History Item Fields
   time: 'Time',
   reason: 'Reason',
@@ -63,4 +60,10 @@ export const overtime = {
   taskReason: 'Task: EH-6464, EH-6465, EH-6566',
   workFromHomeReason: 'Work from home do thời tiết',
   remoteMorningReason: 'Remote buổi sáng do đường đến công ty bị ngập',
+
+  // Time Period Filter
+  thisMonth: 'This month',
+  lastMonth: 'Last month',
+  lastThreeMonths: 'Last three months',
+  thisYear: 'This year',
 };

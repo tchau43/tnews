@@ -40,10 +40,6 @@ export const overtime = {
   pending: 'Đang chờ',
   approved: 'Đã duyệt',
   rejected: 'Từ chối',
-
-  // Time Period Filter
-  thisMonth: 'Tháng này',
-
   // History Item Fields
   time: 'Thời gian',
   reason: 'Lý do',
@@ -63,4 +59,10 @@ export const overtime = {
   taskReason: 'Task: EH-6464, EH-6465, EH-6566',
   workFromHomeReason: 'Work from home do thời tiết',
   remoteMorningReason: 'Remote buổi sáng do đường đến công ty bị ngập',
+
+  // Time Period Filter
+  thisMonth: 'Tháng này',
+  lastMonth: 'Tháng trước',
+  lastThreeMonths: '3 tháng trước',
+  thisYear: 'Năm nay',
 };

@@ -5,8 +5,10 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTranslation } from 'react-i18next';
 import type { OTRequest } from '../types';
-import Trash05 from '@/assets/icons/svg/Trash05';
+import { Trash } from '@/assets/icons/svg/Trash';
+import Pencil from '@/assets/icons/Pencil';
 import { FontSize } from '@/theme/fonts';
+import { useRouter } from 'expo-router';
 
 interface OTRequestItemProps {
   item: OTRequest;
@@ -57,6 +59,7 @@ export default function OTRequestItem({
   const { colors } = useTheme();
   const { t } = useTranslation('overtime');
   const statusConfig = getStatusConfig(item.status);
+  const router = useRouter();
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -150,19 +153,55 @@ export default function OTRequestItem({
           {statusConfig.showActions && (
             <Box flexDirection='row' gap={12}>
               <TouchableOpacity
-                onPress={() => onEdit?.(item)}
+                onPress={() => {
+                  // Navigate to edit screen with prefill params for pending items
+                  if (item.status === 'pending') {
+                    router.push({
+                      pathname: '/(internal)/overtime/otRequest',
+                      params: {
+                        id: item.id,
+                        date: (item as any).date ?? '',
+                        startTime: (item as any).startTime ?? '',
+                        endTime: (item as any).endTime ?? '',
+                        reason: (item as any).reason ?? '',
+                      },
+                    });
+                    return;
+                  }
+                  onEdit?.(item);
+                }}
                 style={styles.actionButton}
               >
-                <Text fontSize={16} color={colors.textSecondary}>
-                  ✏️
-                </Text>
+                <Box
+                  width={40}
+                  height={40}
+                  borderRadius={20}
+                  backgroundColor='#F5F5F5'
+                  borderWidth={1}
+                  borderColor='#E0E0E0'
+                  alignItems='center'
+                  justifyContent='center'
+                >
+                  <Pencil />
+                </Box>
               </TouchableOpacity>
 
               <TouchableOpacity
                 onPress={() => onDelete?.(item)}
                 style={styles.actionButton}
               >
-                <Trash05 size={20} color={colors.error} />
+                <Box
+                  width={40}
+                  height={40}
+                  borderRadius={20}
+                  backgroundColor='#F5F5F5'
+                  borderWidth={1}
+                  borderColor='#E0E0E0'
+                  alignItems='center'
+                  justifyContent='center'
+                >
+                  <Trash size={20}/>
+                </Box>
               </TouchableOpacity>
             </Box>
           )}

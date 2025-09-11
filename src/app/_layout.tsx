@@ -1,3 +1,4 @@
+import 'react-native-gesture-handler';
 import initI18n from '@/i18n/config';
 import { queryClient } from '@/lib/react-query';
 import { darkTheme, lightTheme } from '@/theme';

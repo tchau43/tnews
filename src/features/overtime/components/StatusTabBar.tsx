@@ -39,14 +39,13 @@ export default function StatusTabBar({
       useNativeDriver: false,
     }).start();
   }, [selectedIndex, animatedValue]);
-
-
-  
-  const tabWidth = containerWidth / 3 - 3; // Dynamic width for each tab
-  // console.log('Current tabWidth:', tabWidth);
+  // Account for container horizontal padding (padding={4} → left+right = 8)
+  const containerHorizontalPadding = 8;
+  const tabWidth = (containerWidth - containerHorizontalPadding) / 3; // Dynamic width for each tab
+  console.log('Current tabWidth:', tabWidth);
 
   return (
-    <Box px={16} py={16} style={style}>
+    <Box px={16} py={16} position='relative'>
       {/* Container chứa tất cả animated tabs */}
       <Box 
         flexDirection='row' 
@@ -57,14 +56,19 @@ export default function StatusTabBar({
         onLayout={(event) => {
           const { width } = event.nativeEvent.layout;
           setContainerWidth(width);
-          // console.log('Container width:', width);
-          // console.log('Tab width:', width / 3);
+          console.log('Container width:', width);
+          console.log('Tab width:', width / 3);
         }}
       >
         {/* Animated background - di chuyển giữa 3 phần */}
         <Animated.View
           style={[
-            styles.animatedBackground,
+            {
+              position: 'absolute',
+              left: 4,
+              height: 40,
+              borderRadius: 999,
+            },
             {
               backgroundColor: colors.primary,
               width: tabWidth,
@@ -92,10 +96,10 @@ export default function StatusTabBar({
               justifyContent='center'
               py={8}
               w={tabWidth}
-              // onLayout={(event) => {
-              //   const { width } = event.nativeEvent.layout;
-              //   console.log(`Tab ${tab.key} width:`, width);
-              // }}
+              onLayout={(event) => {
+                const { width } = event.nativeEvent.layout;
+                console.log(`Tab ${tab.key} width:`, width);
+              }}
             >
               <TouchableOpacity
                 onPress={() => onStatusChange(tab.key)}
@@ -117,12 +121,3 @@ export default function StatusTabBar({
   );
 }
 
-const styles = StyleSheet.create({
-  animatedBackground: {
-    position: 'absolute',
-    // top: 4,
-    left: 4,
-    height: 40,
-    borderRadius: 999,
-  },
-});

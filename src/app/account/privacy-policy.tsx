@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { ScrollView, Linking, TouchableOpacity, } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
@@ -12,6 +12,7 @@ export default function TermPrivacyScreen() {
   const { t } = useTranslation('privacyPolicy');
   const scrollViewRef = useRef<ScrollView>(null);
   const sectionRefs = useRef<{ [key: string]: number }>({});
+  const { bottom } = useSafeAreaInsets();
 
   const scrollToSection = (sectionKey: string) => {
     if (sectionRefs.current[sectionKey] && scrollViewRef.current) {
@@ -23,7 +24,7 @@ export default function TermPrivacyScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={['bottom']}>
+    <Box style={{ flex: 1, backgroundColor: colors.surface }} pb={bottom}>
       <ScrollView
         ref={scrollViewRef}
         contentContainerStyle={{ marginHorizontal: 24, marginTop: 20 }}
@@ -1233,6 +1234,6 @@ export default function TermPrivacyScreen() {
           .
         </Text>
       </ScrollView>
-    </SafeAreaView>
+    </Box>
   );
 }
