@@ -15,7 +15,6 @@ export default function ExploreLayout() {
         headerShown: false,
       }}
     >
-      <Stack.Screen name='index' />
       <Stack.Screen name='search' />
     </Stack>
   );

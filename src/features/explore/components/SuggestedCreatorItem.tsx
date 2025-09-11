@@ -5,6 +5,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { colors } from '@/theme/colors';
 import { Image, StyleSheet } from 'react-native';
+import { useTheme } from '@react-navigation/native';
 
 type SuggestedCreatorItemProps = {
   name: string;
@@ -17,18 +18,20 @@ const SuggestedCreatorItem: FC<SuggestedCreatorItemProps> = ({
   avatar,
   username,
 }) => {
+  const { colors } = useTheme();
+
   return (
     <Box alignItems='center'>
       <Image source={{ uri: avatar }} style={styles.creatorAvatar} />
 
       <Box flexDirection='row' gap={2} alignItems='center' mt={8}>
-        <Text fontSize={14} color={colors.greyscale[700]} fontWeight='medium'>
+        <Text fontSize={14} color={colors.text} fontWeight='medium'>
           {name}
         </Text>
         <VerifiedBadgeIcon />
       </Box>
 
-      <Text fontSize={12} color={colors.greyscale[400]}>
+      <Text fontSize={12} color={colors.textSecondary}>
         @{username}
       </Text>
     </Box>

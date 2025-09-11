@@ -13,12 +13,16 @@ import { useRouter } from 'expo-router';
 import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, TextInput } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 
 const ExploreScreen = () => {
   const { t } = useTranslation('explore');
   const [searchText, setSearchText] = useState('');
-  const { colors: themeColors } = useTheme();
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
 
   const inputRef = useRef<TextInput>(null);
   const router = useRouter();
@@ -40,7 +44,7 @@ const ExploreScreen = () => {
   }, [searchText, router]);
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: themeColors.surface }}>
+    <Box flex={1} bgColor={colors.surface} pt={insets.top}>
       <Box px={24} paddingTop={25}>
         <Text fontSize={FontSize.EXTRA_LARGE} fontWeight='bold'>
           {t('title')}
@@ -50,7 +54,7 @@ const ExploreScreen = () => {
           <Box
             flexDirection='row'
             alignItems='center'
-            backgroundColor={themeColors.card}
+            backgroundColor={colors.card}
             px={15}
             py={8}
             borderRadius={BorderRadius.FULL}
@@ -59,12 +63,13 @@ const ExploreScreen = () => {
             <TextInput
               ref={inputRef}
               style={[
-                { flex: 1, color: themeColors.text, paddingHorizontal: 8 },
+                { flex: 1, color: colors.text, paddingHorizontal: 8 },
                 Platform.OS === 'ios' && {
                   paddingVertical: 16,
                 },
               ]}
               placeholder={t('searchPlaceholder')}
+              placeholderTextColor={colors.textSecondary}
               value={searchText}
               onChangeText={setSearchText}
               onSubmitEditing={handleSearch}
@@ -87,7 +92,7 @@ const ExploreScreen = () => {
               text={t('seeAll')}
               onPress={() => router.push('/topics')}
               textStyle={{
-                color: themeColors.primary,
+                color: colors.primary,
                 fontSize: FontSize.MEDIUM,
               }}
             />
@@ -115,7 +120,7 @@ const ExploreScreen = () => {
               text={t('seeAll')}
               onPress={() => router.push('/publishers')}
               textStyle={{
-                color: themeColors.primary,
+                color: colors.primary,
                 fontSize: FontSize.MEDIUM,
               }}
             />
@@ -126,7 +131,7 @@ const ExploreScreen = () => {
             keyExtractor={item => item.id.toString()}
             horizontal
             showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingHorizontal: 16, marginTop: 16 }}
+            contentContainerStyle={{ marginTop: 16 }}
             ItemSeparatorComponent={() => <Box width={24} />}
             renderItem={({ item }) => (
               <SuggestedCreatorItem
@@ -138,7 +143,7 @@ const ExploreScreen = () => {
           />
         </Box>
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 };
 

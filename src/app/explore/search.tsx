@@ -9,7 +9,11 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, StyleSheet, TextInput } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
+import { FontSize } from '@/theme/fonts';
 
 const SearchNewsScreen = () => {
   const { t } = useTranslation('explore');
@@ -19,7 +23,8 @@ const SearchNewsScreen = () => {
   }>();
   const [searchText, setSearchText] = useState(initSearchText);
   const [inputSearchText, setInputSearchText] = useState(initSearchText);
-  const { colors: themeColors } = useTheme();
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
 
   const inputRef = useRef<TextInput>(null);
   const { mutate, data: searchedNews, isPending } = useSearchNewsMutation();
@@ -37,7 +42,7 @@ const SearchNewsScreen = () => {
   }, [searchText, mutate]);
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: themeColors.surface }}>
+    <Box flex={1} bgColor={colors.surface} pt={insets.top}>
       <Box px={24} paddingTop={10}>
         <Box
           flexDirection='row'
@@ -45,22 +50,27 @@ const SearchNewsScreen = () => {
           px={16}
           py={8}
           marginTop={20}
-          backgroundColor={'rgba(213, 242, 252, 0.5)'}
+          marginBottom={24}
+          backgroundColor={colors.fontBg}
           border={1}
-          borderColor={themeColors.primary}
+          borderColor={colors.primary}
           borderRadius={BorderRadius.FULL}
         >
           <SearchIcon />
           <TextInput
             ref={inputRef}
             style={[
-              { paddingHorizontal: 8 },
+              {
+                paddingHorizontal: 8,
+                fontSize: FontSize.MEDIUM,
+                color: colors.text,
+              },
               Platform.OS === 'ios' && {
                 paddingVertical: 16,
               },
-              styles.input,
             ]}
             placeholder={t('searchPlaceholder')}
+            placeholderTextColor={colors.textSecondary}
             value={inputSearchText}
             onChangeText={setInputSearchText}
             onSubmitEditing={handleSearch}
@@ -68,7 +78,6 @@ const SearchNewsScreen = () => {
         </Box>
 
         <FlatList
-          contentContainerStyle={{ marginTop: 24, paddingBottom: 60 }}
           data={searchedNews ?? []}
           keyExtractor={item => item.id.toString()}
           renderItem={({ item }) => (
@@ -77,14 +86,8 @@ const SearchNewsScreen = () => {
           ItemSeparatorComponent={() => <Box h={16} />}
         />
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 };
 
 export default SearchNewsScreen;
-
-const styles = StyleSheet.create({
-  input: {
-    fontSize: 14,
-  },
-});
