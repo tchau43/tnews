@@ -10,7 +10,8 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.teaser.teasernews"
+      "bundleIdentifier": "com.teaser.teasernews",
+      "newArchitecture": true
     },
     "android": {
       "edgeToEdgeEnabled": true,
@@ -18,7 +19,8 @@
         "foregroundImage": "./src/assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.teaser.teasernews"
+      "package": "com.teaser.teasernews",
+      "newArchitecture": true
     },
     "web": {
       "bundler": "metro",
