@@ -1,11 +1,9 @@
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { BorderRadius } from '@/theme/borderRadius';
-import { colors } from '@/theme/colors';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import React, { type FC } from 'react';
-import { useTranslation } from 'react-i18next';
 
 type TrendingTopicItemProps = {
   title: string;
