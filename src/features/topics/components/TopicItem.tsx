@@ -3,6 +3,8 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { formatCompact } from '@/utils/numberFormat';
 import type { Topic } from '../types/topic';
+import { useTranslation } from 'react-i18next';
+import { colors } from '@/theme/colors';
 
 export type TopicItemProps = Topic & {
   onFollow?: (id: number) => void;

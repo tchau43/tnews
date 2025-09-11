@@ -3,15 +3,17 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { colors } from '@/theme/colors';
 import { useTheme } from '@react-navigation/native';
-import { Image } from 'react-native';
+import { Image, Pressable } from 'react-native';
 import Button from '@/components/common/Button';
 import { useTranslation } from 'react-i18next';
 import type { PublisherDetail } from '../types/publisher';
+import { useRouter } from 'expo-router';
 
-export default function Publisher(props: PublisherDetail) {
+export default function PublisherItem(props: PublisherDetail) {
   const { t } = useTranslation('publisher');
   const [isFollowed, setIsFollowed] = useState(!!props.isFollowed);
   const isAuthenticated = true;
+  const router = useRouter();
 
   const handleFollow = () => {
     if (isAuthenticated) setIsFollowed(prev => !prev);
@@ -23,18 +25,27 @@ export default function Publisher(props: PublisherDetail) {
         alignItems='center'
         justifyContent='space-between'
       >
-        <Box flexDirection='row' justifyContent='flex-start'>
-          <Image
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 50,
-            }}
-            source={props.avatarUrl ? { uri: props.avatarUrl } : undefined}
-            accessibilityLabel={`${props.name} avatar`}
-          />
-          <Box ml={10} justifyContent='center'>
-            <Text fontWeight='bold'>{props.name}</Text>
+        <Box
+          onPress={() =>
+            router.push({
+              pathname: '/publisher/[id]',
+              params: { id: props.id },
+            })
+          }
+        >
+          <Box flexDirection='row' justifyContent='flex-start'>
+            <Image
+              style={{
+                width: 56,
+                height: 56,
+                borderRadius: 50,
+              }}
+              source={props.avatarUrl ? { uri: props.avatarUrl } : undefined}
+              accessibilityLabel={`${props.name} avatar`}
+            />
+            <Box ml={10} justifyContent='center'>
+              <Text fontWeight='bold'>{props.name}</Text>
+            </Box>
           </Box>
         </Box>
         <Button

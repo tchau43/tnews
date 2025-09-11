@@ -7,12 +7,14 @@ import { Image, StyleSheet } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 
 type SuggestedCreatorItemProps = {
+  id: string;
   name: string;
   avatar: string;
   username: string;
 };
 
 const SuggestedCreatorItem: FC<SuggestedCreatorItemProps> = ({
+  id,
   name,
   avatar,
   username,
@@ -24,7 +26,10 @@ const SuggestedCreatorItem: FC<SuggestedCreatorItemProps> = ({
     <Box
       alignItems='center'
       onPress={() =>
-        router.push({ pathname: '/publisher', params: { username } })
+        router.push({
+          pathname: '/publisher/[id]',
+          params: { id: id },
+        })
       }
       accessibilityRole='button'
       accessibilityLabel={`Open ${name}'s author page`}

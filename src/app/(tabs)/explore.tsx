@@ -131,6 +131,7 @@ const ExploreScreen = () => {
             ItemSeparatorComponent={() => <Box width={24} />}
             renderItem={({ item }) => (
               <SuggestedCreatorItem
+                id={item.id.toString()}
                 avatar={item.avatar}
                 name={item.name}
                 username={item.username}

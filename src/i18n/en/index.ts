@@ -5,7 +5,6 @@ import { home } from '@/features/home/translation/home.en';
 import { publisher } from '@/features/author/translation/publisher.en';
 import { post } from '@/features/author/translation/post.en';
 import { explore } from '@/features/explore/translations/explore.en';
-import { home } from '@/features/home/translation/home.en';
 import { newsdetails } from '@/features/news/translations/newsdetails.en';
 import { personalData } from '@/features/personal-data/translation/personal-data.en';
 import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.en';

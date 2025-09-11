@@ -7,6 +7,7 @@ import { Text } from '@/components/common/Text/Text';
 import { formatCompact } from '@/utils/numberFormat';
 import type { Publisher } from '../types/publishers';
 import { Image } from 'react-native';
+import { router } from 'expo-router';
 
 export type PublisherItemProps = Publisher & {
   onToggleFollow?: () => void;
@@ -19,22 +20,31 @@ export default function PublisherItem(props: PublisherItemProps) {
 
   return (
     <Box mt={18} mx={10} flexDirection='row' justifyContent='space-between'>
-      <Box flexDirection='row' justifyContent='flex-start'>
-        <Image
-          style={{
-            width: 48,
-            height: 48,
-            borderRadius: 48,
-          }}
-          source={props.avatarUrl ? { uri: props.avatarUrl } : undefined}
-          accessibilityLabel={`${props.name} avatar`}
-        />
+      <Box
+        onPress={() =>
+          router.push({
+            pathname: '/publisher/[id]',
+            params: { id: props.id },
+          })
+        }
+      >
+        <Box flexDirection='row' justifyContent='flex-start'>
+          <Image
+            style={{
+              width: 48,
+              height: 48,
+              borderRadius: 48,
+            }}
+            source={props.avatarUrl ? { uri: props.avatarUrl } : undefined}
+            accessibilityLabel={`${props.name} avatar`}
+          />
 
-        <Box ml={12} justifyContent='center'>
-          <Text fontWeight='bold'>{props.name}</Text>
-          <Text color={colors.greyscale[400]}>
-            {`${formatCompact(props.postNum)} ${t('posts', { count: props.postNum })}`}
-          </Text>
+          <Box ml={12} justifyContent='center'>
+            <Text fontWeight='bold'>{props.name}</Text>
+            <Text color={colors.greyscale[400]}>
+              {`${formatCompact(props.postNum)} ${t('posts', { count: props.postNum })}`}
+            </Text>
+          </Box>
         </Box>
       </Box>
       <Button

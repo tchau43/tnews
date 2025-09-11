@@ -8,9 +8,9 @@ import { useTheme } from '@react-navigation/native';
 import { ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { Header } from '@/components/common/Header/Header';
 import { useGetPublisherDetail } from '@/features/author/hooks/useGetPublisherDetail';
-import Publisher from '@/features/author/components/Publisher';
+import Publisher from '@/features/author/components/PublisherItem';
 
-export default function PublisherScreen() {
+export default function PublisherDetail() {
   const { data: publisherData, isLoading: isLoadingPublisher } =
     useGetPublisherDetail();
   const {
