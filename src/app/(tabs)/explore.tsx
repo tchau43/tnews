@@ -13,10 +13,7 @@ import { useRouter } from 'expo-router';
 import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, TextInput } from 'react-native';
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const ExploreScreen = () => {
   const { t } = useTranslation('explore');
@@ -44,7 +41,7 @@ const ExploreScreen = () => {
   }, [searchText, router]);
 
   return (
-    <Box flex={1} bgColor={colors.surface} pt={insets.top}>
+    <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
       <Box px={24} paddingTop={25}>
         <Text fontSize={FontSize.EXTRA_LARGE} fontWeight='bold'>
           {t('title')}

@@ -24,7 +24,7 @@ const SuggestedCreatorItem: FC<SuggestedCreatorItemProps> = ({
       <Image source={{ uri: avatar }} style={styles.creatorAvatar} />
 
       <Box flexDirection='row' gap={2} alignItems='center' mt={8}>
-        <Text fontSize={14} color={colors.text} fontWeight='medium'>
+        <Text fontSize={14} fontWeight='medium'>
           {name}
         </Text>
         <VerifiedBadgeIcon />

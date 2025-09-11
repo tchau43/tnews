@@ -18,8 +18,8 @@ const SearchNewsScreen = () => {
   const { searchText: initSearchText } = useLocalSearchParams<{
     searchText?: string;
   }>();
-  const [searchText, setSearchText] = useState(initSearchText);
-  const [inputSearchText, setInputSearchText] = useState(initSearchText);
+  const [searchText, setSearchText] = useState(initSearchText ?? '');
+  const [inputSearchText, setInputSearchText] = useState(initSearchText ?? '');
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
 
