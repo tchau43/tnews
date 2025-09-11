@@ -63,9 +63,11 @@ const SearchNewsScreen = () => {
                 paddingHorizontal: 8,
                 fontSize: FontSize.MEDIUM,
                 color: colors.text,
-              },
-              Platform.OS === 'ios' && {
-                paddingVertical: 16,
+                ...Platform.select({
+                  ios: { paddingVertical: 16 },
+                  android: {},
+                  default: {},
+                }),
               },
             ]}
             placeholder={t('searchPlaceholder')}
