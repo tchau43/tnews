@@ -3,6 +3,7 @@ import { personalData } from '@/features/personal-data/translation/personal-data
 import { account } from '@/features/account/translation/account.vi';
 import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.vi';
 import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.vi';
+import { explore } from '@/features/explore/translations/explore.vi';
 
 export const vi = {
   common: {
@@ -58,4 +59,5 @@ export const vi = {
       },
     },
   },
+  explore,
 };
