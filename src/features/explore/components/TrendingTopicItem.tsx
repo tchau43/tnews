@@ -1,8 +1,8 @@
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { BorderRadius } from '@/theme/borderRadius';
-import { colors } from '@/theme/colors';
 import { FontSize } from '@/theme/fonts';
+import { useTheme } from '@react-navigation/native';
 import React, { type FC } from 'react';
 
 type TrendingTopicItemProps = {
@@ -10,11 +10,13 @@ type TrendingTopicItemProps = {
 };
 
 const TrendingTopicItem: FC<TrendingTopicItemProps> = ({ title }) => {
+  const { colors } = useTheme();
+
   const normalizedTitle = title.replace(/^#\s*/, '').trim();
 
   return (
     <Box
-      bgColor={colors.greyscale[50]}
+      bgColor={colors.topicHashTagBg}
       px={12}
       py={4}
       borderRadius={BorderRadius.LARGE}
@@ -24,7 +26,7 @@ const TrendingTopicItem: FC<TrendingTopicItemProps> = ({ title }) => {
         fontWeight='medium'
         numberOfLines={1}
         ellipsizeMode='tail'
-        color={colors.greyscale[700]}
+        color={colors.text}
       >
         #{normalizedTitle}
       </Text>
