@@ -5,12 +5,11 @@ import { colors } from '@/theme/colors';
 import { useTheme } from '@react-navigation/native';
 import { Image } from 'react-native';
 import Button from '@/components/common/Button';
-import type { AuthorDetail } from '@/features/author/types/author';
 import { useTranslation } from 'react-i18next';
+import type { PublisherDetail } from '../types/publisher';
 
-export default function Author(props: AuthorDetail) {
-  const { colors: colorsTheme } = useTheme();
-  const { t } = useTranslation('author');
+export default function Publisher(props: PublisherDetail) {
+  const { t } = useTranslation('publisher');
   const [isFollowed, setIsFollowed] = useState(!!props.isFollowed);
   const isAuthenticated = true;
 
@@ -18,7 +17,7 @@ export default function Author(props: AuthorDetail) {
     if (isAuthenticated) setIsFollowed(prev => !prev);
   };
   return (
-    <Box mx={8}>
+    <Box mx={8} mb={12}>
       <Box
         flexDirection='row'
         alignItems='center'
@@ -30,14 +29,12 @@ export default function Author(props: AuthorDetail) {
               width: 56,
               height: 56,
               borderRadius: 50,
-              backgroundColor: colorsTheme.primary,
             }}
             source={props.avatarUrl ? { uri: props.avatarUrl } : undefined}
-            accessibilityLabel={`${props.displayName} avatar`}
+            accessibilityLabel={`${props.name} avatar`}
           />
           <Box ml={10} justifyContent='center'>
-            <Text fontWeight='bold'>{props.displayName}</Text>
-            <Text color={colors.greyscale[400]}>{`@${props.username}`}</Text>
+            <Text fontWeight='bold'>{props.name}</Text>
           </Box>
         </Box>
         <Button
@@ -59,46 +56,38 @@ export default function Author(props: AuthorDetail) {
           }}
         />
       </Box>
-      <Text
-        color={colors.greyscale[400]}
-        style={{ marginTop: 8 }}
-        numberOfLines={3}
-      >
-        {props.description}
-      </Text>
       <Box
         flexDirection='row'
         justifyContent='space-around'
         alignItems='center'
-        p={20}
         mt={8}
         mb={12}
-        borderBottom={1}
         borderColor={colors.greyscale[100]}
+        gap={12}
       >
-        <Box alignItems='center' pr={10}>
+        <Box
+          flex={1}
+          alignItems='center'
+          bgColor={colors.white}
+          borderRadius={12}
+          p={16}
+        >
           <Text fontWeight='bold' fontSize={18}>
             {props.storiesCount.toLocaleString()}
           </Text>
           <Text color={colors.greyscale[400]}>{t('stories')}</Text>
         </Box>
         <Box
+          flex={1}
           alignItems='center'
-          borderRightWidth={1}
-          borderLeftWidth={1}
-          borderColor={colors.greyscale[100]}
-          px={30}
+          p={16}
+          bgColor={colors.white}
+          borderRadius={12}
         >
           <Text fontWeight='bold' fontSize={18}>
             {props.followersCount.toLocaleString()}
           </Text>
           <Text color={colors.greyscale[400]}>{t('followers')}</Text>
-        </Box>
-        <Box alignItems='center'>
-          <Text fontWeight='bold' fontSize={18}>
-            {props.followingCount.toLocaleString()}
-          </Text>
-          <Text color={colors.greyscale[400]}>{t('following')}</Text>
         </Box>
       </Box>
     </Box>

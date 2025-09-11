@@ -1,6 +1,8 @@
 import { account } from '@/features/account/translation/account.en';
 import { auth } from '@/features/auth/translation/auth.en';
 import { publishers } from '@/features/publishers/translation/publishers.en';
+import { home } from '@/features/home/translation/home.en';
+import { publisher } from '@/features/author/translation/publisher.en';
 import { post } from '@/features/author/translation/post.en';
 import { explore } from '@/features/explore/translations/explore.en';
 import { home } from '@/features/home/translation/home.en';
@@ -112,6 +114,7 @@ export const en = {
   newsdetails,
   saved,
   auth,
+  publisher,
   publishers,
   post,
 };

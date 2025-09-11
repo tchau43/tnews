@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { getAuthorDetail } from '../api/author';
+import { getPublisherDetail } from '../api/publisher';
 
-export const useGetAuthorDetail = () => {
+export const useGetPublisherDetail = () => {
   return useQuery({
-    queryKey: ['author-detail'],
-    queryFn: getAuthorDetail,
+    queryKey: ['publisher-detail'],
+    queryFn: getPublisherDetail,
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
     refetchOnMount: false,

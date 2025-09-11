@@ -1,16 +1,12 @@
-import type { AuthorDetail } from '@/features/author/types/author';
 import type { Post } from '@/features/author/types/post';
+import type { PublisherDetail } from '../types/publisher';
 
-export const MOCK_AUTHOR_DETAIL: AuthorDetail = {
+export const MOCK_PUBLISHER_DETAIL: PublisherDetail = {
   id: 'au1',
-  avatarUrl: 'https://i.im.ge/2025/09/08/ns6wAf.author.png',
-  displayName: 'Jane Smith',
-  username: 'janesmith',
-  description:
-    'Passionate advocate for youth sports programs and fitness, inspiring the next generation of athletes.',
-  storiesCount: 43,
+  avatarUrl: 'https://i.im.ge/2025/09/10/naWHrF.pu1.jpeg',
+  name: 'BBC News',
+  storiesCount: 3,
   followersCount: 342,
-  followingCount: 34,
 };
 
 export const MOCK_POSTS = [

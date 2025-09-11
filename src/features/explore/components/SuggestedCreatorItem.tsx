@@ -24,7 +24,7 @@ const SuggestedCreatorItem: FC<SuggestedCreatorItemProps> = ({
     <Box
       alignItems='center'
       onPress={() =>
-        router.push({ pathname: '/explore/author', params: { username } })
+        router.push({ pathname: '/publisher', params: { username } })
       }
       accessibilityRole='button'
       accessibilityLabel={`Open ${name}'s author page`}
