@@ -2,7 +2,8 @@ import React from 'react';
 import { TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import BottomSheet, { type AppBottomSheetRef } from '@/components/common/BottomSheet/BottomSheet';
 
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -25,7 +26,7 @@ export default function TimeFilter({
 }: TimeFilterProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('overtime');
-  const sheetRef = React.useRef<BottomSheetModal>(null);
+  const sheetRef = React.useRef<AppBottomSheetRef>(null);
   const [tempPeriod, setTempPeriod] = React.useState<TimePeriodKey>(selectedPeriod);
   const [currentPeriod, setCurrentPeriod] = React.useState<TimePeriodKey>(selectedPeriod);
 
@@ -72,25 +73,7 @@ export default function TimeFilter({
         </Box>
       </TouchableOpacity>
 
-      <BottomSheetModal
-        ref={sheetRef}
-        index={0}
-        snapPoints={["45%"]}
-        backdropComponent={(props) => (
-          <BottomSheetBackdrop
-            {...props}
-            appearsOnIndex={0}
-            disappearsOnIndex={-1}
-            pressBehavior='close'
-          />
-        )}
-        backgroundStyle={{ backgroundColor: colors.card, borderRadius: 20 }}
-        handleIndicatorStyle={{ backgroundColor: colors.border }}
-        onChange={(index) => {
-          console.log('[TimeFilter] BottomSheet onChange index =', index);
-        }}
-      >
-        <BottomSheetView>
+      <BottomSheet ref={sheetRef} initialIndex={0} snapPoints={["45%"]}>
           <Box px={16} pt={8} pb={24}>
             {[
               { key: 'thisMonth', label: t('thisMonth') },
@@ -180,9 +163,8 @@ export default function TimeFilter({
               }}
             />
           </Box>
-          </Box>
-        </BottomSheetView>
-      </BottomSheetModal>
+        </Box>
+      </BottomSheet>
     </Box>
   );
 }
