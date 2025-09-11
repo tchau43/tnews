@@ -16,32 +16,33 @@ interface OTRequestItemProps {
 
 // Status configuration for colors and behavior
 const getStatusConfig = (status: OTRequest['status']) => {
+  const { colors } = useTheme();
   switch (status) {
     case 'pending':
       return {
-        indicatorColor: '#FF8C42',
-        badgeColor: '#FF8C42',
+        indicatorColor: colors.rank2,
+        badgeColor: colors.palette.warning[25],
         showActions: true,
         showBadge: false,
       };
     case 'approved':
       return {
-        indicatorColor: '#22C55E',
-        badgeColor: '#22C55E',
+        indicatorColor: colors.palette.success[100],
+        badgeColor: colors.palette.success[25],
         showActions: false,
         showBadge: true,
       };
     case 'rejected':
       return {
-        indicatorColor: '#EF4444',
-        badgeColor: '#EF4444',
+        indicatorColor: colors.palette.error[100],
+        badgeColor: colors.palette.error[25],
         showActions: false,
         showBadge: true,
       };
     default:
       return {
-        indicatorColor: '#FF8C42',
-        badgeColor: '#FF8C42',
+        indicatorColor: colors.palette.warning[100],
+        badgeColor: colors.palette.warning[25],
         showActions: false,
         showBadge: false,
       };
@@ -89,12 +90,16 @@ export default function OTRequestItem({
         shadowOpacity: 0.1,
         shadowRadius: 2,
       }}
+      border={1}
+      borderColor={colors.border}
     >
       {/* Status indicator top border */}
       <Box
-        height={4}
+        height={8}
         width='100%'
         backgroundColor={statusConfig.indicatorColor}
+        // border={8}
+        // borderTop={0}
       />
 
       <Box padding={16} gap={12}>
@@ -166,14 +171,14 @@ export default function OTRequestItem({
           {statusConfig.showBadge && (
             <Box alignItems='flex-end' marginBottom={12}>
               <Box
-                borderRadius={4}
+                borderRadius={999}
                 backgroundColor={statusConfig.badgeColor}
                 style={{
                   paddingHorizontal: 8,
                   paddingVertical: 4,
                 }}
               >
-                <Text fontSize={12} fontWeight='semibold' color='#FFFFFF'>
+                <Text fontSize={FontSize.SMALL} fontWeight='semibold' color={item.status === 'approved' ? colors.palette.success[200] : colors.palette.error[200]}>
                   {t(item.status)}
                 </Text>
               </Box>

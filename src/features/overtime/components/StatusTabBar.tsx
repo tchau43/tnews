@@ -1,26 +1,27 @@
-import React from 'react';
-import { TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { TouchableOpacity, StyleSheet, Animated, View } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTranslation } from 'react-i18next';
 import type { OTStatus } from '../types';
+import { FontSize } from '@/theme/fonts';
 
 interface StatusTabBarProps {
   selectedStatus: OTStatus;
   onStatusChange: (status: OTStatus) => void;
-  statusCounts?: Record<OTStatus, number>;
   style?: object;
 }
 
 export default function StatusTabBar({
   selectedStatus,
   onStatusChange,
-  statusCounts = { pending: 0, approved: 0, rejected: 0 },
   style,
 }: StatusTabBarProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('overtime');
+  // const containerRef = useRef<View>(null);
+  const [containerWidth, setContainerWidth] = useState(0);
 
   const tabs = [
     { key: 'pending' as OTStatus, label: t('pending') },
@@ -28,80 +29,100 @@ export default function StatusTabBar({
     { key: 'rejected' as OTStatus, label: t('rejected') },
   ];
 
-  const renderTab = (tab: { key: OTStatus; label: string }) => {
-    const isSelected = selectedStatus === tab.key;
-    const count = statusCounts[tab.key];
+  const selectedIndex = tabs.findIndex(tab => tab.key === selectedStatus);
+  const animatedValue = React.useRef(new Animated.Value(selectedIndex)).current;
 
-    return (
-      <TouchableOpacity
-        key={tab.key}
-        onPress={() => onStatusChange(tab.key)}
-        style={[
-          styles.tabButton,
-          {
-            backgroundColor: isSelected ? '#D2691E' : 'transparent',
-            borderColor: isSelected ? '#D2691E' : colors.border,
-          },
-        ]}
-      >
-        <Box flexDirection='row' alignItems='center' gap={4}>
-          <Text
-            fontSize={14}
-            fontWeight={isSelected ? 'semibold' : 'medium'}
-            color={isSelected ? '#FFFFFF' : colors.text}
-          >
-            {tab.label}
-          </Text>
-          {count > 0 && (
-            <Box
-              style={[
-                styles.countBadge,
-                {
-                  backgroundColor: isSelected ? '#FFFFFF' : '#D2691E',
-                },
-              ]}
-            >
-              <Text
-                fontSize={12}
-                fontWeight='semibold'
-                color={isSelected ? '#D2691E' : '#FFFFFF'}
-              >
-                {count}
-              </Text>
-            </Box>
-          )}
-        </Box>
-      </TouchableOpacity>
-    );
-  };
+  React.useEffect(() => {
+    Animated.timing(animatedValue, {
+      toValue: selectedIndex,
+      duration: 200,
+      useNativeDriver: false,
+    }).start();
+  }, [selectedIndex, animatedValue]);
+
+
+  
+  const tabWidth = containerWidth / 3 - 3; // Dynamic width for each tab
+  // console.log('Current tabWidth:', tabWidth);
 
   return (
-    <Box flexDirection='row' gap={12} style={[styles.container, style]}>
-      {tabs.map(renderTab)}
+    <Box px={16} py={16} style={style}>
+      {/* Container chứa tất cả animated tabs */}
+      <Box 
+        flexDirection='row' 
+        bgColor={colors.surface} 
+        borderRadius={25} 
+        padding={4} 
+        position='relative'
+        onLayout={(event) => {
+          const { width } = event.nativeEvent.layout;
+          setContainerWidth(width);
+          // console.log('Container width:', width);
+          // console.log('Tab width:', width / 3);
+        }}
+      >
+        {/* Animated background - di chuyển giữa 3 phần */}
+        <Animated.View
+          style={[
+            styles.animatedBackground,
+            {
+              backgroundColor: colors.primary,
+              width: tabWidth,
+              transform: [
+                {
+                  translateX: animatedValue.interpolate({
+                    inputRange: [0, 1, 2],
+                    outputRange: [0, tabWidth, tabWidth * 2],
+                  }),
+                },
+              ],
+            },
+          ]}
+        />
+        
+        {/* Chia thành 3 box con căn đều */}
+        {tabs.map((tab, index) => {
+          const isSelected = selectedStatus === tab.key;
+
+          return (
+            <Box
+              key={tab.key}
+              flex={1}
+              alignItems='center'
+              justifyContent='center'
+              py={8}
+              w={tabWidth}
+              // onLayout={(event) => {
+              //   const { width } = event.nativeEvent.layout;
+              //   console.log(`Tab ${tab.key} width:`, width);
+              // }}
+            >
+              <TouchableOpacity
+                onPress={() => onStatusChange(tab.key)}
+                style={{ zIndex: 1 }}
+              >
+                <Text
+                  fontSize={FontSize.MEDIUM}
+                  fontWeight={isSelected ? 'semibold' : 'medium'}
+                  color={isSelected ? colors.background : colors.textSecondary}
+                >
+                  {tab.label}
+                </Text>
+              </TouchableOpacity>
+            </Box>
+          );
+        })}
+      </Box>
     </Box>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-  },
-  tabButton: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
-    borderWidth: 1,
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  countBadge: {
-    minWidth: 20,
-    height: 20,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 6,
+  animatedBackground: {
+    position: 'absolute',
+    // top: 4,
+    left: 4,
+    height: 40,
+    borderRadius: 999,
   },
 });

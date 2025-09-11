@@ -61,7 +61,7 @@ export const Header: React.FC<HeaderProps> = ({
               hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
               style={{ flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 22 }}
             >
-              <ChevronLeft size={20} color={colors.text} />
+              <ChevronLeft size={20} color={colors.text}  />
             </Pressable>
           )}
         </Box>
