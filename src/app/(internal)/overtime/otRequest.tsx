@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, ScrollView, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -33,25 +33,27 @@ export default function OTRequestScreen() {
   const [reason, setReason] = useState('');
   const [editingId, setEditingId] = useState<string | undefined>(undefined);
 
+  // Prefill from navigation params once (avoid infinite loops when params object identity changes)
+  const prefilledRef = useRef(false);
   useEffect(() => {
-    // Prefill when navigated from pending item
-    if (params) {
-      if (params.id) setEditingId(String(params.id));
-      if (params.date) {
-        const d = new Date(params.date);
-        if (!isNaN(d.getTime())) setSelectedDate(d);
-      }
-      if (params.startTime) {
-        const st = new Date(params.startTime);
-        if (!isNaN(st.getTime())) setStartTime(st);
-      }
-      if (params.endTime) {
-        const et = new Date(params.endTime);
-        if (!isNaN(et.getTime())) setEndTime(et);
-      }
-      if (typeof params.reason === 'string') setReason(params.reason);
+    if (prefilledRef.current) return;
+    prefilledRef.current = true;
+    if (!params) return;
+    if (params.id) setEditingId(String(params.id));
+    if (params.date) {
+      const d = new Date(params.date);
+      if (!isNaN(d.getTime())) setSelectedDate(d);
     }
-  }, [params]);
+    if (params.startTime) {
+      const st = new Date(params.startTime);
+      if (!isNaN(st.getTime())) setStartTime(st);
+    }
+    if (params.endTime) {
+      const et = new Date(params.endTime);
+      if (!isNaN(et.getTime())) setEndTime(et);
+    }
+    if (typeof params.reason === 'string') setReason(params.reason);
+  }, []);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -105,7 +107,7 @@ export default function OTRequestScreen() {
 
   return (
     <SafeAreaView style={[{ flex: 1 }, { backgroundColor: colors.background }]}>
-      <Header title={t('title.createOTRequest')} />
+      <Header title={editingId ? t('title.editOTRequest', { defaultValue: 'Edit OT Request' }) : t('title.createOTRequest')} />
 
       <Box flex={1} justifyContent='space-between'>
         <Box paddingY={20} margin={24}>
