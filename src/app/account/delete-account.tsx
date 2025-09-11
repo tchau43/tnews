@@ -85,7 +85,7 @@ const DeleteAccountScreen = () => {
                 onChangeText={handleChangeOtherReason}
                 backgroundColor={themeColors.surface}
               />
-)}
+            )}
           </Box>
 
           <DeleteAccountButton onDelete={handleDelete} />

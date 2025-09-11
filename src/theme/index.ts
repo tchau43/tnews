@@ -49,8 +49,8 @@ export const darkColors: ColorType = {
   primaryVariant2: colors.blue[400],
   primaryVariant3: colors.blue[200],
 
-  background: colors.greyscale[900],
-  surface: colors.greyscale[800],
+  background: colors.greyscale[800],
+  surface: colors.greyscale[900],
   error: colors.error[100],
 
   border: colors.greyscale[700],

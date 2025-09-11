@@ -1,4 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
+import IconBookMark from '@/assets/icons/svg/IconBookmark';
+import IconHome from '@/assets/icons/svg/IconHome';
+import IconUser from '@/assets/icons/svg/IconUser';
+import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { useTheme } from '@react-navigation/native';
 import { Tabs } from 'expo-router';
 import React from 'react';
@@ -33,13 +36,7 @@ export default function TabLayout() {
         name='index'
         options={{
           title: t('home'),
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons
-              name={focused ? 'home' : 'home-outline'}
-              size={size ?? 24}
-              color={color}
-            />
-          ),
+          tabBarIcon: ({ color }) => <IconHome size={24} color={color} />,
         }}
       />
 
@@ -47,9 +44,14 @@ export default function TabLayout() {
         name='explore'
         options={{
           title: t('explore'),
-          tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name='code' color={color} />
-          ),
+          tabBarIcon: ({ color }) => <SearchIcon size={20} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name='saved'
+        options={{
+          title: t('save'),
+          tabBarIcon: ({ color }) => <IconBookMark size={24} color={color} />,
         }}
       />
       <Tabs.Screen
@@ -57,20 +59,7 @@ export default function TabLayout() {
         options={{
           title: t('profile'),
           tabBarIcon: ({ color, size }) => (
-            <Ionicons size={size ?? 28} name='code' color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name='saved'
-        options={{
-          title: t('save'),
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons
-              name={focused ? 'bookmark' : 'bookmark-outline'}
-              size={size ?? 24}
-              color={color}
-            />
+            <IconUser size={size} color={color} />
           ),
         }}
       />
