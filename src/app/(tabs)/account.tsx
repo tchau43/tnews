@@ -124,7 +124,7 @@ export default function AccountScreen() {
                 <Item
                   icon='Globe'
                   label='go to internal'
-                  href='/(internal)/overtime/otRequest'
+                  href='/(internal)/overtime/otRequestHistory'
                 />
               </Section>
             </Box>

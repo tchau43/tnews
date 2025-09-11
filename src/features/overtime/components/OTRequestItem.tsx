@@ -5,9 +5,8 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTranslation } from 'react-i18next';
 import type { OTRequest } from '../types';
-
-// Icons
 import Trash05 from '@/assets/icons/svg/Trash05';
+import { FontSize } from '@/theme/fonts';
 
 interface OTRequestItemProps {
   item: OTRequest;
@@ -78,32 +77,27 @@ export default function OTRequestItem({
   };
 
   return (
-    <Box style={[styles.container, { backgroundColor: colors.card }]}>
+    <Box
+      borderRadius={8}
+      marginBottom={16}
+      overflow='hidden'
+      backgroundColor={colors.card}
+      style={{
+        elevation: 1,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.1,
+        shadowRadius: 2,
+      }}
+    >
       {/* Status indicator top border */}
       <Box
-        style={[
-          styles.topIndicator,
-          { backgroundColor: statusConfig.indicatorColor },
-        ]}
+        height={4}
+        width='100%'
+        backgroundColor={statusConfig.indicatorColor}
       />
 
-      <Box style={styles.content}>
-        {/* Status Badge (for approved/rejected only) */}
-        {statusConfig.showBadge && (
-          <Box style={styles.statusSection}>
-            <Box
-              style={[
-                styles.statusBadge,
-                { backgroundColor: statusConfig.badgeColor },
-              ]}
-            >
-              <Text fontSize={12} fontWeight='semibold' color='#FFFFFF'>
-                {t(item.status)}
-              </Text>
-            </Box>
-          </Box>
-        )}
-
+      <Box padding={16} gap={12}>
         {/* Date and Time Row */}
         <Box
           flexDirection='row'
@@ -111,29 +105,37 @@ export default function OTRequestItem({
           alignItems='center'
           mb={statusConfig.showBadge ? 16 : 8}
         >
-          <Box flexDirection='row' flex={1}>
-            <Box flex={1}>
+          <Box flex={1} gap={2}>
+            <Box flex={1} flexDirection='row'>
               <Text
-                fontSize={12}
+                fontSize={FontSize.MEDIUM}
                 color={colors.textSecondary}
-                style={{ marginBottom: 2 }}
+                style={{ marginBottom: 2, width: 40 }}
               >
                 {t('date')}
               </Text>
-              <Text fontSize={14} fontWeight='medium' color={colors.text}>
+              <Text
+                fontSize={FontSize.MEDIUM}
+                fontWeight='medium'
+                color={colors.textSecondary}
+              >
                 {formatDate(item.date)}
               </Text>
             </Box>
 
-            <Box flex={1}>
+            <Box flex={1} flexDirection='row'>
               <Text
-                fontSize={12}
+                fontSize={FontSize.MEDIUM}
                 color={colors.textSecondary}
-                style={{ marginBottom: 2 }}
+                style={{ marginBottom: 2, width: 40 }}
               >
                 {t('time')}
               </Text>
-              <Text fontSize={14} fontWeight='medium' color={colors.text}>
+              <Text
+                fontSize={FontSize.MEDIUM}
+                fontWeight='medium'
+                color={colors.textSecondary}
+              >
                 {formatTime(item.startTime)} - {formatTime(item.endTime)}
               </Text>
             </Box>
@@ -159,21 +161,48 @@ export default function OTRequestItem({
               </TouchableOpacity>
             </Box>
           )}
+
+          {/* Status Badge (for approved/rejected only) */}
+          {statusConfig.showBadge && (
+            <Box alignItems='flex-end' marginBottom={12}>
+              <Box
+                borderRadius={4}
+                backgroundColor={statusConfig.badgeColor}
+                style={{
+                  paddingHorizontal: 8,
+                  paddingVertical: 4,
+                }}
+              >
+                <Text fontSize={12} fontWeight='semibold' color='#FFFFFF'>
+                  {t(item.status)}
+                </Text>
+              </Box>
+            </Box>
+          )}
         </Box>
 
         {/* Reason Section */}
         <Box mb={getReviewerInfo() ? 16 : 0}>
           <Text
-            fontSize={12}
+            fontSize={FontSize.MEDIUM}
             color={colors.textSecondary}
             style={{ marginBottom: 4 }}
           >
             {t('reason')}
           </Text>
           <Box
-            style={[styles.reasonBox, { backgroundColor: colors.background }]}
+            borderRadius={8}
+            padding={12}
+            // minHeight={44}
+            backgroundColor={colors.surface}
+            borderColor={colors.border}
+            borderWidth={1}
           >
-            <Text fontSize={14} color={colors.text} style={styles.reasonText}>
+            <Text
+              fontSize={FontSize.MEDIUM}
+              color={colors.text}
+              style={{ lineHeight: 20 }}
+            >
               {item.reason}
             </Text>
           </Box>
@@ -193,41 +222,7 @@ export default function OTRequestItem({
 }
 
 const styles = StyleSheet.create({
-  container: {
-    borderRadius: 8,
-    marginBottom: 16,
-    overflow: 'hidden',
-    elevation: 1,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-  },
-  topIndicator: {
-    height: 4,
-    width: '100%',
-  },
-  content: {
-    padding: 16,
-  },
-  statusSection: {
-    alignItems: 'flex-end',
-    marginBottom: 12,
-  },
-  statusBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 4,
-  },
   actionButton: {
     padding: 4,
-  },
-  reasonBox: {
-    borderRadius: 8,
-    padding: 12,
-    minHeight: 44,
-  },
-  reasonText: {
-    lineHeight: 20,
   },
 });

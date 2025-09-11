@@ -57,7 +57,7 @@ export default function OTRequestHistoryScreen() {
       {/* <OTHeader onBack={() => router.back()} /> */}
       <Header title={t('title.otRequestHistory')} />
 
-      <Box style={styles.content}>
+      <Box flex={1}>
         {/* Status Filter Tabs */}
         <StatusTabBar
           selectedStatus={selectedStatus}
@@ -76,7 +76,11 @@ export default function OTRequestHistoryScreen() {
             data={requests}
             renderItem={renderOTRequestItem}
             keyExtractor={item => item.id}
-            contentContainerStyle={styles.listContainer}
+            contentContainerStyle={{
+              paddingHorizontal: 16,
+              paddingBottom: 20,
+              flexGrow: 1,
+            }}
             showsVerticalScrollIndicator={false}
             refreshControl={
               <RefreshControl
@@ -86,8 +90,16 @@ export default function OTRequestHistoryScreen() {
               />
             }
             ListEmptyComponent={
-              <Box style={styles.emptyContainer}>
-                <Box style={styles.emptyIconContainer}>
+              <Box
+                flex={1}
+                justifyContent='center'
+                alignItems='center'
+                style={{
+                  paddingVertical: 60,
+                  paddingHorizontal: 32,
+                }}
+              >
+                <Box marginBottom={16}>
                   <Text fontSize={48} color={colors.textSecondary}>
                     📋
                   </Text>
@@ -123,23 +135,5 @@ export default function OTRequestHistoryScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  content: {
-    flex: 1,
-  },
-  listContainer: {
-    paddingHorizontal: 16,
-    paddingBottom: 20,
-    flexGrow: 1,
-  },
-  emptyContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingVertical: 60,
-    paddingHorizontal: 32,
-  },
-  emptyIconContainer: {
-    marginBottom: 16,
   },
 });
