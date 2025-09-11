@@ -21,7 +21,7 @@ export default function PublisherDetail() {
     isPlaceholderData,
     isRefetching: isRefetchingPosts,
     refetch: refetchPosts,
-  } = useGetPosts(id);
+  } = useGetPosts(publisherData?.id);
   const { colors: colorsTheme } = useTheme();
 
   return (
