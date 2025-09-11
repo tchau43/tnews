@@ -6,6 +6,8 @@ import { useGetTopics } from '@/features/topics/hooks/useGetTopics';
 import { useTheme } from '@react-navigation/native';
 import { Text } from '@/components/common/Text/Text';
 import type { Topic } from '@/types/topic';
+import { Header } from '@/components/common/Header/Header';
+import { useTranslation } from 'react-i18next';
 
 export default function Topics() {
   const {
@@ -16,9 +18,11 @@ export default function Topics() {
     isRefetching,
   } = useGetTopics();
   const { colors } = useTheme();
+  const { t } = useTranslation('topic');
 
   return (
     <Box flex={1} bgColor={colors.surface}>
+      <Header title={t('topicsTitle')} />
       <FlatList<Topic>
         data={topicsData ?? []}
         keyExtractor={item => item.id.toString()}

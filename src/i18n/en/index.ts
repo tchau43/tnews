@@ -10,6 +10,7 @@ import { setupAccount } from '@/features/setup-account/translations/setup-accoun
 import { supportCenter } from '@/features/support-center/translation/support-center.en';
 import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.en';
 import { topic } from '@/features/topics/translation/topic.en';
+import { publishers } from '@/features/publishers/translation/publishers.en';
 
 export const en = {
   common: {
@@ -110,6 +111,7 @@ export const en = {
   newsdetails,
   saved,
   auth,
+  publishers,
 };
 
 export default en;
