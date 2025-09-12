@@ -120,7 +120,7 @@ export function PhoneField<FV extends FieldValues>({
             },
           ]}
         >
-          <Text fontSize={FontSize.EXTRA_EXTRA_LARGE} color={colors.text} style={{ transform: [{ translateY: 3 }] }}>
+          <Text fontSize={FontSize.EXTRA_EXTRA_LARGE} color={colors.text} style={{ transform: [{ translateY: 4 }] }}>
             {country.flag}
           </Text>
           <Animated.View style={[chevronAnimatedStyle, { marginLeft: 8 }]}>

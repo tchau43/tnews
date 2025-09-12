@@ -112,9 +112,9 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
                   </Text>
                 </Box>
               </TouchableOpacity>
-              {idx < arr.length - 1 && (
+              {/* {idx < arr.length - 1 && ( */}
                 <Box height={1} bgColor={colors.border} />
-              )}
+              {/* )} */}
             </Box>
           ))}
         </Box>
