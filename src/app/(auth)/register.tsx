@@ -5,7 +5,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-// import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button/Button';
@@ -40,6 +39,7 @@ export default function RegisterScreen() {
   } = useForm({
     resolver: zodResolver(authSchema),
     defaultValues: { email: '', password: '', confirmPassword: '' },
+    mode: 'onBlur',
   });
 
   return (
@@ -137,7 +137,9 @@ export default function RegisterScreen() {
         </Box>
 
         <Box px={24} mt={16} alignItems='center'>
-          <Text fontSize={FontSize.MEDIUM}>{t('login.signup.byRegistering')}</Text>
+          <Text fontSize={FontSize.MEDIUM}>
+            {t('login.signup.byRegistering')}
+          </Text>
           <Box flexDirection='row' alignItems='center' justifyContent='center'>
             <TouchableOpacity onPress={() => {}}>
               <Text color={colors.palette.blue[500]} fontWeight='semibold'>
@@ -155,7 +157,7 @@ export default function RegisterScreen() {
         </Box>
         {/* Discord Login */}
         <Box px={24} mt={24} mb={58} flex={1}>
-          <Box flexDirection='row' alignItems='center' mb={16}>
+          <Box flexDirection='row' alignItems='center'>
             <Box
               flex={1}
               height={1}
@@ -214,7 +216,7 @@ export default function RegisterScreen() {
           <Text fontSize={14} color={colors.textSecondary}>
             {t('login.signup.alreadyHaveAccount')}{' '}
           </Text>
-          <TouchableOpacity onPress={() => router.push('/login')}>
+          <TouchableOpacity onPress={() => router.replace('/login')}>
             <Text fontSize={14} color={colors.primary} fontWeight='semibold'>
               {t('login.signup.login')}
             </Text>

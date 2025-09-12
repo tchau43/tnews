@@ -32,6 +32,7 @@ export default function LoginScreen() {
   } = useForm({
     resolver: zodResolver(authSchema),
     defaultValues: { email: '', password: '' },
+    mode: 'onBlur',
   });
 
   return (
@@ -179,7 +180,7 @@ export default function LoginScreen() {
           </Text>
           <TouchableOpacity
             onPress={() => {
-              router.push('/register');
+              router.replace('/register');
             }}
           >
             <Text

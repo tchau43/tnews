@@ -159,11 +159,10 @@ export default function Onboarding() {
         <Box flex={1}>
           <ProgressBar />
         </Box>
+      </Box>
 
-        <TouchableOpacity
-          style={{ position: 'absolute', top: 89, right: 24 }}
-          onPress={handleSkip}
-        >
+      <Box flexDirection='row' mt={24} px={24} justifyContent='flex-end'>
+        <TouchableOpacity onPress={handleSkip}>
           <Text fontSize={14} color={colors.primary}>
             {t('skip')}
           </Text>
