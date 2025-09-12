@@ -18,6 +18,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { testAPIManager } from '@/features/home/api/testAPi';
 
 const HomeScreen = () => {
   const router = useRouter();
