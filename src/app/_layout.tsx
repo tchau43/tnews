@@ -14,7 +14,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
-import { initTokenStorage } from '@/storage/authStorage';
 initI18n();
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -28,18 +27,9 @@ function SplashFallback() {
   return null;
 }
 
-
 export default function RootLayout() {
   const colorScheme = useColorScheme();
-  useEffect(() => {
-    (async () => {
-      try {
-        await initTokenStorage();
-      } catch (e) {
-        console.warn('initTokenStorage error', e);
-      }
-    })();
-  }, []);
+
   return (
     <>
       <Suspense fallback={<SplashFallback />}>

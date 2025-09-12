@@ -1,5 +1,4 @@
-import axios from 'axios';
-import type { AxiosError, AxiosResponse } from 'axios';
+import axios, { type AxiosError, type AxiosResponse } from 'axios';
 import type { APIGenericResponse, APIGenericResponseData } from '@/types/api';
 import {
   getAccessToken,
@@ -28,12 +27,12 @@ class APIManager {
     this.onUnauthorized = onUnauthorized;
   }
 
-  isAuthenticated(): boolean {
-    return !!getAccessToken();
+  async isAuthenticated(): Promise<boolean> {
+    return !!(await getAccessToken());
   }
 
-  signOut() {
-    clearAllAuth();
+  async signOut() {
+    await clearAllAuth();
     this.onUnauthorized?.();
   }
 
@@ -52,7 +51,7 @@ class APIManager {
   }
 
   private async _performRefresh(): Promise<string | null> {
-    const refreshToken = getRefreshToken();
+    const refreshToken = await getRefreshToken();
     if (!refreshToken) return null;
 
     try {
@@ -60,15 +59,19 @@ class APIManager {
         await axios.post(
           `${this.baseUrl}/auth/refresh-token`,
           { refreshToken },
-          { 
-            headers: { 'Content-Type': 'application/json' }, 
-            timeout: this.DEFAULT_TIMEOUT 
+          {
+            headers: { 'Content-Type': 'application/json' },
+            timeout: this.DEFAULT_TIMEOUT,
           },
         );
 
-      if (res.status >= 200 && res.status < 300 && res.data?.data?.accessToken) {
+      if (
+        res.status >= 200 &&
+        res.status < 300 &&
+        res.data?.data?.accessToken
+      ) {
         const { accessToken } = res.data.data;
-        setAccessToken(accessToken);
+        await setAccessToken(accessToken); 
         return accessToken;
       }
       return null;
@@ -78,11 +81,11 @@ class APIManager {
     }
   }
 
-  private getHeaders(): Record<string, string> {
+  private async getHeaders(): Promise<Record<string, string>> {
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
     };
-    const authHeader = getAuthHeader();
+    const authHeader = await getAuthHeader(); 
     if (authHeader.Authorization) {
       headers.Authorization = authHeader.Authorization;
     }
@@ -113,7 +116,7 @@ class APIManager {
       const res: AxiosResponse<APIGenericResponseData<T>> = await axios({
         method,
         url,
-        headers: this.getHeaders(),
+        headers: await this.getHeaders(), 
         data,
         params,
         timeout: this.DEFAULT_TIMEOUT,
@@ -126,9 +129,10 @@ class APIManager {
       return {
         error: {
           status: res.status,
-          message: typeof res.data === 'object' 
-            ? res.data?.message || 'API request failed'
-            : res.data || 'API request failed',
+          message:
+            typeof res.data === 'object'
+              ? res.data?.message || 'API request failed'
+              : (res.data as any) || 'API request failed',
           data: res.data,
         },
       };
@@ -140,7 +144,7 @@ class APIManager {
         if (newToken) {
           return this.request<T>(method, path, data, params, true);
         }
-        this.signOut();
+        await this.signOut();
         return {
           error: {
             status: 401,

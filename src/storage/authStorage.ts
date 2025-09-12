@@ -1,73 +1,54 @@
-import { MMKV } from 'react-native-mmkv';
-import { getOrCreateMMKVKey } from '../utils/encryptionKeyManager';
-
-let _storage: MMKV | null = null;
-export let tokenStorageReady: Promise<void> | undefined;
-
-export function initTokenStorage(): Promise<void> {
-  if (tokenStorageReady) return tokenStorageReady;
-  tokenStorageReady = (async () => {
-    const encryptionKey = await getOrCreateMMKVKey();
-    _storage = new MMKV({
-      id: 'teaser-auth',
-      encryptionKey,
-    });
-  })();
-  return tokenStorageReady;
-}
-
-function storage(): MMKV {
-  if (!_storage) throw new Error('MMKV not init.');
-  return _storage!;
-}
+import * as SecureStore from 'expo-secure-store';
 
 const K_ACCESS = 'auth.accessToken';
 const K_REFRESH = 'auth.refreshToken';
 
-function ensureInit(): Promise<void> {
-  return tokenStorageReady ?? initTokenStorage();
+let _cachedAccessToken: string | null = null;
+let _cachedRefreshToken: string | null = null;
+
+const SECURE_OPTS: SecureStore.SecureStoreOptions = {
+  requireAuthentication: false,
+};
+
+export async function setAccessToken(token: string): Promise<void> {
+  await SecureStore.setItemAsync(K_ACCESS, token, SECURE_OPTS);
+  _cachedAccessToken = token;
 }
 
-export const setAccessToken = (token: string) => {
-  if (_storage) {
-    _storage.set(K_ACCESS, token);
-  } else {
-    ensureInit().then(() => _storage?.set(K_ACCESS, token));
-  }
-};
-export const getAccessToken = (): string | undefined =>
-  _storage?.getString(K_ACCESS) ?? undefined;
-export const clearAccessToken = () => {
-  if (_storage) {
-    _storage.delete(K_ACCESS);
-  } else {
-    ensureInit().then(() => _storage?.delete(K_ACCESS));
-  }
-};
+export async function getAccessToken(): Promise<string | undefined> {
+  if (_cachedAccessToken !== null) return _cachedAccessToken || undefined;
+  const v = await SecureStore.getItemAsync(K_ACCESS);
+  _cachedAccessToken = v ?? null;
+  return v ?? undefined;
+}
 
-export const setRefreshToken = (token: string) => {
-  if (_storage) {
-    _storage.set(K_REFRESH, token);
-  } else {
-    ensureInit().then(() => _storage?.set(K_REFRESH, token));
-  }
-};
-export const getRefreshToken = (): string | undefined =>
-  _storage?.getString(K_REFRESH) ?? undefined;
-export const clearRefreshToken = () => {
-  if (_storage) {
-    _storage.delete(K_REFRESH);
-  } else {
-    ensureInit().then(() => _storage?.delete(K_REFRESH));
-  }
-};
+export async function clearAccessToken(): Promise<void> {
+  await SecureStore.deleteItemAsync(K_ACCESS);
+  _cachedAccessToken = null;
+}
 
-export const clearAllAuth = () => {
-  clearAccessToken();
-  clearRefreshToken();
-};
+export async function setRefreshToken(token: string): Promise<void> {
+  await SecureStore.setItemAsync(K_REFRESH, token, SECURE_OPTS);
+  _cachedRefreshToken = token;
+}
 
-export const getAuthHeader = (): { Authorization?: string } => {
-  const token = getAccessToken();
+export async function getRefreshToken(): Promise<string | undefined> {
+  if (_cachedRefreshToken !== null) return _cachedRefreshToken || undefined;
+  const v = await SecureStore.getItemAsync(K_REFRESH);
+  _cachedRefreshToken = v ?? null;
+  return v ?? undefined;
+}
+
+export async function clearRefreshToken(): Promise<void> {
+  await SecureStore.deleteItemAsync(K_REFRESH);
+  _cachedRefreshToken = null;
+}
+
+export async function clearAllAuth(): Promise<void> {
+  await Promise.all([clearAccessToken(), clearRefreshToken()]);
+}
+
+export async function getAuthHeader(): Promise<{ Authorization?: string }> {
+  const token = await getAccessToken();
   return token ? { Authorization: `Bearer ${token}` } : {};
-};
+}
