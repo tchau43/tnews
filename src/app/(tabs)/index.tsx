@@ -13,6 +13,7 @@ import { RecentNewsSection } from '@/features/home/component/RecentNews';
 import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSection';
 import { useRecentNews } from '@/features/home/hooks/useRecentNews';
 import { useTrendingNews } from '@/features/home/hooks/useTrendingNews';
+import type { INews } from '@/features/news/types/type';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 // import { default as React, default as React, useState } from 'react';
@@ -45,6 +46,15 @@ const HomeScreen = () => {
       },
     });
   }, [query, router]);
+
+  const handleNavigatePostDetail = useCallback(
+    (item: INews) => {
+      if (!item?.id) return;
+
+      router.push(`/news/${item.id}`);
+    },
+    [router],
+  );
 
   return (
     <Box paddingTop={top} backgroundColor={colors.surface} flex={1}>
@@ -93,6 +103,7 @@ const HomeScreen = () => {
           <RecentNewsSection
             data={recentNews.slice(0, 3)}
             title={t('recentNews')}
+            onPressItem={handleNavigatePostDetail}
             onPressSeeAll={() => router.push('/recent_news')}
             scrollEnable={false}
           />
@@ -101,6 +112,7 @@ const HomeScreen = () => {
           <TrendingNewsSection
             data={trendingNews.slice(0, 3)}
             title={t('trendingNews')}
+            onPressItem={handleNavigatePostDetail}
             onPressSeeAll={() => router.push('/trending')}
           />
         )}

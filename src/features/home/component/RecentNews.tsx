@@ -4,12 +4,12 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import type { RecentNewsItem } from '../types';
 import { RecentNewsCard } from './RecentNewsCard';
+import type { INews } from '@/features/news/types/type';
 
 type SectionProps = {
-  data: RecentNewsItem[];
-  onPressItem?: (item: RecentNewsItem) => void;
+  data: INews[];
+  onPressItem?: (item: INews) => void;
   onPressSeeAll?: () => void;
   title?: string;
   scrollEnable?: boolean;

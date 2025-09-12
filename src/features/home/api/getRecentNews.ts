@@ -1,6 +1,6 @@
-import type { RecentNewsItem } from '../types';
+import type { INews } from '@/features/news/types/type';
 
-export const getRecentNews = async (): Promise<RecentNewsItem[]> => {
+export const getRecentNews = async (): Promise<INews[]> => {
   try {
     const res = await fetch(
       'https://strong-finch-curious.ngrok-free.app/api/posts/recent',

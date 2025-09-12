@@ -4,12 +4,12 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import { withOpacity } from '@/utils/colors';
-import type { RecentNewsItem } from '@/features/home/types';
 import { timeAgo } from '@/utils/date';
+import type { INews } from '@/features/news/types/type';
 
 type Props = {
-  item: RecentNewsItem;
-  onPress?: (item: RecentNewsItem) => void;
+  item: INews;
+  onPress?: (item: INews) => void;
   rank?: boolean;
   index: number;
 };
@@ -33,6 +33,8 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
       textColor = colors.rank2;
     }
   }
+
+  console.log('avatar: ', item.authorUrl);
 
   return (
     <Box paddingX={24} marginBottom={16}>
@@ -66,7 +68,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
             >
               <Box width={20} height={20} borderRadius={10} overflow='hidden'>
                 <Image
-                  source={{ uri: item.originalAuthorUrl }}
+                  source={{ uri: item.authorUrl }}
                   style={styles.imageContainer}
                 />
               </Box>
@@ -76,7 +78,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
                 fontWeight='semibold'
                 color={colors.textSecondary}
               >
-                {item.originalAuthor}
+                {item.author}
               </Text>
             </Box>
 

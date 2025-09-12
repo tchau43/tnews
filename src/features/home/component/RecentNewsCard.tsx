@@ -3,13 +3,13 @@ import { Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import type { RecentNewsItem } from '../types';
 import type { ViewStyle } from 'react-native';
 import { timeAgo } from '@/utils/date';
+import type { INews } from '@/features/news/types/type';
 
 type Props = {
-  item: RecentNewsItem;
-  onPress?: (item: RecentNewsItem) => void;
+  item: INews;
+  onPress?: (item: INews) => void;
   style?: ViewStyle;
 };
 
