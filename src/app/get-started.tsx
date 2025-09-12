@@ -7,7 +7,6 @@ import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { useTranslation } from 'react-i18next';
 import {
-  SafeAreaView,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 
@@ -20,7 +19,7 @@ export default function GetStarted() {
   const insets = useSafeAreaInsets();
 
   return (
-    <Box flex={1} bgColor={colors.background} pt={insets.top}>
+    <Box flex={1} bgColor={colors.background} pt={insets.top} pb={insets.bottom}>
       <ImageBackground
         source={require('../assets/images/get-started.jpg')}
         style={{
