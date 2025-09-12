@@ -1,7 +1,14 @@
 export interface INews {
-  id: number;
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  content: string;
   imageUrl: string;
-  title: string;
-  authorName: string;
-  readMins: number;
+  source: string;
+  sourceUrl: string;
+  sourceId: string;
+  author: string;
+  authorUrl: string;
+  userId: string;
+  sourceLink: string;
 }

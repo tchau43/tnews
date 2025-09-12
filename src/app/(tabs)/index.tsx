@@ -61,7 +61,7 @@ const HomeScreen = () => {
           backgroundColor={colors.card}
           borderRadius={24}
           paddingX={16}
-          height={52}
+          // height={52}
           marginY={10}
         >
           <SearchIcon color={colors.textSecondary} size={18} />
@@ -70,8 +70,8 @@ const HomeScreen = () => {
             onChangeText={text => setQuery(text)}
             placeholder={t('search')}
             placeholderTextColor={colors.textSecondary}
-            style={[styles.searchInput, { color: colors.text }]}
-            onPress={handleSearch}
+            style={[styles.searchInput, { height: 52, color: colors.text }]}
+            onSubmitEditing={handleSearch}
           />
         </Box>
         <HomeTopic

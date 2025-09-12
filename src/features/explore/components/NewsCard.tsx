@@ -18,13 +18,11 @@ const NewsCard = ({
   const { colors: themeColors } = useTheme();
   const { t } = useTranslation('explore');
 
-  const { authorName, imageUrl, readMins, title } = news;
-
   return (
     <Box
       flexDirection='row'
       gap={14}
-      alignItems='center'
+      alignItems='flex-start'
       justifyContent='space-between'
       padding={12}
       backgroundColor={themeColors.background}
@@ -32,7 +30,7 @@ const NewsCard = ({
     >
       <Image
         source={{
-          uri: imageUrl,
+          uri: news.imageUrl,
         }}
         style={{
           width: 80,
@@ -42,7 +40,7 @@ const NewsCard = ({
       />
 
       <Box flex={1}>
-        <HighlightedTitle title={title} searchText={searchText} />
+        <HighlightedTitle title={news.content} searchText={searchText} />
         <Box flexDirection='row' alignItems='center' marginTop={6}>
           <Text
             fontSize={12}
@@ -51,11 +49,11 @@ const NewsCard = ({
             ellipsizeMode='tail'
             style={{ flexShrink: 1, marginRight: 4 }}
           >
-            {`${t('by')} ${authorName} • `}
+            {`${t('by')} ${news.author} • `}
           </Text>
 
           <Text fontSize={12} color={themeColors.textSecondary}>
-            {readMins} mins read
+            {/* {news.content} mins read */}
           </Text>
         </Box>
       </Box>
