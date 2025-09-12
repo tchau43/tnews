@@ -1,3 +1,4 @@
+import React from 'react';
 import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { Box } from '@/components/common/Layout/Box';
 import {
@@ -13,7 +14,6 @@ import { RecentNewsSection } from '@/features/home/component/RecentNews';
 import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSection';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-// import { default as React, default as React, useState } from 'react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, TextInput } from 'react-native';
@@ -25,10 +25,6 @@ const HomeScreen = () => {
   const [selected, setSelected] = useState('all');
   const { colors } = useTheme();
   const { t } = useTranslation('home');
-
-  // useEffect(() => {
-  //   router.replace('/setup_account')
-  // }, [])
 
   return (
     <Box paddingTop={top} backgroundColor={colors.surface} flex={1}>
