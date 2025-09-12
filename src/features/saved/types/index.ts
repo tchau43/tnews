@@ -25,7 +25,7 @@ export const toBookmarkCardItem = (b: Bookmark): BookmarkCardItem => ({
   id: b.id,
   imageUrl: b.post?.imageUrl || '',
   title: b.post?.content || '',
-  authorName: b.post?.originalAuthor || '',
+  authorName: b.post?.author || '',
   readMins: Math.max(1, Math.ceil((b.post?.content?.length || 0) / 500)), // ước lượng
   source: b.post?.source || '',
   sourceUrl: b.post?.sourceUrl || '',

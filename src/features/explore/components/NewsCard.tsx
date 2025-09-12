@@ -5,7 +5,7 @@ import { useTheme } from '@react-navigation/native';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image } from 'react-native';
-import type { INews } from '../types';
+import type { INews } from '../types/index';
 import { HighlightedTitle } from './HighlightedTitle';
 
 const NewsCard = ({
@@ -15,8 +15,8 @@ const NewsCard = ({
   news: INews;
   searchText?: string;
 }) => {
-  const { colors } = useTheme();
-  const { t } = useTranslation('explore');
+  const { colors: themeColors } = useTheme();
+  const { t } = useTranslation('saved');
 
   const { authorName, imageUrl, readMins, title } = news;
 
@@ -27,7 +27,7 @@ const NewsCard = ({
       alignItems='center'
       justifyContent='space-between'
       padding={12}
-      backgroundColor={colors.background}
+      backgroundColor={themeColors.background}
       borderRadius={12}
     >
       <Image
@@ -46,7 +46,7 @@ const NewsCard = ({
         <Box flexDirection='row' alignItems='center' marginTop={6}>
           <Text
             fontSize={12}
-            color={colors.textSecondary}
+            color={themeColors.textSecondary}
             numberOfLines={1}
             ellipsizeMode='tail'
             style={{ flexShrink: 1, marginRight: 4 }}
@@ -54,8 +54,8 @@ const NewsCard = ({
             {`${t('by')} ${authorName} • `}
           </Text>
 
-          <Text fontSize={12} color={colors.textSecondary}>
-            {readMins} mins read
+          <Text fontSize={12} color={themeColors.textSecondary}>
+            {t('minsRead_other', { count: readMins })}
           </Text>
         </Box>
       </Box>

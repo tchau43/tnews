@@ -1,5 +1,18 @@
 // Base response structure
-export type ApiResponse<T = any> = {
+export type ApiGetBookmarkResponse<T = any> = {
+  data: T;
+  pagination?: {
+    limit: number;
+    afterCursor?: string;
+    beforeCursor?: string;
+    totalRecords: number;
+  };
+  statusCode: number;
+  message: string;
+  timestamp: string;
+};
+
+export type ApiDeleteBookmarkResponse<T = any> = {
   data: T;
   pagination?: {
     limit: number;
@@ -36,8 +49,8 @@ export type Post = {
   source: string;
   sourceUrl: string;
   sourceId: string;
-  originalAuthor: string;
-  originalAuthorUrl: string;
+  author: string;
+  authorUrl: string;
   userId: string;
   sourceLink: string;
 };

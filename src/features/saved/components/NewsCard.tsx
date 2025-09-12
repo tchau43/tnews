@@ -1,24 +1,33 @@
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import { BookmarkCardItem } from '@/features/saved/types';
 import { BorderRadius } from '@/theme/borderRadius';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image } from 'react-native';
-import type { INews } from '../types/index';
 import { HighlightedTitle } from './HighlightedTitle';
 
 const NewsCard = ({
-  news,
+  data,
   searchText,
 }: {
-  news: INews;
+  data: BookmarkCardItem;
   searchText?: string;
 }) => {
-  const { colors: themeColors } = useTheme();
-  const { t } = useTranslation('saved');
+  const { colors } = useTheme();
+  const { t } = useTranslation('explore');
 
-  const { authorName, imageUrl, readMins, title } = news;
+  const {
+    id,
+    imageUrl,
+    title,
+    authorName,
+    readMins,
+    source,
+    sourceUrl,
+    createdAt,
+  } = data;
 
   return (
     <Box
@@ -27,7 +36,7 @@ const NewsCard = ({
       alignItems='center'
       justifyContent='space-between'
       padding={12}
-      backgroundColor={themeColors.background}
+      backgroundColor={colors.background}
       borderRadius={12}
     >
       <Image
@@ -46,7 +55,7 @@ const NewsCard = ({
         <Box flexDirection='row' alignItems='center' marginTop={6}>
           <Text
             fontSize={12}
-            color={themeColors.textSecondary}
+            color={colors.textSecondary}
             numberOfLines={1}
             ellipsizeMode='tail'
             style={{ flexShrink: 1, marginRight: 4 }}
@@ -54,7 +63,7 @@ const NewsCard = ({
             {`${t('by')} ${authorName} • `}
           </Text>
 
-          <Text fontSize={12} color={themeColors.textSecondary}>
+          <Text fontSize={12} color={colors.textSecondary}>
             {t('minsRead_other', { count: readMins })}
           </Text>
         </Box>

@@ -41,12 +41,11 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <Box backgroundColor={colors.backgroundNews}>
+    <Box backgroundColor={colors.backgroundNews} pt={top + 16} px={20} pb={28}>
       <Box
         flexDirection='row'
         alignItems='center'
         justifyContent='space-between'
-        // minHeight={44}
       >
         <Box>
           {showBackButton && (

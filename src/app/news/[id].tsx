@@ -1,5 +1,3 @@
-import { Header } from '@/components/common/Header/Header';
-import { MoreButton } from '@/components/common/Header/HeaderMoreButton';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import FloatingActionBar from '@/features/news/components/ActionBar/FloatingActionBar';
@@ -25,12 +23,13 @@ import React, {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import Animated, {
-  FadeInUp,
-  FadeOutDown,
-  useSharedValue,
-} from 'react-native-reanimated';
+import Animated, { FadeInUp, FadeOutDown } from 'react-native-reanimated';
 
+import { Header } from '@/components/common/Header/Header';
+import { MoreButton } from '@/components/common/Header/HeaderMoreButton';
+import { useDeleteBookmarks } from '@/features/news/hooks/useDeleteBookmarks';
+import { usePostBookmark } from '@/features/news/hooks/usePostBookmarks';
+import { useBookmarks } from '@/features/saved/hooks/useBookmarks';
 import {
   Alert,
   Image,
@@ -42,7 +41,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import RenderHtml from 'react-native-render-html';
-import { SafeAreaView } from 'react-native-safe-area-context';
+
 const NewsDetailsScreen = () => {
   const { colorScheme, overide } = useNewsDetailZustand();
   const localTheme = useMemo(
@@ -130,16 +129,55 @@ const NewsDetailsContent = () => {
   ];
   const displaySheetRef = useRef<BottomSheetModal>(null);
 
+  const id = '172220fd-a913-4940-9180-046cec43dc29';
+  // const id = '414e40a2-6154-481a-8ccf-d87ed8a7dfd3';
+  const bookmarkId = '73cff88b-d024-420b-8d34-1b8b1a549699';
+  const { mutate: addBookmark } = usePostBookmark();
+  const { mutate: deleteBookmark } = useDeleteBookmarks();
+
+  const { data: bookmarksData } = useBookmarks({ limit: 10 });
+  const isBookmarked = useMemo(
+    () => !!bookmarksData?.data?.some(b => b.post.id === String(id)),
+    [bookmarksData, id],
+  );
+
   const [social, setSocial] = useState({
     heart: false,
     like: false,
   });
-  const handleChangeSocial = (name: keyof typeof social) => {
-    if (name == 'heart' && social.heart == false) {
-      setHeartCount(heartCount + 1);
-    } else if (name == 'heart' && social.heart == true) {
-      setHeartCount(heartCount - 1);
+
+  useEffect(() => {
+    setSocial(prev => ({ ...prev, like: isBookmarked }));
+  }, [isBookmarked]);
+
+  const handleToggleBookMark = () => {
+    if (!social.like) {
+      addBookmark(String(id), {
+        onSuccess: () => setSocial(prev => ({ ...prev, like: true })),
+      });
+    } else {
+      deleteBookmark(String(bookmarkId), {
+        onSuccess: () => setSocial(prev => ({ ...prev, like: false })),
+      });
     }
+  };
+  const handleChangeSocial = (name: keyof typeof social) => {
+    if (name == 'heart') {
+      if (social.heart == false) {
+        setHeartCount(heartCount + 1);
+      } else if (social.heart == true) {
+        setHeartCount(heartCount - 1);
+      }
+    } else {
+      if (social.like == false) {
+        addBookmark(String(id), {
+          onSuccess: () => setSocial(prev => ({ ...prev, like: true })),
+        });
+      } else if (social.like == true) {
+        setHeartCount(heartCount - 1);
+      }
+    }
+
     setSocial(pre => ({ ...pre, [name]: !pre[name] }));
   };
 
@@ -170,9 +208,7 @@ const NewsDetailsContent = () => {
   };
 
   const handleShowDisplay = useCallback(() => {
-    // setFont(fontFamily);
     setShowMenu(false);
-
     displaySheetRef.current?.present();
   }, []);
 
@@ -247,17 +283,6 @@ const NewsDetailsContent = () => {
   };
 
   const [showSocial, setShowSocial] = useState(true);
-  const upNextYRef = useRef(0);
-  const hasMeasuredUpNextRef = useRef(false);
-
-  // Lưu Y của Up Next (chỉ gọi 1 lần đủ dùng)
-  const handleUpNextLayout = (e: any) => {
-    upNextYRef.current = e.nativeEvent.layout.y; // Y trong content ScrollView
-    hasMeasuredUpNextRef.current = true;
-    console.log('[UpNext] layoutY =', upNextYRef.current);
-  };
-
-  const opacity = useSharedValue(1);
   const scrollRef = useRef(0);
 
   const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -278,20 +303,15 @@ const NewsDetailsContent = () => {
   };
 
   return (
-    <>
-      <SafeAreaView
-        edges={['top']}
-        style={{ backgroundColor: colors.backgroundNews }}
-      >
-        <Box py={10} px={20} backgroundColor={colors.backgroundNews}>
-          <Header
-            title='News Details'
-            showBackButton={true}
-            showMore={true}
-            rightComponent={<MoreButton onPressIn={handleShowMenu} />}
-          />
-        </Box>
-      </SafeAreaView>
+    <Box flex={1}>
+      <Box backgroundColor={colors.backgroundNews}>
+        <Header
+          title={t('newsDetails')}
+          showBackButton={true}
+          showMore={true}
+          rightComponent={<MoreButton onPressIn={handleShowMenu} />}
+        />
+      </Box>
       {showMenu && (
         <>
           {/* Backdrop bắt click ra ngoài */}
@@ -471,14 +491,14 @@ const NewsDetailsContent = () => {
         <Animated.View entering={FadeInUp} exiting={FadeOutDown}>
           <FloatingActionBar
             onHeartPress={() => handleChangeSocial('heart')}
-            onBookmarkPress={() => handleChangeSocial('like')}
+            onBookmarkPress={() => handleToggleBookMark()}
             heartCount={heartCount}
             isLiked={social.heart}
             isBookmarked={social.like}
           />
         </Animated.View>
       )}
-    </>
+    </Box>
   );
 };
 

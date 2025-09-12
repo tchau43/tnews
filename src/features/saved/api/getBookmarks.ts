@@ -1,11 +1,15 @@
 // src/features/saved/api/getBookmarks.ts
 import apiClient from '@/lib/axios';
-import type { ApiResponse, Bookmark, GetBookmarksParams } from '../types/api';
+import type {
+  ApiGetBookmarkResponse,
+  Bookmark,
+  GetBookmarksParams,
+} from '../types/api';
 
 export const getBookmarks = async (
   params: GetBookmarksParams = {},
-): Promise<ApiResponse<Bookmark[]>> => {
-  const { data } = await apiClient.get<ApiResponse<Bookmark[]>>(
+): Promise<ApiGetBookmarkResponse<Bookmark[]>> => {
+  const { data } = await apiClient.get<ApiGetBookmarkResponse<Bookmark[]>>(
     '/api/bookmarks',
     {
       params,
@@ -16,8 +20,8 @@ export const getBookmarks = async (
 
 export const getBookmarks2 = async (
   params: GetBookmarksParams = {},
-): Promise<ApiResponse<Bookmark[]>> => {
-  const { data } = await apiClient.get<ApiResponse<Bookmark[]>>(
+): Promise<ApiGetBookmarkResponse<Bookmark[]>> => {
+  const { data } = await apiClient.get<ApiGetBookmarkResponse<Bookmark[]>>(
     '/api/bookmarks',
     {
       params,

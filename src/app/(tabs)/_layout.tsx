@@ -6,7 +6,6 @@ import { useTheme } from '@react-navigation/native';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform } from 'react-native';
 export default function TabLayout() {
   const { colors } = useTheme();
   const { t } = useTranslation('screens');
@@ -18,18 +17,11 @@ export default function TabLayout() {
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarHideOnKeyboard: true,
-        tabBarStyle: Platform.select({
-          ios: {
-            position: 'absolute',
-            backgroundColor: colors.card,
-            borderTopWidth: 0,
-          },
-          default: {
-            backgroundColor: colors.card,
-            borderTopWidth: 0,
-            elevation: 0,
-          },
-        }),
+        tabBarStyle: {
+          backgroundColor: colors.background,
+          borderTopWidth: 0,
+          elevation: 0,
+        },
       }}
     >
       <Tabs.Screen
