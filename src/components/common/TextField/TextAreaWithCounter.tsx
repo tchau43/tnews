@@ -71,6 +71,8 @@ const TextAreaWithCounter = forwardRef<any, TextAreaWithCounterProps>(
               paddingBottom: showCounter ? 20 : 12, // Tạo space cho counter
               ...textAreaStyle,
             }}
+            // Force placeholder to show immediately
+            placeholderTextColor={colors.placeholder}
           />
 
           {showCounter && (
