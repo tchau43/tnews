@@ -6,6 +6,7 @@ export const personalData = {
     dateOfBirth: 'Date of Birth',
     gender: 'Gender',
     selectGender: 'Select gender',
+    selectDateOfBirth: 'Select Date of Birth',
   },
   placeholders: {
     fullName: 'Enter your full name',
@@ -19,6 +20,7 @@ export const personalData = {
   options: {
     male: 'Male',
     female: 'Female',
+    other: 'Other',
   },
   accessibility: {
     selectCountryCode: 'Select country code',

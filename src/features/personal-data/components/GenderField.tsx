@@ -7,7 +7,9 @@ import { FontSize } from '@/theme/fonts';
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import { useTranslation } from 'react-i18next';
 import { Gender } from '../types/gender';
-import BottomSheet, { type AppBottomSheetRef } from '@/components/common/BottomSheet/BottomSheet';
+import BottomSheet, {
+  type AppBottomSheetRef,
+} from '@/components/common/BottomSheet/BottomSheet';
 
 export interface GenderFieldProps {
   value?: Gender;
@@ -26,7 +28,10 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
       </Text>
       <TouchableOpacity
         onPress={() => {
-          console.log('[GenderField] open pressed. hasRef =', !!sheetRef.current);
+          console.log(
+            '[GenderField] open pressed. hasRef =',
+            !!sheetRef.current,
+          );
           sheetRef.current?.present();
         }}
       >
@@ -53,13 +58,23 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
 
       <BottomSheet
         ref={sheetRef}
-        snapPoints={["35%"]}
-        initialIndex={-1}
-        onChange={(index) => {
+        snapPoints={['35%']}
+        // initialIndex={-1}
+        enableBackdropClose={true}
+        onChange={index => {
           console.log('[GenderField] BottomSheet onChange index =', index);
         }}
       >
         <Box px={16} pt={8} pb={12}>
+          <Box mb={20} alignItems='center'>
+            <Text
+              fontSize={FontSize.LARGE}
+              fontWeight='semibold'
+              color={colors.text}
+            >
+              {t('labels.selectGender')}
+            </Text>
+          </Box>
           {Object.values(Gender).map((option, idx, arr) => (
             <Box key={option}>
               <TouchableOpacity
@@ -67,9 +82,9 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
                 accessibilityState={{ selected: value === option }}
                 onPress={() => {
                   onChange(option);
-                  sheetRef.current?.dismiss();
+                  sheetRef.current?.close();
                 }}
-                style={{ paddingVertical: 12 }}
+                style={{ paddingVertical: 16 }}
               >
                 <Box flexDirection='row' alignItems='center' gap={12}>
                   <Box
@@ -77,12 +92,19 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
                     height={18}
                     borderRadius={9}
                     borderWidth={2}
-                    borderColor={value === option ? colors.primary : colors.border}
+                    borderColor={
+                      value === option ? colors.primary : colors.border
+                    }
                     alignItems='center'
                     justifyContent='center'
                   >
                     {value === option && (
-                      <Box width={8} height={8} borderRadius={4} bgColor={colors.primary} />
+                      <Box
+                        width={8}
+                        height={8}
+                        borderRadius={4}
+                        bgColor={colors.primary}
+                      />
                     )}
                   </Box>
                   <Text fontSize={FontSize.MEDIUM} color={colors.text}>
@@ -90,7 +112,9 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
                   </Text>
                 </Box>
               </TouchableOpacity>
-              {idx < arr.length - 1 && <Box height={1} bgColor={colors.border} />}
+              {idx < arr.length - 1 && (
+                <Box height={1} bgColor={colors.border} />
+              )}
             </Box>
           ))}
         </Box>
@@ -98,4 +122,3 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
     </Box>
   );
 }
-

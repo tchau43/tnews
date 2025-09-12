@@ -15,12 +15,12 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 initI18n();
-void SplashScreen.preventAutoHideAsync().catch(() => { });
+void SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function SplashFallback() {
   useEffect(
     () => () => {
-      SplashScreen.hideAsync().catch(() => { });
+      SplashScreen.hideAsync().catch(() => {});
     },
     [],
   );
@@ -30,34 +30,34 @@ function SplashFallback() {
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
-          <Suspense fallback={<SplashFallback />}>
-            <FontLoader />
-            <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
-            <GestureHandlerRootView style={{ flex: 1 }}>
-              <SafeAreaProvider>
-                <QueryClientProvider client={queryClient}>
-                  <ThemeProvider
-                    value={colorScheme === 'dark' ? darkTheme : lightTheme}
-                  >
-                    <BottomSheetModalProvider>
-                      <Stack
-                        screenOptions={{ headerShown: false }}
-                      // initialRouteName='setup_account'
-                      >
-                        <Stack.Screen name='index' />
-                        <Stack.Screen name='onboarding' />
-                        <Stack.Screen name='get-started' />
-                        {/* <Stack.Screen name='setup_account' /> */}
-                        <Stack.Screen name='(auth)' />
-                        <Stack.Screen name='(tabs)' />
-                        <Stack.Screen name='+not-found' />
-                        <Stack.Screen name='account' />
-                      </Stack>
-                    </BottomSheetModalProvider>
-                  </ThemeProvider>
-                </QueryClientProvider>
-              </SafeAreaProvider>
-            </GestureHandlerRootView>
-          </Suspense>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <BottomSheetModalProvider>
+        <Suspense fallback={<SplashFallback />}>
+          <FontLoader />
+          <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+          <SafeAreaProvider>
+            <QueryClientProvider client={queryClient}>
+              <ThemeProvider
+                value={colorScheme === 'dark' ? darkTheme : lightTheme}
+              >
+                <Stack
+                  screenOptions={{ headerShown: false }}
+                  // initialRouteName='setup_account'
+                >
+                  <Stack.Screen name='index' />
+                  <Stack.Screen name='onboarding' />
+                  <Stack.Screen name='get-started' />
+                  {/* <Stack.Screen name='setup_account' /> */}
+                  <Stack.Screen name='(auth)' />
+                  <Stack.Screen name='(tabs)' />
+                  <Stack.Screen name='+not-found' />
+                  <Stack.Screen name='account' />
+                </Stack>
+              </ThemeProvider>
+            </QueryClientProvider>
+          </SafeAreaProvider>
+        </Suspense>
+      </BottomSheetModalProvider>
+    </GestureHandlerRootView>
   );
 }

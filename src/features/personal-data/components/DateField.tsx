@@ -1,0 +1,149 @@
+import React, { useState } from 'react';
+import { TouchableOpacity } from 'react-native';
+import { useTheme } from '@react-navigation/native';
+import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
+import { FontSize } from '@/theme/fonts';
+import Calendar from '@/assets/icons/svg/Calendar';
+import { useTranslation } from 'react-i18next';
+import { DatePickerModal } from './DatePickerModal';
+
+export interface DateFieldProps {
+  value?: string;
+  onChange?: (date: string) => void;
+  label?: string;
+  placeholder?: string;
+}
+
+export function DateField({
+  value,
+  onChange,
+  label,
+  placeholder = 'Select date',
+}: DateFieldProps) {
+  const { colors } = useTheme();
+  const { t } = useTranslation('personalData');
+  const [modalVisible, setModalVisible] = useState(false);
+
+  const handleDateSelect = (dateString: string) => {
+    // Convert YYYY-MM-DD to readable format
+    const date = new Date(dateString);
+    const formattedDate = date.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+    onChange?.(formattedDate);
+  };
+
+  const handlePress = () => {
+    setModalVisible(true);
+  };
+
+  // Convert formatted date back to YYYY-MM-DD for calendar
+  const getCalendarDate = (formattedDate: string): string => {
+    if (!formattedDate) return '';
+    try {
+      // Parse "December 22, 1987" format manually
+      if (formattedDate.includes(',')) {
+        const parts = formattedDate.split(',');
+        if (parts.length === 2) {
+          const monthDay = parts[0].trim(); // "December 22"
+          const year = parts[1].trim(); // "1987"
+
+          // Parse month and day
+          const monthDayParts = monthDay.split(' ');
+          if (monthDayParts.length === 2) {
+            const monthName = monthDayParts[0]; // "December"
+            const day = monthDayParts[1]; // "22"
+
+            // Convert month name to number
+            const monthMap: { [key: string]: string } = {
+              January: '01',
+              February: '02',
+              March: '03',
+              April: '04',
+              May: '05',
+              June: '06',
+              July: '07',
+              August: '08',
+              September: '09',
+              October: '10',
+              November: '11',
+              December: '12',
+            };
+
+            const monthNum = monthMap[monthName];
+            if (monthNum) {
+              const paddedDay = day.padStart(2, '0');
+              const isoDate = `${year}-${monthNum}-${paddedDay}`;
+              console.log(
+                '[DateField] Converting:',
+                formattedDate,
+                '→',
+                isoDate,
+              );
+              return isoDate;
+            }
+          }
+        }
+      }
+
+      // Fallback to regular Date parsing
+      const date = new Date(formattedDate);
+      if (isNaN(date.getTime())) {
+        console.log('[DateField] Invalid date:', formattedDate);
+        return '';
+      }
+      const isoDate = date.toISOString().split('T')[0];
+      console.log(
+        '[DateField] Converting (fallback):',
+        formattedDate,
+        '→',
+        isoDate,
+      );
+      return isoDate;
+    } catch (error) {
+      console.log('[DateField] Error converting date:', formattedDate, error);
+      return '';
+    }
+  };
+
+  return (
+    <>
+      <Box gap={6} mb={12}>
+        <Text fontSize={FontSize.MEDIUM} color={colors.text}>
+          {label || t('labels.dateOfBirth')}
+        </Text>
+        <TouchableOpacity onPress={handlePress}>
+          <Box
+            px={12}
+            py={14}
+            borderRadius={12}
+            borderWidth={1}
+            flexDirection='row'
+            alignItems='center'
+            justifyContent='space-between'
+            backgroundColor={colors.background}
+            borderColor={colors.border}
+          >
+            <Text
+              fontSize={FontSize.MEDIUM}
+              color={value ? colors.text : colors.textSecondary}
+            >
+              {value || placeholder}
+            </Text>
+            <Calendar size={16} color={colors.textSecondary} />
+          </Box>
+        </TouchableOpacity>
+      </Box>
+
+      <DatePickerModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+        selectedDate={getCalendarDate(value || '')}
+        onDateSelect={handleDateSelect}
+      />
+    </>
+  );
+}

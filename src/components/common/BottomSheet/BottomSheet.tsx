@@ -1,22 +1,32 @@
-import React, { forwardRef, useImperativeHandle, useRef } from 'react';
+import React, {
+  forwardRef,
+  useImperativeHandle,
+  useRef,
+  useCallback,
+} from 'react';
 import {
-  BottomSheetBackdrop,
   BottomSheetModal,
   BottomSheetView,
   type BottomSheetModalProps,
 } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
+import { Pressable, StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export interface AppBottomSheetRef {
   present: () => void;
   dismiss: () => void;
+  close: () => void;
 }
 
 export interface AppBottomSheetProps
-  extends Omit<BottomSheetModalProps, 'children' | 'ref' | 'snapPoints' | 'index'> {
+  extends Omit<
+    BottomSheetModalProps,
+    'children' | 'ref' | 'snapPoints' | 'index'
+  > {
   children: React.ReactNode;
   snapPoints?: (string | number)[];
-  initialIndex?: number; // default -1 (closed)
+  initialIndex?: number; // default 0 (open)
   enableBackdropClose?: boolean; // default true
 }
 
@@ -24,39 +34,56 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
   (
     {
       children,
-      snapPoints = ['45%'],
-      initialIndex = -1,
+      snapPoints = ['50%'],
+      initialIndex = 0,
       enableBackdropClose = true,
       ...rest
     },
     ref,
   ) => {
-    const sheetRef = useRef<BottomSheetModal>(null);
+    const bottomSheetModalRef = useRef<BottomSheetModal>(null);
     const { colors } = useTheme();
+    const insets = useSafeAreaInsets();
 
     useImperativeHandle(ref, () => ({
-      present: () => sheetRef.current?.present(),
-      dismiss: () => sheetRef.current?.dismiss(),
+      present: () => bottomSheetModalRef.current?.present(),
+      dismiss: () => bottomSheetModalRef.current?.dismiss(),
+      close: () => bottomSheetModalRef.current?.close(),
     }));
+
+    const CustomBackdrop = useCallback(
+      ({ animatedIndex, style }: any) => (
+        <Pressable
+          style={[
+            StyleSheet.absoluteFillObject,
+            {
+              backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            },
+            style,
+          ]}
+          onPress={() =>
+            enableBackdropClose && bottomSheetModalRef.current?.close()
+          }
+        />
+      ),
+      [enableBackdropClose],
+    );
 
     return (
       <BottomSheetModal
-        ref={sheetRef}
+        ref={bottomSheetModalRef}
         index={initialIndex}
         snapPoints={snapPoints}
-        backdropComponent={(props) => (
-          <BottomSheetBackdrop
-            {...props}
-            appearsOnIndex={0}
-            disappearsOnIndex={-1}
-            pressBehavior={enableBackdropClose ? 'close' : 'none'}
-          />
-        )}
+        enablePanDownToClose={true}
+        enableOverDrag={false}
+        backdropComponent={CustomBackdrop}
         backgroundStyle={{ backgroundColor: colors.card, borderRadius: 20 }}
         handleIndicatorStyle={{ backgroundColor: colors.border }}
         {...rest}
       >
-        <BottomSheetView>{children}</BottomSheetView>
+        <BottomSheetView style={{ paddingBottom: insets.bottom + 16 }}>
+          {children}
+        </BottomSheetView>
       </BottomSheetModal>
     );
   },
@@ -65,5 +92,3 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
 BottomSheet.displayName = 'BottomSheet';
 
 export default BottomSheet;
-
-
