@@ -11,6 +11,7 @@ export const lightColors = {
   background: colors.greyscale[0],
   surface: colors.greyscale[25],
   error: colors.error[100],
+  errorInputBg: colors.error[0],
 
   border: colors.greyscale[100],
   separator: colors.greyscale[100],
@@ -25,6 +26,7 @@ export const lightColors = {
   link: colors.success[100], // #40C4AA
   overlay: 'rgba(0,0,0,0.5)',
   font: colors.blue[500],
+
   fontBg: colors.blue[50],
   notFontBg: colors.greyscale[25],
   backgroundNews: colors.greyscale[25],
@@ -34,6 +36,7 @@ export const lightColors = {
   iconBookMark: colors.warning[100],
   borderBackground: colors.blue[500],
   palette: colors,
+  topicHashTagBg: colors.greyscale[50],
 
   card: colors.greyscale[0],
   rankPrimary: colors.greyscale[200],
@@ -52,6 +55,7 @@ export const darkColors: ColorType = {
   background: colors.greyscale[800],
   surface: colors.greyscale[900],
   error: colors.error[100],
+  errorInputBg: colors.greyscale[800],
 
   border: colors.greyscale[700],
   separator: colors.greyscale[700],
@@ -75,6 +79,7 @@ export const darkColors: ColorType = {
   iconBookMark: colors.warning[100],
   borderBackground: colors.blue[500],
   palette: colors,
+  topicHashTagBg: colors.greyscale[800],
 
   card: colors.greyscale[800],
   rankPrimary: colors.greyscale[200],
@@ -93,6 +98,7 @@ export const lightColorsInternal: ColorType = {
   background: colors.greyscale[0],
   surface: colors.greyscale[25],
   error: colors.error[100],
+  errorInputBg: colors.error[0],
 
   border: colors.greyscale[100],
   separator: colors.greyscale[100],
@@ -116,6 +122,7 @@ export const lightColorsInternal: ColorType = {
   iconBookMark: colors.warning[100],
   borderBackground: colors.blue[500],
   palette: colors,
+  topicHashTagBg: colors.greyscale[50],
 
   card: colors.greyscale[0],
   rankPrimary: colors.greyscale[200],
@@ -134,6 +141,7 @@ export const darkColorsInternal: ColorType = {
   background: colors.greyscale[900],
   surface: colors.greyscale[800],
   error: colors.error[100],
+  errorInputBg: colors.greyscale[800],
 
   border: colors.greyscale[700],
   separator: colors.greyscale[700],
@@ -157,6 +165,7 @@ export const darkColorsInternal: ColorType = {
   iconBookMark: colors.warning[100],
   borderBackground: colors.blue[500],
   palette: colors,
+  topicHashTagBg: colors.greyscale[800],
 
   card: colors.greyscale[800],
   rankPrimary: colors.greyscale[200],

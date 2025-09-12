@@ -42,6 +42,7 @@ const initI18n = () => {
       'saved',
       'home',
       'auth',
+      'publishers',
     ],
   });
 };

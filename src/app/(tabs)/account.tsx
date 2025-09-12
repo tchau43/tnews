@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { StyleSheet, ScrollView } from 'react-native';
+import { StyleSheet, ScrollView, useWindowDimensions } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,6 +17,8 @@ export default function AccountScreen() {
   const { top } = useSafeAreaInsets();
   const { t } = useTranslation('account');
   const [showLogoutDialog, setShowLogoutDialog] = React.useState(false);
+  const { height: windowHeight } = useWindowDimensions();
+  const [scrollEnabled, setScrollEnabled] = React.useState(false);
 
   const handleLogout = useCallback(() => {
     setShowLogoutDialog(true);
@@ -37,13 +39,12 @@ export default function AccountScreen() {
   }, []);
 
   return (
-    <Box pt={top + 16} backgroundColor={colors.surface}>
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+    <Box flex={1} backgroundColor={colors.surface}>
+      <Box flex={1}>
         <UserProfile name='John Doe' email='johndoe@example.com' />
-
         <Box
-          mt={32}
-          py={16}
+          // mt={32}
+          py={32}
           backgroundColor={colors.background}
           borderTopLeftRadius={16}
           borderTopRightRadius={16}
@@ -121,17 +122,12 @@ export default function AccountScreen() {
                   labelColor={colors.error}
                   iconColor={colors.error}
                 />
-                <Item
-                  icon='Globe'
-                  label='go to internal'
-                  href='/(internal)'
-                />
+                <Item icon='Globe' label='go to internal' href='/(internal)' />
               </Section>
             </Box>
           </Box>
         </Box>
-      </ScrollView>
-
+      </Box>
       <LogoutDialog
         visible={showLogoutDialog}
         onClose={handleCancelLogout}

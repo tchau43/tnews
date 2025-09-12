@@ -9,11 +9,11 @@ import { useRouter } from 'expo-router';
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Dimensions, FlatList, TouchableOpacity } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 import onboardingIcon1 from '@/assets/svg/onboardingIcon1';
 import onboardingIcon2 from '@/assets/svg/onboardingIcon2';
 import onboardingIcon3 from '@/assets/svg/onboardingIcon3';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -21,6 +21,7 @@ export default function Onboarding() {
   const router = useRouter();
   const { colors } = useTheme();
   const { t } = useTranslation('onboarding');
+  const { bottom } = useSafeAreaInsets();
   // If you have a custom type for translation keys, add "getStarted" to it.
   // Example: If you use a type/interface for keys, update it like below:
 
@@ -154,16 +155,15 @@ export default function Onboarding() {
   };
 
   return (
-    <SafeAreaView style={style.container}>
+    <Box flex={1} style={style.container} pb={bottom}>
       <Box flexDirection='row' alignItems='center'>
         <Box flex={1}>
           <ProgressBar />
         </Box>
+      </Box>
 
-        <TouchableOpacity
-          style={{ position: 'absolute', top: 89, right: 24 }}
-          onPress={handleSkip}
-        >
+      <Box flexDirection='row' mt={24} px={24} justifyContent='flex-end'>
+        <TouchableOpacity onPress={handleSkip}>
           <Text fontSize={14} color={colors.primary}>
             {t('skip')}
           </Text>
@@ -200,6 +200,6 @@ export default function Onboarding() {
           }}
         />
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }

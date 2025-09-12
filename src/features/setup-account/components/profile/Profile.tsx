@@ -1,7 +1,6 @@
 import React from 'react';
 import { ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import {
-  SafeAreaView,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 import { useForm } from 'react-hook-form';
@@ -46,10 +45,7 @@ export default function ProfileScreen() {
   };
 
   return (
-    <SafeAreaView
-      style={{ flex: 1, backgroundColor: colors.surface }}
-      edges={['bottom']}
-    >
+    <Box flex={1} bgColor={colors.surface} pb={bottom}>
       <Box backgroundColor={colors.surface} flex={1}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -147,6 +143,6 @@ export default function ProfileScreen() {
           />
         </KeyboardAvoidingView>
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }
