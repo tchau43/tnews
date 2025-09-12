@@ -6,6 +6,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { CountryList } from 'react-native-country-codes-picker';
 import { FontSize } from '@/theme/fonts';
+import { Search01 } from '@/assets/icons/svg/Search01';
 
 export interface CountryPickerSheetRef {
   open: () => void;
@@ -66,6 +67,7 @@ const CountryPickerSheet = forwardRef<CountryPickerSheetRef, CountryPickerSheetP
             height={52}
             paddingX={12}
           >
+            <Search01 size={24} color={colors.text} style={{ marginRight: 12, marginLeft: 4 }} />
             <RNTextInput
               value={searchValue}
               onChangeText={setSearchValue}
