@@ -1,5 +1,5 @@
 import { MMKV } from 'react-native-mmkv';
-import { getOrCreateMMKVKey } from './mmkvKey';
+import { getOrCreateMMKVKey } from '../utils/encryptionKeyManager';
 
 let _storage: MMKV | null = null;
 export let tokenStorageReady: Promise<void> | undefined;
