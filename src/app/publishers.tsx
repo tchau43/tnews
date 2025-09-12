@@ -44,6 +44,7 @@ export default function Publishers() {
         renderItem={({ item }) => (
           <PublisherItem
             {...item}
+            clickable
             isFollowing={following.includes(item.id)}
             onToggleFollow={() => handleToggleFollow(item.id)}
           />

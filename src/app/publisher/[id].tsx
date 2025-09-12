@@ -8,7 +8,7 @@ import { useTheme } from '@react-navigation/native';
 import { ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { Header } from '@/components/common/Header/Header';
 import { useGetPublisherDetail } from '@/features/author/hooks/useGetPublisherDetail';
-import Publisher from '@/features/author/components/PublisherItem';
+import PublisherItem from '@/features/author/components/PublisherItem';
 import { useLocalSearchParams } from 'expo-router';
 
 export default function PublisherDetail() {
@@ -33,28 +33,30 @@ export default function PublisherDetail() {
             <ActivityIndicator size={'large'} color={colorsTheme.primary} />
           </Box>
         ) : publisherData ? (
-          <Publisher {...publisherData} />
+          <>
+            <PublisherItem {...publisherData} clickable={false} />
+            <FlatList
+              data={postsData ?? []}
+              keyExtractor={item => item.id}
+              renderItem={({ item }) => <PostItem {...item} />}
+              ListEmptyComponent={
+                isFetchingPosts || isPlaceholderData ? (
+                  <ActivityIndicator color={colorsTheme.primary} />
+                ) : (
+                  <Text color={colors.greyscale[400]}>No posts yet</Text>
+                )
+              }
+              refreshControl={
+                <RefreshControl
+                  refreshing={isRefetchingPosts}
+                  onRefresh={refetchPosts}
+                />
+              }
+            />
+          </>
         ) : (
           <Text>No publisher found</Text>
         )}
-        <FlatList
-          data={postsData ?? []}
-          keyExtractor={item => item.id}
-          renderItem={({ item }) => <PostItem {...item} />}
-          ListEmptyComponent={
-            isFetchingPosts || isPlaceholderData ? (
-              <ActivityIndicator color={colorsTheme.primary} />
-            ) : (
-              <Text color={colors.greyscale[400]}>No posts yet</Text>
-            )
-          }
-          refreshControl={
-            <RefreshControl
-              refreshing={isRefetchingPosts}
-              onRefresh={refetchPosts}
-            />
-          }
-        />
       </Box>
     </Box>
   );

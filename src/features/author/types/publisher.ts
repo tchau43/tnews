@@ -5,4 +5,5 @@ export type PublisherDetail = {
   isFollowed?: boolean;
   storiesCount: number;
   followersCount: number;
+  clickable?: boolean;
 };

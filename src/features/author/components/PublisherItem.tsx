@@ -25,12 +25,15 @@ export default function PublisherItem(props: PublisherDetail) {
         justifyContent='space-between'
       >
         <Box
-          onPress={() =>
-            router.push({
-              pathname: '/publisher/[id]',
-              params: { id: props.id },
-            })
-          }
+          disabled={!props.clickable}
+          onPress={() => {
+            if (props.clickable) {
+              router.replace({
+                pathname: '/publisher/[id]',
+                params: { id: props.id },
+              });
+            }
+          }}
         >
           <Box flexDirection='row' justifyContent='flex-start'>
             {props.avatarUrl ? (
