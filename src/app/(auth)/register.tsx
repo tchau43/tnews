@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -16,9 +16,10 @@ import { FontSize } from '@/theme/fonts';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
+import KeyboardView from '@/components/common/KeyboardView';
 
 export default function RegisterScreen() {
-  const insets = useSafeAreaInsets()
+  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
@@ -45,11 +46,8 @@ export default function RegisterScreen() {
   });
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      style={{ flex: 1 }}
-    >
-      <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
+    <KeyboardView style={{ flex: 1 }}>
+      <Box flex={1} bgColor={colors.surface} pt={insets.top}>
         <Box mt={16} mb={10} px={24} backgroundColor={colors.surface}>
           <Box height={40}>
             <Text fontSize={24} fontWeight='bold'>
@@ -66,7 +64,7 @@ export default function RegisterScreen() {
           borderTopRightRadius={24}
           px={24}
           pt={32}
-          pb={6}
+          pb={insets.bottom + 6}
           backgroundColor={colors.background}
           flex={1}
         >
@@ -173,7 +171,7 @@ export default function RegisterScreen() {
             </Box>
           </Box>
           {/* Discord Login */}
-          <Box mt={24} mb={58}>
+          <Box mt={24} mb={38}>
             <Box flexDirection='row' alignItems='center'>
               <Box
                 flex={1}
@@ -241,6 +239,6 @@ export default function RegisterScreen() {
           </Box>
         </Box>
       </Box>
-    </KeyboardAvoidingView>
+    </KeyboardView>
   );
 }
