@@ -74,7 +74,7 @@ export const en = {
     deleteAccount: 'Delete Account',
     about: 'About',
     supportCenter: 'Support Center',
-    privacyPolicy: 'Privacy Policy',
+    privacyPolicy: 'Privacy & Policy',
     language: 'Language',
     pushNotification: 'Push Notifications',
     termsAndConditions: 'Terms and Conditions',
