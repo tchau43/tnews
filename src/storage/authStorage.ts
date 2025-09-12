@@ -2,46 +2,46 @@ import * as SecureStore from 'expo-secure-store';
 
 const K_ACCESS = 'auth.accessToken';
 const K_REFRESH = 'auth.refreshToken';
-
-let _cachedAccessToken: string | null = null;
-let _cachedRefreshToken: string | null = null;
+const UNSET = Symbol('unset');
+let _cachedAccessToken: string | undefined | typeof UNSET = UNSET;
+let _cachedRefreshToken: string | undefined | typeof UNSET = UNSET;
 
 const SECURE_OPTS: SecureStore.SecureStoreOptions = {
   requireAuthentication: false,
 };
 
 export async function setAccessToken(token: string): Promise<void> {
-  await SecureStore.setItemAsync(K_ACCESS, token, SECURE_OPTS);
   _cachedAccessToken = token;
+  await SecureStore.setItemAsync(K_ACCESS, token, SECURE_OPTS);
 }
 
 export async function getAccessToken(): Promise<string | undefined> {
-  if (_cachedAccessToken !== null) return _cachedAccessToken || undefined;
+  if (_cachedAccessToken !== UNSET) return _cachedAccessToken;
   const v = await SecureStore.getItemAsync(K_ACCESS);
-  _cachedAccessToken = v ?? null;
+  if (_cachedAccessToken === UNSET) _cachedAccessToken = v ?? undefined;
   return v ?? undefined;
 }
 
 export async function clearAccessToken(): Promise<void> {
+  _cachedAccessToken = undefined;
   await SecureStore.deleteItemAsync(K_ACCESS);
-  _cachedAccessToken = null;
 }
 
 export async function setRefreshToken(token: string): Promise<void> {
-  await SecureStore.setItemAsync(K_REFRESH, token, SECURE_OPTS);
   _cachedRefreshToken = token;
+  await SecureStore.setItemAsync(K_REFRESH, token, SECURE_OPTS);
 }
 
 export async function getRefreshToken(): Promise<string | undefined> {
-  if (_cachedRefreshToken !== null) return _cachedRefreshToken || undefined;
+  if (_cachedRefreshToken !== UNSET) return _cachedRefreshToken;
   const v = await SecureStore.getItemAsync(K_REFRESH);
-  _cachedRefreshToken = v ?? null;
+  if (_cachedRefreshToken === UNSET) _cachedRefreshToken = v ?? undefined;
   return v ?? undefined;
 }
 
 export async function clearRefreshToken(): Promise<void> {
+  _cachedRefreshToken = undefined;
   await SecureStore.deleteItemAsync(K_REFRESH);
-  _cachedRefreshToken = null;
 }
 
 export async function clearAllAuth(): Promise<void> {
