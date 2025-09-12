@@ -25,9 +25,18 @@ export function DateField({
   const { t } = useTranslation('personalData');
   const [modalVisible, setModalVisible] = useState(false);
 
+  const getTodayISO = (): string => {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
   const handleDateSelect = (dateString: string) => {
-    // Convert YYYY-MM-DD to readable format
-    const date = new Date(dateString);
+    const todayISO = getTodayISO();
+    const normalizedISO = dateString > todayISO ? todayISO : dateString;
+    const date = new Date(normalizedISO);
     const formattedDate = date.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
@@ -40,24 +49,19 @@ export function DateField({
     setModalVisible(true);
   };
 
-  // Convert formatted date back to YYYY-MM-DD for calendar
   const getCalendarDate = (formattedDate: string): string => {
     if (!formattedDate) return '';
     try {
-      // Parse "December 22, 1987" format manually
       if (formattedDate.includes(',')) {
         const parts = formattedDate.split(',');
         if (parts.length === 2) {
-          const monthDay = parts[0].trim(); // "December 22"
-          const year = parts[1].trim(); // "1987"
+          const monthDay = parts[0].trim();
+          const year = parts[1].trim();
 
-          // Parse month and day
           const monthDayParts = monthDay.split(' ');
           if (monthDayParts.length === 2) {
-            const monthName = monthDayParts[0]; // "December"
-            const day = monthDayParts[1]; // "22"
-
-            // Convert month name to number
+            const monthName = monthDayParts[0];
+            const day = monthDayParts[1];
             const monthMap: { [key: string]: string } = {
               January: '01',
               February: '02',
@@ -89,7 +93,6 @@ export function DateField({
         }
       }
 
-      // Fallback to regular Date parsing
       const date = new Date(formattedDate);
       if (isNaN(date.getTime())) {
         console.log('[DateField] Invalid date:', formattedDate);
@@ -141,8 +144,9 @@ export function DateField({
       <DatePickerModal
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
-        selectedDate={getCalendarDate(value || '')}
+        selectedDate={getCalendarDate(value || '') || undefined}
         onDateSelect={handleDateSelect}
+        maxDate={getTodayISO()}
       />
     </>
   );
