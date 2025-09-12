@@ -34,7 +34,6 @@ const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
           flexDirection='row'
           flexWrap='wrap'
           mt={24}
-          gap={8}
           rowGap={16}
           columnGap={12}
         >
@@ -63,7 +62,7 @@ const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
         />
 
         <Button
-          variant='secondary'
+          variant='text'
           text={t('topics.skip')}
           contentStyle={{ paddingHorizontal: 13.5 }}
           textStyle={{ fontWeight: 'semibold', fontSize: 16 }}

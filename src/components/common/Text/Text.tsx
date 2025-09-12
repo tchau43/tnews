@@ -1,8 +1,8 @@
+import { fonts } from '@/theme/fonts';
+import { useTheme } from '@react-navigation/native';
 import React, { useMemo } from 'react';
 import type { ColorValue, TextProps as RNTextProps } from 'react-native';
 import { Text as RNText } from 'react-native';
-import { useTheme } from '@react-navigation/native';
-import { fonts } from '@/theme/fonts';
 
 export type FontWeight = 'light' | 'normal' | 'medium' | 'semibold' | 'bold';
 

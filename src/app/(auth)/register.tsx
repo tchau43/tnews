@@ -5,17 +5,16 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-// import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button/Button';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
 import DiscordIcon from '@/assets/icons/DiscordIcon';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { FontSize } from '@/theme/fonts';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function RegisterScreen() {
   const { colors } = useTheme();
@@ -23,6 +22,7 @@ export default function RegisterScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { t } = useTranslation('auth');
+  const insets = useSafeAreaInsets();
   const authSchema = z
     .object({
       email: z.email(t('error.emailError')),
@@ -40,10 +40,11 @@ export default function RegisterScreen() {
   } = useForm({
     resolver: zodResolver(authSchema),
     defaultValues: { email: '', password: '', confirmPassword: '' },
+    mode: 'onBlur',
   });
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
+    <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
       <Box mt={16} mb={10} px={24} backgroundColor={colors.surface}>
         <Box height={40}>
           <Text fontSize={24} fontWeight='bold'>
@@ -137,7 +138,9 @@ export default function RegisterScreen() {
         </Box>
 
         <Box px={24} mt={16} alignItems='center'>
-          <Text fontSize={FontSize.MEDIUM}>{t('login.signup.byRegistering')}</Text>
+          <Text fontSize={FontSize.MEDIUM}>
+            {t('login.signup.byRegistering')}
+          </Text>
           <Box flexDirection='row' alignItems='center' justifyContent='center'>
             <TouchableOpacity onPress={() => {}}>
               <Text color={colors.palette.blue[500]} fontWeight='semibold'>
@@ -155,7 +158,7 @@ export default function RegisterScreen() {
         </Box>
         {/* Discord Login */}
         <Box px={24} mt={24} mb={58} flex={1}>
-          <Box flexDirection='row' alignItems='center' mb={16}>
+          <Box flexDirection='row' alignItems='center'>
             <Box
               flex={1}
               height={1}
@@ -214,13 +217,13 @@ export default function RegisterScreen() {
           <Text fontSize={14} color={colors.textSecondary}>
             {t('login.signup.alreadyHaveAccount')}{' '}
           </Text>
-          <TouchableOpacity onPress={() => router.push('/login')}>
+          <TouchableOpacity onPress={() => router.replace('/login')}>
             <Text fontSize={14} color={colors.primary} fontWeight='semibold'>
               {t('login.signup.login')}
             </Text>
           </TouchableOpacity>
         </Box>
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }

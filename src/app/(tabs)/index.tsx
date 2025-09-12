@@ -1,22 +1,23 @@
-import React, { useEffect, useState } from 'react';
-import { StyleSheet, ScrollView, TextInput } from 'react-native';
+import React from 'react';
+import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { Box } from '@/components/common/Layout/Box';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { HeaderHome } from '@/features/home/component/HeaderHome';
-import { HomeTopic } from '@/features/home/component/HomeTopic';
-import { EventCard } from '@/features/home/component/EventCard';
-import { RecentNewsSection } from '@/features/home/component/RecentNews';
-import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSection';
-import { useTheme } from '@react-navigation/native';
 import {
   categories,
   featuredEvent,
   recentNews,
   trendingNews,
 } from '@/features/home/api';
-import IconSearch from '@/assets/icons/IconSearch';
+import { EventCard } from '@/features/home/component/EventCard';
+import { HeaderHome } from '@/features/home/component/HeaderHome';
+import { HomeTopic } from '@/features/home/component/HomeTopic';
+import { RecentNewsSection } from '@/features/home/component/RecentNews';
+import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSection';
+import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ScrollView, StyleSheet, TextInput } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const HomeScreen = () => {
   const router = useRouter();
@@ -25,12 +26,8 @@ const HomeScreen = () => {
   const { colors } = useTheme();
   const { t } = useTranslation('home');
 
-  // useEffect(() => {
-  //   router.replace('/setup_account')
-  // }, [])
-
   return (
-    <Box paddingTop={top} backgroundColor={colors.background} flex={1}>
+    <Box paddingTop={top} backgroundColor={colors.surface} flex={1}>
       <HeaderHome
         name='Polina Shemanova'
         greeting={t('greetings')}
@@ -47,7 +44,7 @@ const HomeScreen = () => {
           height={52}
           marginY={10}
         >
-          <IconSearch color={colors.textSecondary} size={18} />
+          <SearchIcon color={colors.textSecondary} size={18} />
           <TextInput
             placeholder={t('search')}
             placeholderTextColor={colors.textSecondary}

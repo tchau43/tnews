@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
 import { TextInput, TouchableOpacity } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
@@ -9,6 +8,7 @@ import { router } from 'expo-router';
 import Letter from '@/assets/icons/Letter';
 import { Header } from '@/components/common/Header/Header';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function OTPScreen() {
   const otpLength = 5;
@@ -17,7 +17,7 @@ export default function OTPScreen() {
   const { t } = useTranslation('auth');
   const inputRefs = useRef<Array<TextInput | null>>([]);
   const isComplete = otp.every(d => d.length === 1);
-
+  const insets = useSafeAreaInsets();
   const handleChange = (text: string, idx: number) => {
     if (!/^\d*$/.test(text)) return;
     const chars = text.split('').slice(0, otpLength - idx);
@@ -44,12 +44,7 @@ export default function OTPScreen() {
   };
 
   return (
-    <SafeAreaView
-      style={{
-        flex: 1,
-        backgroundColor: colors.surface,
-      }}
-    >
+    <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
       <Box px={24} pt={16}>
         <Header title={t('login.forgotPasswordScreen.title')} />
       </Box>
@@ -162,6 +157,6 @@ export default function OTPScreen() {
           />
         </Box>
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }

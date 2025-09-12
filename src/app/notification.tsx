@@ -1,12 +1,12 @@
-import React from 'react';
-import { FlatList, StyleSheet } from 'react-native';
-import { useTheme } from '@react-navigation/native';
+import { Header } from '@/components/common/Header/HeaderBar';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { NotificationSection } from '@/features/home/component/NotificationSection';
 import { useNotificationSections } from '@/features/home/hooks/useNotificationSections';
-import { Header } from '@/components/common/Header/HeaderBar';
+import { useTheme } from '@react-navigation/native';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { FlatList, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function NotificationScreen() {
@@ -32,13 +32,13 @@ export default function NotificationScreen() {
   }
 
   return (
-    <Box backgroundColor={colors.background} paddingTop={top} flex={1}>
-      <Header title={t('notification')} showMore={false} />
+    <Box backgroundColor={colors.surface} paddingTop={top} flex={1}>
+      <Header title={t('notification')} />
       <FlatList
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
         data={sections}
-         keyExtractor={(item, index) => `${item.title}-${index}`}
+        keyExtractor={(item, index) => `${item.title}-${index}`}
         renderItem={({ item }) => (
           <NotificationSection title={item.title} data={item.data} />
         )}

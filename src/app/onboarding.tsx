@@ -1,19 +1,19 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, { useState, useRef } from 'react';
-import { TouchableOpacity, FlatList, Dimensions, Animated } from 'react-native';
-import { useTheme } from '@react-navigation/native';
-import { useRouter } from 'expo-router';
+import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import Button from '@/components/common/Button';
-import { style } from '@/theme/style';
 import { useDeviceStore } from '@/store/deviceStore';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { style } from '@/theme/style';
+import { useTheme } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
+import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Animated, Dimensions, FlatList, TouchableOpacity } from 'react-native';
 
 import onboardingIcon1 from '@/assets/svg/onboardingIcon1';
 import onboardingIcon2 from '@/assets/svg/onboardingIcon2';
 import onboardingIcon3 from '@/assets/svg/onboardingIcon3';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -21,6 +21,7 @@ export default function Onboarding() {
   const router = useRouter();
   const { colors } = useTheme();
   const { t } = useTranslation('onboarding');
+  const { bottom } = useSafeAreaInsets();
   // If you have a custom type for translation keys, add "getStarted" to it.
   // Example: If you use a type/interface for keys, update it like below:
 
@@ -118,52 +119,51 @@ export default function Onboarding() {
   // Progress bar component với animation
   const ProgressBar = () => {
     return (
-          <Box flex={1} flexDirection='row' mt={60} px={24}>
-      {[0, 1, 2].map(index => {
-        const inputRange = [
-          (index - 1) * screenWidth,
-          index * screenWidth,
-          (index + 1) * screenWidth,
-        ];
+      <Box flex={1} flexDirection='row' mt={60} px={24}>
+        {[0, 1, 2].map(index => {
+          const inputRange = [
+            (index - 1) * screenWidth,
+            index * screenWidth,
+            (index + 1) * screenWidth,
+          ];
 
-        const backgroundColor = scrollX.interpolate({
-          inputRange,
-          outputRange: [
-            colors.palette.greyscale[100],
-            colors.primary,
-            colors.palette.greyscale[100],
-          ],
-          extrapolate: 'clamp',
-        });
+          const backgroundColor = scrollX.interpolate({
+            inputRange,
+            outputRange: [
+              colors.palette.greyscale[100],
+              colors.primary,
+              colors.palette.greyscale[100],
+            ],
+            extrapolate: 'clamp',
+          });
 
-        return (
-          <Animated.View
-            key={index}
-            style={{
-              flex: 1,
-              height: 4,
-              borderRadius: 16,
-              backgroundColor, // Sử dụng animated backgroundColor
-              marginHorizontal: 2,
-            }}
-          />
-        );
-      })}
-    </Box>
+          return (
+            <Animated.View
+              key={index}
+              style={{
+                flex: 1,
+                height: 4,
+                borderRadius: 16,
+                backgroundColor, // Sử dụng animated backgroundColor
+                marginHorizontal: 2,
+              }}
+            />
+          );
+        })}
+      </Box>
     );
   };
 
   return (
-    <SafeAreaView style={style.container}>
+    <Box flex={1} style={style.container} pb={bottom}>
       <Box flexDirection='row' alignItems='center'>
         <Box flex={1}>
           <ProgressBar />
         </Box>
+      </Box>
 
-        <TouchableOpacity
-          style={{ position: 'absolute', top: 89, right: 24 }}
-          onPress={handleSkip}
-        >
+      <Box flexDirection='row' mt={24} px={24} justifyContent='flex-end'>
+        <TouchableOpacity onPress={handleSkip}>
           <Text fontSize={14} color={colors.primary}>
             {t('skip')}
           </Text>
@@ -200,6 +200,6 @@ export default function Onboarding() {
           }}
         />
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }

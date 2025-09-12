@@ -1,22 +1,26 @@
-import 'react-native-reanimated';
-import { Stack } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import React, { Suspense, useEffect } from 'react';
-import { QueryClientProvider } from '@tanstack/react-query';
 import initI18n from '@/i18n/config';
+import { queryClient } from '@/lib/react-query';
 import { darkTheme, lightTheme } from '@/theme';
 import { ThemeProvider } from '@react-navigation/native';
-import { queryClient } from '@/lib/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import React, { Suspense, useEffect } from 'react';
 import { useColorScheme } from 'react-native';
-import { AsyncFont } from '@/components/common/AsyncFont/AsyncFont';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import 'react-native-reanimated';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { FontLoader } from '@/components/common/FontLoader/FontLoader';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 initI18n();
-SplashScreen.preventAutoHideAsync();
+void SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function SplashFallback() {
   useEffect(
     () => () => {
-      SplashScreen.hideAsync();
+      SplashScreen.hideAsync().catch(() => {});
     },
     [],
   );
@@ -25,62 +29,38 @@ function SplashFallback() {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+
   return (
-    <Suspense fallback={<SplashFallback />}>
-      <AsyncFont
-        src={require('../assets/fonts/Inter-Light.ttf')}
-        fontFamily='Inter-Light'
-      />
-      <AsyncFont
-        src={require('../assets/fonts/Inter-LightItalic.ttf')}
-        fontFamily='Inter-LightItalic'
-      />
-      <AsyncFont
-        src={require('../assets/fonts/Inter-Regular.ttf')}
-        fontFamily='Inter-Regular'
-      />
-      <AsyncFont
-        src={require('../assets/fonts/Inter-Italic.ttf')}
-        fontFamily='Inter-Italic'
-      />
-      <AsyncFont
-        src={require('../assets/fonts/Inter-Medium.ttf')}
-        fontFamily='Inter-Medium'
-      />
-      <AsyncFont
-        src={require('../assets/fonts/Inter-MediumItalic.ttf')}
-        fontFamily='Inter-MediumItalic'
-      />
-      <AsyncFont
-        src={require('../assets/fonts/Inter-SemiBold.ttf')}
-        fontFamily='Inter-SemiBold'
-      />
-      <AsyncFont
-        src={require('../assets/fonts/Inter-SemiBoldItalic.ttf')}
-        fontFamily='Inter-SemiBoldItalic'
-      />
-      <AsyncFont
-        src={require('../assets/fonts/Inter-Bold.ttf')}
-        fontFamily='Inter-Bold'
-      />
-      <AsyncFont
-        src={require('../assets/fonts/Inter-BoldItalic.ttf')}
-        fontFamily='Inter-BoldItalic'
-      />
-      <QueryClientProvider client={queryClient}>
-        <ThemeProvider value={colorScheme === 'dark' ? darkTheme : lightTheme}>
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name='index' />
-            <Stack.Screen name='onboarding' />
-            <Stack.Screen name='get-started' />
-            <Stack.Screen name='setup_account' />
-            <Stack.Screen name='(tabs)' />
-            <Stack.Screen name='(auth)' />
-            <Stack.Screen name='(internal)' />
-              <Stack.Screen name="account" />
-          </Stack>
-        </ThemeProvider>
-      </QueryClientProvider>
-    </Suspense>
+    <>
+      <Suspense fallback={<SplashFallback />}>
+        <FontLoader />
+        <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+        <GestureHandlerRootView style={{ flex: 1 }}>
+          <SafeAreaProvider>
+            <QueryClientProvider client={queryClient}>
+              <ThemeProvider
+                value={colorScheme === 'dark' ? darkTheme : lightTheme}
+              >
+                <BottomSheetModalProvider>
+                  <Stack
+                    screenOptions={{ headerShown: false }}
+                    // initialRouteName='setup_account'
+                  >
+                    <Stack.Screen name='index' />
+                    <Stack.Screen name='onboarding' />
+                    <Stack.Screen name='get-started' />
+                    {/* <Stack.Screen name='setup_account' /> */}
+                    <Stack.Screen name='(auth)' />
+                    <Stack.Screen name='(tabs)' />
+                    <Stack.Screen name='+not-found' />
+                    <Stack.Screen name='account' />
+                  </Stack>
+                </BottomSheetModalProvider>
+              </ThemeProvider>
+            </QueryClientProvider>
+          </SafeAreaProvider>
+        </GestureHandlerRootView>
+      </Suspense>
+    </>
   );
 }
