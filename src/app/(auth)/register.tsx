@@ -157,7 +157,7 @@ export default function RegisterScreen() {
         </Box>
         {/* Discord Login */}
         <Box px={24} mt={24} mb={58} flex={1}>
-          <Box flexDirection='row' alignItems='center' mb={16}>
+          <Box flexDirection='row' alignItems='center'>
             <Box
               flex={1}
               height={1}
@@ -216,7 +216,7 @@ export default function RegisterScreen() {
           <Text fontSize={14} color={colors.textSecondary}>
             {t('login.signup.alreadyHaveAccount')}{' '}
           </Text>
-          <TouchableOpacity onPress={() => router.push('/login')}>
+          <TouchableOpacity onPress={() => router.replace('/login')}>
             <Text fontSize={14} color={colors.primary} fontWeight='semibold'>
               {t('login.signup.login')}
             </Text>
