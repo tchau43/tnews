@@ -3,11 +3,13 @@ import React, {
   useImperativeHandle,
   useRef,
   useCallback,
+  useMemo,
 } from 'react';
 import {
   BottomSheetModal,
   BottomSheetView,
   type BottomSheetModalProps,
+  type BottomSheetBackdropProps,
 } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
 import { Pressable, StyleSheet } from 'react-native';
@@ -52,7 +54,7 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
     }));
 
     const CustomBackdrop = useCallback(
-      ({ animatedIndex, style }: any) => (
+      ({ animatedIndex, style }: BottomSheetBackdropProps) => (
         <Pressable
           style={[
             StyleSheet.absoluteFillObject,
@@ -69,11 +71,12 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       [enableBackdropClose],
     );
 
+    const memoSnapPoints = useMemo(() => snapPoints, [snapPoints]);
     return (
       <BottomSheetModal
         ref={bottomSheetModalRef}
         index={initialIndex}
-        snapPoints={snapPoints}
+        snapPoints={memoSnapPoints}
         enablePanDownToClose={true}
         enableOverDrag={false}
         backdropComponent={CustomBackdrop}

@@ -16,7 +16,7 @@ import TextField from '@/components/common/TextField/TextField';
 import CountryPickerSheet, { type CountryPickerSheetRef } from '@/components/common/CountryPickerSheet/CountryPickerSheet';
 import type { Control, FieldValues, Path } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Search01 } from '@/assets/icons/svg/Search01';
+// import { Search01 } from '@/assets/icons/svg/Search01';
 
 export interface PhoneFieldProps<FV extends FieldValues> {
   control: Control<FV>;
@@ -63,27 +63,6 @@ export function PhoneField<FV extends FieldValues>({
     };
   });
 
-  // Custom renderer for each country option
-  const CountryItemTemplate = (props: any) => {
-    const { item, name, onPress, style } = props;
-    return (
-      <TouchableOpacity
-        onPress={() => onPress?.(item)}
-        style={[style, { backgroundColor: colors.background, paddingVertical: 4 }]}
-        accessibilityRole='button'
-      >
-        <Box flexDirection='row' alignItems='center' px={20}>
-          <Text fontSize={32} color={colors.text} style={{ marginRight: 12 }}>
-            {item?.flag}
-          </Text>
-          <Text fontSize={FontSize.LARGE} color={colors.text}>
-            {name}
-          </Text>
-        </Box>
-        <Box h={1} backgroundColor={colors.border} mt={8} mx={20} />
-      </TouchableOpacity>
-    );
-  };
 
   return (
     <Box mb={12}>
@@ -158,6 +137,10 @@ export function PhoneField<FV extends FieldValues>({
 
       <CountryPickerSheet
         ref={pickerRef}
+        onClose={() => {
+          setShowCountryPicker(false);
+          setIsFocused(false);
+        }}
         onSelect={(item) => {
           setCountry({ flag: item.flag });
           onCountryChange?.(item.dial_code);

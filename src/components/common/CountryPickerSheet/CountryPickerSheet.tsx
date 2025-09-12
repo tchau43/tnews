@@ -16,15 +16,16 @@ export interface CountryPickerSheetRef {
 
 export interface CountryPickerSheetProps {
   onSelect: (item: { dial_code: string; flag: string }) => void;
+  onClose?: () => void;
   title?: string;
 }
 
 const CountryPickerSheet = forwardRef<CountryPickerSheetRef, CountryPickerSheetProps>(
-  ({ onSelect, title }, ref) => {
+  ({ onSelect, title, onClose }, ref) => {
     const { colors } = useTheme();
     const bottomSheetRef = useRef<AppBottomSheetRef>(null);
     const [searchValue, setSearchValue] = useState('');
-    const { t } = useTranslation('personalData');
+    const { t, i18n } = useTranslation('personalData');
     useImperativeHandle(ref, () => ({
       open: () => bottomSheetRef.current?.present(),
       close: () => bottomSheetRef.current?.close(),
@@ -52,7 +53,13 @@ const CountryPickerSheet = forwardRef<CountryPickerSheetRef, CountryPickerSheetP
     };
 
     return (
-      <BottomSheet ref={bottomSheetRef} snapPoints={["40%"]}>
+      <BottomSheet
+        ref={bottomSheetRef}
+        snapPoints={["40%"]}
+        onDismiss={() => {
+          onClose?.();
+        }}
+      >
         {title ? (
           <Box px={16} pt={12} pb={4}>
             <Text fontSize={FontSize.LARGE} color={colors.text}>{title}</Text>
