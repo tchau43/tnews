@@ -11,6 +11,10 @@ function bytesToHex(bytes: Uint8Array) {
 
 export async function getOrCreateMMKVKey(): Promise<string> {
   let key = await SecureStore.getItemAsync(SECURE_KEY);
+  if (key && !/^[0-9a-f]{64}$/i.test(key)) {
+    await SecureStore.deleteItemAsync(SECURE_KEY);
+    key = null as any;
+  }
   if (!key) {
     const bytes = await Crypto.getRandomBytesAsync(32); 
     key = bytesToHex(bytes); 
