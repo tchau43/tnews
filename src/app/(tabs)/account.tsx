@@ -120,6 +120,7 @@ export default function AccountScreen() {
                   onPress={handleLogout}
                   labelColor={colors.error}
                   iconColor={colors.error}
+                  href={'/get-started'}
                 />
                 <Item icon='Globe' label='go to internal' href='/(internal)' />
               </Section>
@@ -139,13 +140,7 @@ export default function AccountScreen() {
 
 const styles = StyleSheet.create({
   card: {
-    // backgroundColor: 'white',
     borderRadius: 16,
     paddingHorizontal: 28,
-    // shadowColor: '#000',
-    // shadowOffset: { width: 0, height: 2 },
-    // shadowOpacity: 0.1,
-    // shadowRadius: 3.84,
-    // elevation: 1,
   },
 });

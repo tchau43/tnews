@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ImageBackground } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
@@ -16,13 +16,17 @@ export default function GetStarted() {
 
   const insets = useSafeAreaInsets();
 
+  const bgTransform = useMemo(() => [{ scale: 1.4 }, { translateY: 50 }], []);
+
   return (
     <Box flex={1} bgColor={colors.background} pb={insets.bottom}>
       <ImageBackground
+        accessible={false}
+        importantForAccessibility='no-hide-descendants'
         source={require('../assets/images/get-started.jpg')}
         style={{
           flex: 1,
-          transform: [{ scale: 1.4 }, { translateY: 50 }],
+          transform: bgTransform,
         }}
         resizeMode='cover'
       />
@@ -60,7 +64,6 @@ export default function GetStarted() {
             }}
             rounded
             textStyle={{
-              color: colors.palette.greyscale[0],
               paddingVertical: 4,
               fontSize: 16,
             }}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { TouchableOpacity } from 'react-native';
+import { KeyboardAvoidingView, Platform, TouchableOpacity } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FontSize } from '@/theme/fonts';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { ScrollView } from 'react-native';
 
 export default function RegisterScreen() {
   const insets = useSafeAreaInsets();
@@ -44,185 +45,202 @@ export default function RegisterScreen() {
   });
 
   return (
-    <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
-      <Box mt={16} mb={10} px={24} backgroundColor={colors.surface}>
-        <Box height={40}>
-          <Text fontSize={24} fontWeight='bold'>
-            {t('login.signup.title')}
-          </Text>
-        </Box>
-        <Box height={48}>
-          <Text fontSize={14}>{t('login.signup.description')}</Text>
-        </Box>
-      </Box>
-
-      <Box
-        borderTopLeftRadius={24}
-        borderTopRightRadius={24}
-        px={24}
-        pt={32}
-        pb={6}
-        backgroundColor={colors.background}
-        flex={1}
-      >
-        <Box justifyContent='space-between'>
-          <Input
-            as={TextField}
-            control={control}
-            name='email'
-            label={t('login.signup.email')}
-            placeholder={t('login.signup.yourEmail')}
-            keyboardType='email-address'
-            autoCapitalize='none'
-            autoCorrect={false}
-            autoComplete='email'
-            textContentType='emailAddress'
-            error={errors.email?.message}
-            innerInputWrapper={{ borderRadius: 10, marginTop: 6 }}
-          />
-          <Input
-            as={TextField}
-            control={control}
-            name='password'
-            label={t('login.signup.password')}
-            placeholder={t('login.signup.yourPassword')}
-            error={errors.password?.message}
-            innerInputWrapper={{
-              borderRadius: 10,
-              marginTop: 6,
-            }}
-            secureTextEntry={!showPassword}
-            right={
-              <TouchableOpacity onPress={() => setShowPassword(v => !v)}>
-                <Ionicons
-                  name={showPassword ? 'eye-outline' : 'eye-off-outline'}
-                  size={20}
-                  color={colors.text}
-                />
-              </TouchableOpacity>
-            }
-          />
-
-          <Input
-            as={TextField}
-            control={control}
-            name='confirmPassword'
-            label={t('login.signup.confirmPassword')}
-            placeholder={t('login.signup.yourPassword')}
-            error={errors.confirmPassword?.message}
-            innerInputWrapper={{
-              borderRadius: 10,
-              marginTop: 6,
-            }}
-            secureTextEntry={!showConfirmPassword}
-            right={
-              <TouchableOpacity onPress={() => setShowConfirmPassword(v => !v)}>
-                <Ionicons
-                  name={showConfirmPassword ? 'eye-outline' : 'eye-off-outline'}
-                  size={20}
-                  color={colors.text}
-                />
-              </TouchableOpacity>
-            }
-          />
-        </Box>
-
-        <Box mt={40}>
-          <Button
-            text={t('login.signup.register')}
-            variant='primary'
-            rounded
-            textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 3 }}
-          />
-        </Box>
-
-        <Box mt={16} alignItems='center'>
-          <Text fontSize={FontSize.MEDIUM}>
-            {t('login.signup.byRegistering')}
-          </Text>
-          <Box flexDirection='row' alignItems='center' justifyContent='center'>
-            <TouchableOpacity onPress={() => {}}>
-              <Text color={colors.palette.blue[500]} fontWeight='semibold'>
-                {t('login.signup.termsAndConditions')}{' '}
-              </Text>
-            </TouchableOpacity>
-            <Text fontSize={FontSize.MEDIUM}>{t('login.signup.and')}</Text>
-            <TouchableOpacity onPress={() => {}}>
-              <Text color={colors.palette.blue[500]} fontWeight='semibold'>
-                {' '}
-                {t('login.signup.privacyPolicy')}
-              </Text>
-            </TouchableOpacity>
-          </Box>
-        </Box>
-        {/* Discord Login */}
-        <Box mt={24} mb={58} flex={1}>
-          <Box flexDirection='row' alignItems='center'>
-            <Box
-              flex={1}
-              height={1}
-              backgroundColor={colors.palette.greyscale[200]}
-            />
-            <Text
-              fontSize={14}
-              color={colors.textSecondary}
-              style={{ marginHorizontal: 16 }}
-            >
-              {t('login.or')}
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      style={{ flex: 1 }}
+    >
+      <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
+        <Box mt={16} mb={10} px={24} backgroundColor={colors.surface}>
+          <Box height={40}>
+            <Text fontSize={24} fontWeight='bold'>
+              {t('login.signup.title')}
             </Text>
-            <Box
-              flex={1}
-              height={1}
-              backgroundColor={colors.palette.greyscale[200]}
-            />
           </Box>
-
-          <Box alignItems='center'>
-            <TouchableOpacity
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                height: 52,
-                borderRadius: 26,
-                borderWidth: 1,
-                borderColor: colors.border,
-                paddingHorizontal: 24,
-                width: '100%',
-                justifyContent: 'center',
-                marginTop: 4,
-              }}
-              activeOpacity={0.8}
-              onPress={() => {
-                router.push('/');
-              }}
-            >
-              <Box style={{ marginRight: 10 }}>
-                <DiscordIcon />
-              </Box>
-              <Text fontSize={16} fontWeight='semibold'>
-                {t('login.continueWithDiscord')}
-              </Text>
-            </TouchableOpacity>
+          <Box height={48}>
+            <Text fontSize={14}>{t('login.signup.description')}</Text>
           </Box>
         </Box>
 
         <Box
-          alignItems='center'
-          mb={6}
-          flexDirection='row'
-          justifyContent='center'
-          gap={4}
+          borderTopLeftRadius={24}
+          borderTopRightRadius={24}
+          px={24}
+          pt={32}
+          pb={6}
+          backgroundColor={colors.background}
+          flex={1}
         >
-          <Text fontSize={14} color={colors.textSecondary}>
-            {t('login.signup.alreadyHaveAccount')}{' '}
-          </Text>
-          <TouchableOpacity onPress={() => router.replace('/login')}>
-            <Text fontSize={14} color={colors.primary} fontWeight='semibold'>
-              {t('login.signup.login')}
+          <Box justifyContent='space-between'>
+            <Input
+              as={TextField}
+              control={control}
+              name='email'
+              label={t('login.signup.email')}
+              placeholder={t('login.signup.yourEmail')}
+              keyboardType='email-address'
+              autoCapitalize='none'
+              autoCorrect={false}
+              autoComplete='email'
+              textContentType='emailAddress'
+              error={errors.email?.message}
+              innerInputWrapper={{ borderRadius: 10, marginTop: 6 }}
+            />
+            <Input
+              as={TextField}
+              control={control}
+              name='password'
+              label={t('login.signup.password')}
+              placeholder={t('login.signup.yourPassword')}
+              error={errors.password?.message}
+              innerInputWrapper={{
+                borderRadius: 10,
+                marginTop: 6,
+              }}
+              secureTextEntry={!showPassword}
+              right={
+                <TouchableOpacity onPress={() => setShowPassword(v => !v)}>
+                  <Ionicons
+                    name={showPassword ? 'eye-outline' : 'eye-off-outline'}
+                    size={20}
+                    color={colors.text}
+                  />
+                </TouchableOpacity>
+              }
+            />
+
+            <Input
+              as={TextField}
+              control={control}
+              name='confirmPassword'
+              label={t('login.signup.confirmPassword')}
+              placeholder={t('login.signup.yourPassword')}
+              error={errors.confirmPassword?.message}
+              innerInputWrapper={{
+                borderRadius: 10,
+                marginTop: 6,
+              }}
+              secureTextEntry={!showConfirmPassword}
+              right={
+                <TouchableOpacity
+                  onPress={() => setShowConfirmPassword(v => !v)}
+                >
+                  <Ionicons
+                    name={
+                      showConfirmPassword ? 'eye-outline' : 'eye-off-outline'
+                    }
+                    size={20}
+                    color={colors.text}
+                  />
+                </TouchableOpacity>
+              }
+            />
+          </Box>
+
+          <Box mt={40}>
+            <Button
+              text={t('login.signup.register')}
+              variant='primary'
+              rounded
+              textStyle={{
+                fontSize: 16,
+                fontWeight: '600',
+                paddingVertical: 3,
+              }}
+            />
+          </Box>
+
+          <Box mt={16} alignItems='center'>
+            <Text fontSize={FontSize.MEDIUM}>
+              {t('login.signup.byRegistering')}
             </Text>
-          </TouchableOpacity>
+            <Box
+              flexDirection='row'
+              alignItems='center'
+              justifyContent='center'
+            >
+              <TouchableOpacity onPress={() => {}}>
+                <Text color={colors.palette.blue[500]} fontWeight='semibold'>
+                  {t('login.signup.termsAndConditions')}{' '}
+                </Text>
+              </TouchableOpacity>
+              <Text fontSize={FontSize.MEDIUM}>{t('login.signup.and')}</Text>
+              <TouchableOpacity onPress={() => {}}>
+                <Text color={colors.palette.blue[500]} fontWeight='semibold'>
+                  {' '}
+                  {t('login.signup.privacyPolicy')}
+                </Text>
+              </TouchableOpacity>
+            </Box>
+          </Box>
+          {/* Discord Login */}
+          <Box mt={24} mb={58}>
+            <Box flexDirection='row' alignItems='center'>
+              <Box
+                flex={1}
+                height={1}
+                backgroundColor={colors.palette.greyscale[200]}
+              />
+              <Text
+                fontSize={14}
+                color={colors.textSecondary}
+                style={{ marginHorizontal: 16 }}
+              >
+                {t('login.or')}
+              </Text>
+              <Box
+                flex={1}
+                height={1}
+                backgroundColor={colors.palette.greyscale[200]}
+              />
+            </Box>
+
+            <Box alignItems='center'>
+              <TouchableOpacity
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  height: 52,
+                  borderRadius: 26,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  paddingHorizontal: 24,
+                  width: '100%',
+                  justifyContent: 'center',
+                  marginTop: 4,
+                }}
+                activeOpacity={0.8}
+                onPress={() => {
+                  router.push('/');
+                }}
+              >
+                <Box style={{ marginRight: 10 }}>
+                  <DiscordIcon />
+                </Box>
+                <Text fontSize={16} fontWeight='semibold'>
+                  {t('login.continueWithDiscord')}
+                </Text>
+              </TouchableOpacity>
+            </Box>
+          </Box>
+
+          <Box
+            alignItems='center'
+            mb={6}
+            flexDirection='row'
+            justifyContent='center'
+            gap={4}
+          >
+            <Text fontSize={14} color={colors.textSecondary}>
+              {t('login.signup.alreadyHaveAccount')}{' '}
+            </Text>
+            <TouchableOpacity onPress={() => router.replace('/login')}>
+              <Text fontSize={14} color={colors.primary} fontWeight='semibold'>
+                {t('login.signup.login')}
+              </Text>
+            </TouchableOpacity>
+          </Box>
         </Box>
       </Box>
-    </Box>
+    </KeyboardAvoidingView>
   );
 }
