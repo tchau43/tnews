@@ -18,25 +18,32 @@ import { initTokenStorage } from '@/lib/authStorage';
 initI18n();
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
-function SplashFallback() {
-  useEffect(
-    () => () => {
-      SplashScreen.hideAsync();
-    },
-    [],
-  );
-  return null;
-}
+// function SplashFallback() {
+//   useEffect(
+//     () => () => {
+//       SplashScreen.hideAsync();
+//     },
+//     [],
+//   );
+//   return null;
+// }
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   useEffect(() => {
-  initTokenStorage()
-    .catch(e => console.warn('initTokenStorage error', e));
-}, []);
+    (async () => {
+      try {
+        await initTokenStorage();
+      } catch (e) {
+        console.warn('initTokenStorage error', e);
+      } finally {
+        await SplashScreen.hideAsync().catch(() => {});
+      }
+    })();
+  }, []);
   return (
     <>
-      <Suspense fallback={<SplashFallback />}>
+      <Suspense>
         <FontLoader />
         <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
         <GestureHandlerRootView style={{ flex: 1 }}>
