@@ -1,15 +1,17 @@
 import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { Header } from '@/components/common/Header/Header';
 import { Box } from '@/components/common/Layout/Box';
-import type { INews } from '@/features/explore/types';
-import NewsCard from '@/features/saved/components/NewsCard';
+import NewsCard from '@/features/explore/components/NewsCard';
+import { INews } from '@/features/explore/types';
 import { useSearchNewsMutation } from '@/features/saved/hooks/useSearchNewsMutation';
 import { BorderRadius } from '@/theme/borderRadius';
 import { useTheme } from '@react-navigation/native';
 import { useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Platform, StyleSheet, TextInput } from 'react-native';
+import { Platform, StyleSheet, TextInput } from 'react-native';
+import { FlatList } from 'react-native-gesture-handler';
+import { SafeAreaView } from 'react-native-safe-area-context';
 const allNews: INews[] = [
   {
     id: 1,
@@ -112,6 +114,20 @@ const SearchNewsScreen = () => {
   const [inputSearchText, setInputSearchText] = useState(initSearchText);
   const { colors } = useTheme();
 
+  // const {
+  //   data: bookmarkData,
+  //   isLoading,
+  //   error,
+  //   refetch,
+  // } = useBookmarks({
+  //   limit: 10,
+  // });
+
+  // const allNews = bookmarkData || [];
+  // console.log(allNews);
+
+  // const itemNewsCard:BookmarkCardItem[] = (bookmarkData ?? []).
+
   const inputRef = useRef<TextInput>(null);
   const { mutate, data: searchedNews, isPending } = useSearchNewsMutation();
 
@@ -127,20 +143,48 @@ const SearchNewsScreen = () => {
     }
   }, [searchText, mutate]);
 
+  // if (isLoading) {
+  //   return (
+  //     <Box style={{ flex: 1, backgroundColor: colors.surface }}>
+  //       <Header showBackButton={false} title={t('saved')} showMore={false} />
+  //       <Box flex={1} justifyContent='center' alignItems='center'>
+  //         <ActivityIndicator size='large' />
+  //         <Text style={{ marginTop: 16 }}>Loading bookmarks...</Text>
+  //       </Box>
+  //     </Box>
+  //   );
+  // }
+
+  // if (error) {
+  //   return (
+  //     <Box style={{ flex: 1, backgroundColor: colors.surface }}>
+  //       <Header showBackButton={false} title={t('saved')} showMore={false} />
+  //       <Box flex={1} justifyContent='center' alignItems='center' px={24}>
+  //         <Text>Error loading bookmarks: {error.message}</Text>
+  //       </Box>
+  //     </Box>
+  //   );
+  // }
+
   return (
     <Box style={{ flex: 1, backgroundColor: colors.surface }}>
-      <Header showBackButton={false} title={t('saved')} showMore={false} />
+      <SafeAreaView edges={['top']} style={{ backgroundColor: colors.surface }}>
+        <Header showBackButton={false} title={t('saved')} showMore={false} />
+      </SafeAreaView>
       <Box px={24} paddingTop={10}>
         <Box
           flexDirection='row'
           alignItems='center'
           px={16}
           py={8}
-          marginTop={20}
-          backgroundColor='white'
+          marginY={10}
+          backgroundColor={colors.background}
           borderRadius={BorderRadius.FULL}
+          onPress={() => inputRef.current?.focus()}
         >
-          <SearchIcon />
+          <Box onPress={() => inputRef.current?.focus()}>
+            <SearchIcon />
+          </Box>
           <TextInput
             ref={inputRef}
             style={[
@@ -151,6 +195,7 @@ const SearchNewsScreen = () => {
               styles.input,
             ]}
             placeholder={t('search')}
+            placeholderTextColor={colors.text}
             value={inputSearchText}
             onChangeText={setInputSearchText}
             onSubmitEditing={handleSearch}

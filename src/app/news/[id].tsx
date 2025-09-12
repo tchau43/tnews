@@ -9,7 +9,7 @@ import ModalAuthentication from '@/features/news/components/Modal/ModalAuthentic
 import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
 import type { UpNextItemType } from '@/features/news/components/UpNextList/UpNextList';
 import UpNextList from '@/features/news/components/UpNextList/UpNextList';
-import { ExploreThemeBg } from '@/features/news/types/type';
+import type { ExploreThemeBg } from '@/features/news/types/type';
 import { useNewsDetailZustand } from '@/store/newsDetailZustand';
 import { darkTheme, lightTheme } from '@/theme';
 import type { FontKey } from '@/types/fonts';
@@ -25,23 +25,36 @@ import React, {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import Animated, {
+  FadeInUp,
+  FadeOutDown,
+  useSharedValue,
+} from 'react-native-reanimated';
 
 import {
   Alert,
   Image,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
   Pressable,
   ScrollView,
   Share,
   useWindowDimensions,
 } from 'react-native';
 import RenderHtml from 'react-native-render-html';
+import { SafeAreaView } from 'react-native-safe-area-context';
 const NewsDetailsScreen = () => {
-  const { colorScheme } = useNewsDetailZustand();
+  const { colorScheme, overide } = useNewsDetailZustand();
   const localTheme = useMemo(
     () => (colorScheme === 'dark' ? darkTheme : lightTheme),
     [colorScheme],
   );
 
+  useEffect(() => {}, [overide]);
+
+  if (overide === false) {
+    return <NewsDetailsContent />;
+  }
   return (
     <ThemeProvider value={localTheme}>
       <NewsDetailsContent />
@@ -60,6 +73,7 @@ const NewsDetailsContent = () => {
     colorScheme,
     setColorScheme,
     reset,
+    setOveride,
   } = useNewsDetailZustand();
   const { t } = useTranslation('newsdetails');
   // UI controls
@@ -120,7 +134,6 @@ const NewsDetailsContent = () => {
     heart: false,
     like: false,
   });
-
   const handleChangeSocial = (name: keyof typeof social) => {
     if (name == 'heart' && social.heart == false) {
       setHeartCount(heartCount + 1);
@@ -191,6 +204,7 @@ const NewsDetailsContent = () => {
   // hàm setBg yêu cầu type ExploreThemeBg =>  themToColorMap phải trả về ExploreThemBg anh à :<
 
   const handleApply = () => {
+    setOveride(true);
     setFontFamily(font);
     setBackgroundColor(bg);
     setValue(currentValue);
@@ -199,7 +213,7 @@ const NewsDetailsContent = () => {
       setColorScheme(selectedTheme as 'light' | 'dark');
     }
 
-    // closeDisplay();
+    closeDisplay();
   };
 
   useEffect(() => {
@@ -232,16 +246,52 @@ const NewsDetailsContent = () => {
     }
   };
 
+  const [showSocial, setShowSocial] = useState(true);
+  const upNextYRef = useRef(0);
+  const hasMeasuredUpNextRef = useRef(false);
+
+  // Lưu Y của Up Next (chỉ gọi 1 lần đủ dùng)
+  const handleUpNextLayout = (e: any) => {
+    upNextYRef.current = e.nativeEvent.layout.y; // Y trong content ScrollView
+    hasMeasuredUpNextRef.current = true;
+    console.log('[UpNext] layoutY =', upNextYRef.current);
+  };
+
+  const opacity = useSharedValue(1);
+  const scrollRef = useRef(0);
+
+  const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const scrollY = e.nativeEvent.contentOffset.y;
+    console.log(scrollY);
+
+    if (scrollY < 200) {
+      setShowSocial(true);
+    } else {
+      if (scrollY > scrollRef.current) {
+        setShowSocial(false);
+      } else {
+        setShowSocial(true);
+      }
+    }
+
+    scrollRef.current = scrollY;
+  };
+
   return (
     <>
-      <Box pb={20} pt={40} px={24} backgroundColor={colors.backgroundNews}>
-        <Header
-          title='News Details'
-          showBackButton={true}
-          showMore={true}
-          rightComponent={<MoreButton onPressIn={handleShowMenu} />}
-        />
-      </Box>
+      <SafeAreaView
+        edges={['top']}
+        style={{ backgroundColor: colors.backgroundNews }}
+      >
+        <Box py={10} px={20} backgroundColor={colors.backgroundNews}>
+          <Header
+            title='News Details'
+            showBackButton={true}
+            showMore={true}
+            rightComponent={<MoreButton onPressIn={handleShowMenu} />}
+          />
+        </Box>
+      </SafeAreaView>
       {showMenu && (
         <>
           {/* Backdrop bắt click ra ngoài */}
@@ -270,13 +320,18 @@ const NewsDetailsContent = () => {
           </Box>
         </>
       )}
-      <ScrollView>
+      <ScrollView
+        style={{ flex: 1, backgroundColor: colors.backgroundNews }}
+        contentInsetAdjustmentBehavior='never'
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
+      >
         <Box
           bgColor={colors.backgroundNews}
           w='100%'
           h='100%'
           px={24}
-          pb={20}
+          py={20}
           position='relative'
         >
           {/* Content */}
@@ -320,7 +375,7 @@ const NewsDetailsContent = () => {
                       {t('following')}
                     </NewsDetailText> */}
                     <Text fontSize={16} fontWeight='bold' color={colors.link}>
-                      {t('following')}
+                      • {t('following')}
                     </Text>
                   </Box>
                 </Box>
@@ -398,6 +453,7 @@ const NewsDetailsContent = () => {
           setBg(themeToColorMap[colorScheme] as ExploreThemeBg);
         }}
         onReset={() => {
+          setOveride(true);
           setFontFamily('Inter');
           setColorScheme('light');
           setFontScale(1);
@@ -411,13 +467,17 @@ const NewsDetailsContent = () => {
       />
 
       {/* Floating Action Bar */}
-      <FloatingActionBar
-        onHeartPress={() => handleChangeSocial('heart')}
-        onBookmarkPress={() => handleChangeSocial('like')}
-        heartCount={heartCount}
-        isLiked={social.heart}
-        isBookmarked={social.like}
-      />
+      {showSocial && (
+        <Animated.View entering={FadeInUp} exiting={FadeOutDown}>
+          <FloatingActionBar
+            onHeartPress={() => handleChangeSocial('heart')}
+            onBookmarkPress={() => handleChangeSocial('like')}
+            heartCount={heartCount}
+            isLiked={social.heart}
+            isBookmarked={social.like}
+          />
+        </Animated.View>
+      )}
     </>
   );
 };

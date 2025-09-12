@@ -1,12 +1,12 @@
-import React from 'react';
-import { Image } from 'react-native';
-import { HighlightedTitle } from './HighlightedTitle';
 import { Box } from '@/components/common/Layout/Box';
-import { BorderRadius } from '@/theme/borderRadius';
 import { Text } from '@/components/common/Text/Text';
+import { BorderRadius } from '@/theme/borderRadius';
 import { useTheme } from '@react-navigation/native';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { Image } from 'react-native';
 import type { INews } from '../types';
+import { HighlightedTitle } from './HighlightedTitle';
 
 const NewsCard = ({
   news,
@@ -15,7 +15,7 @@ const NewsCard = ({
   news: INews;
   searchText?: string;
 }) => {
-  const { colors: themeColors } = useTheme();
+  const { colors } = useTheme();
   const { t } = useTranslation('explore');
 
   const { authorName, imageUrl, readMins, title } = news;
@@ -27,7 +27,7 @@ const NewsCard = ({
       alignItems='center'
       justifyContent='space-between'
       padding={12}
-      backgroundColor={themeColors.background}
+      backgroundColor={colors.background}
       borderRadius={12}
     >
       <Image
@@ -46,7 +46,7 @@ const NewsCard = ({
         <Box flexDirection='row' alignItems='center' marginTop={6}>
           <Text
             fontSize={12}
-            color={themeColors.textSecondary}
+            color={colors.textSecondary}
             numberOfLines={1}
             ellipsizeMode='tail'
             style={{ flexShrink: 1, marginRight: 4 }}
@@ -54,7 +54,7 @@ const NewsCard = ({
             {`${t('by')} ${authorName} • `}
           </Text>
 
-          <Text fontSize={12} color={themeColors.textSecondary}>
+          <Text fontSize={12} color={colors.textSecondary}>
             {readMins} mins read
           </Text>
         </Box>

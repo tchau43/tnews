@@ -4,6 +4,7 @@ import { Box } from '@/components/common/Layout/Box';
 import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type Props = {
   onHeartPress: () => void;
@@ -21,13 +22,14 @@ const FloatingActionBar: React.FC<Props> = ({
   isBookmarked = false,
 }) => {
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
 
   return (
     <Box
       position='absolute'
       alignSelf='center'
       w='40%'
-      bottom={40}
+      bottom={Math.max(16, insets.bottom + 16)}
       height={60}
       flexDirection='row'
       justifyContent='space-around'
@@ -36,13 +38,13 @@ const FloatingActionBar: React.FC<Props> = ({
       borderTopColor={colors.separator}
       borderRadius={12}
       zIndex={50}
-      style={{
-        shadowColor: '#000',
-        shadowOpacity: 0.12,
-        shadowRadius: 12,
-        shadowOffset: { width: 0, height: 4 },
-        elevation: 2,
-      }}
+      // style={{
+      //   shadowColor: '#000',
+      //   shadowOpacity: 0.008, // mờ nhẹ
+      //   shadowRadius: 2, // nhỏ, không loe rộng
+      //   shadowOffset: { width: 0, height: 0.1 },
+      //   elevation: 2, // cho Android, giữ thấp để không loe
+      // }}
     >
       <Box
         flexDirection='row'

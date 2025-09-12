@@ -92,9 +92,9 @@ const NewsDetailDisplaySheet = forwardRef<BottomSheetModal, Props>(
                 maximumValue={max}
                 step={1}
                 value={value}
-                minimumTrackTintColor='#56CBF5'
+                minimumTrackTintColor={colors.borderBackground}
                 maximumTrackTintColor='#E5E5E5'
-                thumbTintColor='#56CBF5'
+                thumbTintColor={colors.borderBackground}
                 onSlidingComplete={onValueCommit}
               />
             </Box>

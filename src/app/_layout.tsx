@@ -13,6 +13,7 @@ import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
+import { useNewsDetailZustand } from '@/store/newsDetailZustand';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 initI18n();
 void SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -29,6 +30,11 @@ function SplashFallback() {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const { setOveride } = useNewsDetailZustand();
+  useEffect(() => {
+    setOveride(false);
+  }, [colorScheme]);
+
   return (
     <>
       <Suspense fallback={<SplashFallback />}>
@@ -48,7 +54,7 @@ export default function RootLayout() {
                     <Stack.Screen name='index' />
                     <Stack.Screen name='onboarding' />
                     <Stack.Screen name='get-started' />
-                    {/* <Stack.Screen name='setup_account' /> */}
+                    <Stack.Screen name='setup_account' />
                     <Stack.Screen name='(auth)' />
                     <Stack.Screen name='(tabs)' />
                     <Stack.Screen name='+not-found' />
