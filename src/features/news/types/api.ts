@@ -5,6 +5,10 @@ export type ApiPostBookmarkResponse<T = any> = {
   timestamp: string;
 };
 
+export type Reactions = {
+  count: number;
+};
+
 export type Bookmark = {
   id: string;
   createdAt: string;
@@ -18,14 +22,15 @@ export type Post = {
   createdAt: string;
   updatedAt: string;
   content: string;
-  imageUrl: string;
+  imageUrl?: string;
   source: string;
   sourceUrl: string;
   sourceId: string;
-  author: string | null;
-  authorUrl: string | null;
+  author: string;
+  authorUrl: string;
+  userId: string;
+  sourceLink: string;
 };
-
 export type User = {
   id: string;
   createAt: string;
@@ -39,6 +44,7 @@ export type User = {
 export type getRequestBody = {
   postId: string;
 };
+
 // {
 //     "data": {
 //         "id": "0deecbf8-40b9-4859-bfa9-bca627daafd9",

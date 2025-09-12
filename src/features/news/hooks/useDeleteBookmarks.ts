@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { deleteBookmark2 } from '../api/deleteBookmarks';
+import { deleteBookmark2 } from '../api/Bookmarks/deleteBookmarks';
 
 export const useDeleteBookmarks = () => {
   const qc = useQueryClient();

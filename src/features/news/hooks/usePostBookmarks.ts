@@ -1,6 +1,6 @@
 // src/features/news/hooks/usePostBookmarks.ts
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { postBookmark } from '../api/postBookmarks';
+import { postBookmark } from '../api/Bookmarks/postBookmarks';
 
 export const usePostBookmark = () => {
   const qc = useQueryClient();
