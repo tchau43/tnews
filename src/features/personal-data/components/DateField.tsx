@@ -6,7 +6,7 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import Calendar from '@/assets/icons/svg/Calendar';
 import { useTranslation } from 'react-i18next';
-import { DatePickerModal } from './DatePickerModal';
+import { DatePickerModal } from '@/components/common/DatePickerModal';
 
 export interface DateFieldProps {
   value?: string;
