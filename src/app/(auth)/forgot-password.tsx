@@ -12,14 +12,17 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Header } from '@/components/common/Header/Header';
+import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function ForgotPasswordScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
   const insets = useSafeAreaInsets();
-  const schema = z.object({ 
-    email: z.string().email(t('error.emailError')),
+  const { sendForgotPasswordEmail, isLoading } =
+    useForgotPassword();
+  const schema = z.object({
+    email: z.email(t('error.emailError')),
   });
   const {
     control,
@@ -30,8 +33,15 @@ export default function ForgotPasswordScreen() {
     defaultValues: { email: '' },
   });
 
-  const handleContinue = (_data: { email: string }) => {
-    router.push('/(auth)/OTP');
+  const handleContinue = async (data: { email: string }) => {
+    const result = await sendForgotPasswordEmail(data);
+
+    if (result.success) {
+      router.push({
+        pathname: '/(auth)/OTP',
+        params: { email: data.email },
+      });
+    }
   };
 
   return (
@@ -78,6 +88,8 @@ export default function ForgotPasswordScreen() {
             text={t('login.forgotPasswordScreen.continue')}
             variant='primary'
             onPress={handleSubmit(handleContinue)}
+            loading={isLoading}
+            disabled={isLoading}
             rounded
             textStyle={{
               paddingVertical: 4,

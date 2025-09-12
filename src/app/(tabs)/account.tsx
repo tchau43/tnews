@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { StyleSheet, ScrollView, useWindowDimensions } from 'react-native';
+import { StyleSheet, ScrollView, useWindowDimensions, Alert } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,6 +11,9 @@ import { Item } from '@/features/account/components/Item';
 import { useTheme } from '@react-navigation/native';
 import ToggleSwitch from '@/components/common/Toggle/ToggleButton';
 import { LogoutDialog } from '@/features/account/components/LogoutDialog';
+import { storage } from '@/lib/storage';
+import { signOut } from '@/features/auth/api/authApi';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 
 export default function AccountScreen() {
   const { colors } = useTheme();
@@ -19,6 +22,8 @@ export default function AccountScreen() {
   const [showLogoutDialog, setShowLogoutDialog] = React.useState(false);
   const { height: windowHeight } = useWindowDimensions();
   const [scrollEnabled, setScrollEnabled] = React.useState(false);
+  const { logout, user, isAuthenticated } = useAuth();
+  const [isLoggingOut, setIsLoggingOut] = React.useState(false);
 
   const handleLogout = useCallback(() => {
     setShowLogoutDialog(true);
@@ -26,13 +31,92 @@ export default function AccountScreen() {
 
   const handleConfirmLogout = useCallback(async () => {
     try {
+      setIsLoggingOut(true);
+      console.log('=== LOGOUT STARTED ===');
+
+      // Log token trước khi logout
+      const currentToken = storage.getString('access_token');
+      const currentRefresh = storage.getString('refresh_token');
+      const currentUser = storage.getString('user_data');
+
+      console.log('Current tokens before logout:');
+      console.log(
+        'Access token:',
+        currentToken ? `${currentToken.substring(0, 30)}...` : 'null',
+      );
+      console.log(
+        'Refresh token:',
+        currentRefresh ? `${currentRefresh.substring(0, 30)}...` : 'null',
+      );
+      console.log('User data:', currentUser ? JSON.parse(currentUser) : 'null');
+
+      try {
+        // ← GỌI API LOGOUT (NẾU CẦN THIẾT)
+        console.log('Calling logout API...');
+        await signOut();
+        console.log('Logout API call successful');
+      } catch (apiError) {
+        console.warn(
+          'Logout API failed (but continuing with local logout):',
+          apiError,
+        );
+        // Vẫn tiếp tục logout local dù API fail
+      }
+
+      // ← GỌI HOOK LOGOUT ĐỂ CLEAR LOCAL DATA
+      console.log('Clearing local data...');
+      await logout();
+
+      // Verify tokens đã được xóa
+      const tokenAfterLogout = storage.getString('access_token');
+      const refreshAfterLogout = storage.getString('refresh_token');
+      const userAfterLogout = storage.getString('user_data');
+
+      console.log('=== LOGOUT COMPLETED ===');
+      console.log(
+        'Access token after logout:',
+        tokenAfterLogout || 'CLEARED ✅',
+      );
+      console.log(
+        'Refresh token after logout:',
+        refreshAfterLogout || 'CLEARED ✅',
+      );
+      console.log('User data after logout:', userAfterLogout || 'CLEARED ✅');
+      console.log('=========================');
+
       setShowLogoutDialog(false);
-      // Add your logout logic here
-      console.log('User logged out');
-    } catch (e) {
-      console.warn('Logout failed', e);
+
+      // ← HIỂN THỊ THÔNG BÁO THÀNH CÔNG
+      Alert.alert(
+        'Đăng xuất thành công',
+        'Bạn đã được đăng xuất khỏi ứng dụng',
+        [{ text: 'OK' }],
+      );
+    } catch (error) {
+      console.error('=== LOGOUT ERROR ===');
+      console.error('Logout failed:', error);
+
+      setShowLogoutDialog(false);
+
+      // ← HIỂN THỊ LỖI
+      Alert.alert(
+        'Lỗi đăng xuất',
+        'Có lỗi xảy ra khi đăng xuất. Vui lòng thử lại.',
+        [
+          {
+            text: 'Thử lại',
+            onPress: () => setShowLogoutDialog(true),
+          },
+          {
+            text: 'Bỏ qua',
+            style: 'cancel',
+          },
+        ],
+      );
+    } finally {
+      setIsLoggingOut(false);
     }
-  }, []);
+  }, [logout]);
 
   const handleCancelLogout = useCallback(() => {
     setShowLogoutDialog(false);

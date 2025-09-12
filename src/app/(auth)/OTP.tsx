@@ -1,24 +1,34 @@
 import React, { useRef, useState } from 'react';
-import { TextInput, TouchableOpacity } from 'react-native';
+import { Alert, TextInput, TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { useTheme } from '@react-navigation/native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import Letter from '@/assets/icons/Letter';
 import { Header } from '@/components/common/Header/Header';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
 
 export default function OTPScreen() {
   const otpLength = 5;
   const [otp, setOtp] = useState(Array(otpLength).fill(''));
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [otpError, setOtpError] = useState<string | null>(null);
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
   const inputRefs = useRef<Array<TextInput | null>>([]);
   const isComplete = otp.every(d => d.length === 1);
   const insets = useSafeAreaInsets();
+  const params = useLocalSearchParams();
+  const emailFromParams = params.email as string;
+  const { sendForgotPasswordEmail, isLoading } = useForgotPassword();
+
   const handleChange = (text: string, idx: number) => {
+    if (otpError) {
+      setOtpError(null);
+    }
     if (!/^\d*$/.test(text)) return;
     const chars = text.split('').slice(0, otpLength - idx);
     const newOtp = [...otp];
@@ -34,13 +44,50 @@ export default function OTPScreen() {
     if (text && idx < otpLength - 1) inputRefs.current[idx + 1]?.focus();
   };
 
-  const handleResend = () => {
-    // Xử lý gửi lại OTP
+  const handleResend = async () => {
+    setOtpError(null);
+    if (emailFromParams) {
+      await sendForgotPasswordEmail({ email: emailFromParams });
+      setOtp(Array(otpLength).fill(''));
+      inputRefs.current[0]?.focus();
+    }
   };
 
-  const handleVerify = () => {
+  const handleVerify = async () => {
     if (!isComplete) return;
-    router.push('/(auth)/new-password');
+
+    const otpString = otp.join('');
+
+    try {
+      setIsVerifying(true);
+      setOtpError(null);
+
+      router.push({
+        pathname: '/(auth)/new-password',
+        params: {
+          otp: otpString,
+          email: emailFromParams,
+        },
+      });
+    } catch (error: any) {
+      const errorData = error.response?.data;
+      const errorMessage =
+        errorData?.message || error.message || 'Có lỗi xảy ra';
+
+      setOtpError(errorMessage);
+
+      Alert.alert(t('error.otpInvalid'), errorMessage, [
+        {
+          text: t('error.tryAgain'),
+          onPress: () => {
+            setOtp(Array(otpLength).fill(''));
+            inputRefs.current[0]?.focus();
+          },
+        },
+      ]);
+    } finally {
+      setIsVerifying(false);
+    }
   };
 
   return (
@@ -150,6 +197,8 @@ export default function OTPScreen() {
             variant='primary'
             rounded
             onPress={handleVerify}
+            disabled={!isComplete || isLoading}
+            loading={isLoading}
             textStyle={{
               paddingVertical: 4,
               fontSize: 16,

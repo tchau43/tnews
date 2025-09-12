@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -14,6 +14,9 @@ import DiscordIcon from '@/assets/icons/DiscordIcon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { useDiscordAuth } from '@/features/auth/hooks/useDiscordAuth';
+import { storage } from '@/lib/storage';
 
 export default function LoginScreen() {
   const { colors } = useTheme();
@@ -21,20 +24,88 @@ export default function LoginScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const { t } = useTranslation('auth');
   const {top, bottom} = useSafeAreaInsets();
+  const { login, isLoading: authLoading } = useAuth();
+  const { loginWithDiscord, isLoading: discordLoading } = useDiscordAuth();
   const authSchema = z.object({
-    email: z.string().email(t('error.emailError')),
-    password: z.string().min(6, t('error.passwordError')),
+    email: z.email(t('error.emailError')),
+    password: z.string().min(8, t('error.passwordError')),
   });
 
   const {
     control,
     handleSubmit,
     formState: { errors },
+    setError,
+    clearErrors,
   } = useForm({
     resolver: zodResolver(authSchema),
     defaultValues: { email: '', password: '' },
     mode: 'onBlur',
   });
+
+   useEffect(() => {
+    const currentToken = storage.getString('access_token');
+    const currentRefreshToken = storage.getString('refresh_token');
+    const userData = storage.getString('user_data');
+    
+    console.log('=== LOGIN SCREEN MOUNTED ===');
+    console.log('Current access token:', currentToken ? `${currentToken.substring(0, 20)}...` : 'null');
+    console.log('Current refresh token:', currentRefreshToken ? `${currentRefreshToken.substring(0, 20)}...` : 'null');
+    console.log('Current user data:', userData ? JSON.parse(userData) : 'null');
+    console.log('==============================');
+  }, []);
+
+  const onSubmit = async (data: { email: string; password: string }) => {
+    console.log('=== LOGIN ATTEMPT ===');
+    console.log('Email:', data.email);
+    console.log('Password length:', data.password.length);
+    
+    // Clear errors
+    clearErrors();
+    
+    // Log token trước khi login
+    const tokenBeforeLogin = storage.getString('access_token');
+    console.log('Token before login:', tokenBeforeLogin ? `${tokenBeforeLogin.substring(0, 20)}...` : 'null');
+    
+    try {
+      const result = await login(data);
+      console.log('Login result:', result);
+      
+      // ← LOG TOKEN SAU KHI LOGIN
+      const tokenAfterLogin = storage.getString('access_token');
+      const refreshTokenAfterLogin = storage.getString('refresh_token');
+      const userDataAfterLogin = storage.getString('user_data');
+      
+      console.log('=== LOGIN SUCCESS ===');
+      console.log('Access token after login:', tokenAfterLogin ? `${tokenAfterLogin.substring(0, 30)}...` : 'null');
+      console.log('Refresh token after login:', refreshTokenAfterLogin ? `${refreshTokenAfterLogin.substring(0, 30)}...` : 'null');
+      console.log('User data after login:', userDataAfterLogin ? JSON.parse(userDataAfterLogin) : 'null');
+      console.log('=====================');
+      
+      // Check nếu login thất bại
+      if (result && !result.success) {
+        console.log('=== LOGIN FAILED ===');
+        console.log('Error:', result.error);
+        
+        setError('password', {
+          type: 'manual',
+          message: result.error || 'Email hoặc mật khẩu không đúng'
+        });
+      }
+      
+    } catch (error: any) {
+      console.log('=== LOGIN ERROR ===');
+      console.error('Login error:', error);
+      console.error('Error status:', error.response?.status);
+      console.error('Error data:', error.response?.data);
+      
+      setError('password', {
+        type: 'manual',
+        message: 'Có lỗi xảy ra khi đăng nhập'
+      });
+    }
+  };
+
 
   return (
     <Box flex={1} bgColor={colors.surface} pt={top} pb={bottom}>
@@ -114,7 +185,7 @@ export default function LoginScreen() {
             rounded
             textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 4 }}
             onPress={() => {
-              router.replace('/setup_account');
+              handleSubmit(onSubmit)();
             }}
           />
         </Box>
@@ -156,7 +227,7 @@ export default function LoginScreen() {
               }}
               activeOpacity={0.8}
               onPress={() => {
-                router.push('/');
+                loginWithDiscord();
               }}
             >
               <Box style={{ marginRight: 10 }}>

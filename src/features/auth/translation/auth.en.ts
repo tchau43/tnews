@@ -1,8 +1,18 @@
 export const auth = {
   error: {
     emailError: 'ⓘ Please check the format and try again',
-    passwordError: 'ⓘ Password must be at least 6 characters',
+    passwordError: 'ⓘ Password must be at least 8 characters with a mix of uppercase, lowercase, numbers, and special characters',
     confirmPasswordError: 'ⓘ Passwords do not match',
+    loginFailed: 'ⓘ Login failed',
+    registerFailed: 'ⓘ Registration failed',
+    emailInUse: 'ⓘ Email is already in use',
+    invalidData: 'ⓘ Invalid information',
+    passwordTooWeak: 'ⓘ Password is not strong enough. It must be at least 8 characters long and include uppercase letters, lowercase letters, numbers, and special characters',
+    otpInvalid: 'ⓘ Invalid or expired OTP',
+    tryAgain: 'Try again',
+    err: 'Error',
+    emailNotFound: 'ⓘ Email not found',
+
   },
   login: {
     title: 'Welcome Back!',

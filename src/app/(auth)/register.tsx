@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { TouchableOpacity } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { TouchableOpacity, Alert } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -15,6 +15,7 @@ import { FontSize } from '@/theme/fonts';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSignUp } from '@/features/auth/hooks/useSignUp';
 
 export default function RegisterScreen() {
   const { colors } = useTheme();
@@ -23,9 +24,10 @@ export default function RegisterScreen() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { t } = useTranslation('auth');
   const insets = useSafeAreaInsets();
+  const { register, isPending, error, success, clearError } = useSignUp();
   const authSchema = z
     .object({
-      email: z.email(t('error.emailError')),
+      email: z.string().email(t('error.emailError')),
       password: z.string().min(6, t('error.passwordError')),
       confirmPassword: z.string().min(6, t('error.passwordError')),
     })
@@ -33,6 +35,7 @@ export default function RegisterScreen() {
       message: t('error.confirmPasswordError'),
       path: ['confirmPassword'],
     });
+
   const {
     control,
     handleSubmit,
@@ -42,6 +45,38 @@ export default function RegisterScreen() {
     defaultValues: { email: '', password: '', confirmPassword: '' },
     mode: 'onBlur',
   });
+
+  const onSubmit = async (data: {
+    email: string;
+    password: string;
+    confirmPassword: string;
+  }) => {
+    const { confirmPassword, ...payload } = data;
+
+    const result = await register(payload);
+
+    if (!result.success) {
+      // Hiện thông báo lỗi
+      console.log('Đăng ký thất bại:', result.error);
+
+      Alert.alert(
+        t('error.registerFailed') || 'Đăng ký thất bại',
+        result.error || 'Vui lòng kiểm tra lại thông tin đăng ký',
+        [{ text: 'OK', onPress: clearError }],
+      );
+    }
+  };
+
+  // Clear error khi user bắt đầu nhập lại
+  useEffect(() => {
+    if (error) {
+      const timer = setTimeout(() => {
+        clearError();
+      }, 5000); // Auto clear error sau 5s
+
+      return () => clearTimeout(timer);
+    }
+  }, [error, clearError]);
 
   return (
     <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
@@ -62,7 +97,22 @@ export default function RegisterScreen() {
         backgroundColor={colors.background}
         flex={1}
       >
-        <Box mt={32} mb={16} px={24}>
+        {/* Hiển thị error message */}
+        {error && (
+          <Box
+            mx={24}
+            mt={16}
+            p={12}
+            backgroundColor={colors.palette.red?.[50]}
+            borderRadius={8}
+          >
+            <Text fontSize={14} color={colors.palette.red?.[500]}>
+              {error}
+            </Text>
+          </Box>
+        )}
+
+        <Box mt={error || success ? 16 : 32} mb={16} px={24}>
           <Input
             as={TextField}
             control={control}
@@ -76,8 +126,10 @@ export default function RegisterScreen() {
             textContentType='emailAddress'
             error={errors.email?.message}
             innerInputWrapper={{ borderRadius: 10, marginTop: 6 }}
+            onFocus={clearError} // Clear error khi focus
           />
         </Box>
+
         <Box px={24}>
           <Input
             as={TextField}
@@ -91,6 +143,7 @@ export default function RegisterScreen() {
               marginTop: 6,
             }}
             secureTextEntry={!showPassword}
+            onFocus={clearError} // Clear error khi focus
             right={
               <TouchableOpacity onPress={() => setShowPassword(v => !v)}>
                 <Ionicons
@@ -116,6 +169,7 @@ export default function RegisterScreen() {
               marginTop: 6,
             }}
             secureTextEntry={!showConfirmPassword}
+            onFocus={clearError} // Clear error khi focus
             right={
               <TouchableOpacity onPress={() => setShowConfirmPassword(v => !v)}>
                 <Ionicons
@@ -133,7 +187,10 @@ export default function RegisterScreen() {
             text={t('login.signup.register')}
             variant='primary'
             rounded
+            disabled={isPending}
+            loading={isPending}
             textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 4 }}
+            onPress={handleSubmit(onSubmit)}
           />
         </Box>
 
@@ -156,6 +213,7 @@ export default function RegisterScreen() {
             </TouchableOpacity>
           </Box>
         </Box>
+
         {/* Discord Login */}
         <Box px={24} mt={24} mb={58} flex={1}>
           <Box flexDirection='row' alignItems='center'>
@@ -191,8 +249,10 @@ export default function RegisterScreen() {
                 width: '100%',
                 justifyContent: 'center',
                 marginTop: 4,
+                opacity: isPending ? 0.6 : 1,
               }}
               activeOpacity={0.8}
+              disabled={isPending}
               onPress={() => {
                 router.push('/');
               }}
