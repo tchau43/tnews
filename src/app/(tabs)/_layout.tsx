@@ -39,6 +39,7 @@ export default function TabLayout() {
         options={{
           title: t('explore'),
           tabBarIcon: ({ color }) => <SearchIcon size={20} color={color} />,
+          // tabBarStyle: { display: 'none' },
         }}
       />
       <Tabs.Screen
