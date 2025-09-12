@@ -19,7 +19,6 @@ export function DateField({
   value,
   onChange,
   label,
-  placeholder = 'Select date',
 }: DateFieldProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
@@ -134,7 +133,7 @@ export function DateField({
               fontSize={FontSize.MEDIUM}
               color={value ? colors.text : colors.textSecondary}
             >
-              {value || placeholder}
+              {value || t('placeholders.dateOfBirth')}
             </Text>
             <Calendar size={16} color={colors.textSecondary} />
           </Box>
