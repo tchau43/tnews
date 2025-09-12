@@ -120,7 +120,6 @@ export default function AccountScreen() {
                   onPress={handleLogout}
                   labelColor={colors.error}
                   iconColor={colors.error}
-                  href='/onboarding'
                 />
                 <Item icon='Globe' label='go to internal' href='/(internal)' />
               </Section>
