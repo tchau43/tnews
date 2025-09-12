@@ -33,4 +33,11 @@ export const setupAccount = {
     country: 'Country',
     selectCountry: 'Select Country',
   },
+  enableNotifications: {
+    title: 'Enable Notifications',
+    subTitle:
+      'Turn on notifications to get breaking news and updates in real time.',
+    enableNotifications: 'Enable Notifications',
+    noThanks: 'No, thanks',
+  },
 };

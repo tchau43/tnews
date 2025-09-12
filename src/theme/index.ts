@@ -25,6 +25,7 @@ export const lightColors = {
   link: colors.success[100], // #40C4AA
   overlay: 'rgba(0,0,0,0.5)',
   font: colors.blue[500],
+
   fontBg: colors.blue[50],
   notFontBg: colors.greyscale[25],
   backgroundNews: colors.greyscale[25],
@@ -34,6 +35,7 @@ export const lightColors = {
   iconBookMark: colors.warning[100],
   borderBackground: colors.blue[500],
   palette: colors,
+  topicHashTagBg: colors.greyscale[50],
 
   card: colors.greyscale[0],
   rankPrimary: colors.greyscale[200],
@@ -75,6 +77,7 @@ export const darkColors: ColorType = {
   iconBookMark: colors.warning[100],
   borderBackground: colors.blue[500],
   palette: colors,
+  topicHashTagBg: colors.greyscale[800],
 
   card: colors.greyscale[800],
   rankPrimary: colors.greyscale[200],
@@ -116,6 +119,7 @@ export const lightColorsInternal: ColorType = {
   iconBookMark: colors.warning[100],
   borderBackground: colors.blue[500],
   palette: colors,
+  topicHashTagBg: colors.greyscale[50],
 
   card: colors.greyscale[0],
   rankPrimary: colors.greyscale[200],
@@ -157,6 +161,7 @@ export const darkColorsInternal: ColorType = {
   iconBookMark: colors.warning[100],
   borderBackground: colors.blue[500],
   palette: colors,
+  topicHashTagBg: colors.greyscale[800],
 
   card: colors.greyscale[800],
   rankPrimary: colors.greyscale[200],
