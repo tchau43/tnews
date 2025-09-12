@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 
 export default function RegisterScreen() {
-  const insets = useSafeAreaInsets();
+  const insets = useSafeAreaInsets()
   const { colors } = useTheme();
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);

@@ -16,10 +16,15 @@ export default function GetStarted() {
 
   const insets = useSafeAreaInsets();
 
-  const bgTransform = useMemo(() => [{ scale: 1.4 }, { translateY: 50 }], []);
+  const bgTransform = useMemo(() => [{ scale: 1.4 }, { translateY: 30 }], []);
 
   return (
-    <Box flex={1} bgColor={colors.background} pb={insets.bottom}>
+    <Box
+      flex={1}
+      bgColor={colors.background}
+      pt={insets.top}
+      pb={insets.bottom}
+    >
       <ImageBackground
         accessible={false}
         importantForAccessibility='no-hide-descendants'
