@@ -26,7 +26,7 @@ export const personalData = {
     selectCountryCode: 'Chọn mã quốc gia',
   },
   countryPicker: {
-    searchPlaceholder: 'Tìm kiếm quốc gia của bạn',
+    searchPlaceholder: 'Tìm kiếm',
     noResultsFound: 'Xin lỗi, chúng tôi không thể tìm thấy quốc gia của bạn :(',
   },
 } as const;

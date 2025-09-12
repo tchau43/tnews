@@ -26,7 +26,7 @@ export const personalData = {
     selectCountryCode: 'Select country code',
   },
   countryPicker: {
-    searchPlaceholder: 'Search your country',
+    searchPlaceholder: 'Search',
     noResultsFound: 'Sorry we cant find your country :(',
   },
 } as const;
