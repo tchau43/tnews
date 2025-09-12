@@ -13,7 +13,9 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
-import CountryPickerSheet, { type CountryPickerSheetRef } from '@/components/common/CountryPickerSheet/CountryPickerSheet';
+import CountryPickerSheet, {
+  type CountryPickerSheetRef,
+} from '@/components/common/CountryPickerSheet/CountryPickerSheet';
 import type { Control, FieldValues, Path } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 // import { Search01 } from '@/assets/icons/svg/Search01';
@@ -63,10 +65,13 @@ export function PhoneField<FV extends FieldValues>({
     };
   });
 
-
   return (
     <Box mb={12}>
-      <Text fontSize={FontSize.MEDIUM} color={colors.text} style={{ marginBottom: 8 }}>
+      <Text
+        fontSize={FontSize.MEDIUM}
+        color={colors.text}
+        style={{ marginBottom: 8 }}
+      >
         {t('labels.phoneNumber')}
       </Text>
       {/* Unified bordered container */}
@@ -99,18 +104,20 @@ export function PhoneField<FV extends FieldValues>({
             },
           ]}
         >
-          <Text fontSize={FontSize.EXTRA_EXTRA_LARGE} color={colors.text} style={{ transform: [{ translateY: 4 }] }}>
+          <Text
+            fontSize={FontSize.EXTRA_EXTRA_LARGE}
+            color={colors.text}
+            style={{ transform: [{ translateY: 0 }] }}
+          >
             {country.flag}
           </Text>
           <Animated.View style={[chevronAnimatedStyle, { marginLeft: 8 }]}>
-            <ChevronDown size={16} color={colors.textSecondary ?? colors.text} />
+            <ChevronDown
+              size={16}
+              color={colors.textSecondary ?? colors.text}
+            />
           </Animated.View>
-          <Box
-            w={1}
-            height={24}
-            backgroundColor={colors.border}
-            mx={8}
-          />
+          <Box w={1} height={24} backgroundColor={colors.border} mx={8} />
         </TouchableOpacity>
         <Box style={{ flex: 1 }} ml={-16}>
           <Input
@@ -141,7 +148,7 @@ export function PhoneField<FV extends FieldValues>({
           setShowCountryPicker(false);
           setIsFocused(false);
         }}
-        onSelect={(item) => {
+        onSelect={item => {
           setCountry({ flag: item.flag });
           onCountryChange?.(item.dial_code);
           setShowCountryPicker(false);
@@ -151,4 +158,3 @@ export function PhoneField<FV extends FieldValues>({
     </Box>
   );
 }
-
