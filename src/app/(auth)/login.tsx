@@ -180,7 +180,7 @@ export default function LoginScreen() {
           </Text>
           <TouchableOpacity
             onPress={() => {
-              router.push('/register');
+              router.replace('/register');
             }}
           >
             <Text

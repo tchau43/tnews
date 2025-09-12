@@ -216,7 +216,7 @@ export default function RegisterScreen() {
           <Text fontSize={14} color={colors.textSecondary}>
             {t('login.signup.alreadyHaveAccount')}{' '}
           </Text>
-          <TouchableOpacity onPress={() => router.push('/login')}>
+          <TouchableOpacity onPress={() => router.replace('/login')}>
             <Text fontSize={14} color={colors.primary} fontWeight='semibold'>
               {t('login.signup.login')}
             </Text>
