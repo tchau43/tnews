@@ -13,6 +13,7 @@ import { Text } from '@/components/common/Text/Text';
 import Avatars from '@/assets/icons/svg/Avatars';
 import { FontSize } from '@/theme/fonts';
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
 type ProfileForm = {
   fullName: string;
@@ -24,6 +25,7 @@ export default function ProfileScreen() {
   const { colors } = useTheme();
   const { bottom } = useSafeAreaInsets();
   const router = useRouter();
+  const { t } = useTranslation('setupAccount');
 
   const { control, handleSubmit, watch } = useForm<ProfileForm>({
     defaultValues: {
@@ -73,8 +75,8 @@ export default function ProfileScreen() {
               as={TextField}
               control={control}
               name='fullName'
-              label='Full Name'
-              placeholder='Full Name'
+              label={t('profile.labels.fullName')}
+              placeholder={t('profile.placeholders.fullName')}
               innerInputWrapper={{
                 backgroundColor: colors.background,
                 borderRadius: 12,
@@ -86,8 +88,8 @@ export default function ProfileScreen() {
               as={TextField}
               control={control}
               name='username'
-              label='Username'
-              placeholder='Username'
+              label={t('profile.labels.username')}
+              placeholder={t('profile.placeholders.username')}
               innerInputWrapper={{
                 backgroundColor: colors.background,
                 borderRadius: 12,
@@ -101,8 +103,8 @@ export default function ProfileScreen() {
                   as={TextField}
                   control={control}
                   name='bio'
-                  label='Bio'
-                  placeholder='Add a bio to your profile'
+                  label={t('profile.labels.bio')}
+                  placeholder={t('profile.placeholders.bio')}
                   multiline
                   numberOfLines={4}
                   textAlignVertical='top'
@@ -125,7 +127,7 @@ export default function ProfileScreen() {
           </ScrollView>
 
           <Button
-            text='Continue'
+            text={t('profile.actions.continue')}
             onPress={handleSubmit(onSubmit)}
             style={{
               backgroundColor: colors.primary,

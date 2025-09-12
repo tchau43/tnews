@@ -44,5 +44,18 @@ export const setupAccount = {
     title: 'Create your profile',
     subTitle:
       'Fill in your basic information so your account feels more personal and recognizable.',
+    labels: {
+      fullName: 'Full Name',
+      username: 'Username',
+      bio: 'Bio',
+    },
+    placeholders: {
+      fullName: 'Enter your full name',
+      username: 'Enter your username',
+      bio: 'Add a bio to your profile',
+    },
+    actions: {
+      continue: 'Continue',
+    },
   },
 };
