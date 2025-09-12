@@ -7,6 +7,7 @@ import { Text } from '@/components/common/Text/Text';
 import { CountryList } from 'react-native-country-codes-picker';
 import { FontSize } from '@/theme/fonts';
 import { Search01 } from '@/assets/icons/svg/Search01';
+import { useTranslation } from 'react-i18next';
 
 export interface CountryPickerSheetRef {
   open: () => void;
@@ -23,7 +24,7 @@ const CountryPickerSheet = forwardRef<CountryPickerSheetRef, CountryPickerSheetP
     const { colors } = useTheme();
     const bottomSheetRef = useRef<AppBottomSheetRef>(null);
     const [searchValue, setSearchValue] = useState('');
-
+    const { t } = useTranslation('personalData');
     useImperativeHandle(ref, () => ({
       open: () => bottomSheetRef.current?.present(),
       close: () => bottomSheetRef.current?.close(),
