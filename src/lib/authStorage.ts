@@ -24,16 +24,39 @@ function storage(): MMKV {
 const K_ACCESS = 'auth.accessToken';
 const K_REFRESH = 'auth.refreshToken';
 
-export const setAccessToken = (token: string) => storage().set(K_ACCESS, token);
+export const setAccessToken = (token: string) => {
+  if (_storage) {
+    _storage.set(K_ACCESS, token);
+  } else {
+    tokenStorageReady?.then(() => _storage?.set(K_ACCESS, token));
+  }
+};
 export const getAccessToken = (): string | undefined =>
   _storage?.getString(K_ACCESS) ?? undefined;
-export const clearAccessToken = () => storage().delete(K_ACCESS);
+export const clearAccessToken = () => {
+  if (_storage) {
+    _storage.delete(K_ACCESS);
+  } else {
+    tokenStorageReady?.then(() => _storage?.delete(K_ACCESS));
+  }
+};
 
-export const setRefreshToken = (token: string) =>
-  storage().set(K_REFRESH, token);
+export const setRefreshToken = (token: string) => {
+  if (_storage) {
+    _storage.set(K_REFRESH, token);
+  } else {
+    tokenStorageReady?.then(() => _storage?.set(K_REFRESH, token));
+  }
+};
 export const getRefreshToken = (): string | undefined =>
   _storage?.getString(K_REFRESH) ?? undefined;
-export const clearRefreshToken = () => storage().delete(K_REFRESH);
+export const clearRefreshToken = () => {
+  if (_storage) {
+    _storage.delete(K_REFRESH);
+  } else {
+    tokenStorageReady?.then(() => _storage?.delete(K_REFRESH));
+  }
+};
 
 export const clearAllAuth = () => {
   clearAccessToken();
