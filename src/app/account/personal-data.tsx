@@ -1,9 +1,11 @@
 import React from 'react';
 import { StyleSheet, ScrollView, Image } from 'react-native';
 import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  StyleSheet,
+  ScrollView,
+  Image,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
@@ -30,6 +32,8 @@ export default function PersonalDataScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
   const { bottom } = useSafeAreaInsets();
+  const insets = useSafeAreaInsets();
+
 
   const { control, handleSubmit, setValue, watch } = useForm<PersonalDataForm>({
     defaultValues: {
@@ -53,7 +57,7 @@ export default function PersonalDataScreen() {
   };
 
   return (
-    <Box flex={1} backgroundColor={colors.surface} pb={bottom}>
+    <Box flex={1} bgColor={colors.surface} pb={insets.bottom}>
       <Box backgroundColor={colors.surface} flex={1}>
         <KeyboardAvoidingView
           behavior={Platform.select({ ios: 'padding', android: 'height' })}

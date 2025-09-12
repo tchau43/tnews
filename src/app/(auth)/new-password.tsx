@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -14,6 +13,7 @@ import { z } from 'zod';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
 export default function NewPasswordScreen() {
@@ -21,6 +21,7 @@ export default function NewPasswordScreen() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
+  const insets = useSafeAreaInsets();
   const authSchema = z
     .object({
       password: z.string().min(6, t('error.passwordError')),
@@ -46,12 +47,7 @@ export default function NewPasswordScreen() {
   };
 
   return (
-    <SafeAreaView
-      style={{
-        flex: 1,
-        backgroundColor: colors.surface,
-      }}
-    >
+    <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
       <Box px={24} pt={16}>
         <Header title={t('login.forgotPasswordScreen.title')} />
       </Box>
@@ -152,6 +148,6 @@ export default function NewPasswordScreen() {
           />
         </Box>
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }
