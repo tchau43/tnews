@@ -11,12 +11,13 @@ import Button from '@/components/common/Button/Button';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
 import DiscordIcon from '@/assets/icons/DiscordIcon';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FontSize } from '@/theme/fonts';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
 export default function RegisterScreen() {
+  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
@@ -43,7 +44,7 @@ export default function RegisterScreen() {
   });
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
+    <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
       <Box mt={16} mb={10} px={24} backgroundColor={colors.surface}>
         <Box height={40}>
           <Text fontSize={24} fontWeight='bold'>
@@ -58,10 +59,13 @@ export default function RegisterScreen() {
       <Box
         borderTopLeftRadius={24}
         borderTopRightRadius={24}
+        px={24}
+        pt={32}
+        pb={6}
         backgroundColor={colors.background}
         flex={1}
       >
-        <Box mt={32} mb={16} px={24}>
+        <Box justifyContent='space-between'>
           <Input
             as={TextField}
             control={control}
@@ -76,8 +80,6 @@ export default function RegisterScreen() {
             error={errors.email?.message}
             innerInputWrapper={{ borderRadius: 10, marginTop: 6 }}
           />
-        </Box>
-        <Box px={24}>
           <Input
             as={TextField}
             control={control}
@@ -100,9 +102,7 @@ export default function RegisterScreen() {
               </TouchableOpacity>
             }
           />
-        </Box>
 
-        <Box px={24} mt={16}>
           <Input
             as={TextField}
             control={control}
@@ -127,16 +127,16 @@ export default function RegisterScreen() {
           />
         </Box>
 
-        <Box px={24} height={52} mt={40}>
+        <Box mt={40}>
           <Button
             text={t('login.signup.register')}
             variant='primary'
             rounded
-            textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 4 }}
+            textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 3 }}
           />
         </Box>
 
-        <Box px={24} mt={16} alignItems='center'>
+        <Box mt={16} alignItems='center'>
           <Text fontSize={FontSize.MEDIUM}>
             {t('login.signup.byRegistering')}
           </Text>
@@ -156,7 +156,7 @@ export default function RegisterScreen() {
           </Box>
         </Box>
         {/* Discord Login */}
-        <Box px={24} mt={24} mb={58} flex={1}>
+        <Box mt={24} mb={58} flex={1}>
           <Box flexDirection='row' alignItems='center'>
             <Box
               flex={1}
@@ -223,6 +223,6 @@ export default function RegisterScreen() {
           </TouchableOpacity>
         </Box>
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }

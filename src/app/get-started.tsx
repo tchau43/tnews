@@ -6,10 +6,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { useTranslation } from 'react-i18next';
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function GetStarted() {
   const router = useRouter();
@@ -20,13 +17,12 @@ export default function GetStarted() {
   const insets = useSafeAreaInsets();
 
   return (
-    <Box flex={1} bgColor={colors.background} pt={insets.top}>
+    <Box flex={1} bgColor={colors.background} pb={insets.bottom}>
       <ImageBackground
         source={require('../assets/images/get-started.jpg')}
         style={{
           flex: 1,
-          justifyContent: 'flex-end',
-          transform: [{ scale: 1.5 }],
+          transform: [{ scale: 1.4 }, { translateY: 50 }],
         }}
         resizeMode='cover'
       />
@@ -36,8 +32,9 @@ export default function GetStarted() {
         borderTopLeftRadius={24}
         borderTopRightRadius={24}
         pt={40}
+        px={24}
       >
-        <Box mb={16} px={24}>
+        <Box>
           <Text
             fontSize={24}
             align='center'
@@ -48,13 +45,13 @@ export default function GetStarted() {
           >
             {tStarted('title')}
           </Text>
-        </Box>
-        <Box mb={32}>
+
           <Text fontSize={14} align='center'>
             {tStarted('description')}
           </Text>
         </Box>
-        <Box mb={20} px={20}>
+
+        <Box mt={32}>
           <Button
             text={t('signin')}
             variant='primary'
@@ -68,36 +65,38 @@ export default function GetStarted() {
               fontSize: 16,
             }}
           />
-        </Box>
-        <Box mb={20} px={20}>
-          <Button
-            text={t('createAccount')}
-            variant={'text'}
-            onPress={() => {
-              router.replace('/(auth)/register');
-            }}
-            rounded
-            textStyle={{
-              color: colors.primary,
-              paddingVertical: 4,
-              fontSize: 16,
-            }}
-          />
-        </Box>
-        <Box px={24}>
-          <Button
-            text={t('maybeLater')}
-            variant={'text'}
-            onPress={() => {
-              router.replace('/(tabs)');
-            }}
-            rounded
-            textStyle={{
-              color: colors.primary,
-              paddingVertical: 4,
-              fontSize: 16,
-            }}
-          />
+
+          <Box mt={16}>
+            <Button
+              text={t('createAccount')}
+              variant={'text'}
+              onPress={() => {
+                router.replace('/(auth)/register');
+              }}
+              rounded
+              textStyle={{
+                color: colors.primary,
+                paddingVertical: 4,
+                fontSize: 16,
+              }}
+            />
+          </Box>
+
+          <Box mt={8}>
+            <Button
+              text={t('maybeLater')}
+              variant={'text'}
+              onPress={() => {
+                router.replace('/(tabs)');
+              }}
+              rounded
+              textStyle={{
+                color: colors.primary,
+                paddingVertical: 4,
+                fontSize: 16,
+              }}
+            />
+          </Box>
         </Box>
       </Box>
     </Box>
