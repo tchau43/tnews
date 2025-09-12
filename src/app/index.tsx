@@ -1,15 +1,13 @@
-/* eslint-disable react/react-in-jsx-scope */
-/* eslint-disable react/jsx-no-comment-textnodes */
 import React, { useEffect } from 'react';
 import { useRouter } from 'expo-router';
 import { useDeviceStore } from '@/store/deviceStore';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Box } from '@/components/common/Layout/Box';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function Index() {
   const router = useRouter();
   const { hasSeenOnboarding } = useDeviceStore();
-
+  const { bottom } = useSafeAreaInsets();
   useEffect(() => {
     const timer = setTimeout(() => {
       if (hasSeenOnboarding) {
@@ -24,10 +22,9 @@ export default function Index() {
 
   // Loading screen
 return (
-    <SafeAreaView>
+    <Box flex={1} pb={bottom}>
       <Box flex={1} justifyContent="center" alignItems="center">
       </Box>
-
-    </SafeAreaView>
+    </Box>
   );
 }

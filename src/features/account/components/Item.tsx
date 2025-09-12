@@ -41,6 +41,7 @@ export type ItemProps = {
   rightExtra?: React.ReactNode;
   labelColor?: string;
   iconColor?: string;
+  size?: number;
 };
 
 export const Item: React.FC<ItemProps> = ({
@@ -51,6 +52,7 @@ export const Item: React.FC<ItemProps> = ({
   rightExtra,
   labelColor,
   iconColor,
+  size,
 }) => {
   const { colors } = useTheme();
   const navigable = Boolean(href); // Only show chevron when navigating to new screen
@@ -64,8 +66,13 @@ export const Item: React.FC<ItemProps> = ({
       accessibilityState={{ disabled: !onPress && !href }}
       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
     >
-      <Box style={styles.itemIcon}>
-        {React.createElement(icons[icon], { color: iconColor || colors.text })}
+      <Box
+        width={size || 24}
+        height={size || 24}
+        marginRight={16}
+        alignItems='center'
+        justifyContent='center'>
+        {React.createElement(icons[icon], { color: iconColor || colors.textSecondary })}
       </Box>
       <Text
         fontSize={FontSize.LARGE}
@@ -96,12 +103,5 @@ const styles = {
     alignItems: 'center' as const,
     // minHeight: 44,
     // paddingVertical: 10,
-  },
-  itemIcon: {
-    width: 24,
-    height: 24,
-    marginRight: 16,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
   },
 };

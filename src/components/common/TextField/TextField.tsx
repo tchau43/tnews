@@ -143,13 +143,13 @@ const TextField = forwardRef<any, TextFieldProps>(
               borderColor: error
                 ? colors.error
                 : isFocused
-                ? colors.primary 
-                : colors.border,
+                  ? colors.primary
+                  : colors.border,
               backgroundColor: error
-                ? colors.palette.error[0] 
+                ? colors.errorInputBg
                 : isFocused
-                ? colors.palette.blue[50] 
-                : undefined,
+                  ? colors.fontBg
+                  : undefined,
             },
             innerInputWrapper,
           ]}
