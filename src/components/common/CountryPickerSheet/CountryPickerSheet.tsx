@@ -72,7 +72,7 @@ const CountryPickerSheet = forwardRef<CountryPickerSheetRef, CountryPickerSheetP
               value={searchValue}
               onChangeText={setSearchValue}
               style={{ flex: 1, color: colors.text }}
-              placeholder={'Search'}
+              placeholder={t('countryPicker.searchPlaceholder')}
               placeholderTextColor={colors.placeholder}
             />
           </Box>
