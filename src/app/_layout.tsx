@@ -31,6 +31,7 @@ function SplashFallback() {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+
   return (
     <>
       <Suspense fallback={<SplashFallback />}>
