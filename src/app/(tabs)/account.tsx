@@ -121,7 +121,6 @@ export default function AccountScreen() {
                   onPress={handleLogout}
                   labelColor={colors.error}
                   iconColor={colors.error}
-                  href={'/get-started'}
                 />
                 <Item icon='Globe' label='go to internal' href='/(internal)' />
               </Section>
