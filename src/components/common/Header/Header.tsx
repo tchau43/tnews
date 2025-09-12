@@ -52,6 +52,7 @@ export const Header: React.FC<HeaderProps> = ({
         flexDirection='row'
         alignItems='center'
         justifyContent='space-between'
+        position='relative'
         // minHeight={44}
       >
         <Box>
@@ -83,7 +84,7 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </Box>
 
-        <Box alignItems='center' mx={16}>
+        <Box position='absolute' left={0} right={0} alignItems='center' pointerEvents='none'>
           <Text
             fontSize={18}
             fontWeight='semibold'
@@ -97,7 +98,7 @@ export const Header: React.FC<HeaderProps> = ({
           </Text>
         </Box>
 
-        <Box width={24} alignItems='flex-end'>
+        <Box width={44} alignItems='flex-end'>
           {rightComponent}
         </Box>
       </Box>

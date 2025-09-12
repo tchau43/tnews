@@ -43,3 +43,5 @@ ios/
 
 # idea
 .idea/
+
+.env

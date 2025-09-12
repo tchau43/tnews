@@ -1,18 +1,18 @@
 import React, { useRef } from 'react';
 import { ScrollView, Linking, TouchableOpacity, } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import { FontSize } from '@/theme/fonts';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TermPrivacyScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('privacyPolicy');
   const scrollViewRef = useRef<ScrollView>(null);
   const sectionRefs = useRef<{ [key: string]: number }>({});
-  const { bottom } = useSafeAreaInsets();
+  const insets = useSafeAreaInsets();
 
   const scrollToSection = (sectionKey: string) => {
     if (sectionRefs.current[sectionKey] && scrollViewRef.current) {
@@ -24,7 +24,7 @@ export default function TermPrivacyScreen() {
   };
 
   return (
-    <Box style={{ flex: 1, backgroundColor: colors.surface }} pb={bottom}>
+    <Box flex={1} bgColor={colors.surface} pb={insets.bottom}>
       <ScrollView
         ref={scrollViewRef}
         contentContainerStyle={{ marginHorizontal: 24, marginTop: 20 }}

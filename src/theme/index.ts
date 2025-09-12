@@ -11,6 +11,7 @@ export const lightColors = {
   background: colors.greyscale[0],
   surface: colors.greyscale[25],
   error: colors.error[100],
+  errorInputBg: colors.error[0],
 
   border: colors.greyscale[100],
   separator: colors.greyscale[100],
@@ -58,6 +59,7 @@ export const darkColors: ColorType = {
   background: colors.greyscale[800],
   surface: colors.greyscale[900],
   error: colors.error[100],
+  errorInputBg: colors.greyscale[800],
 
   border: colors.greyscale[700],
   separator: colors.greyscale[700],
@@ -104,6 +106,7 @@ export const lightColorsInternal: ColorType = {
   background: colors.greyscale[0],
   surface: colors.greyscale[25],
   error: colors.error[100],
+  errorInputBg: colors.error[0],
 
   border: colors.greyscale[100],
   separator: colors.greyscale[100],
@@ -150,6 +153,7 @@ export const darkColorsInternal: ColorType = {
   background: colors.greyscale[900],
   surface: colors.greyscale[800],
   error: colors.error[100],
+  errorInputBg: colors.greyscale[800],
 
   border: colors.greyscale[700],
   separator: colors.greyscale[700],

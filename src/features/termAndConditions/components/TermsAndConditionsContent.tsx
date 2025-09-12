@@ -59,14 +59,14 @@ export const TermsAndConditionsContent: React.FC<
   return (
     <Box flex={1} backgroundColor={colors.surface} px={16} pb={24}>
       {/* Last Updated */}
-      <Box mb={8}>
+      <Box mb={8} mx={16}>
         <Text fontSize={FontSize.SMALL} color={colors.textSecondary}>
           {data.lastUpdated}
         </Text>
       </Box>
 
       {/* Welcome Message */}
-      <Box mb={16}>
+      <Box mb={16} mx={16}>
         <Text
           fontSize={FontSize.MEDIUM}
           color={colors.textSecondary}
