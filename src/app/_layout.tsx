@@ -14,13 +14,14 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+import { initTokenStorage } from '@/lib/authStorage';
 initI18n();
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function SplashFallback() {
   useEffect(
     () => () => {
-      SplashScreen.hideAsync().catch(() => {});
+      SplashScreen.hideAsync();
     },
     [],
   );
@@ -29,6 +30,10 @@ function SplashFallback() {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  useEffect(() => {
+  initTokenStorage()
+    .catch(e => console.warn('initTokenStorage error', e));
+}, []);
   return (
     <>
       <Suspense fallback={<SplashFallback />}>
