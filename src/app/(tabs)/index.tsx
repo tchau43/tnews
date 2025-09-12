@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { Box } from '@/components/common/Layout/Box';
 import {
@@ -18,7 +18,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { testAPIManager } from '@/features/home/api/testAPi';
 
 const HomeScreen = () => {
   const router = useRouter();
