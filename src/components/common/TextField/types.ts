@@ -16,6 +16,7 @@ export type MaskParams = {
 
 export interface TextFieldProps extends Omit<TextInputProps, 'onChange'> {
   label?: string;
+  isRequired?: boolean;
   isError?: boolean;
   isOptional?: boolean;
   error?: string;

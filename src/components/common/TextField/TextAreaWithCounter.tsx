@@ -55,6 +55,7 @@ const TextAreaWithCounter = forwardRef<any, TextAreaWithCounterProps>(
             {...props}
             ref={ref}
             label={label}
+            isRequired={props?.isRequired}
             placeholder={placeholder}
             value={value}
             onChangeText={onChangeText}

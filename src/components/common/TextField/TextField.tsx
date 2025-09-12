@@ -83,10 +83,15 @@ const TextField = forwardRef<any, TextFieldProps>(
       if (!isFocused) {
         const placeholderProp = props.placeholder;
         if (placeholderProp) {
-          placeholderTimer.current = setTimeout(
-            () => setPlaceholder(placeholderProp),
-            50,
-          ) as unknown as number;
+          // For multiline inputs (like TextAreaWithCounter), show placeholder immediately
+          if (props.multiline) {
+            setPlaceholder(placeholderProp);
+          } else {
+            placeholderTimer.current = setTimeout(
+              () => setPlaceholder(placeholderProp),
+              50,
+            ) as unknown as number;
+          }
         }
       } else {
         setPlaceholder('');
@@ -97,7 +102,7 @@ const TextField = forwardRef<any, TextFieldProps>(
           clearTimeout(placeholderTimer.current);
         }
       };
-    }, [isFocused, label, props.placeholder]);
+    }, [isFocused, label, props.placeholder, props.multiline]);
 
     return (
       <Box
@@ -113,6 +118,9 @@ const TextField = forwardRef<any, TextFieldProps>(
             color={labelColor ? labelColor : colors.text}
           >
             {label}
+            {props.isRequired && (
+              <Text color={colors.error}>{' *'}</Text>
+            )}
             {isOptional && (
               <Text color={labelColor ? labelColor : colors.text}>
                 {' (optional)'}

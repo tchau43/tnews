@@ -1,7 +1,13 @@
 import { Box } from "@/components/common/Layout/Box";
 import { Text } from "@/components/common/Text/Text";
+import { useRouter } from "expo-router";
+import { useEffect } from "react";
 
 const InternalScreen = () => {
+  const router = useRouter();
+  useEffect(() => {
+    router.replace('/overtime/otRequest');
+  }, []);
   return (
     <Box>
       <Text>Internal</Text>

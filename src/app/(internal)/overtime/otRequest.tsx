@@ -142,7 +142,7 @@ export default function OTRequestScreen() {
                 color={colors.text}
                 style={{ marginBottom: 6 }}
               >
-                {t('date')} <Text color='#DF1C41'>*</Text>
+                {t('from', { defaultValue: 'From' })} <Text color={colors.error}>*</Text>
               </Text>
               <Box
                 flexDirection='row'
@@ -151,17 +151,16 @@ export default function OTRequestScreen() {
                 height={48}
                 paddingX={12}
                 borderRadius={6}
-                bgColor={'#FFFFFF'}
+                bgColor={colors.card}
                 borderColor={colors.border}
-                onPress={() => setShowDatePicker(true)}
               >
                 <Text
                   fontSize={16}
-                  color={selectedDate ? colors.text : colors.placeholder}
+                  color={selectedDate && startTime ? colors.text : colors.placeholder}
                 >
-                  {selectedDate
-                    ? formatDate(selectedDate)
-                    : t('datePlaceholder')}
+                  {selectedDate && startTime
+                    ? `${formatDate(selectedDate)}  ${formatTime(startTime)}`
+                    : 'DD/MM/YYYY  --:-- --'}
                 </Text>
                 <ChevronDown size={20} color={colors.text} />
               </Box>
@@ -174,7 +173,7 @@ export default function OTRequestScreen() {
                 color={colors.text}
                 style={{ marginBottom: 6 }}
               >
-                {t('startTime')} <Text color='#DF1C41'>*</Text>
+                {t('to', { defaultValue: 'To' })} <Text color={colors.error}>*</Text>
               </Text>
               <Box
                 flexDirection='row'
@@ -183,45 +182,16 @@ export default function OTRequestScreen() {
                 height={48}
                 paddingX={12}
                 borderRadius={6}
-                bgColor={'#FFFFFF'}
+                bgColor={colors.card}
                 borderColor={colors.border}
-                onPress={() => setShowStartTimePicker(true)}
               >
                 <Text
                   fontSize={16}
-                  color={startTime ? colors.text : colors.placeholder}
+                  color={selectedDate && endTime ? colors.text : colors.placeholder}
                 >
-                  {startTime ? formatTime(startTime) : t('timePlaceholder')}
-                </Text>
-                <ChevronDown size={20} color={colors.text} />
-              </Box>
-            </Box>
-
-            <Box>
-              <Text
-                fontSize={14}
-                fontWeight='medium'
-                color={colors.text}
-                style={{ marginBottom: 6 }}
-              >
-                {t('endTime')} <Text color='#DF1C41'>*</Text>
-              </Text>
-              <Box
-                flexDirection='row'
-                alignItems='center'
-                justifyContent='space-between'
-                height={48}
-                paddingX={12}
-                borderRadius={6}
-                bgColor={'#FFFFFF'}
-                borderColor={colors.border}
-                onPress={() => setShowEndTimePicker(true)}
-              >
-                <Text
-                  fontSize={16}
-                  color={endTime ? colors.text : colors.placeholder}
-                >
-                  {endTime ? formatTime(endTime) : t('timePlaceholder')}
+                  {selectedDate && endTime
+                    ? `${formatDate(selectedDate)}  ${formatTime(endTime)}`
+                    : 'DD/MM/YYYY  --:-- --'}
                 </Text>
                 <ChevronDown size={20} color={colors.text} />
               </Box>
@@ -229,8 +199,9 @@ export default function OTRequestScreen() {
 
             <TextAreaWithCounter
               backgroundColor={colors.card}
-              label={t('reasonForOT')}
+              label={t('reasonForOT', { defaultValue: 'Reason for OT' })}
               placeholder={t('reasonPlaceholder')}
+              isRequired
               value={reason}
               onChangeText={setReason}
               textAreaStyle={{ borderWidth: 0, borderColor: 'transparent' }}
@@ -239,7 +210,7 @@ export default function OTRequestScreen() {
         </Box>
         <Button
           style={{ marginHorizontal: 24, marginBottom: 24 }}
-          text={t('submit')}
+          text={t('submit', { defaultValue: 'Submit' })}
           variant='primary'
           onPress={handleSubmit}
           loading={isSubmitting}
