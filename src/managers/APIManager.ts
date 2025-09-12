@@ -21,6 +21,7 @@ class APIManager {
   private onUnauthorized?: OnUnauthorized;
   private isRefreshing = false;
   private refreshPromise: Promise<string | null> | null = null;
+  private readonly DEFAULT_TIMEOUT = 15000;
 
   constructor(baseUrl: string, onUnauthorized?: OnUnauthorized) {
     this.baseUrl = baseUrl;
@@ -59,10 +60,13 @@ class APIManager {
         await axios.post(
           `${this.baseUrl}/auth/refresh-token`,
           { refreshToken },
-          { headers: { 'Content-Type': 'application/json' }, timeout: 10000 },
+          { 
+            headers: { 'Content-Type': 'application/json' }, 
+            timeout: this.DEFAULT_TIMEOUT 
+          },
         );
 
-      if (res.data && res.data.data?.accessToken) {
+      if (res.status >= 200 && res.status < 300 && res.data?.data?.accessToken) {
         const { accessToken } = res.data.data;
         setAccessToken(accessToken);
         return accessToken;
@@ -79,8 +83,9 @@ class APIManager {
       'Content-Type': 'application/json',
     };
     const authHeader = getAuthHeader();
-    if (authHeader.Authorization)
+    if (authHeader.Authorization) {
       headers.Authorization = authHeader.Authorization;
+    }
     return headers;
   }
 
@@ -111,15 +116,19 @@ class APIManager {
         headers: this.getHeaders(),
         data,
         params,
-        timeout: 15000,
+        timeout: this.DEFAULT_TIMEOUT,
       });
-      if (res.data) {
+
+      if (res.status >= 200 && res.status < 300) {
         return { response: res.data };
       }
+
       return {
         error: {
           status: res.status,
-          message: res.data ?? 'API request failed',
+          message: typeof res.data === 'object' 
+            ? res.data?.message || 'API request failed'
+            : res.data || 'API request failed',
           data: res.data,
         },
       };
@@ -132,16 +141,23 @@ class APIManager {
           return this.request<T>(method, path, data, params, true);
         }
         this.signOut();
+        return {
+          error: {
+            status: 401,
+            message: 'Authentication failed',
+            data: null,
+          },
+        };
       }
 
       return {
         error: {
-          status: axiosErr.response?.status,
+          status: axiosErr.response?.status || 0,
           message:
             axiosErr.response?.data?.message ||
             axiosErr.message ||
             'Network error',
-          data: axiosErr.response?.data,
+          data: axiosErr.response?.data || null,
         },
       };
     }
