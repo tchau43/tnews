@@ -6,7 +6,10 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { useTranslation } from 'react-i18next';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 
 export default function GetStarted() {
   const router = useRouter();
@@ -14,8 +17,10 @@ export default function GetStarted() {
   const { t: tStarted } = useTranslation('getStarted');
   const { colors } = useTheme();
 
+  const insets = useSafeAreaInsets();
+
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+    <Box flex={1} bgColor={colors.background} pt={insets.top}>
       <ImageBackground
         source={require('../assets/images/get-started.jpg')}
         style={{
@@ -67,10 +72,9 @@ export default function GetStarted() {
         <Box mb={20} px={20}>
           <Button
             text={t('createAccount')}
-            variant={'secondary'}
+            variant={'text'}
             onPress={() => {
-              // setHasSeenOnboarding(true);
-              // router.replace("/login");
+              router.replace('/(auth)/register');
             }}
             rounded
             textStyle={{
@@ -83,7 +87,7 @@ export default function GetStarted() {
         <Box px={24}>
           <Button
             text={t('maybeLater')}
-            variant={'secondary'}
+            variant={'text'}
             onPress={() => {
               router.replace('/(tabs)');
             }}
@@ -96,6 +100,6 @@ export default function GetStarted() {
           />
         </Box>
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }
