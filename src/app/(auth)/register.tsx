@@ -11,10 +11,10 @@ import Button from '@/components/common/Button/Button';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
 import DiscordIcon from '@/assets/icons/DiscordIcon';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { FontSize } from '@/theme/fonts';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function RegisterScreen() {
   const { colors } = useTheme();
@@ -22,6 +22,7 @@ export default function RegisterScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { t } = useTranslation('auth');
+  const insets = useSafeAreaInsets();
   const authSchema = z
     .object({
       email: z.email(t('error.emailError')),
@@ -43,7 +44,7 @@ export default function RegisterScreen() {
   });
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
+    <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
       <Box mt={16} mb={10} px={24} backgroundColor={colors.surface}>
         <Box height={40}>
           <Text fontSize={24} fontWeight='bold'>
@@ -223,6 +224,6 @@ export default function RegisterScreen() {
           </TouchableOpacity>
         </Box>
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }

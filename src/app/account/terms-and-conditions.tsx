@@ -1,13 +1,14 @@
 import React from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Box } from '@/components/common/Layout/Box';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { TermsAndConditionsContent } from '@/features/termAndConditions/components/TermsAndConditionsContent';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TermsAndConditionsScreen() {
   const { colors } = useTheme();
-  const { t, i18n } = useTranslation('termAndConditions');
+  const { t } = useTranslation('termAndConditions');
+  const insets = useSafeAreaInsets();
 
   // Build data from translation
   const data = {
@@ -60,10 +61,10 @@ export default function TermsAndConditionsScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={['bottom']}>
+    <Box flex={1} bgColor={colors.surface} pb={insets.bottom}>
       <Box flex={1}>
         <TermsAndConditionsContent data={data} />
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }

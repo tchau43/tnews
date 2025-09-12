@@ -8,16 +8,17 @@ import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Header } from '@/components/common/Header/Header';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function ForgotPasswordScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
-  const schema = z.object({
+  const insets = useSafeAreaInsets();
+  const schema = z.object({ 
     email: z.string().email(t('error.emailError')),
   });
   const {
@@ -34,12 +35,7 @@ export default function ForgotPasswordScreen() {
   };
 
   return (
-    <SafeAreaView
-      style={{
-        flex: 1,
-        backgroundColor: colors.surface,
-      }}
-    >
+    <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
       <Box px={24} pt={16}>
         <Header title={t('login.forgotPasswordScreen.title')} />
       </Box>
@@ -90,6 +86,6 @@ export default function ForgotPasswordScreen() {
           />
         </Box>
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }

@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { ScrollView } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FAQAccordion } from '@/features/support-center/components/FAQAccordion';
@@ -77,7 +77,7 @@ export default function SupportCenterScreen() {
   }, []);
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={['bottom']}>
+    <Box flex={1} bgColor={colors.surface} pb={bottom}>
       <ScrollView
         style={{ flex: 1 }}
         keyboardShouldPersistTaps='handled'
@@ -111,6 +111,6 @@ export default function SupportCenterScreen() {
           </Box>
         </Box>
       </ScrollView>
-    </SafeAreaView>
+    </Box>
   );
 }
