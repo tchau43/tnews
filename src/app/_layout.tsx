@@ -14,7 +14,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
-import { initTokenStorage } from '@/lib/authStorage';
+import { initTokenStorage } from '@/storage/authStorage';
 initI18n();
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 

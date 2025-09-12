@@ -7,7 +7,7 @@ import {
   setAccessToken,
   clearAllAuth,
   getAuthHeader,
-} from '@/lib/authStorage';
+} from '@/storage/authStorage';
 
 interface RefreshTokenResponse {
   accessToken: string;
