@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { ScrollView, Pressable } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import Checkbox from '@/assets/icons/svg/Checkbox';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type Language = 'en' | 'vi';
 
@@ -23,6 +23,7 @@ export default function LanguageScreen() {
   const supported = languages.map(l => l.code) as Language[];
   const initialLang: Language = supported.includes(resolved as Language) ? (resolved as Language) : 'en';
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(initialLang);
+  const insets = useSafeAreaInsets();
 
   const handleLanguageSelect = (languageCode: Language) => {
     if (languageCode === selectedLanguage) return;
@@ -31,7 +32,7 @@ export default function LanguageScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={['bottom']}>
+    <Box flex={1} bgColor={colors.surface} pb={insets.bottom}>
       <ScrollView style={{ flex: 1 }}>
         <Box
           mx={24}
@@ -100,6 +101,6 @@ export default function LanguageScreen() {
           </Box>
         </Box>
       </ScrollView>
-    </SafeAreaView>
+    </Box>
   );
 }
