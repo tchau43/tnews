@@ -20,7 +20,7 @@ export default function LoginScreen() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const { t } = useTranslation('auth');
-  const {top, bottom} = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
   const authSchema = z.object({
     email: z.string().email(t('error.emailError')),
     password: z.string().min(6, t('error.passwordError')),
@@ -37,7 +37,7 @@ export default function LoginScreen() {
   });
 
   return (
-    <Box flex={1} bgColor={colors.surface} pt={top} pb={bottom}>
+    <Box flex={1} bgColor={colors.surface} pt={top}>
       <Box mt={16} mb={32} px={24} backgroundColor={colors.surface}>
         <Box mb={2} height={40}>
           <Text fontSize={24} fontWeight='bold'>
@@ -54,6 +54,7 @@ export default function LoginScreen() {
         borderTopRightRadius={24}
         backgroundColor={colors.background}
         flex={1}
+        pb={bottom + 6}
       >
         <Box mt={32} mb={16} px={24}>
           <Input

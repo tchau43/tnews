@@ -15,6 +15,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
+
 initI18n();
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -37,29 +39,31 @@ export default function RootLayout() {
         <FontLoader />
         <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
         <GestureHandlerRootView style={{ flex: 1 }}>
-          <SafeAreaProvider>
-            <QueryClientProvider client={queryClient}>
-              <ThemeProvider
-                value={colorScheme === 'dark' ? darkTheme : lightTheme}
-              >
-                <BottomSheetModalProvider>
-                  <Stack
-                    screenOptions={{ headerShown: false }}
-                    // initialRouteName='setup_account'
-                  >
-                    <Stack.Screen name='index' />
-                    <Stack.Screen name='onboarding' />
-                    <Stack.Screen name='get-started' />
-                    {/* <Stack.Screen name='setup_account' /> */}
-                    <Stack.Screen name='(auth)' />
-                    <Stack.Screen name='(tabs)' />
-                    <Stack.Screen name='+not-found' />
-                    <Stack.Screen name='account' />
-                  </Stack>
-                </BottomSheetModalProvider>
-              </ThemeProvider>
-            </QueryClientProvider>
-          </SafeAreaProvider>
+          <KeyboardProvider>
+            <SafeAreaProvider>
+              <QueryClientProvider client={queryClient}>
+                <ThemeProvider
+                  value={colorScheme === 'dark' ? darkTheme : lightTheme}
+                >
+                  <BottomSheetModalProvider>
+                    <Stack
+                      screenOptions={{ headerShown: false }}
+                      // initialRouteName='setup_account'
+                    >
+                      <Stack.Screen name='index' />
+                      <Stack.Screen name='onboarding' />
+                      <Stack.Screen name='get-started' />
+                      {/* <Stack.Screen name='setup_account' /> */}
+                      <Stack.Screen name='(auth)' />
+                      <Stack.Screen name='(tabs)' />
+                      <Stack.Screen name='+not-found' />
+                      <Stack.Screen name='account' />
+                    </Stack>
+                  </BottomSheetModalProvider>
+                </ThemeProvider>
+              </QueryClientProvider>
+            </SafeAreaProvider>
+          </KeyboardProvider>
         </GestureHandlerRootView>
       </Suspense>
     </>
