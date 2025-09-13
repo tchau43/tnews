@@ -1,18 +1,13 @@
 import type { INews } from '@/features/news/types/type';
+import apiManager from '@/managers/APIManager';
 
 export const getRecentNews = async (): Promise<INews[]> => {
-  try {
-    const res = await fetch(
-      'https://strong-finch-curious.ngrok-free.app/api/posts/recent',
-    );
+  const { response, error } = await apiManager.get<INews[]>(
+    'https://strong-finch-curious.ngrok-free.app/api/posts/recent',
+  );
 
-    if (!res.ok) {
-      throw new Error(`HTTP error! status: ${res.status}`);
-    }
-    const data = await res.json();
-    return data.data;
-  } catch (error) {
-    console.error('Failed to fetch recent news:', error);
-    return [];
+  if (error) {
+    throw error;
   }
+  return response?.data || [];
 };

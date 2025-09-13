@@ -1,12 +1,6 @@
-import React from 'react';
 import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { Box } from '@/components/common/Layout/Box';
-import {
-  categories,
-  featuredEvent,
-  recentNews,
-  trendingNews,
-} from '@/features/home/api';
+import { categories, featuredEvent } from '@/features/home/api';
 import { EventCard } from '@/features/home/component/EventCard';
 import { HeaderHome } from '@/features/home/component/HeaderHome';
 import { HomeTopic } from '@/features/home/component/HomeTopic';
@@ -17,7 +11,7 @@ import { useTrendingNews } from '@/features/home/hooks/useTrendingNews';
 import type { INews } from '@/features/news/types/type';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -29,6 +23,32 @@ const HomeScreen = () => {
   const { colors } = useTheme();
   const { t } = useTranslation('home');
   const [query, setQuery] = useState('');
+
+  const { data: recentNews, isSuccess: isSucessRecentNews } = useRecentNews();
+  const { data: trendingNews, isSuccess: isSucessTrendingNews } =
+    useTrendingNews();
+
+  const handleSearch = useCallback(() => {
+    const q = query.trim();
+
+    if (!q) return;
+
+    router.push({
+      pathname: '/explore/search',
+      params: {
+        searchText: q,
+      },
+    });
+  }, [query, router]);
+
+  const handleNavigatePostDetail = useCallback(
+    (item: INews) => {
+      if (!item?.id) return;
+
+      router.push(`/news/${item.id}`);
+    },
+    [router],
+  );
 
   return (
     <Box paddingTop={top} backgroundColor={colors.surface} flex={1}>
