@@ -7,13 +7,13 @@ import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
-import { PhoneField } from '@/features/personal-data/components/PhoneField';
-import { GenderField } from '@/features/personal-data/components/GenderField';
-import { DateField } from '@/features/personal-data/components/DateField';
+import { PhoneField } from '@/features/account/personal-data/components/PhoneField';
+import { GenderField } from '@/features/account/personal-data/components/GenderField';
+import { DateField } from '@/features/account/personal-data/components/DateField';
 import Button from '@/components/common/Button/Button';
 import { FontSize } from '@/theme/fonts';
 import { useTranslation } from 'react-i18next';
-import { Gender } from '@/features/personal-data/types/gender';
+import { Gender } from '@/features/account/personal-data/types/gender';
 
 type PersonalDataForm = {
   fullName: string;

@@ -86,8 +86,8 @@ const CountryPickerSheet = forwardRef<CountryPickerSheetRef, CountryPickerSheetP
     return (
       <BottomSheet
         ref={bottomSheetRef}
-        // snapPoints={['60%']}
         contentMode='flatlist'
+        snapPoints={['50%']}
         data={filteredCountries}
         renderItem={renderCountryItem}
         keyboardBehavior="extend"
@@ -95,22 +95,15 @@ const CountryPickerSheet = forwardRef<CountryPickerSheetRef, CountryPickerSheetP
         android_keyboardInputMode="adjustResize"
         onDismiss={() => {
           onClose?.();
-          setSearchValue(''); // Reset search when closed
+          setSearchValue(''); 
         }}
         flatListProps={{
           keyExtractor: (item: Country) => item.code,
           showsVerticalScrollIndicator: false,
+          stickyHeaderIndices: [0],
           ListHeaderComponent: (
-            <>
-              {title ? (
-                <Box px={16} pt={12} pb={4}>
-                  <Text fontSize={FontSize.LARGE} color={colors.text}>
-                    {title}
-                  </Text>
-                </Box>
-              ) : null}
-
-               <Box px={16} pt={12} pb={8}>
+            <Box backgroundColor={colors.card}>
+               <Box px={16} pt={12} pb={12}>
                  <TextField
                    value={searchValue}
                    onChangeText={setSearchValue}
@@ -126,7 +119,7 @@ const CountryPickerSheet = forwardRef<CountryPickerSheetRef, CountryPickerSheetP
                    }}
                  />
                </Box>
-            </>
+            </Box>
           ),
           ListEmptyComponent: (
             <Box py={20} alignItems='center'>
