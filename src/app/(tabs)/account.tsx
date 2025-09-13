@@ -5,12 +5,12 @@ import { FontSize } from '@/theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/common/Text/Text';
 import { useTranslation } from 'react-i18next';
-import { UserProfile } from '@/features/account/components/UserProfile';
-import { Section } from '@/features/account/components/Section';
-import { Item } from '@/features/account/components/Item';
+import { UserProfile } from '@/features/account/account/components/UserProfile';
+import { Section } from '@/features/account/account/components/Section';
+import { Item } from '@/features/account/account/components/Item';
 import { useTheme } from '@react-navigation/native';
 import ToggleSwitch from '@/components/common/Toggle/ToggleButton';
-import { LogoutDialog } from '@/features/account/components/LogoutDialog';
+import { LogoutDialog } from '@/features/account/account/components/LogoutDialog';
 
 export default function AccountScreen() {
   const { colors } = useTheme();
