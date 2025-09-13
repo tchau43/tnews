@@ -1,10 +1,8 @@
-import React, { useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { StyleSheet, Modal, TouchableOpacity } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useTheme } from '@react-navigation/native';
-import DateTimePicker from '@react-native-community/datetimepicker';
-import { Platform } from 'react-native';
 import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
 import Button from '@/components/common/Button/Button';
@@ -13,26 +11,50 @@ import { useTranslation } from 'react-i18next';
 import ChevronDown from '@/components/common/Icons/ChevronDown';
 import TextAreaWithCounter from '@/components/common/TextField/TextAreaWithCounter';
 import { Ionicons } from '@expo/vector-icons';
+import ChevronDown from '@/assets/icons/svg/ChevronDown';
+import KeyboardView from '@/components/common/KeyboardView/KeyboardView';
+import z from 'zod';
+import { Controller, useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import BottomSheet, { BottomSheetModal } from '@gorhom/bottom-sheet';
+import LeaveRequestLayout from './_layout';
+import LeaveTypeSelector from '@/features/leave-request/components/LeaveTypeSelector';
 
-export default function OTRequestScreen() {
+const createLeaveRequestSchema = z.object({
+  fromDate: z.date({ error: 'Vui lòng chọn ngày bắt đầu' }),
+  toDate: z.date({ error: 'Vui lòng chọn ngày kết thúc' }),
+  leaveType: z.string().min(1, 'Vui lòng chọn loại nghỉ phép'),
+  reason: z.string().min(1, 'Vui lòng nhập lý do'),
+});
+
+type CreateLeaveRequestForm = z.infer<typeof createLeaveRequestSchema>;
+
+const CreateLeaveRequestScreen = () => {
   const router = useRouter();
   const { colors } = useTheme();
-  const { t } = useTranslation('request');
+  const { t } = useTranslation('leaveRequest');
+  const insets = useSafeAreaInsets();
 
-  const [fromDate, setFromDate] = useState<Date | undefined>(undefined);
-  const [toDate, setToDate] = useState<Date | undefined>(undefined);
-  const [reason, setReason] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const {
+    control,
+    handleSubmit,
+    formState: { isValid },
+  } = useForm<CreateLeaveRequestForm>({
+    resolver: zodResolver(createLeaveRequestSchema),
+    defaultValues: {
+      fromDate: undefined,
+      toDate: undefined,
+      leaveType: '',
+      reason: '',
+    },
+    mode: 'onChange',
+  });
 
-  // Tách riêng state cho từng DatePicker
   const [showFromDatePicker, setShowFromDatePicker] = useState(false);
   const [showToDatePicker, setShowToDatePicker] = useState(false);
-
-  // Leave type dropdown
-  const [leaveType, setLeaveType] = useState('');
   const [showLeaveTypeDropdown, setShowLeaveTypeDropdown] = useState(false);
 
-  const formatDate = (date: Date | undefined) => {
+  const formatDate = (date?: Date) => {
     if (!date) return '';
     const day = date.getDate().toString().padStart(2, '0');
     const month = (date.getMonth() + 1).toString().padStart(2, '0');
@@ -40,230 +62,134 @@ export default function OTRequestScreen() {
     return `${day}/${month}/${year}`;
   };
 
-  const LEAVE_TYPE_OPTIONS = [
-    t('leaveRequestScreen.leaveType1'),
-    t('leaveRequestScreen.leaveType2'),
-    t('leaveRequestScreen.leaveType3'),
-  ];
-  const handleSubmit = () => {};
+  const renderInputDate = (
+    label: string,
+    name: 'fromDate' | 'toDate',
+    onPress: () => void,
+  ) => (
+    <Box>
+      <Text
+        fontSize={14}
+        fontWeight='medium'
+        color={colors.text}
+        style={{ marginBottom: 6 }}
+      >
+        {label} <Text color='#DF1C41'>*</Text>
+      </Text>
+
+      <Controller
+        control={control}
+        name={name}
+        render={({ field: { value } }) => (
+          <TouchableOpacity
+            style={[styles.inputContainer, { borderColor: colors.border }]}
+            onPress={onPress}
+            activeOpacity={0.7}
+          >
+            <Text
+              fontSize={16}
+              color={value ? colors.text : colors.placeholder}
+              style={styles.inputText}
+            >
+              {value ? formatDate(value) : 'DD/MM/YYYY'}
+            </Text>
+            <ChevronDown size={20} color={colors.text} />
+          </TouchableOpacity>
+        )}
+      />
+    </Box>
+  );
+
+  const onSubmit = (data: CreateLeaveRequestForm) => {
+    console.log('Submit:', data);
+  };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
-      <Box flexDirection='row' alignItems='center' paddingX={24} >
-        <GoBackButton onBack={() => router.back()} />
-        <Box flex={1} alignItems='center' mr={40}>
-          <Text fontSize={18} fontWeight='semibold' color={colors.text}>
-            {t('leaveRequestScreen.title')}
-          </Text>
+    <KeyboardView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
+      <Box flex={1} px={24} pt={insets.top} pb={insets.bottom + 6}>
+        {/* Header */}
+        <Box flexDirection='row' alignItems='center' mt={8}>
+          <GoBackButton onBack={() => router.back()} />
+          <Box flex={1} alignItems='center' mr={40}>
+            <Text fontSize={18} fontWeight='semibold' color={colors.text}>
+              {t('createLeaveRequestScreen.title')}
+            </Text>
+          </Box>
         </Box>
-      </Box>
-      <Box flex={1} backgroundColor={colors.background}>
+
+        {/* Body */}
         <Box flex={1}>
-          <Box paddingX={16} paddingY={20} margin={16} flex={1}>
-            <Box
-              style={[styles.warningBox, { backgroundColor: '#FFF6E0' }]}
-              mb={24}
-            >
+          <Box flex={1}>
+            {/* Warning Box */}
+            <Box bgColor='#FFF6E0' mt={24} mb={12} p={12} borderRadius={12}>
               <Box flexDirection='row' alignItems='center' gap={8}>
                 <Ionicons name='alert-circle-outline' size={20} color='#966422' />
                 <Box flex={1}>
-                  <Text
-                    fontSize={14}
-                    color='#966422'
-                    style={{ lineHeight: 20 }}
-                  >
-                    {t('leaveRequestScreen.warning')}
+                  <Text fontSize={12} color='#966422' fontWeight='light'>
+                    {t('createLeaveRequestScreen.warning')}
                   </Text>
                 </Box>
               </Box>
             </Box>
 
-            <Box bgColor={colors.surface} gap={16} pt={12} paddingX={16} borderRadius={12}>
-              {/* From date */}
-              <Box>
-                <Text
-                  fontSize={14}
-                  fontWeight='medium'
-                  color={colors.text}
-                  style={{ marginBottom: 6 }}
-                >
-                  {t('leaveRequestScreen.fromDate')}{' '}
-                  <Text color='#DF1C41'>*</Text>
-                </Text>
-                <TouchableOpacity
-                  style={[
-                    styles.inputContainer,
-                    { borderColor: colors.border },
-                  ]}
-                  onPress={() => setShowFromDatePicker(true)}
-                  activeOpacity={0.7}
-                >
-                  <Text
-                    fontSize={16}
-                    color={fromDate ? colors.text : colors.placeholder}
-                    style={styles.inputText}
-                  >
-                    {fromDate ? formatDate(fromDate) : 'DD/MM/YYYY'}
-                  </Text>
-                  <ChevronDown size={20} color={colors.text} />
-                </TouchableOpacity>
-              </Box>
-              {/* To date */}
-              <Box>
-                <Text
-                  fontSize={14}
-                  fontWeight='medium'
-                  color={colors.text}
-                  style={{ marginBottom: 6 }}
-                >
-                  {t('leaveRequestScreen.toDate')}{' '}
-                  <Text color='#DF1C41'>*</Text>
-                </Text>
-                <TouchableOpacity
-                  style={[
-                    styles.inputContainer,
-                    { borderColor: colors.border },
-                  ]}
-                  onPress={() => setShowToDatePicker(true)}
-                  activeOpacity={0.7}
-                >
-                  <Text
-                    fontSize={16}
-                    color={toDate ? colors.text : colors.placeholder}
-                    style={styles.inputText}
-                  >
-                    {toDate ? formatDate(toDate) : 'DD/MM/YYYY'}
-                  </Text>
-                  <ChevronDown size={20} color={colors.text} />
-                </TouchableOpacity>
-              </Box>
-              {/* Leave type */}
-              <Box>
-                <Text
-                  fontSize={14}
-                  fontWeight='medium'
-                  color={colors.text}
-                  style={{ marginBottom: 6 }}
-                >
-                  {t('leaveRequestScreen.leaveType')}{' '}
-                  <Text color={colors.palette.red}>*</Text>
-                </Text>
-                <TouchableOpacity
-                  style={[
-                    styles.inputContainer,
-                    { borderColor: colors.border },
-                  ]}
-                  onPress={() => setShowLeaveTypeDropdown(true)}
-                  activeOpacity={0.7}
-                >
-                  <Text
-                    fontSize={16}
-                    color={leaveType ? colors.text : colors.placeholder}
-                    style={styles.inputText}
-                  >
-                    {leaveType || t('leaveRequestScreen.leaveType')}
-                  </Text>
-                  <ChevronDown size={20} color={colors.text} />
-                </TouchableOpacity>
-                {/* Dropdown modal */}
-                <Modal
-                  visible={showLeaveTypeDropdown}
-                  transparent
-                  animationType='fade'
-                  onRequestClose={() => setShowLeaveTypeDropdown(false)}
-                >
-                  <TouchableOpacity
-                    style={styles.modalOverlay}
-                    activeOpacity={1}
-                    onPress={() => setShowLeaveTypeDropdown(false)}
-                  >
-                    <Box style={styles.dropdownBox}>
-                      {LEAVE_TYPE_OPTIONS.map(option => (
-                        <TouchableOpacity
-                          key={option}
-                          style={styles.dropdownItem}
-                          activeOpacity={0.7}
-                          onPress={() => {
-                            setLeaveType(option);
-                            setShowLeaveTypeDropdown(false);
-                          }}
-                        >
-                          <Text
-                            fontSize={16}
-                            color={colors.text}
-                            style={styles.dropdownItemText}
-                          >
-                            {option}
-                          </Text>
-                        </TouchableOpacity>
-                      ))}
-                    </Box>
-                  </TouchableOpacity>
-                </Modal>
-              </Box>
+            {/* Form */}
+            <Box
+              bgColor={colors.surface}
+              gap={16}
+              pt={12}
+              px={16}
+              borderRadius={12}
+            >
+              {renderInputDate(
+                t('createLeaveRequestScreen.fromDate'),
+                'fromDate',
+                () => setShowFromDatePicker(true),
+              )}
+              {renderInputDate(
+                t('createLeaveRequestScreen.toDate'),
+                'toDate',
+                () => setShowToDatePicker(true),
+              )}
 
-              <TextAreaWithCounter
-                backgroundColor={colors.card}
-                label={t('leaveRequestScreen.reason')}
-                placeholder={t('leaveRequestScreen.placeholderReason')}
-                value={reason}
-                onChangeText={setReason}
+              <LeaveTypeSelector control={control} />
+
+              <Controller
+                control={control}
+                name='reason'
+                render={({ field: { value, onChange } }) => (
+                  <TextAreaWithCounter
+                    backgroundColor={colors.card}
+                    label={t('createLeaveRequestScreen.reason')}
+                    placeholder={t(
+                      'createLeaveRequestScreen.placeholderReason',
+                    )}
+                    value={value}
+                    onChangeText={onChange}
+                  />
+                )}
               />
             </Box>
           </Box>
-          <Box px={24} height={52}>
+
+          {/* Submit */}
           <Button
-            text={t('leaveRequestScreen.submit')}
+            text={t('createLeaveRequestScreen.submit')}
             variant='primary'
             rounded
+            disabled={!isValid}
+            contentStyle={{
+              backgroundColor: !isValid ? '#FBD9C2' : colors.primary,
+            }}
             textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 4 }}
+            onPress={handleSubmit(onSubmit)}
           />
-          </Box>
         </Box>
       </Box>
-
-      {/* From date picker */}
-      {showFromDatePicker && (
-        <DateTimePicker
-          value={fromDate || new Date()}
-          mode='date'
-          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-          onChange={(event, date) => {
-            setShowFromDatePicker(false);
-            if (date) setFromDate(date);
-          }}
-        />
-      )}
-      {/* To date picker */}
-      {showToDatePicker && (
-        <DateTimePicker
-          value={toDate || new Date()}
-          mode='date'
-          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-          onChange={(event, date) => {
-            setShowToDatePicker(false);
-            if (date) setToDate(date);
-          }}
-        />
-      )}
-    </SafeAreaView>
+    </KeyboardView>
   );
-}
+};
 
 const styles = StyleSheet.create({
-  header: {
-    borderBottomWidth: 1,
-    borderBottomColor: '#ECEFF3',
-  },
-  content: {
-    flex: 1,
-  },
-  warningBox: {
-    borderRadius: 16,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: '#FAEDCC',
-  },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -274,30 +200,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: '#FFFFFF',
   },
-  inputText: {
-    flex: 1,
-  },
-  textAreaContainer: {
-    borderWidth: 1,
-    borderRadius: 6,
-    minHeight: 120,
-    position: 'relative',
-  },
-  textAreaFieldContainer: {
-    marginBottom: 0,
-  },
-  textArea: {
-    paddingBottom: 30,
-  },
-  textAreaInput: {
-    textAlignVertical: 'top',
-    paddingTop: 12,
-    minHeight: 80,
-  },
-  submitButton: {
-    marginTop: 20,
-    borderRadius: 8,
-  },
+  inputText: { flex: 1 },
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.18)',
@@ -323,8 +226,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
     backgroundColor: '#F7F7F7',
   },
-  dropdownItemText: {
-    fontWeight: '500',
-    color: '#333',
-  },
+  dropdownItemText: { fontWeight: '500', color: '#333' },
 });
+
+export default CreateLeaveRequestScreen;
