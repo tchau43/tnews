@@ -27,6 +27,6 @@ export const personalData = {
   },
   countryPicker: {
     searchPlaceholder: 'Search',
-    noResultsFound: 'Sorry we cant find your country :(',
+    noResultsFound: "Sorry we can't find your country :(",
   },
 } as const;

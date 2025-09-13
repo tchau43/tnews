@@ -19,6 +19,7 @@ export function DateField({
   value,
   onChange,
   label,
+  placeholder,
 }: DateFieldProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
@@ -80,12 +81,15 @@ export function DateField({
             if (monthNum) {
               const paddedDay = day.padStart(2, '0');
               const isoDate = `${year}-${monthNum}-${paddedDay}`;
-              console.log(
-                '[DateField] Converting:',
-                formattedDate,
-                '→',
-                isoDate,
-              );
+              if (__DEV__) {
+                // eslint-disable-next-line no-console
+                console.log(
+                  '[DateField] Converting:',
+                  formattedDate,
+                  '→',
+                  isoDate,
+                );
+              }
               return isoDate;
             }
           }
@@ -94,19 +98,28 @@ export function DateField({
 
       const date = new Date(formattedDate);
       if (isNaN(date.getTime())) {
-        console.log('[DateField] Invalid date:', formattedDate);
+        if (__DEV__) {
+          // eslint-disable-next-line no-console
+          console.log('[DateField] Invalid date:', formattedDate);
+        }
         return '';
       }
       const isoDate = date.toISOString().split('T')[0];
-      console.log(
-        '[DateField] Converting (fallback):',
-        formattedDate,
-        '→',
-        isoDate,
-      );
+      if (__DEV__) {
+        // eslint-disable-next-line no-console
+        console.log(
+          '[DateField] Converting (fallback):',
+          formattedDate,
+          '→',
+          isoDate,
+        );
+      }
       return isoDate;
     } catch (error) {
-      console.log('[DateField] Error converting date:', formattedDate, error);
+      if (__DEV__) {
+        // eslint-disable-next-line no-console
+        console.log('[DateField] Error converting date:', formattedDate, error);
+      }
       return '';
     }
   };
@@ -117,7 +130,12 @@ export function DateField({
         <Text fontSize={FontSize.MEDIUM} color={colors.text}>
           {label || t('labels.dateOfBirth')}
         </Text>
-        <TouchableOpacity onPress={handlePress}>
+        <TouchableOpacity
+          onPress={handlePress}
+          accessibilityRole='button'
+          accessibilityLabel={label || t('labels.dateOfBirth')}
+          accessibilityHint={t('placeholders.dateOfBirth')}
+        >
           <Box
             px={12}
             py={14}
@@ -133,7 +151,7 @@ export function DateField({
               fontSize={FontSize.MEDIUM}
               color={value ? colors.text : colors.textSecondary}
             >
-              {value || t('placeholders.dateOfBirth')}
+              {value || placeholder || t('placeholders.dateOfBirth')}
             </Text>
             <Calendar size={16} color={colors.textSecondary} />
           </Box>

@@ -27,11 +27,14 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
         {t('labels.gender')}
       </Text>
       <TouchableOpacity
+        accessibilityRole='button'
+        accessibilityLabel={t('labels.selectGender')}
+        accessibilityHint={t('labels.gender')}
         onPress={() => {
-          console.log(
-            '[GenderField] open pressed. hasRef =',
-            !!sheetRef.current,
-          );
+          if (__DEV__) {
+            // eslint-disable-next-line no-console
+            console.log('[GenderField] open pressed. hasRef =', !!sheetRef.current);
+          }
           sheetRef.current?.present();
         }}
       >
@@ -62,7 +65,10 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
         // initialIndex={-1}
         enableBackdropClose={true}
         onChange={index => {
-          console.log('[GenderField] BottomSheet onChange index =', index);
+          if (__DEV__) {
+            // eslint-disable-next-line no-console
+            console.log('[GenderField] BottomSheet onChange index =', index);
+          }
         }}
       >
         <Box px={16} pt={8} pb={12}>
@@ -112,9 +118,9 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
                   </Text>
                 </Box>
               </TouchableOpacity>
-              {/* {idx < arr.length - 1 && ( */}
+              {idx < arr.length - 1 && (
                 <Box height={1} bgColor={colors.border} />
-              {/* )} */}
+              )}
             </Box>
           ))}
         </Box>
