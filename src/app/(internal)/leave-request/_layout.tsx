@@ -14,7 +14,6 @@ export default function LeaveRequestLayout() {
         }),
       }}
     >
-      <Stack.Screen name='index' />
       <Stack.Screen name='create-leave-request' />
     </Stack>
   );

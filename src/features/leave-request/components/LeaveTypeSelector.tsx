@@ -127,7 +127,9 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
                   <Button
                     variant='text'
                     text={t('reset')}
-                    style={{ flex: 1 }}
+                    style={{
+                      flex: 1,
+                    }}
                     contentStyle={{
                       borderWidth: 1,
                       borderColor: colors.palette.orange[1],

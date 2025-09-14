@@ -1,5 +1,5 @@
-import React, { useCallback, useRef, useState } from 'react';
-import { StyleSheet, Modal, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
+import { StyleSheet, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useTheme } from '@react-navigation/native';
@@ -8,7 +8,6 @@ import { Box } from '@/components/common/Layout/Box';
 import Button from '@/components/common/Button/Button';
 import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 import { useTranslation } from 'react-i18next';
-import ChevronDown from '@/components/common/Icons/ChevronDown';
 import TextAreaWithCounter from '@/components/common/TextField/TextAreaWithCounter';
 import { Ionicons } from '@expo/vector-icons';
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
@@ -16,8 +15,6 @@ import KeyboardView from '@/components/common/KeyboardView/KeyboardView';
 import z from 'zod';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import BottomSheet, { BottomSheetModal } from '@gorhom/bottom-sheet';
-import LeaveRequestLayout from './_layout';
 import LeaveTypeSelector from '@/features/leave-request/components/LeaveTypeSelector';
 
 const createLeaveRequestSchema = z.object({
@@ -52,7 +49,6 @@ const CreateLeaveRequestScreen = () => {
 
   const [showFromDatePicker, setShowFromDatePicker] = useState(false);
   const [showToDatePicker, setShowToDatePicker] = useState(false);
-  const [showLeaveTypeDropdown, setShowLeaveTypeDropdown] = useState(false);
 
   const formatDate = (date?: Date) => {
     if (!date) return '';
@@ -107,7 +103,6 @@ const CreateLeaveRequestScreen = () => {
   return (
     <KeyboardView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
       <Box flex={1} px={24} pt={insets.top} pb={insets.bottom + 6}>
-        {/* Header */}
         <Box flexDirection='row' alignItems='center' mt={8}>
           <GoBackButton onBack={() => router.back()} />
           <Box flex={1} alignItems='center' mr={40}>
@@ -117,13 +112,15 @@ const CreateLeaveRequestScreen = () => {
           </Box>
         </Box>
 
-        {/* Body */}
         <Box flex={1}>
           <Box flex={1}>
-            {/* Warning Box */}
             <Box bgColor='#FFF6E0' mt={24} mb={12} p={12} borderRadius={12}>
               <Box flexDirection='row' alignItems='center' gap={8}>
-                <Ionicons name='alert-circle-outline' size={20} color='#966422' />
+                <Ionicons
+                  name='alert-circle-outline'
+                  size={20}
+                  color='#966422'
+                />
                 <Box flex={1}>
                   <Text fontSize={12} color='#966422' fontWeight='light'>
                     {t('createLeaveRequestScreen.warning')}
@@ -132,7 +129,6 @@ const CreateLeaveRequestScreen = () => {
               </Box>
             </Box>
 
-            {/* Form */}
             <Box
               bgColor={colors.surface}
               gap={16}
@@ -171,7 +167,6 @@ const CreateLeaveRequestScreen = () => {
             </Box>
           </Box>
 
-          {/* Submit */}
           <Button
             text={t('createLeaveRequestScreen.submit')}
             variant='primary'
@@ -201,32 +196,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   inputText: { flex: 1 },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.18)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  dropdownBox: {
-    backgroundColor: '#fff',
-    borderRadius: 16,
-    paddingVertical: 12,
-    paddingHorizontal: 18,
-    minWidth: 220,
-    elevation: 8,
-    shadowColor: '#000',
-    shadowOpacity: 0.18,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 4 },
-  },
-  dropdownItem: {
-    paddingVertical: 14,
-    paddingHorizontal: 8,
-    borderRadius: 8,
-    marginBottom: 4,
-    backgroundColor: '#F7F7F7',
-  },
-  dropdownItemText: { fontWeight: '500', color: '#333' },
 });
 
 export default CreateLeaveRequestScreen;

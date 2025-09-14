@@ -1,4 +1,3 @@
-/* eslint-disable react-native/no-inline-styles */
 import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { TouchableOpacity } from 'react-native';
@@ -6,7 +5,6 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { Header } from '@/components/common/Header/Header';
 import Pencil from '@/assets/icons/Pencil';
 import Running from '@/assets/icons/Running';
 import Reader from '@/assets/icons/Reader';
@@ -14,17 +12,25 @@ import Pulling from '@/assets/icons/Pulling';
 
 import { StyleSheet } from 'react-native';
 import { router } from 'expo-router';
+import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 
 export default function RequestScreen() {
   const { colors } = useTheme();
-  const { t } = useTranslation('request');
+  const { t } = useTranslation('leaveRequest');
+
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: colors.background }]}
     >
-      <Box>
-        <Header title={t('title')} showBack={false} backgroundColor={true} />
+      <Box flexDirection='row' alignItems='center' mt={8} px={24}>
+        <GoBackButton onBack={() => router.back()} />
+        <Box flex={1} alignItems='center' mr={40}>
+          <Text fontSize={18} fontWeight='semibold' color={colors.text}>
+            {t('title')}
+          </Text>
+        </Box>
       </Box>
+
       <Box style={styles.container}>
         <Box style={styles.listWrapper}>
           <Box
@@ -44,7 +50,9 @@ export default function RequestScreen() {
             </Box>
             <TouchableOpacity
               style={[styles.iconButton, { borderColor: colors.border }]}
-              onPress={() => router.push('/(internal)/(tabs)/leaveRequest/leave-request')}
+              onPress={() =>
+                router.push('/(internal)/leave-request/create-leave-request')
+              }
             >
               <Pencil />
             </TouchableOpacity>

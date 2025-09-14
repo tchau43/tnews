@@ -13,7 +13,6 @@ export default function InternalLayout() {
     >
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name='(tabs)' />
-        {/* <Stack.Screen name='create-leave-request' /> */}
       </Stack>
     </ThemeProvider>
   );
