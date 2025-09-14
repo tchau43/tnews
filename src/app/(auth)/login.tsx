@@ -11,7 +11,7 @@ import Button from '@/components/common/Button/Button';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
 import DiscordIcon from '@/assets/icons/DiscordIcon';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
@@ -20,6 +20,7 @@ export default function LoginScreen() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const { t } = useTranslation('auth');
+  const { top, bottom } = useSafeAreaInsets();
   const authSchema = z.object({
     email: z.string().email(t('error.emailError')),
     password: z.string().min(6, t('error.passwordError')),
@@ -32,10 +33,11 @@ export default function LoginScreen() {
   } = useForm({
     resolver: zodResolver(authSchema),
     defaultValues: { email: '', password: '' },
+    mode: 'onBlur',
   });
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
+    <Box flex={1} bgColor={colors.surface} pt={top}>
       <Box mt={16} mb={32} px={24} backgroundColor={colors.surface}>
         <Box mb={2} height={40}>
           <Text fontSize={24} fontWeight='bold'>
@@ -52,6 +54,7 @@ export default function LoginScreen() {
         borderTopRightRadius={24}
         backgroundColor={colors.background}
         flex={1}
+        pb={bottom + 6}
       >
         <Box mt={32} mb={16} px={24}>
           <Input
@@ -179,7 +182,7 @@ export default function LoginScreen() {
           </Text>
           <TouchableOpacity
             onPress={() => {
-              router.push('/register');
+              router.replace('/register');
             }}
           >
             <Text
@@ -192,6 +195,6 @@ export default function LoginScreen() {
           </TouchableOpacity>
         </Box>
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }
