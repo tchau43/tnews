@@ -45,10 +45,21 @@ export function DateTimePickerModal({
     (initialDateTime?.getHours() || new Date().getHours()) >= 12 ? 'PM' : 'AM'
   );
 
+  // Track scroll positions for each picker
+  const [dateScrollY, setDateScrollY] = useState(0);
+  const [hourScrollY, setHourScrollY] = useState(0);
+  const [minuteScrollY, setMinuteScrollY] = useState(0);
+  const [periodScrollY, setPeriodScrollY] = useState(0);
+
   const dateScrollRef = useRef<ScrollView>(null);
   const hourScrollRef = useRef<ScrollView>(null);
   const minuteScrollRef = useRef<ScrollView>(null);
   const periodScrollRef = useRef<ScrollView>(null);
+
+  // Calculate which item is currently selected based on scroll position
+  const getSelectedIndexFromScroll = (scrollY: number, itemHeight: number = 40) => {
+    return Math.round(scrollY / itemHeight);
+  };
 
   // Generate date options (7 days around selected date)
   const generateDateOptions = (): PickerItem[] => {
@@ -62,7 +73,8 @@ export function DateTimePickerModal({
       date.setDate(startDate.getDate() + i);
       
       const isToday = date.toDateString() === today.toDateString();
-      const isSelected = date.toDateString() === selectedDate.toDateString();
+      const currentSelectedIndex = getSelectedIndexFromScroll(dateScrollY);
+      const isSelected = i === currentSelectedIndex;
       
       dates.push({
         value: date.toISOString(),
@@ -78,7 +90,8 @@ export function DateTimePickerModal({
     const hours: PickerItem[] = [];
     for (let i = 1; i <= 12; i++) {
       const hour12 = i;
-      const isSelected = hour12 === (selectedHour === 0 ? 12 : selectedHour > 12 ? selectedHour - 12 : selectedHour);
+      const currentSelectedIndex = getSelectedIndexFromScroll(hourScrollY);
+      const isSelected = (i - 1) === currentSelectedIndex;
       hours.push({
         value: hour12.toString(),
         label: hour12.toString(),
@@ -92,7 +105,8 @@ export function DateTimePickerModal({
   const generateMinuteOptions = (): PickerItem[] => {
     const minutes: PickerItem[] = [];
     for (let i = 0; i < 60; i++) {
-      const isSelected = i === selectedMinute;
+      const currentSelectedIndex = getSelectedIndexFromScroll(minuteScrollY);
+      const isSelected = i === currentSelectedIndex;
       minutes.push({
         value: i.toString(),
         label: i.toString().padStart(2, '0'),
@@ -104,9 +118,10 @@ export function DateTimePickerModal({
 
   // Generate period options (AM/PM)
   const generatePeriodOptions = (): PickerItem[] => {
+    const currentSelectedIndex = getSelectedIndexFromScroll(periodScrollY);
     return [
-      { value: 'AM', label: 'AM', isSelected: selectedPeriod === 'AM' },
-      { value: 'PM', label: 'PM', isSelected: selectedPeriod === 'PM' },
+      { value: 'AM', label: 'AM', isSelected: 0 === currentSelectedIndex },
+      { value: 'PM', label: 'PM', isSelected: 1 === currentSelectedIndex },
     ];
   };
 
@@ -145,6 +160,45 @@ export function DateTimePickerModal({
     setSelectedHour(newHour);
   };
 
+  // Update selected values based on scroll positions
+  useEffect(() => {
+    // Update date
+    const selectedDateIndex = getSelectedIndexFromScroll(dateScrollY);
+    if (selectedDateIndex >= 0 && selectedDateIndex < 7) {
+      const today = new Date();
+      const startDate = new Date(selectedDate);
+      startDate.setDate(startDate.getDate() - 3);
+      const newDate = new Date(startDate);
+      newDate.setDate(startDate.getDate() + selectedDateIndex);
+      setSelectedDate(newDate);
+    }
+
+    // Update hour
+    const selectedHourIndex = getSelectedIndexFromScroll(hourScrollY);
+    if (selectedHourIndex >= 0 && selectedHourIndex < 12) {
+      const hour12 = selectedHourIndex + 1;
+      let hour24 = hour12;
+      if (selectedPeriod === 'AM' && hour12 === 12) {
+        hour24 = 0;
+      } else if (selectedPeriod === 'PM' && hour12 !== 12) {
+        hour24 = hour12 + 12;
+      }
+      setSelectedHour(hour24);
+    }
+
+    // Update minute
+    const selectedMinuteIndex = getSelectedIndexFromScroll(minuteScrollY);
+    if (selectedMinuteIndex >= 0 && selectedMinuteIndex < 60) {
+      setSelectedMinute(selectedMinuteIndex);
+    }
+
+    // Update period
+    const selectedPeriodIndex = getSelectedIndexFromScroll(periodScrollY);
+    if (selectedPeriodIndex >= 0 && selectedPeriodIndex < 2) {
+      setSelectedPeriod(selectedPeriodIndex === 0 ? 'AM' : 'PM');
+    }
+  }, [dateScrollY, hourScrollY, minuteScrollY, periodScrollY, selectedPeriod]);
+
   const handleConfirm = () => {
     const finalDate = new Date(selectedDate);
     finalDate.setHours(selectedHour, selectedMinute, 0, 0);
@@ -165,31 +219,36 @@ export function DateTimePickerModal({
 
   useEffect(() => {
     if (visible) {
-      // Scroll to selected items when modal opens
+      // Initialize scroll positions based on current selected values
       const itemHeight = 40;
       
-      // Find selected indices
-      const dateOptions = generateDateOptions();
-      const hourOptions = generateHourOptions();
-      const minuteOptions = generateMinuteOptions();
-      const periodOptions = generatePeriodOptions();
+      // Calculate initial scroll positions
+      const initialDateScrollY = 3 * itemHeight; // Center position (Today is at index 3)
+      const initialHourScrollY = ((selectedHour === 0 ? 12 : selectedHour > 12 ? selectedHour - 12 : selectedHour) - 1) * itemHeight;
+      const initialMinuteScrollY = selectedMinute * itemHeight;
+      const initialPeriodScrollY = (selectedPeriod === 'AM' ? 0 : 1) * itemHeight;
       
-      const selectedDateIndex = dateOptions.findIndex(item => item.isSelected);
-      const selectedHourIndex = hourOptions.findIndex(item => item.isSelected);
-      const selectedMinuteIndex = minuteOptions.findIndex(item => item.isSelected);
-      const selectedPeriodIndex = periodOptions.findIndex(item => item.isSelected);
+      // Set scroll positions
+      setDateScrollY(initialDateScrollY);
+      setHourScrollY(initialHourScrollY);
+      setMinuteScrollY(initialMinuteScrollY);
+      setPeriodScrollY(initialPeriodScrollY);
       
-      if (selectedDateIndex >= 0) scrollToSelectedItem(dateScrollRef, itemHeight, selectedDateIndex);
-      if (selectedHourIndex >= 0) scrollToSelectedItem(hourScrollRef, itemHeight, selectedHourIndex);
-      if (selectedMinuteIndex >= 0) scrollToSelectedItem(minuteScrollRef, itemHeight, selectedMinuteIndex);
-      if (selectedPeriodIndex >= 0) scrollToSelectedItem(periodScrollRef, itemHeight, selectedPeriodIndex);
+      // Scroll to selected items when modal opens
+      setTimeout(() => {
+        scrollToSelectedItem(dateScrollRef, itemHeight, 3); // Today is at index 3
+        scrollToSelectedItem(hourScrollRef, itemHeight, (selectedHour === 0 ? 12 : selectedHour > 12 ? selectedHour - 12 : selectedHour) - 1);
+        scrollToSelectedItem(minuteScrollRef, itemHeight, selectedMinute);
+        scrollToSelectedItem(periodScrollRef, itemHeight, selectedPeriod === 'AM' ? 0 : 1);
+      }, 100);
     }
   }, [visible]);
 
   const renderPickerWheel = (
     items: PickerItem[],
     onSelect: (value: string) => void,
-    scrollRef: React.RefObject<ScrollView | null>
+    scrollRef: React.RefObject<ScrollView | null>,
+    onScroll: (event: any) => void
   ) => (
     <View style={styles.pickerWheelContainer}>
       {/* Selection indicator overlay */}
@@ -202,6 +261,8 @@ export function DateTimePickerModal({
         snapToInterval={40}
         decelerationRate="fast"
         contentContainerStyle={styles.pickerContent}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
       >
         {items.map((item, index) => (
           <TouchableOpacity
@@ -243,16 +304,36 @@ export function DateTimePickerModal({
         >
           <View style={styles.pickerContainer}>
             {/* Date Picker */}
-            {renderPickerWheel(generateDateOptions(), handleDateSelect, dateScrollRef)}
+            {renderPickerWheel(
+              generateDateOptions(), 
+              handleDateSelect, 
+              dateScrollRef,
+              (event) => setDateScrollY(event.nativeEvent.contentOffset.y)
+            )}
             
             {/* Hour Picker */}
-            {renderPickerWheel(generateHourOptions(), handleHourSelect, hourScrollRef)}
+            {renderPickerWheel(
+              generateHourOptions(), 
+              handleHourSelect, 
+              hourScrollRef,
+              (event) => setHourScrollY(event.nativeEvent.contentOffset.y)
+            )}
             
             {/* Minute Picker */}
-            {renderPickerWheel(generateMinuteOptions(), handleMinuteSelect, minuteScrollRef)}
+            {renderPickerWheel(
+              generateMinuteOptions(), 
+              handleMinuteSelect, 
+              minuteScrollRef,
+              (event) => setMinuteScrollY(event.nativeEvent.contentOffset.y)
+            )}
             
             {/* Period Picker */}
-            {renderPickerWheel(generatePeriodOptions(), handlePeriodSelect, periodScrollRef)}
+            {renderPickerWheel(
+              generatePeriodOptions(), 
+              handlePeriodSelect, 
+              periodScrollRef,
+              (event) => setPeriodScrollY(event.nativeEvent.contentOffset.y)
+            )}
           </View>
           
           {/* Action Buttons */}
@@ -314,12 +395,19 @@ const styles = StyleSheet.create({
   selectionIndicator: {
     position: 'absolute',
     top: 80, // Center of the picker (200/2 - 40/2)
-    left: 0,
-    right: 0,
+    left: 4,
+    right: 4,
     height: 40,
-    backgroundColor: 'rgba(0, 0, 0, 0.05)',
+    backgroundColor: 'rgba(0, 0, 0, 0.06)',
     borderRadius: 8,
     zIndex: 1,
+    borderWidth: 1,
+    borderColor: 'rgba(0, 0, 0, 0.08)',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
   },
   pickerContent: {
     paddingVertical: 80, // Add padding to center items
@@ -329,13 +417,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 4,
+    marginHorizontal: 4,
+    borderRadius: 8,
   },
   selectedPickerItem: {
-    // Selected item styling is handled by text color
+    backgroundColor: 'rgba(0, 0, 0, 0.08)',
+    borderRadius: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 1,
   },
   pickerItemText: {
     fontSize: 16,
-    color: colors.greyscale[200],
+    color: colors.greyscale[300],
     textAlign: 'center',
     fontFamily: 'Inter-Regular',
   },
