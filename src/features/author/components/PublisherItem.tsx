@@ -1,18 +1,22 @@
 import React, { useState } from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import { colors } from '@/theme/colors';
 import { Image } from 'react-native';
-import Button from '@/components/common/Button';
 import { useTranslation } from 'react-i18next';
 import type { PublisherDetail } from '../types/publisher';
 import { useRouter } from 'expo-router';
+import { useTheme } from '@react-navigation/native';
+import FollowButton from '@/components/common/Button/FollowButton';
 
 export default function PublisherItem(props: PublisherDetail) {
-  const { t } = useTranslation('publisher');
+  const { t } = useTranslation('publisherDetail');
   const [isFollowed, setIsFollowed] = useState(!!props.isFollowed);
   const isAuthenticated = true;
   const router = useRouter();
+  const { colors } = useTheme();
+  const followState: 'follow' | 'following' = isFollowed
+    ? 'following'
+    : 'follow';
 
   const handleFollow = () => {
     if (isAuthenticated) setIsFollowed(prev => !prev);
@@ -35,7 +39,11 @@ export default function PublisherItem(props: PublisherDetail) {
             }
           }}
         >
-          <Box flexDirection='row' justifyContent='flex-start'>
+          <Box
+            flexDirection='row'
+            justifyContent='flex-start'
+            alignItems='center'
+          >
             {props.avatarUrl ? (
               <Image
                 style={{ width: 56, height: 56, borderRadius: 28 }}
@@ -49,35 +57,21 @@ export default function PublisherItem(props: PublisherDetail) {
                 borderRadius={28}
                 alignItems='center'
                 justifyContent='center'
-                bgColor={colors.greyscale[100]}
                 accessibilityLabel={`${props.name} avatar placeholder`}
                 accessible
               >
                 <Text fontWeight='bold'>{props.name?.charAt(0)}</Text>
               </Box>
             )}
-            <Box ml={10} justifyContent='center'>
+            <Box ml={10}>
               <Text fontWeight='bold'>{props.name}</Text>
             </Box>
           </Box>
         </Box>
-        <Button
-          text={t(isFollowed ? 'following' : 'follow')}
+        <FollowButton
+          initialState={followState}
           size='small'
-          onPress={handleFollow}
-          textStyle={{
-            color: isFollowed && isAuthenticated ? colors.black : colors.white,
-          }}
-          variant={isFollowed && isAuthenticated ? 'secondary' : 'primary'}
-          contentStyle={{
-            paddingVertical: 8,
-            paddingHorizontal: 16,
-            borderColor:
-              isFollowed && isAuthenticated
-                ? colors.greyscale[100]
-                : 'transparent',
-            borderWidth: 1,
-          }}
+          onToggle={handleFollow}
         />
       </Box>
       <Box
@@ -86,32 +80,32 @@ export default function PublisherItem(props: PublisherDetail) {
         alignItems='center'
         mt={8}
         mb={12}
-        borderColor={colors.greyscale[100]}
+        borderColor={colors.border}
         gap={12}
       >
         <Box
           flex={1}
           alignItems='center'
-          bgColor={colors.white}
+          bgColor={colors.card}
           borderRadius={12}
           p={16}
         >
           <Text fontWeight='bold' fontSize={18}>
             {props.storiesCount.toLocaleString()}
           </Text>
-          <Text color={colors.greyscale[400]}>{t('stories')}</Text>
+          <Text color={colors.textSecondary}>{t('stories')}</Text>
         </Box>
         <Box
           flex={1}
           alignItems='center'
           p={16}
-          bgColor={colors.white}
+          bgColor={colors.card}
           borderRadius={12}
         >
           <Text fontWeight='bold' fontSize={18}>
             {props.followersCount.toLocaleString()}
           </Text>
-          <Text color={colors.greyscale[400]}>{t('followers')}</Text>
+          <Text color={colors.textSecondary}>{t('followers')}</Text>
         </Box>
       </Box>
     </Box>

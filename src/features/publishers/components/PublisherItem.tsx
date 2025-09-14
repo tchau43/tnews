@@ -1,5 +1,4 @@
 import React from 'react';
-import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { colors } from '@/theme/colors';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +7,7 @@ import { formatCompact } from '@/utils/numberFormat';
 import type { Publisher } from '../types/publishers';
 import { Image } from 'react-native';
 import { router } from 'expo-router';
+import FollowButton from '@/components/common/Button/FollowButton';
 
 export type PublisherItemProps = Publisher & {
   onToggleFollow?: () => void;
@@ -47,19 +47,10 @@ export default function PublisherItem(props: PublisherItemProps) {
           </Box>
         </Box>
       </Box>
-      <Button
-        text={t(isActive ? 'following' : 'follow')}
-        style={{ justifyContent: 'center' }}
-        size='small'
-        onPress={props.onToggleFollow}
-        textStyle={{ color: isActive ? colors.black : colors.white }}
-        variant={isActive ? 'text' : 'primary'}
-        contentStyle={{
-          paddingVertical: 8,
-          paddingHorizontal: 16,
-          borderColor: isActive ? colors.greyscale[100] : 'transparent',
-          borderWidth: 1,
-        }}
+      <FollowButton
+        initialState={isActive ? 'following' : 'follow'}
+        size='medium'
+        onToggle={props.onToggleFollow}
       />
     </Box>
   );

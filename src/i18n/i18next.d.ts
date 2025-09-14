@@ -34,7 +34,7 @@ declare module 'i18next' {
       home: Translation<typeof en.home>;
       auth: Translation<typeof en.auth>;
       publishers: Translation<typeof en.publishers>;
-      publisher: Translation<typeof en.publisher>;
+      publisherDetail: Translation<typeof en.publisherDetail>;
       post: Translation<typeof en.post>;
     };
   }

@@ -2,7 +2,6 @@ import { account } from '@/features/account/translation/account.en';
 import { auth } from '@/features/auth/translation/auth.en';
 import { publishers } from '@/features/publishers/translation/publishers.en';
 import { home } from '@/features/home/translation/home.en';
-import { publisher } from '@/features/author/translation/publisher.en';
 import { post } from '@/features/author/translation/post.en';
 import { explore } from '@/features/explore/translations/explore.en';
 import { newsdetails } from '@/features/news/translations/newsdetails.en';
@@ -13,6 +12,7 @@ import { setupAccount } from '@/features/setup-account/translations/setup-accoun
 import { supportCenter } from '@/features/support-center/translation/support-center.en';
 import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.en';
 import { topic } from '@/features/topics/translation/topic.en';
+import { publisherDetail } from '@/features/author/translation/publisherDetail.en';
 
 export const en = {
   common: {
@@ -36,6 +36,8 @@ export const en = {
     maybeLater: 'Maybe later',
     select: 'Select',
     continue: 'Continue',
+    follow: 'Follow',
+    following: 'Following',
   },
   onboarding: {
     skip: 'Skip',
@@ -113,7 +115,7 @@ export const en = {
   newsdetails,
   saved,
   auth,
-  publisher,
+  publisherDetail,
   publishers,
   post,
 };

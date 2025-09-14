@@ -1,5 +1,4 @@
 export const post = {
-  dayAgo: '{{count}} day ago',
-  dayAgo_plural: '{{count}} days ago',
   readMins: 'min reads',
+  no_posts_yet: 'No posts yet',
 };
