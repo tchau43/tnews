@@ -61,16 +61,14 @@ export function DateTimePickerModal({
     return Math.round(scrollY / itemHeight);
   };
 
-  // Generate date options (7 days around selected date)
+  // Generate date options (7 days around today)
   const generateDateOptions = (): PickerItem[] => {
     const dates: PickerItem[] = [];
     const today = new Date();
-    const startDate = new Date(selectedDate);
-    startDate.setDate(startDate.getDate() - 3);
-
+    
     for (let i = 0; i < 7; i++) {
-      const date = new Date(startDate);
-      date.setDate(startDate.getDate() + i);
+      const date = new Date(today);
+      date.setDate(today.getDate() - 3 + i);
       
       const isToday = date.toDateString() === today.toDateString();
       const currentSelectedIndex = getSelectedIndexFromScroll(dateScrollY);
@@ -166,10 +164,8 @@ export function DateTimePickerModal({
     const selectedDateIndex = getSelectedIndexFromScroll(dateScrollY);
     if (selectedDateIndex >= 0 && selectedDateIndex < 7) {
       const today = new Date();
-      const startDate = new Date(selectedDate);
-      startDate.setDate(startDate.getDate() - 3);
-      const newDate = new Date(startDate);
-      newDate.setDate(startDate.getDate() + selectedDateIndex);
+      const newDate = new Date(today);
+      newDate.setDate(today.getDate() - 3 + selectedDateIndex);
       setSelectedDate(newDate);
     }
 
@@ -248,7 +244,8 @@ export function DateTimePickerModal({
     items: PickerItem[],
     onSelect: (value: string) => void,
     scrollRef: React.RefObject<ScrollView | null>,
-    onScroll: (event: any) => void
+    onScroll: (event: any) => void,
+    maxScrollY?: number
   ) => (
     <View style={styles.pickerWheelContainer}>
       {/* Selection indicator overlay */}
@@ -263,6 +260,8 @@ export function DateTimePickerModal({
         contentContainerStyle={styles.pickerContent}
         onScroll={onScroll}
         scrollEventThrottle={16}
+        bounces={false}
+        scrollEnabled={true}
       >
         {items.map((item, index) => (
           <TouchableOpacity
@@ -308,7 +307,13 @@ export function DateTimePickerModal({
               generateDateOptions(), 
               handleDateSelect, 
               dateScrollRef,
-              (event) => setDateScrollY(event.nativeEvent.contentOffset.y)
+              (event) => {
+                const scrollY = event.nativeEvent.contentOffset.y;
+                // Giới hạn scroll range cho date picker (chỉ 7 items)
+                const maxScrollY = 6 * 40; // 6 * itemHeight (vì index 0-6)
+                const clampedScrollY = Math.max(0, Math.min(scrollY, maxScrollY));
+                setDateScrollY(clampedScrollY);
+              }
             )}
             
             {/* Hour Picker */}
@@ -316,7 +321,12 @@ export function DateTimePickerModal({
               generateHourOptions(), 
               handleHourSelect, 
               hourScrollRef,
-              (event) => setHourScrollY(event.nativeEvent.contentOffset.y)
+              (event) => {
+                const scrollY = event.nativeEvent.contentOffset.y;
+                const maxScrollY = 11 * 40; // 11 * itemHeight (vì index 0-11)
+                const clampedScrollY = Math.max(0, Math.min(scrollY, maxScrollY));
+                setHourScrollY(clampedScrollY);
+              }
             )}
             
             {/* Minute Picker */}
@@ -324,7 +334,12 @@ export function DateTimePickerModal({
               generateMinuteOptions(), 
               handleMinuteSelect, 
               minuteScrollRef,
-              (event) => setMinuteScrollY(event.nativeEvent.contentOffset.y)
+              (event) => {
+                const scrollY = event.nativeEvent.contentOffset.y;
+                const maxScrollY = 59 * 40; // 59 * itemHeight (vì index 0-59)
+                const clampedScrollY = Math.max(0, Math.min(scrollY, maxScrollY));
+                setMinuteScrollY(clampedScrollY);
+              }
             )}
             
             {/* Period Picker */}
@@ -332,7 +347,12 @@ export function DateTimePickerModal({
               generatePeriodOptions(), 
               handlePeriodSelect, 
               periodScrollRef,
-              (event) => setPeriodScrollY(event.nativeEvent.contentOffset.y)
+              (event) => {
+                const scrollY = event.nativeEvent.contentOffset.y;
+                const maxScrollY = 1 * 40; // 1 * itemHeight (vì index 0-1)
+                const clampedScrollY = Math.max(0, Math.min(scrollY, maxScrollY));
+                setPeriodScrollY(clampedScrollY);
+              }
             )}
           </View>
           
