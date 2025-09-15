@@ -13,6 +13,8 @@ import { TextAreaWithCounter } from '@/components/common/TextField';
 import { useTranslation } from 'react-i18next';
 import { FontSize } from '@/theme/fonts';
 import { DateTimePickerModal } from '@/components/common/DateTimePickerModal';
+import { useCreateOvertimeRequest } from '@/features/overtime/hooks/useCreateOvertimeRequest';
+import toast from '@/utils/toast';
 
 export default function OTRequestScreen() {
   const router = useRouter();
@@ -30,6 +32,8 @@ export default function OTRequestScreen() {
   const [toDateTime, setToDateTime] = useState<Date | undefined>(undefined);
   const [reason, setReason] = useState('');
   const [editingId, setEditingId] = useState<string | undefined>(undefined);
+
+  const { mutate: createOvertimeRequest, isPending: isCreatingOvertimeRequest } = useCreateOvertimeRequest();
 
   // Prefill from navigation params once (avoid infinite loops when params object identity changes)
   const prefilledRef = useRef(false);
@@ -96,20 +100,13 @@ export default function OTRequestScreen() {
     if (!isFormValid) return;
     setIsSubmitting(true);
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
-      Alert.alert(
-        'Thành công',
-        editingId ? 'Đã cập nhật yêu cầu làm thêm giờ!' : 'Yêu cầu làm thêm giờ đã được gửi thành công!',
-        [
-          {
-            text: 'OK',
-            onPress: () => router.back(),
-          },
-        ],
-      );
+      createOvertimeRequest({
+        startDateTime: fromDateTime?.toISOString(),
+        endDateTime: toDateTime?.toISOString(),
+        reason,
+      });
     } catch (error) {
-      Alert.alert('Lỗi', 'Có lỗi xảy ra khi gửi yêu cầu. Vui lòng thử lại.');
+      toast.error(t('submitError'));
     } finally {
       setIsSubmitting(false);
     }
