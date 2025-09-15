@@ -1,3 +1,4 @@
+import React from 'react';
 import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { Box } from '@/components/common/Layout/Box';
 import { categories, featuredEvent } from '@/features/home/api';
@@ -93,23 +94,19 @@ const HomeScreen = () => {
           timeText={featuredEvent.timeText}
           readTimeText={featuredEvent.readTimeText}
         />
-        {isSucessRecentNews && recentNews && (
-          <RecentNewsSection
-            data={recentNews.slice(0, 3)}
-            title={t('recentNews')}
-            onPressItem={handleNavigatePostDetail}
-            onPressSeeAll={() => router.push('/recent_news')}
-            scrollEnable={false}
-          />
-        )}
-        {isSucessTrendingNews && (
-          <TrendingNewsSection
-            data={trendingNews.slice(0, 3)}
-            title={t('trendingNews')}
-            onPressItem={handleNavigatePostDetail}
-            onPressSeeAll={() => router.push('/trending')}
-          />
-        )}
+        <RecentNewsSection
+          data={recentNews?.slice(0, 3) || []}
+          title={t('recentNews')}
+          onPressItem={handleNavigatePostDetail}
+          onPressSeeAll={() => router.push('/recent_news')}
+          scrollEnable={false}
+        />
+        <TrendingNewsSection
+          data={trendingNews?.slice(0, 3) || []}
+          title={t('trendingNews')}
+          onPressItem={handleNavigatePostDetail}
+          onPressSeeAll={() => router.push('/trending')}
+        />
       </ScrollView>
     </Box>
   );

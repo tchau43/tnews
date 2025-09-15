@@ -2,9 +2,8 @@ import type { INews } from '@/features/news/types/type';
 import apiManager from '@/managers/APIManager';
 
 export const getRecentNews = async (): Promise<INews[]> => {
-  const { response, error } = await apiManager.get<INews[]>(
-    'https://strong-finch-curious.ngrok-free.app/api/posts/recent',
-  );
+  const { response, error } =
+    await apiManager.get<INews[]>('/api/posts/recent');
 
   if (error) {
     throw error;

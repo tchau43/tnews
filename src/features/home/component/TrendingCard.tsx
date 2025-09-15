@@ -83,7 +83,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
 
             <Box marginBottom={8}>
               <Text numberOfLines={2} fontSize={16} fontWeight='bold'>
-                {item.content}
+                {item.content.trim()}
               </Text>
             </Box>
 

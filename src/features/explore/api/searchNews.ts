@@ -30,7 +30,7 @@ export const searchNews = async ({
   if (order) params.append('order', order);
   if (source) params.append('source', source);
 
-  const url = `https://strong-finch-curious.ngrok-free.app/api/posts?${params.toString()}`;
+  const url = `/api/posts?${params.toString()}`;
 
   const { response, error } = await apiManager.get<INews[]>(url);
 

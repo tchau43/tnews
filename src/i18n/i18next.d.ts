@@ -32,7 +32,7 @@ declare module 'i18next' {
       home: Translation<typeof en.home>;
       auth: Translation<typeof en.auth>;
       publishers: Translation<typeof en.publishers>;
-      timeSince: (typeof EN)['timeSince'];
+      timeSince: Translation<typeof en.timeSince>;
     };
   }
 }
