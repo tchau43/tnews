@@ -1,6 +1,4 @@
 import React from 'react';
-// 1. Xóa các import không cần thiết: UIManager, findNodeHandle, View
-import { ScrollView } from 'react-native'; 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
@@ -13,7 +11,6 @@ import Avatars from '@/assets/icons/svg/Avatars';
 import { FontSize } from '@/theme/fonts';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-// 2. Import KeyboardAwareScrollView từ react-native-keyboard-controller
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 type ProfileForm = {
@@ -40,7 +37,7 @@ export default function ProfileScreen() {
     if (__DEV__) {
       console.log('submit setup account data', data);
     }
-    router.replace('/get-started');
+    router.replace('/setup_account');
   };
 
   // 3. Xóa toàn bộ logic scroll thủ công (refs, hàm scrollInputIntoView)
@@ -49,15 +46,13 @@ export default function ProfileScreen() {
   return (
     <Box flex={1} bgColor={colors.surface} pb={bottom}>
       <Box backgroundColor={colors.surface} flex={1}>
-        {/* 4. Thay thế ScrollView bằng KeyboardAwareScrollView */}
         <KeyboardAwareScrollView
           keyboardShouldPersistTaps='handled'
           keyboardDismissMode='interactive'
-          // automaticallyAdjustKeyboardInsets không cần thiết với KeyboardAwareScrollView
           contentContainerStyle={{
             paddingHorizontal: 20,
             paddingTop: 40,
-            paddingBottom: 24,
+            paddingBottom: 24 + bottom,
           }}
           showsVerticalScrollIndicator={false}
         >
@@ -76,6 +71,7 @@ export default function ProfileScreen() {
             name='fullName'
             label={t('profile.labels.fullName')}
             placeholder={t('profile.placeholders.fullName')}
+            autoCapitalize='words'
             innerInputWrapper={{
               backgroundColor: colors.background,
               borderRadius: 12,
@@ -89,6 +85,10 @@ export default function ProfileScreen() {
             name='username'
             label={t('profile.labels.username')}
             placeholder={t('profile.placeholders.username')}
+            autoCapitalize='none'
+            autoCorrect={false}
+            autoComplete='username'
+            maxLength={30}
             innerInputWrapper={{
               backgroundColor: colors.background,
               borderRadius: 12,
@@ -110,27 +110,24 @@ export default function ProfileScreen() {
               height: 120,
               alignItems: 'flex-start',
             }}
-            // 5. Xóa ref và onFocus khỏi input này
+          />
+          <Button
+            text={t('profile.actions.continue')}
+            onPress={handleSubmit(onSubmit)}
+            style={{
+              backgroundColor: colors.primary,
+              borderRadius: 40,
+              justifyContent: 'center',
+              marginHorizontal: 20,
+            }}
+            textStyle={{
+              paddingVertical: 4,
+              color: colors.onPrimary,
+              fontSize: FontSize.LARGE,
+              fontWeight: 'bold',
+            }}
           />
         </KeyboardAwareScrollView>
-
-        <Button
-          text={t('profile.actions.continue')}
-          onPress={handleSubmit(onSubmit)}
-          style={{
-            backgroundColor: colors.primary,
-            borderRadius: 40,
-            justifyContent: 'center',
-            marginHorizontal: 20,
-            marginBottom: bottom,
-          }}
-          textStyle={{
-            paddingVertical: 4,
-            color: colors.onPrimary,
-            fontSize: FontSize.LARGE,
-            fontWeight: 'bold',
-          }}
-        />
       </Box>
     </Box>
   );
