@@ -34,11 +34,9 @@ const SearchNewsScreen = () => {
 
   useEffect(() => {
     if (searchText?.trim()) {
-      mutate({ searchText: searchText.toLowerCase() });
+      mutate({ q: searchText.toLowerCase() });
     }
   }, [searchText, mutate]);
-
-  console.log('is pending: ', isPending);
 
   return (
     <Box flex={1} bgColor={colors.surface} pt={insets.top}>
@@ -54,6 +52,7 @@ const SearchNewsScreen = () => {
           border={1}
           borderColor={colors.primary}
           borderRadius={BorderRadius.FULL}
+          onPress={() => inputRef.current?.focus()}
         >
           <SearchIcon />
           <TextInput
@@ -61,6 +60,7 @@ const SearchNewsScreen = () => {
             style={[
               {
                 paddingHorizontal: 8,
+                paddingVertical: 8,
                 fontSize: FontSize.MEDIUM,
                 color: colors.text,
                 ...Platform.select({

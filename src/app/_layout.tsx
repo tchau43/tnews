@@ -15,6 +15,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
+
 initI18n();
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -37,7 +38,7 @@ export default function RootLayout() {
         <FontLoader />
         <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
         <GestureHandlerRootView style={{ flex: 1 }}>
-          <KeyboardProvider statusBarTranslucent>
+          <KeyboardProvider>
             <SafeAreaProvider>
               <QueryClientProvider client={queryClient}>
                 <ThemeProvider

@@ -5,6 +5,5 @@ export const home = {
   trendingNews: 'Tin nổi bật',
   search: 'Tìm kiếm',
   seeAll: 'Xem tất cả',
+  noData: 'Không có dữ liệu',
 };
-
-
