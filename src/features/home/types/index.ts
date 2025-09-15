@@ -1,26 +1,9 @@
-export type NewsItem = {
-  id: string;
-  title: string;
-  imageUrl: string;
-  timeText: string;
-  readTimeText: string;
-  category?: string;
-};
-
-export type TrendingItem = {
-  id: string;
-  rank: number;
-  author: string;
-  authorAvatar: string;
-  title: string;
-  timeText: string;
-  category: string;
-};
+import type { INews } from '@/features/news/types/type';
 
 export type TrendingItemProps = {
   title?: string;
-  data: TrendingItem[];
-  onPressItem?: (item: TrendingItem) => void;
+  data: INews[];
+  onPressItem?: (item: INews) => void;
   onPressSeeAll?: () => void;
 };
 
@@ -50,24 +33,6 @@ export type EventCardItem = {
   title: string;
   timeText: string;
   readTimeText: string;
-};
-
-export type RecentNewsItem = {
-  id: string;
-  title: string;
-  imageUrl: string;
-  timeText: string;
-  category: string;
-};
-
-export type TrendingNewsItem = {
-  id: string;
-  rank: number;
-  author: string;
-  authorAvatar: string;
-  title: string;
-  timeText: string;
-  category: string;
 };
 
 export type NotificationItem = {

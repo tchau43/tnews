@@ -1,9 +1,9 @@
 import { useMutation } from '@tanstack/react-query';
-import { searchNews } from '../api/searchNews';
-import type { INews } from '../types';
+import { searchNews, SearchNewsParams } from '../api/searchNews';
+import { INews } from '@/features/news/types/type';
 
 export function useSearchNewsMutation() {
-  return useMutation<INews[], Error, { searchText?: string }>({
+  return useMutation<INews[], Error, SearchNewsParams>({
     mutationFn: searchNews,
   });
 }
