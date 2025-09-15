@@ -83,7 +83,6 @@ const ExploreScreen = () => {
             <Text fontWeight='semibold' fontSize={16}>
               {t('trendingTopics')}
             </Text>
-
             <Button
               variant='text'
               text={t('seeAll')}
@@ -132,6 +131,7 @@ const ExploreScreen = () => {
             ItemSeparatorComponent={() => <Box width={24} />}
             renderItem={({ item }) => (
               <SuggestedCreatorItem
+                id={item.id.toString()}
                 avatar={item.avatar}
                 name={item.name}
                 username={item.username}

@@ -5,22 +5,37 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { Image, StyleSheet } from 'react-native';
 import { useTheme } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 
 type SuggestedCreatorItemProps = {
+  id: string;
   name: string;
   avatar: string;
   username: string;
 };
 
 const SuggestedCreatorItem: FC<SuggestedCreatorItemProps> = ({
+  id,
   name,
   avatar,
   username,
 }) => {
   const { colors } = useTheme();
 
+  const router = useRouter();
   return (
-    <Box alignItems='center'>
+    <Box
+      alignItems='center'
+      onPress={() =>
+        router.push({
+          pathname: '/publisher/[id]',
+          params: { id },
+        })
+      }
+      accessibilityRole='button'
+      accessibilityLabel={`Open ${name}'s author page`}
+      hitSlop={8}
+    >
       <Image source={{ uri: avatar }} style={styles.creatorAvatar} />
 
       <Box flexDirection='row' gap={2} alignItems='center' mt={8}>
