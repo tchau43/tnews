@@ -73,8 +73,8 @@ export default function CustomTabBar({
       };
 
       const item = cfg[route.name];
-      const inactiveColor = (colors as any).textSecondary;
-      const activeColor = (colors as any).primary;
+      const inactiveColor = (colors as any).textSecondary ?? colors.text;
+      const activeColor = colors.primary;
       const color = isFocused ? activeColor : inactiveColor;
 
       if (route.name === specialTabName && item?.type === 'image') {
@@ -140,7 +140,9 @@ export default function CustomTabBar({
       flexDirection='column'
       justifyContent='flex-end'
       paddingTop={8}
-      backgroundColor={colors.rank1Bg}
+      backgroundColor={
+        (colors as any).rank1Bg ?? colors.card ?? colors.background
+      }
       paddingBottom={bottom}
     >
       <Box

@@ -41,12 +41,13 @@ export const useAuthStore = create<AuthState & AuthActions>(set => ({
       const user = await getMe();
       saveUser(user);
       set({ user, isLoading: false });
-    } catch (e: any) {
-      set({
-        user: null,
-        error: e.message || 'Failed to fetch user',
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : 'Failed to fetch user';
+      set(s => ({
+        user: s.user, 
+        error: message,
         isLoading: false,
-      });
+      }));
     }
   },
 

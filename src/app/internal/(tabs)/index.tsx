@@ -175,7 +175,12 @@ const IndexScreen = () => {
         </Box>
       </Box>
 
-      <Modal visible={showPopup} transparent animationType='fade'>
+      <Modal
+        visible={showPopup}
+        transparent
+        animationType='fade'
+        onRequestClose={() => setShowPopup(false)}
+      >
         <Box
           flex={1}
           backgroundColor='rgba(0,0,0,0.5)'
@@ -215,7 +220,8 @@ const IndexScreen = () => {
             </Box>
 
             <Text fontSize={12} color={colors.textSecondary} align='center'>
-              {t('subTitle1')}{'\n'}
+              {t('subTitle1')}
+              {'\n'}
               {t('subTitle2')}
             </Text>
 
