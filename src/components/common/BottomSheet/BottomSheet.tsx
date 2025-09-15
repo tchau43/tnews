@@ -75,6 +75,7 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
     const { colors } = useTheme();
     const insets = useSafeAreaInsets();
     const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+    const [keyboardHeight, setKeyboardHeight] = useState(0);
 
     useImperativeHandle(ref, () => ({
       present: () => bottomSheetModalRef.current?.present(),
@@ -88,12 +89,14 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
         'worklet';
         if (e.height > 0) {
           runOnJS(setIsKeyboardVisible)(true);
+          runOnJS(setKeyboardHeight)(e.height);
         }
       },
       onEnd: (e) => {
         'worklet';
         if (e.height === 0) {
           runOnJS(setIsKeyboardVisible)(false);
+          runOnJS(setKeyboardHeight)(0);
         }
       },
     });
@@ -116,17 +119,18 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       [enableBackdropClose],
     );
 
-    // Dynamic snapPoints based on keyboard visibility
-    const memoSnapPoints = useMemo(() => {
-      if (isKeyboardVisible) {
-        return ['80%']; // Force 80% when keyboard is visible
-      }
-      return snapPoints;
-    }, [snapPoints, isKeyboardVisible]);
+    // Keep original snap points; position relative to keyboard via bottom inset
+    const memoSnapPoints = useMemo(() => snapPoints, [snapPoints]);
 
     const calculatedTopInset = useMemo(() => {
       return topInset !== undefined ? topInset : insets.top;
     }, [topInset, insets.top]);
+
+    const calculatedBottomInset = useMemo(() => {
+      // When keyboard is visible, anchor sheet to top of keyboard
+      // Otherwise, sit at the very bottom (safe area handled by content padding)
+      return isKeyboardVisible ? keyboardHeight : 0;
+    }, [isKeyboardVisible, keyboardHeight]);
 
     const actualContentMode = useMemo(() => {
       if (contentMode === 'auto') {
@@ -139,7 +143,7 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
     }, [contentMode, data, autoThreshold]);
 
     const renderContent = useMemo(() => {
-      const baseStyle = { paddingBottom: insets.bottom + 16 };
+      const baseStyle = { paddingBottom: isKeyboardVisible ? 16 : insets.bottom + 16 };
 
       switch (actualContentMode) {
         case 'scroll':
@@ -182,6 +186,7 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       children,
       data,
       renderItem,
+      isKeyboardVisible,
       insets.bottom,
       scrollViewProps,
       flatListProps,
@@ -198,7 +203,8 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
         backgroundStyle={{ backgroundColor: colors.card, borderRadius: 20 }}
         handleIndicatorStyle={{ backgroundColor: colors.border }}
         topInset={calculatedTopInset}
-        keyboardBehavior="extend"
+        bottomInset={calculatedBottomInset}
+        keyboardBehavior="interactive"
         keyboardBlurBehavior="restore"
         android_keyboardInputMode="adjustResize"
         {...rest}
