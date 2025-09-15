@@ -1,10 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { StyleSheet, ScrollView, Alert } from 'react-native';
+import { Alert, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTheme } from '@react-navigation/native';
-import DateTimePicker from '@react-native-community/datetimepicker';
-import { Platform } from 'react-native';
 import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
 import Button from '@/components/common/Button/Button';
@@ -14,6 +12,7 @@ import InformationCircle from '@/assets/icons/svg/InformationCircle';
 import { TextAreaWithCounter } from '@/components/common/TextField';
 import { useTranslation } from 'react-i18next';
 import { FontSize } from '@/theme/fonts';
+import { DateTimePickerModal } from '@/components/common/DateTimePickerModal';
 
 export default function OTRequestScreen() {
   const router = useRouter();
@@ -27,9 +26,8 @@ export default function OTRequestScreen() {
     reason?: string;
   }>();
 
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
-  const [startTime, setStartTime] = useState<Date | undefined>(undefined);
-  const [endTime, setEndTime] = useState<Date | undefined>(undefined);
+  const [fromDateTime, setFromDateTime] = useState<Date | undefined>(undefined);
+  const [toDateTime, setToDateTime] = useState<Date | undefined>(undefined);
   const [reason, setReason] = useState('');
   const [editingId, setEditingId] = useState<string | undefined>(undefined);
 
@@ -40,47 +38,61 @@ export default function OTRequestScreen() {
     prefilledRef.current = true;
     if (!params) return;
     if (params.id) setEditingId(String(params.id));
-    if (params.date) {
-      const d = new Date(params.date);
-      if (!isNaN(d.getTime())) setSelectedDate(d);
-    }
     if (params.startTime) {
       const st = new Date(params.startTime);
-      if (!isNaN(st.getTime())) setStartTime(st);
+      if (!isNaN(st.getTime())) setFromDateTime(st);
     }
     if (params.endTime) {
       const et = new Date(params.endTime);
-      if (!isNaN(et.getTime())) setEndTime(et);
+      if (!isNaN(et.getTime())) setToDateTime(et);
     }
     if (typeof params.reason === 'string') setReason(params.reason);
   }, []);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const [showDatePicker, setShowDatePicker] = useState(false);
-  const [showStartTimePicker, setShowStartTimePicker] = useState(false);
-  const [showEndTimePicker, setShowEndTimePicker] = useState(false);
+  const [showFromPicker, setShowFromPicker] = useState(false);
+  const [showToPicker, setShowToPicker] = useState(false);
 
-  const formatDate = (date: Date | undefined) => {
-    if (!date) return '';
-    const day = date.getDate().toString().padStart(2, '0');
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    const year = date.getFullYear();
-    return `${day}/${month}/${year}`;
+  const formatDateTime = (dateTime: Date | undefined) => {
+    if (!dateTime) return '';
+    const day = dateTime.getDate().toString().padStart(2, '0');
+    const month = (dateTime.getMonth() + 1).toString().padStart(2, '0');
+    const year = dateTime.getFullYear();
+    
+    // Format time with AM/PM
+    let hours = dateTime.getHours();
+    const minutes = dateTime.getMinutes().toString().padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12; // 0 should be 12
+    const hoursStr = hours.toString().padStart(2, '0');
+    
+    return `${day}/${month}/${year}  ${hoursStr}:${minutes} ${ampm}`;
   };
 
-  const formatTime = (time: Date | undefined) => {
-    if (!time) return '';
-    const hours = time.getHours().toString().padStart(2, '0');
-    const minutes = time.getMinutes().toString().padStart(2, '0');
-    return `${hours}:${minutes}`;
+  const handleFromDateTimeConfirm = (date: Date) => {
+    setFromDateTime(date);
+    setShowFromPicker(false);
+  };
+
+  const handleToDateTimeConfirm = (date: Date) => {
+    setToDateTime(date);
+    setShowToPicker(false);
+  };
+
+  const openFromPicker = () => {
+    setShowFromPicker(true);
+  };
+
+  const openToPicker = () => {
+    setShowToPicker(true);
   };
 
   const isFormValid =
-    selectedDate &&
-    startTime &&
-    endTime &&
+    fromDateTime &&
+    toDateTime &&
     reason.trim() &&
-    (startTime && endTime ? startTime < endTime : false);
+    (fromDateTime && toDateTime ? fromDateTime < toDateTime : false);
 
   const handleSubmit = async () => {
     if (!isFormValid) return;
@@ -144,26 +156,29 @@ export default function OTRequestScreen() {
               >
                 {t('from', { defaultValue: 'From' })} <Text color={colors.error}>*</Text>
               </Text>
-              <Box
-                flexDirection='row'
-                alignItems='center'
-                justifyContent='space-between'
-                height={48}
-                paddingX={12}
-                borderRadius={6}
-                bgColor={colors.card}
-                borderColor={colors.border}
+              <TouchableOpacity
+                onPress={openFromPicker}
+                activeOpacity={0.7}
               >
-                <Text
-                  fontSize={16}
-                  color={selectedDate && startTime ? colors.text : colors.placeholder}
+                <Box
+                  flexDirection='row'
+                  alignItems='center'
+                  justifyContent='space-between'
+                  height={48}
+                  paddingX={12}
+                  borderRadius={6}
+                  bgColor={colors.card}
+                  borderColor={colors.border}
                 >
-                  {selectedDate && startTime
-                    ? `${formatDate(selectedDate)}  ${formatTime(startTime)}`
-                    : 'DD/MM/YYYY  --:-- --'}
-                </Text>
-                <ChevronDown size={20} color={colors.text} />
-              </Box>
+                  <Text
+                    fontSize={16}
+                    color={fromDateTime ? colors.text : colors.placeholder}
+                  >
+                    {fromDateTime ? formatDateTime(fromDateTime) : 'DD/MM/YYYY  --:-- AM'}
+                  </Text>
+                  <ChevronDown size={20} color={colors.text} />
+                </Box>
+              </TouchableOpacity>
             </Box>
 
             <Box>
@@ -175,26 +190,29 @@ export default function OTRequestScreen() {
               >
                 {t('to', { defaultValue: 'To' })} <Text color={colors.error}>*</Text>
               </Text>
-              <Box
-                flexDirection='row'
-                alignItems='center'
-                justifyContent='space-between'
-                height={48}
-                paddingX={12}
-                borderRadius={6}
-                bgColor={colors.card}
-                borderColor={colors.border}
+              <TouchableOpacity
+                onPress={openToPicker}
+                activeOpacity={0.7}
               >
-                <Text
-                  fontSize={16}
-                  color={selectedDate && endTime ? colors.text : colors.placeholder}
+                <Box
+                  flexDirection='row'
+                  alignItems='center'
+                  justifyContent='space-between'
+                  height={48}
+                  paddingX={12}
+                  borderRadius={6}
+                  bgColor={colors.card}
+                  borderColor={colors.border}
                 >
-                  {selectedDate && endTime
-                    ? `${formatDate(selectedDate)}  ${formatTime(endTime)}`
-                    : 'DD/MM/YYYY  --:-- --'}
-                </Text>
-                <ChevronDown size={20} color={colors.text} />
-              </Box>
+                  <Text
+                    fontSize={16}
+                    color={toDateTime ? colors.text : colors.placeholder}
+                  >
+                    {toDateTime ? formatDateTime(toDateTime) : 'DD/MM/YYYY  --:-- AM'}
+                  </Text>
+                  <ChevronDown size={20} color={colors.text} />
+                </Box>
+              </TouchableOpacity>
             </Box>
 
             <TextAreaWithCounter
@@ -224,47 +242,23 @@ export default function OTRequestScreen() {
         />
       </Box>
 
-      {showDatePicker && (
-        <DateTimePicker
-          value={selectedDate || new Date()}
-          mode='date'
-          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-          onChange={(event, date) => {
-            setShowDatePicker(Platform.OS === 'ios');
-            if (date) {
-              setSelectedDate(date);
-            }
-          }}
-        />
-      )}
+      <DateTimePickerModal
+        visible={showFromPicker}
+        onClose={() => setShowFromPicker(false)}
+        onConfirm={handleFromDateTimeConfirm}
+        initialDateTime={fromDateTime}
+        mode="datetime"
+        minDate={new Date()}
+      />
 
-      {showStartTimePicker && (
-        <DateTimePicker
-          value={startTime || new Date()}
-          mode='time'
-          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-          onChange={(event, time) => {
-            setShowStartTimePicker(Platform.OS === 'ios');
-            if (time) {
-              setStartTime(time);
-            }
-          }}
-        />
-      )}
-
-      {showEndTimePicker && (
-        <DateTimePicker
-          value={endTime || new Date()}
-          mode='time'
-          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-          onChange={(event, time) => {
-            setShowEndTimePicker(Platform.OS === 'ios');
-            if (time) {
-              setEndTime(time);
-            }
-          }}
-        />
-      )}
+      <DateTimePickerModal
+        visible={showToPicker}
+        onClose={() => setShowToPicker(false)}
+        onConfirm={handleToDateTimeConfirm}
+        initialDateTime={toDateTime}
+        mode="datetime"
+        minDate={fromDateTime || new Date()}
+      />
     </SafeAreaView>
   );
 }

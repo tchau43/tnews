@@ -7,12 +7,12 @@ import { useEffect } from "react";
 const InternalScreen = () => {
   const router = useRouter();
   useEffect(() => {
-    // router.replace('/overtime/otRequest');
+    router.replace('/overtime/otRequest');
   }, []);
   return (
     <Box>
       <Text>Internal</Text>
-      <DateTimePickerModal visible={true} onClose={() => {}} onConfirm={() => {}} />
+      {/* <DateTimePickerModal visible={true} onClose={() => {}} onConfirm={() => {}} /> */}
     </Box>
   );
 };
