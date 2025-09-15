@@ -1,107 +1,42 @@
-import type { INews } from '../types';
+import type { INews } from '@/features/news/types/type';
+import apiManager from '@/managers/APIManager';
+
+export interface SearchNewsParams {
+  afterCursor?: string;
+  beforeCursor?: string;
+  limit?: number;
+  q?: string;
+  sortBy?: string;
+  order?: string;
+  source?: string;
+}
 
 export const searchNews = async ({
-  searchText,
-}: {
-  searchText?: string;
-}): Promise<INews[]> => {
-  await new Promise(resolve => setTimeout(resolve, 500));
+  afterCursor,
+  beforeCursor,
+  limit,
+  q,
+  sortBy,
+  order,
+  source,
+}: SearchNewsParams): Promise<INews[]> => {
+  const params = new URLSearchParams();
 
-  const allNews: INews[] = [
-    {
-      id: 1,
-      imageUrl:
-        'https://firebasestorage.googleapis.com/v0/b/azota-v1.appspot.com/o/1e634510f1b8cf0abe969c76c3fe684bdeeb3947.jpg?alt=media&token=93ceeebd-a98d-45c4-87dc-c95182dfdbbe',
-      title:
-        'Sport and Society: How Major Events Impact Global Culture and Economy',
-      authorName: 'Kyle Feldscher',
-      readMins: 6,
-    },
-    {
-      id: 2,
-      imageUrl:
-        'https://firebasestorage.googleapis.com/v0/b/azota-v1.appspot.com/o/1e634510f1b8cf0abe969c76c3fe684bdeeb3947.jpg?alt=media&token=93ceeebd-a98d-45c4-87dc-c95182dfdbbe',
-      title: 'Why Sport Psychology is Crucial for Elite Athletes’ Success',
-      authorName: 'Polina Shemanova',
-      readMins: 3,
-    },
-    {
-      id: 3,
-      imageUrl:
-        'https://firebasestorage.googleapis.com/v0/b/azota-v1.appspot.com/o/1e634510f1b8cf0abe969c76c3fe684bdeeb3947.jpg?alt=media&token=93ceeebd-a98d-45c4-87dc-c95182dfdbbe',
-      title:
-        'The Evolution of Sport: How Technology is Shaping the Future of Athletics',
-      authorName: 'Michael Chen',
-      readMins: 6,
-    },
-    {
-      id: 4,
-      imageUrl:
-        'https://firebasestorage.googleapis.com/v0/b/azota-v1.appspot.com/o/1e634510f1b8cf0abe969c76c3fe684bdeeb3947.jpg?alt=media&token=93ceeebd-a98d-45c4-87dc-c95182dfdbbe',
-      title:
-        'The Evolution of Sport: How Technology is Shaping the Future of Athletics',
-      authorName: 'Michael Chennnnnnnnnnnnnnnnnn',
-      readMins: 6,
-    },
-    {
-      id: 5,
-      imageUrl:
-        'https://firebasestorage.googleapis.com/v0/b/azota-v1.appspot.com/o/1e634510f1b8cf0abe969c76c3fe684bdeeb3947.jpg?alt=media&token=93ceeebd-a98d-45c4-87dc-c95182dfdbbe',
-      title:
-        'The Evolution of Sport: How Technology is Shaping the Future of Athletics',
-      authorName: 'Michael Chen',
-      readMins: 6,
-    },
-    {
-      id: 6,
-      imageUrl:
-        'https://firebasestorage.googleapis.com/v0/b/azota-v1.appspot.com/o/1e634510f1b8cf0abe969c76c3fe684bdeeb3947.jpg?alt=media&token=93ceeebd-a98d-45c4-87dc-c95182dfdbbe',
-      title:
-        'The Evolution of Sport: How Technology is Shaping the Future of Athletics',
-      authorName: 'Michael Chen',
-      readMins: 6,
-    },
-    {
-      id: 7,
-      imageUrl:
-        'https://firebasestorage.googleapis.com/v0/b/azota-v1.appspot.com/o/1e634510f1b8cf0abe969c76c3fe684bdeeb3947.jpg?alt=media&token=93ceeebd-a98d-45c4-87dc-c95182dfdbbe',
-      title:
-        'The Evolution of Sport: How Technology is Shaping the Future of Athletics',
-      authorName: 'Michael Chen',
-      readMins: 6,
-    },
-    {
-      id: 8,
-      imageUrl:
-        'https://firebasestorage.googleapis.com/v0/b/azota-v1.appspot.com/o/1e634510f1b8cf0abe969c76c3fe684bdeeb3947.jpg?alt=media&token=93ceeebd-a98d-45c4-87dc-c95182dfdbbe',
-      title:
-        'The Evolution of Sport: How Technology is Shaping the Future of Athletics',
-      authorName: 'Michael Chen',
-      readMins: 6,
-    },
-    {
-      id: 9,
-      imageUrl:
-        'https://firebasestorage.googleapis.com/v0/b/azota-v1.appspot.com/o/1e634510f1b8cf0abe969c76c3fe684bdeeb3947.jpg?alt=media&token=93ceeebd-a98d-45c4-87dc-c95182dfdbbe',
-      title:
-        'The Evolution of Sport: How Technology is Shaping the Future of Athletics',
-      authorName: 'Michael Chen',
-      readMins: 6,
-    },
-    {
-      id: 10,
-      imageUrl:
-        'https://firebasestorage.googleapis.com/v0/b/azota-v1.appspot.com/o/1e634510f1b8cf0abe969c76c3fe684bdeeb3947.jpg?alt=media&token=93ceeebd-a98d-45c4-87dc-c95182dfdbbe',
-      title:
-        'The Evolution of Sport: How Technology is Shaping the Future of Athletics',
-      authorName: 'Michael Chen',
-      readMins: 6,
-    },
-  ];
+  if (afterCursor) params.append('afterCursor', afterCursor);
+  if (beforeCursor) params.append('beforeCursor', beforeCursor);
+  if (limit != null) params.append('limit', String(limit));
+  if (q?.trim()) params.append('q', q.trim());
+  if (sortBy) params.append('sortBy', sortBy);
+  if (order) params.append('order', order);
+  if (source) params.append('source', source);
 
-  if (!searchText) return allNews;
+  const { response, error } = await apiManager.get<INews[]>('/api/posts', {
+    params,
+  });
 
-  return allNews.filter(news =>
-    news.title.toLowerCase().includes(searchText.toLowerCase()),
-  );
+  if (error) {
+    throw error;
+  }
+
+  return response?.data ?? [];
 };

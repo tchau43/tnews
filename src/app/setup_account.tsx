@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import type { Step } from '@/features/setup-account/types/setup-account';
 import Country from '@/features/setup-account/components/country/Country';
 import EnableNotifications from '@/features/setup-account/components/enableNotifications/EnableNotifications';
+import PublisherScreen from '@/features/setup-account/components/publisher/Publisher';
 
 export default function OnboardingPager() {
   const { colors } = useTheme();
@@ -66,10 +67,9 @@ export default function OnboardingPager() {
       },
       {
         key: '3',
-        title: 'All set!',
-        subTitle:
-          'Choose your country to help us show news and content relevant to your region',
-        render: () => <DemoStep onNext={goNext} />,
+        title: t('publisher.title'),
+        subTitle: t('publisher.subTitle'),
+        render: () => <PublisherScreen onNext={goNext} />,
       },
       {
         key: '4',
