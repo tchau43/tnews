@@ -10,7 +10,7 @@ import FollowButton from '@/components/common/Button/FollowButton';
 import { useTheme } from '@react-navigation/native';
 
 export type PublisherItemProps = Publisher & {
-  onToggleFollow?: () => void;
+  onToggleFollow?: (next: 'follow' | 'following') => void;
 };
 
 export default function PublisherItem(props: PublisherItemProps) {
@@ -67,7 +67,7 @@ export default function PublisherItem(props: PublisherItemProps) {
       <FollowButton
         initialState={isActive ? 'following' : 'follow'}
         size='medium'
-        onToggle={props.onToggleFollow}
+        onToggle={next => props.onToggleFollow?.(next)}
       />
     </Box>
   );
