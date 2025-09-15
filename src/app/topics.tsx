@@ -5,8 +5,8 @@ import TopicItem from '@/features/topics/components/TopicItem';
 import { useGetTopics } from '@/features/topics/hooks/useGetTopics';
 import { useTheme } from '@react-navigation/native';
 import { Text } from '@/components/common/Text/Text';
-import type { Topic } from '@/types/topic';
 import { Header } from '@/components/common/Header/Header';
+import type { Topic } from '@/features/topics/types/topic';
 import { useTranslation } from 'react-i18next';
 
 export default function Topics() {
