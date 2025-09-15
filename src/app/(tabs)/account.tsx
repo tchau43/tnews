@@ -115,6 +115,7 @@ export default function AccountScreen() {
                   label={t('items.deleteAccount')}
                   href='/account/delete-account'
                 />
+
                 <Item
                   icon='Logout05'
                   label={t('items.logout')}
@@ -122,11 +123,7 @@ export default function AccountScreen() {
                   labelColor={colors.error}
                   iconColor={colors.error}
                 />
-                <Item
-                  icon='Globe'
-                  label='go to internal'
-                  href='/setup_account'
-                />
+                <Item icon='Globe' label='go to internal' href='/(internal)' />
               </Section>
             </Box>
           </Box>

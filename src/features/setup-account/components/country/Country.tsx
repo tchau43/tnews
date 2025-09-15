@@ -138,5 +138,6 @@ const styles = StyleSheet.create({
     padding: 12,
     justifyContent: 'space-between',
     borderWidth: 1,
+    borderRadius: 10,
   },
 });

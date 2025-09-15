@@ -5,7 +5,6 @@ import React, {
   useCallback,
   useMemo,
   useState,
-  useEffect,
 } from 'react';
 import {
   BottomSheetModal,
@@ -41,7 +40,6 @@ export interface AppBottomSheetProps
     'children' | 'ref' | 'snapPoints' | 'index'
   > {
   children?: React.ReactNode;
-  snapPoints?: (string | number)[];
   initialIndex?: number;
   enableBackdropClose?: boolean;
   topInset?: number;
@@ -57,7 +55,6 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
   (
     {
       children,
-      snapPoints = ['50%', '80%'],
       initialIndex = 0,
       enableBackdropClose = true,
       topInset,
@@ -83,7 +80,6 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       close: () => bottomSheetModalRef.current?.close(),
     }));
 
-    // Keyboard detection using react-native-keyboard-controller
     useKeyboardHandler({
       onStart: e => {
         'worklet';
@@ -119,16 +115,11 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       [enableBackdropClose],
     );
 
-    // Keep original snap points; position relative to keyboard via bottom inset
-    const memoSnapPoints = useMemo(() => snapPoints, [snapPoints]);
-
     const calculatedTopInset = useMemo(() => {
       return topInset !== undefined ? topInset : insets.top;
     }, [topInset, insets.top]);
 
     const calculatedBottomInset = useMemo(() => {
-      // When keyboard is visible, anchor sheet to top of keyboard
-      // Otherwise, sit at the very bottom (safe area handled by content padding)
       return isKeyboardVisible ? keyboardHeight : 0;
     }, [isKeyboardVisible, keyboardHeight]);
 
@@ -144,7 +135,7 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
 
     const renderContent = useMemo(() => {
       const baseStyle = {
-        paddingBottom: isKeyboardVisible ? 16 : insets.bottom + 16,
+        paddingBottom: Math.max(16, insets.top),
       };
 
       switch (actualContentMode) {
@@ -198,7 +189,6 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       <BottomSheetModal
         ref={bottomSheetModalRef}
         index={initialIndex}
-        snapPoints={memoSnapPoints}
         enablePanDownToClose={true}
         enableOverDrag={false}
         backdropComponent={CustomBackdrop}
