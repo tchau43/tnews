@@ -4,6 +4,7 @@ import { account } from '@/features/account/translation/account.vi';
 import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.vi';
 import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.vi';
 import { explore } from '@/features/explore/translations/explore.vi';
+import { attendance } from '@/features/attendance/translation/attendance.vi';
 import { publishers } from '@/features/publishers/translation/publishers.vi';
 import { publisherDetail } from '@/features/author/translation/publisherDetail.vi';
 import { post } from '@/features/author/translation/post.vi';
@@ -65,6 +66,7 @@ export const vi = {
     },
   },
   explore,
+  attendance
   publishers,
   publisherDetail,
   post,

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Image, TouchableOpacity, Modal } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@react-navigation/native';
@@ -6,41 +6,78 @@ import { format } from 'date-fns';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import GreetingHeader from '@/features/attendance/components/GreetingHeader';
+import { useAuthStore } from '@/store/authStore';
+import { formatHm, workedDurationExcludingLunch } from '@/utils/time';
+import { useAttendanceStore } from '@/store/attendanceStore';
+import { useTodayAttendance } from '@/features/attendance/hooks/useGetTodayAttendance';
+import { useCheckAction } from '@/features/attendance/hooks/useCheckAction';
+import type { CheckActionMode } from '@/features/attendance/hooks/useCheckAction';
+import { useTranslation } from 'react-i18next';
 
 const IndexScreen = () => {
   const { top } = useSafeAreaInsets();
   const { colors } = useTheme();
+  const { user } = useAuthStore();
+  const { t } = useTranslation('attendance');
   const [now, setNow] = useState(new Date());
-  const [isCheckedIn, setIsCheckedIn] = useState(false);
-  const [showPopup, setShowPopup] = useState(false);
+  useTodayAttendance();
+  const checkIn = useAttendanceStore(s => s.checkIn);
+  const checkOut = useAttendanceStore(s => s.checkOut);
+  const getNow = useCallback(() => new Date(), []);
+  const checkActionOpts = useMemo(() => ({ getNow, manual: true }), [getNow]);
+  const { onPress, isSubmitting, showPopup, setShowPopup, forceCheckout } =
+    useCheckAction(checkActionOpts);
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(timer);
+    const t = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(t);
   }, []);
 
-  const handleCheckAction = () => {
-    if (isCheckedIn) {
-      // Nếu đã check-in, hiển thị popup khi check-out
-      setShowPopup(true);
-    } else {
-      // Nếu chưa check-in, chuyển sang trạng thái check-in
-      setIsCheckedIn(true);
+  const hour = now.getHours();
+  const isEvening = hour >= 18;
+  const isCheckedIn = !!checkIn;
+
+  const workedMsNow = useMemo(
+    () => (checkIn ? workedDurationExcludingLunch(checkIn, now) : 0),
+    [checkIn, now],
+  );
+
+  const titleByTime = useMemo(() => {
+    if (hour < 12) return t('goodMorning');
+    if (hour < 18) return t('goodAfternoon');
+    return t('goodEvening');
+  }, [hour]);
+
+  const fromHasValue = !!checkIn;
+  const fromText = fromHasValue
+    ? format(new Date(checkIn!), 'hh:mm a').toUpperCase()
+    : t('inTime');
+
+  const toHasValue = !!checkOut;
+  const toDisplayText = toHasValue
+    ? format(new Date(checkOut!), 'hh:mm a').toUpperCase()
+    : t('outTime');
+  const centerImageSource = isEvening
+    ? require('@/assets/images/Checkout.png')
+    : isCheckedIn
+      ? require('@/assets/images/Checkout.png')
+      : require('@/assets/images/Checkin.png');
+
+  const centerMode: CheckActionMode = useMemo(() => {
+    if (isEvening) {
+      return isCheckedIn ? 'checkout' : 'checkin';
     }
-  };
+    return isCheckedIn ? 'checkout' : 'checkin';
+  }, [isEvening, isCheckedIn]);
 
-  const handleContinueWorking = () => {
-    setShowPopup(false);
-  };
-
-  const handleCheckOut = () => {
-    setIsCheckedIn(false);
-    setShowPopup(false);
-  };
+  const pressHandler = useCallback(() => {
+    onPress(centerMode);
+  }, [onPress, centerMode]);
 
   return (
     <Box paddingTop={top + 16} paddingX={24}>
-      <GreetingHeader title='Good Morning!' hashtag='#thaomy00' />
+      <GreetingHeader title={titleByTime} hashtag={user?.name} />
+
       <Box marginTop={24} alignItems='center'>
         <Box
           width={327}
@@ -66,6 +103,7 @@ const IndexScreen = () => {
             </Text>
           </Box>
         </Box>
+
         <Box
           width={327}
           height={283}
@@ -79,21 +117,45 @@ const IndexScreen = () => {
           />
           <Box
             position='absolute'
-            top={35}
+            top={40}
             left={16}
             right={16}
             flexDirection='row'
             alignItems='center'
             justifyContent='space-between'
           >
-            <Text fontSize={16} fontWeight='light' color={colors.text}>
-              From
-            </Text>
-            <Text fontSize={16} fontWeight='light' color={colors.text}>
-              To
-            </Text>
+            <Box alignItems='flex-start'>
+              <Box mb={5}>
+                <Text fontSize={12} color={colors.textSecondary}>
+                  {t('from')}
+                </Text>
+              </Box>
+              <Text
+                fontSize={16}
+                fontWeight='bold'
+                color={fromHasValue ? colors.text : colors.textSecondary}
+              >
+                {fromText}
+              </Text>
+            </Box>
+
+            <Box alignItems='flex-end'>
+              <Box mb={5}>
+                <Text fontSize={12} color={colors.textSecondary}>
+                  {t('to')}
+                </Text>
+              </Box>
+              <Text
+                fontSize={16}
+                fontWeight='bold'
+                color={toHasValue ? colors.text : colors.textSecondary}
+              >
+                {toDisplayText}
+              </Text>
+            </Box>
           </Box>
         </Box>
+
         <Box
           width={206}
           height={206}
@@ -101,21 +163,19 @@ const IndexScreen = () => {
           top={142}
           alignItems='center'
         >
-          <TouchableOpacity onPress={handleCheckAction}>
-            <Image
-              source={
-                isCheckedIn
-                  ? require('@/assets/images/Checkout.png')
-                  : require('@/assets/images/Checkin.png')
-              }
-              resizeMode='cover'
-            />
-            <Box position='absolute' bottom={40} alignItems='center'></Box>
+          <TouchableOpacity
+            onPress={pressHandler}
+            disabled={isSubmitting}
+            activeOpacity={0.8}
+          >
+            <Box opacity={isSubmitting ? 0.6 : 1}>
+              <Image source={centerImageSource} resizeMode='cover' />
+            </Box>
           </TouchableOpacity>
         </Box>
       </Box>
 
-      <Modal visible={showPopup} transparent={true} animationType='fade'>
+      <Modal visible={showPopup} transparent animationType='fade'>
         <Box
           flex={1}
           backgroundColor='rgba(0,0,0,0.5)'
@@ -143,24 +203,25 @@ const IndexScreen = () => {
                 resizeMode='cover'
               />
             </Box>
-            <Box mt={15}>
+
+            <Box mt={15} mb={5}>
               <Text fontSize={16} fontWeight='bold' color={colors.text}>
-                Today's work time:
+                {t('title')}
                 <Text fontSize={17} fontWeight='bold' color='#FF8C42'>
                   {' '}
-                  5h 42m
+                  {formatHm(workedMsNow)}
                 </Text>
               </Text>
             </Box>
+
             <Text fontSize={12} color={colors.textSecondary} align='center'>
-              This is less than the standard 8 hours.{'\n'}Do you still want to
-              check out now?
+              {t('subTitle1')}{'\n'}
+              {t('subTitle2')}
             </Text>
 
-            {/* Buttons */}
             <Box width='100%' gap={12}>
               <TouchableOpacity
-                onPress={handleContinueWorking}
+                onPress={() => setShowPopup(false)}
                 activeOpacity={0.8}
               >
                 <Box
@@ -174,12 +235,16 @@ const IndexScreen = () => {
                   mb={8}
                 >
                   <Text fontSize={16} fontWeight='medium' color='white'>
-                    Continue working
+                    {t('continue')}
                   </Text>
                 </Box>
               </TouchableOpacity>
 
-              <TouchableOpacity onPress={handleCheckOut} activeOpacity={0.8}>
+              <TouchableOpacity
+                onPress={forceCheckout}
+                activeOpacity={0.8}
+                disabled={isSubmitting}
+              >
                 <Box
                   width='100%'
                   height={48}
@@ -188,7 +253,7 @@ const IndexScreen = () => {
                   justifyContent='center'
                 >
                   <Text fontSize={16} fontWeight='medium' color={colors.text}>
-                    Check out anyway
+                    {isSubmitting ? t('continue') : t('checkout')}
                   </Text>
                 </Box>
               </TouchableOpacity>

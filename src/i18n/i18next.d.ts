@@ -1,3 +1,4 @@
+import { attendance } from './../features/attendance/translation/attendance.en';
 import 'i18next';
 import type en from './en';
 
@@ -32,6 +33,7 @@ declare module 'i18next' {
       home: Translation<typeof en.home>;
       auth: Translation<typeof en.auth>;
       publishers: Translation<typeof en.publishers>;
+      attendance: Translation<typeof en.attendance>;
       timeSince: Translation<typeof en.timeSince>;
       publisherDetail: Translation<typeof en.publisherDetail>;
       post: Translation<typeof en.post>;

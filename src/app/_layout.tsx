@@ -45,18 +45,15 @@ export default function RootLayout() {
                   value={colorScheme === 'dark' ? darkTheme : lightTheme}
                 >
                   <BottomSheetModalProvider>
-                    <Stack
-                      screenOptions={{ headerShown: false }}
-                      // initialRouteName='setup_account'
-                    >
+                    <Stack screenOptions={{ headerShown: false }}>
                       <Stack.Screen name='index' />
                       <Stack.Screen name='onboarding' />
                       <Stack.Screen name='get-started' />
-                      {/* <Stack.Screen name='setup_account' /> */}
                       <Stack.Screen name='(auth)' />
                       <Stack.Screen name='(tabs)' />
                       <Stack.Screen name='+not-found' />
                       <Stack.Screen name='account' />
+                      <Stack.Screen name='internal' />
                     </Stack>
                   </BottomSheetModalProvider>
                 </ThemeProvider>

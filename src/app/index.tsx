@@ -21,7 +21,6 @@ export default function Index() {
     return () => clearTimeout(timer);
   }, [hasSeenOnboarding, router]);
 
-  // Loading screen
 return (
     <Box flex={1} pb={bottom}>
       <Box flex={1} justifyContent="center" alignItems="center">
