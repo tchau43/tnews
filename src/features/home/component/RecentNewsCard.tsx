@@ -49,7 +49,7 @@ export const RecentNewsCard = memo(function RecentNewsCard({
             fontWeight='semibold'
             style={styles.title}
           >
-            {item.content}
+            {item.content.trim()}
           </Text>
 
           <Box flexDirection='row' alignItems='center'>
