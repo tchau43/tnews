@@ -38,6 +38,15 @@ export const setupAccount = {
     enableNotifications: 'Bật thông báo',
     noThanks: 'Không, cảm ơn',
   },
+  profile: {
+    title: 'Tạo hồ sơ của bạn',
+    subTitle: 'Điền thông tin cơ bản để tài khoản của bạn trở nên cá nhân hơn và dễ nhận biết.',
+    labels: {
+      fullName: 'Họ và tên',
+      username: 'Tên tài khoản',
+      bio: 'Bio',
+    },
+  },
 };
 
 

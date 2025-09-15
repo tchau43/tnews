@@ -1,29 +1,31 @@
 import React from 'react';
-import { ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
-import {
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
 import Button from '@/components/common/Button/Button';
-import { Text } from '@/components/common/Text/Text';
+import TextAreaWithCounter from '@/components/common/TextField/TextAreaWithCounter';
 import Avatars from '@/assets/icons/svg/Avatars';
 import { FontSize } from '@/theme/fonts';
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
-type SetupAccountForm = {
+type ProfileForm = {
   fullName: string;
   username: string;
   bio: string;
 };
 
-export default function SetupAccountScreen() {
+export default function ProfileScreen() {
   const { colors } = useTheme();
   const { bottom } = useSafeAreaInsets();
+  const router = useRouter();
+  const { t } = useTranslation('setupAccount');
 
-  const { control, handleSubmit, watch } = useForm<SetupAccountForm>({
+  const { control, handleSubmit } = useForm<ProfileForm>({
     defaultValues: {
       fullName: '',
       username: '',
@@ -31,120 +33,101 @@ export default function SetupAccountScreen() {
     },
   });
 
-  const bioValue = watch('bio');
-  const bioCharCount = bioValue?.length || 0;
-  const maxBioLength = 200;
-
-  const onSubmit = (data: SetupAccountForm) => {
+  const onSubmit = (data: ProfileForm) => {
     if (__DEV__) {
       console.log('submit setup account data', data);
     }
+    router.replace('/setup_account');
   };
+
+  // 3. Xóa toàn bộ logic scroll thủ công (refs, hàm scrollInputIntoView)
+  // Không cần thiết nữa!
 
   return (
     <Box flex={1} bgColor={colors.surface} pb={bottom}>
       <Box backgroundColor={colors.surface} flex={1}>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          style={{ flex: 1 }}
+        <KeyboardAwareScrollView
+          keyboardShouldPersistTaps='handled'
+          keyboardDismissMode='interactive'
+          contentContainerStyle={{
+            paddingHorizontal: 20,
+            paddingTop: 40,
+            paddingBottom: 24 + bottom,
+          }}
+          showsVerticalScrollIndicator={false}
         >
-          <ScrollView
-            keyboardShouldPersistTaps='handled'
-            contentContainerStyle={{
-              paddingHorizontal: 20,
-              paddingTop: 40,
-              paddingBottom: 12,
-            }}
-            showsVerticalScrollIndicator={false}
-          >
-            <Box alignItems='center' mb={32}>
-              <Avatars
-                size={64}
-                backgroundColor='#D5F2FC'
-                iconColor='#56CBF5'
-                strokeWidth={2.66667}
-              />
-            </Box>
-
-            <Input
-              as={TextField}
-              control={control}
-              name='fullName'
-              label='Full Name'
-              placeholder='Full Name'
-              innerInputWrapper={{
-                backgroundColor: colors.background,
-                borderRadius: 12,
-                height: 52,
-              }}
-            />
-
-            <Input
-              as={TextField}
-              control={control}
-              name='username'
-              label='Username'
-              placeholder='Username'
-              innerInputWrapper={{
-                backgroundColor: colors.background,
-                borderRadius: 12,
-                height: 52,
-              }}
-            />
-
-            <Box mb={16}>
-              <Box position='relative'>
-                <Input
-                  as={TextField}
-                  control={control}
-                  name='bio'
-                  label='Bio'
-                  placeholder='Add a bio to your profile'
-                  multiline
-                  numberOfLines={4}
-                  textAlignVertical='top'
-                  maxLength={maxBioLength}
-                  innerInputWrapper={{
-                    backgroundColor: colors.background,
-                    borderRadius: 12,
-                    height: 120,
-                    alignItems: 'flex-start',
-                    paddingBottom: 20, // Tạo space cho counter
-                  }}
-                />
-                <Box
-                  position='absolute'
-                  bottom={24}
-                  left={12}
-                >
-                  <Text fontSize={12} color={colors.textSecondary}>
-                    {bioCharCount}/{maxBioLength}
-                  </Text>
-                </Box>
-              </Box>
-            </Box>
-          </ScrollView>
-
-          <Box mx={20} mb={bottom + 24}>
-            <Button
-              text='Continue'
-              onPress={handleSubmit(onSubmit)}
-              style={{
-                backgroundColor: colors.palette.blue[500],
-                borderRadius: 40,
-                // paddingVertical: 4,
-                height: 56,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              textStyle={{
-                color: colors.onPrimary,
-                fontSize: FontSize.LARGE,
-                fontWeight: 'bold',
-              }}
+          <Box alignItems='center' mb={32}>
+            <Avatars
+              size={64}
+              backgroundColor='#D5F2FC'
+              iconColor='#56CBF5'
+              strokeWidth={2.66667}
             />
           </Box>
-        </KeyboardAvoidingView>
+
+          <Input
+            as={TextField}
+            control={control}
+            name='fullName'
+            label={t('profile.labels.fullName')}
+            placeholder={t('profile.placeholders.fullName')}
+            autoCapitalize='words'
+            innerInputWrapper={{
+              backgroundColor: colors.background,
+              borderRadius: 12,
+              height: 52,
+            }}
+          />
+
+          <Input
+            as={TextField}
+            control={control}
+            name='username'
+            label={t('profile.labels.username')}
+            placeholder={t('profile.placeholders.username')}
+            autoCapitalize='none'
+            autoCorrect={false}
+            autoComplete='username'
+            maxLength={30}
+            innerInputWrapper={{
+              backgroundColor: colors.background,
+              borderRadius: 12,
+              height: 52,
+            }}
+          />
+
+          <Input
+            as={TextAreaWithCounter}
+            control={control}
+            name='bio'
+            label={t('profile.labels.bio')}
+            placeholder={t('profile.placeholders.bio')}
+            maxLength={200}
+            counterPosition='bottom-left'
+            backgroundColor={colors.background}
+            textAreaStyle={{
+              borderRadius: 12,
+              height: 120,
+              alignItems: 'flex-start',
+            }}
+          />
+          <Button
+            text={t('profile.actions.continue')}
+            onPress={handleSubmit(onSubmit)}
+            style={{
+              backgroundColor: colors.primary,
+              borderRadius: 40,
+              justifyContent: 'center',
+              marginHorizontal: 20,
+            }}
+            textStyle={{
+              paddingVertical: 4,
+              color: colors.onPrimary,
+              fontSize: FontSize.LARGE,
+              fontWeight: 'bold',
+            }}
+          />
+        </KeyboardAwareScrollView>
       </Box>
     </Box>
   );

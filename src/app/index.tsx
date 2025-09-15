@@ -11,7 +11,8 @@ export default function Index() {
   useEffect(() => {
     const timer = setTimeout(() => {
       if (hasSeenOnboarding) {
-        router.replace('/get-started');
+        // router.replace('/get-started');
+        router.replace('/setup_account');
       } else {
         router.replace('/onboarding');
       }
