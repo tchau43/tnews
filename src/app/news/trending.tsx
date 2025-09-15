@@ -20,7 +20,7 @@ const TrendingScreen = () => {
       <Header title={t('trendingNews')} />
 
       <FlatList
-        data={trendingNews}
+        data={trendingNews ?? []}
         keyExtractor={item => item.id.toString()}
         renderItem={({ item, index }) => (
           <TrendingCard item={item} rank index={index} />
@@ -37,8 +37,5 @@ const styles = StyleSheet.create({
   content: {
     paddingBottom: 10,
     marginTop: 28,
-  },
-  separator: {
-    height: 10,
   },
 });

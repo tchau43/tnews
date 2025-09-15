@@ -45,23 +45,22 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
         </Box>
       )}
 
-      {data === undefined ? (
-        <Box alignItems='center' justifyContent='center' paddingY={20}>
-          <Text fontSize={14} color={colors.textSecondary}>
-            {t('noData')}
-          </Text>
-        </Box>
-      ) : (
-        <FlatList
-          data={data}
-          scrollEnabled={scrollEnable}
-          keyExtractor={it => it.id}
-          showsVerticalScrollIndicator={false}
-          renderItem={({ item }) => (
-            <RecentNewsCard item={item} onPress={onPressItem} />
-          )}
-        />
-      )}
+      <FlatList
+        data={data ?? []}
+        scrollEnabled={scrollEnable}
+        keyExtractor={it => it.id}
+        showsVerticalScrollIndicator={false}
+        ListEmptyComponent={
+          <Box alignItems='center' justifyContent='center' paddingY={20}>
+            <Text fontSize={14} color={colors.textSecondary}>
+              {t('noData')}
+            </Text>
+          </Box>
+        }
+        renderItem={({ item }) => (
+          <RecentNewsCard item={item} onPress={onPressItem} />
+        )}
+      />
     </Box>
   );
 };
