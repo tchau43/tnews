@@ -34,8 +34,6 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
     }
   }
 
-  console.log('avatar: ', item.authorUrl);
-
   return (
     <Box paddingX={24} marginBottom={16}>
       <TouchableOpacity activeOpacity={0.9} onPress={() => onPress?.(item)}>

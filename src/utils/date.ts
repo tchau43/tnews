@@ -15,5 +15,5 @@ export const timeAgo = (timestamp: string | number | Date): string => {
   if (diff < 30 * 86400)
     return t('timeSince:day', { count: Math.floor(diff / 86400) });
 
-  return time.format('L');
+  return time.format('MMM D, YYYY');
 };

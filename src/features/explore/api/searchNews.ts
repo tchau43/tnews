@@ -24,19 +24,19 @@ export const searchNews = async ({
 
   if (afterCursor) params.append('afterCursor', afterCursor);
   if (beforeCursor) params.append('beforeCursor', beforeCursor);
-  if (limit) params.append('limit', limit.toString());
-  if (q) params.append('q', q);
+  if (limit != null) params.append('limit', String(limit));
+  if (q?.trim()) params.append('q', q.trim());
   if (sortBy) params.append('sortBy', sortBy);
   if (order) params.append('order', order);
   if (source) params.append('source', source);
 
-  const url = `/api/posts?${params.toString()}`;
-
-  const { response, error } = await apiManager.get<INews[]>(url);
+  const { response, error } = await apiManager.get<INews[]>('/api/posts', {
+    params,
+  });
 
   if (error) {
     throw error;
   }
 
-  return response?.data || [];
+  return response?.data ?? [];
 };

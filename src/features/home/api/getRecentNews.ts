@@ -8,5 +8,5 @@ export const getRecentNews = async (): Promise<INews[]> => {
   if (error) {
     throw error;
   }
-  return response?.data || [];
+  return response?.data ?? [];
 };

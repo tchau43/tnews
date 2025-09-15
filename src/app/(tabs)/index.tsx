@@ -25,9 +25,8 @@ const HomeScreen = () => {
   const { t } = useTranslation('home');
   const [query, setQuery] = useState('');
 
-  const { data: recentNews, isSuccess: isSucessRecentNews } = useRecentNews();
-  const { data: trendingNews, isSuccess: isSucessTrendingNews } =
-    useTrendingNews();
+  const { data: recentNews } = useRecentNews();
+  const { data: trendingNews } = useTrendingNews();
 
   const handleSearch = useCallback(() => {
     const q = query.trim();
@@ -72,7 +71,7 @@ const HomeScreen = () => {
           <SearchIcon color={colors.textSecondary} size={18} />
           <TextInput
             value={query}
-            onChangeText={text => setQuery(text)}
+            onChangeText={setQuery}
             placeholder={t('search')}
             placeholderTextColor={colors.textSecondary}
             style={[styles.searchInput, { height: 52, color: colors.text }]}
