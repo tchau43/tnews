@@ -1,5 +1,4 @@
 export const leaveRequest = {
-<<<<<<< Updated upstream
   title: 'Request',
   leaveRequest: 'Leave Request',
   otRequest: 'OT Request',
@@ -20,27 +19,4 @@ export const leaveRequest = {
   },
   reset: 'Rest',
   apply: 'Apply',
-=======
-  title: 'Leave request history',
-  pending: 'Pending',
-  approved: 'Approved',
-  rejected: 'Rejected',
-  thisMonth: 'This month',
-  morning: 'Morning',
-  afternoon: 'Afternoon',
-  allDay: 'All day',
-  reason: 'Reason',
-  cancelThisRequest: 'Cancel this request?',
-  warning: 'This action cannot be undone.',
-  keep: 'Keep',
-  cancelRequest: 'Cancel Request',
-  reset: 'Reset',
-  apply: 'Apply',
-  timeFilters: {
-    thisMonth: 'This month',
-    lastMonth: 'Last month',
-    lastThreeMonths: 'Last three months',
-    thisYear: 'This year',
-  },
->>>>>>> Stashed changes
 };
