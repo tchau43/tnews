@@ -82,6 +82,7 @@ export const en = {
     language: 'Language',
     pushNotification: 'Push Notifications',
     termsAndConditions: 'Terms and Conditions',
+    request: 'Request',
   },
   account,
   personalData,
