@@ -5,11 +5,7 @@ import React, {
   useState,
   useMemo,
 } from 'react';
-import {
-  TextInput as RNTextInput,
-  TouchableOpacity,
-  FlatList,
-} from 'react-native';
+import { TextInput as RNTextInput, TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import BottomSheet, {
   type AppBottomSheetRef,
@@ -19,8 +15,9 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { Search01 } from '@/assets/icons/svg/Search01';
 import { useTranslation } from 'react-i18next';
-import { COUNTRIES, type Country } from '@/constants/countries';
 import TextField from '../TextField/TextField';
+import { COUNTRIES, Country } from '@/constants/country';
+import KeyboardView from '../KeyboardView';
 
 export interface CountryPickerSheetRef {
   open: () => void;
@@ -28,7 +25,7 @@ export interface CountryPickerSheetRef {
 }
 
 export interface CountryPickerSheetProps {
-  onSelect: (item: { dial_code: string; flag: string }) => void;
+  onSelect: (item: { dial_code: string; flag: string; code: string }) => void;
   onClose?: () => void;
   title?: string;
 }
@@ -69,7 +66,11 @@ const CountryPickerSheet = forwardRef<
   const renderCountryItem = ({ item }: { item: Country }) => (
     <TouchableOpacity
       onPress={() => {
-        onSelect({ dial_code: item.dial_code, flag: item.flag });
+        onSelect({
+          dial_code: item.dial_code,
+          flag: item.flag,
+          code: item.code,
+        });
         bottomSheetRef.current?.close();
       }}
       style={{ backgroundColor: colors.background, paddingVertical: 12 }}
@@ -98,58 +99,60 @@ const CountryPickerSheet = forwardRef<
   );
 
   return (
-    <BottomSheet
-      ref={bottomSheetRef}
-      contentMode='flatlist'
-      snapPoints={['50%']}
-      data={filteredCountries}
-      renderItem={renderCountryItem}
-      keyboardBehavior='extend'
-      keyboardBlurBehavior='restore'
-      android_keyboardInputMode='adjustResize'
-      onDismiss={() => {
-        onClose?.();
-        setSearchValue('');
-      }}
-      flatListProps={{
-        keyExtractor: (item: Country) => item.code,
-        showsVerticalScrollIndicator: false,
-        stickyHeaderIndices: [0],
-        ListHeaderComponent: (
-          <Box backgroundColor={colors.card}>
-            <Box px={16} pt={12} pb={12}>
-              <TextField
-                value={searchValue}
-                onChangeText={setSearchValue}
-                placeholder={t('countryPicker.searchPlaceholder')}
-                left={
-                  <Search01
-                    size={24}
-                    color={colors.text}
-                    style={{ marginLeft: 4 }}
-                  />
-                }
-                containerStyle={{ marginBottom: 0 }}
-                innerInputWrapper={{
-                  backgroundColor: colors.surface,
-                  borderRadius: 100,
-                  height: 52,
-                  paddingHorizontal: 12,
-                  borderWidth: 0,
-                }}
-              />
+    <KeyboardView style={{ flex: 1 }}>
+      <BottomSheet
+        ref={bottomSheetRef}
+        contentMode='flatlist'
+        snapPoints={['50%']}
+        data={filteredCountries}
+        renderItem={renderCountryItem}
+        keyboardBehavior='extend'
+        keyboardBlurBehavior='restore'
+        android_keyboardInputMode='adjustResize'
+        onDismiss={() => {
+          onClose?.();
+          setSearchValue('');
+        }}
+        flatListProps={{
+          keyExtractor: (item: Country) => item.code,
+          showsVerticalScrollIndicator: false,
+          stickyHeaderIndices: [0],
+          ListHeaderComponent: (
+            <Box backgroundColor={colors.card}>
+              <Box px={16} pt={12} pb={12}>
+                <TextField
+                  value={searchValue}
+                  onChangeText={setSearchValue}
+                  placeholder={t('countryPicker.searchPlaceholder')}
+                  left={
+                    <Search01
+                      size={24}
+                      color={colors.text}
+                      style={{ marginLeft: 4 }}
+                    />
+                  }
+                  containerStyle={{ marginBottom: 0 }}
+                  innerInputWrapper={{
+                    backgroundColor: colors.surface,
+                    borderRadius: 100,
+                    height: 52,
+                    paddingHorizontal: 12,
+                    borderWidth: 0,
+                  }}
+                />
+              </Box>
             </Box>
-          </Box>
-        ),
-        ListEmptyComponent: (
-          <Box py={20} alignItems='center'>
-            <Text fontSize={FontSize.LARGE} color={colors.textSecondary}>
-              {t('countryPicker.noResultsFound')}
-            </Text>
-          </Box>
-        ),
-      }}
-    />
+          ),
+          ListEmptyComponent: (
+            <Box py={20} alignItems='center'>
+              <Text fontSize={FontSize.LARGE} color={colors.textSecondary}>
+                {t('countryPicker.noResultsFound')}
+              </Text>
+            </Box>
+          ),
+        }}
+      />
+    </KeyboardView>
   );
 });
 

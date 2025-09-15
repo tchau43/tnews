@@ -112,7 +112,7 @@ export default function OnboardingPager() {
         </Box>
       </Box>
       <Box my={24} paddingX={24.5}>
-        <GoBackButton onBack={goBack} />
+        {activeIndex !== 0 && <GoBackButton onBack={goBack} />}
       </Box>
 
       <Animated.FlatList

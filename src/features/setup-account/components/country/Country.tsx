@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useTheme } from '@react-navigation/native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,14 +14,22 @@ import { FontSize } from '@/theme/fonts';
 import Button from '@/components/common/Button';
 import ChevronDownIcon from '@/assets/icons/ChevronDownIcon';
 import i18next from 'i18next';
+import CountryPickerSheet, {
+  CountryPickerSheetRef,
+} from '@/components/common/CountryPickerSheet/CountryPickerSheet';
+import { COUNTRIES } from '@/constants/country';
 
 const Country = ({ onNext }: { onNext: () => void }) => {
   const [show, setShow] = useState(false);
-  const [country, setCountry] = useState<CountryItem | null>(null);
+  const [countryCode, setCountryCode] = useState<string | null>(null);
 
   const { t } = useTranslation('setupAccount');
   const insets = useSafeAreaInsets();
   const { colors: themeColors } = useTheme();
+
+  const pickerRef = useRef<CountryPickerSheetRef>(null);
+
+  const selectedCountry = COUNTRIES.find(item => item.code === countryCode);
 
   return (
     <Box height={'100%'} flex={1} mt={16}>
@@ -52,7 +60,7 @@ const Country = ({ onNext }: { onNext: () => void }) => {
         </Text>
 
         <TouchableOpacity
-          onPress={() => setShow(true)}
+          onPress={() => pickerRef.current?.open()}
           style={[
             styles.countryButton,
             {
@@ -61,13 +69,13 @@ const Country = ({ onNext }: { onNext: () => void }) => {
             },
           ]}
         >
-          {country ? (
+          {countryCode ? (
             <Box flexDirection='row' alignItems='center' gap={8}>
               <Text fontSize={FontSize.MEDIUM} color={themeColors.text}>
-                {country?.flag}
+                {COUNTRIES.find(item => item.code === countryCode)?.flag}
               </Text>
               <Text color={themeColors.textSecondary}>
-                {country.name[i18next.language] ?? country.name.en}
+                {COUNTRIES.find(item => item.code === countryCode)?.name}
               </Text>
             </Box>
           ) : (
@@ -79,7 +87,7 @@ const Country = ({ onNext }: { onNext: () => void }) => {
           <ChevronDownIcon />
         </TouchableOpacity>
 
-        <CountryPicker
+        {/* <CountryPicker
           show={show}
           lang='en'
           pickerButtonOnPress={item => {
@@ -98,6 +106,12 @@ const Country = ({ onNext }: { onNext: () => void }) => {
             dialCode: {
               color: themeColors.textSecondary,
             },
+          }}
+        /> */}
+        <CountryPickerSheet
+          ref={pickerRef}
+          onSelect={item => {
+            setCountryCode(item.code);
           }}
         />
       </Box>

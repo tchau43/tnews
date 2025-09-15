@@ -122,7 +122,11 @@ export default function AccountScreen() {
                   labelColor={colors.error}
                   iconColor={colors.error}
                 />
-                <Item icon='Globe' label='go to internal' href='/(internal)' />
+                <Item
+                  icon='Globe'
+                  label='go to internal'
+                  href='/setup_account'
+                />
               </Section>
             </Box>
           </Box>
