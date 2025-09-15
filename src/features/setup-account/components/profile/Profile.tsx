@@ -37,7 +37,7 @@ export default function ProfileScreen() {
     if (__DEV__) {
       console.log('submit setup account data', data);
     }
-    router.replace('/setup_account');
+    router.replace('/get-started');
   };
 
   // 3. Xóa toàn bộ logic scroll thủ công (refs, hàm scrollInputIntoView)
