@@ -4,7 +4,7 @@ import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { Duration } from '../types/types';
+import type { Duration } from '../types/types';
 
 const DurationLabel = ({ duration }: { duration: Duration }) => {
   const { colors } = useTheme();

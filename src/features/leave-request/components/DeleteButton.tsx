@@ -12,7 +12,7 @@ import { Modal, Pressable, StyleSheet } from 'react-native';
 
 const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
   const { t } = useTranslation('leaveRequest');
-  const { colors: themeColors } = useTheme();
+  const { colors } = useTheme();
 
   const [confirmModalVisible, setConfirmModalVisible] = useState(false);
 
@@ -23,7 +23,7 @@ const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
   const handleDelete = useCallback(() => {
     onDelete();
     setConfirmModalVisible(false);
-  }, []);
+  }, [onDelete]);
 
   return (
     <Box>
@@ -34,7 +34,7 @@ const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
           contentStyle={{
             borderWidth: 1,
             borderColor: '#EFEFEF',
-            backgroundColor: '#FDF9F8',
+            backgroundColor: colors.palette.orange[6],
           }}
           onPress={() => setConfirmModalVisible(true)}
         />
@@ -56,7 +56,7 @@ const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
             width={300}
             alignItems='center'
             justifyContent='center'
-            backgroundColor={themeColors.background}
+            backgroundColor={colors.background}
             borderRadius={BorderRadius.LARGE}
             px={24}
             py={32}
@@ -74,7 +74,7 @@ const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
             <Text
               fontSize={FontSize.MEDIUM}
               style={{ marginTop: 12 }}
-              color={themeColors.textSecondary}
+              color={colors.textSecondary}
               align='center'
             >
               {t('historyScreen.warning')}
@@ -89,7 +89,7 @@ const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
                   fontSize: FontSize.LARGE,
                 }}
                 contentStyle={{
-                  backgroundColor: '#D86024',
+                  backgroundColor: colors.primary,
                 }}
                 onPress={handleCancel}
               />
@@ -100,10 +100,10 @@ const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
                 variant={'tertiary'}
                 contentStyle={{
                   paddingHorizontal: 11.5,
-                  backgroundColor: themeColors.background,
+                  backgroundColor: colors.background,
                 }}
                 textStyle={{
-                  color: themeColors.palette.greyscale[600],
+                  color: colors.palette.greyscale[600],
                   fontWeight: 'semibold',
                   fontSize: FontSize.MEDIUM,
                 }}

@@ -1,10 +1,8 @@
 import React from 'react';
 import { Stack } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 
 export default function LeaveRequestLayout() {
-  const { t } = useTranslation('topic');
   return (
     <Stack
       screenOptions={{

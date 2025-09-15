@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { ILeaveRequest, Status } from '../types/types';
+import type { ILeaveRequest } from '../types/types';
 import { getLeaveRequests } from '../api/getLeaveRequests';
 
 export function useLeaveRequestsQuery(variables: { time: string }) {

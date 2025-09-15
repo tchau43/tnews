@@ -1,5 +1,6 @@
 import React from 'react';
-import { LayoutChangeEvent, Dimensions } from 'react-native';
+import { Dimensions } from 'react-native';
+import type { LayoutChangeEvent } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -12,6 +13,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
 import { STATUS, type Status } from '../types/types';
+import { colors } from '@/theme/colors';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -22,7 +24,7 @@ const StatusTabBar = ({
   scrollX: Animated.SharedValue<number>;
   onPressTab: (status: Status) => void;
 }) => {
-  const { colors: themeColors } = useTheme();
+  const { colors } = useTheme();
   const { t } = useTranslation('leaveRequest');
 
   const itemWidth = useSharedValue(0);
@@ -54,7 +56,7 @@ const StatusTabBar = ({
           {
             position: 'absolute',
             height: '100%',
-            backgroundColor: '#D86024',
+            backgroundColor: colors.palette.orange[1],
             borderRadius: BorderRadius.FULL,
           },
           highlightStyle,

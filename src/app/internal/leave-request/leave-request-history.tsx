@@ -12,11 +12,8 @@ import { Box } from '@/components/common/Layout/Box';
 import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
-import {
-  Status,
-  TIME_FILTERS,
-  TimeFilter,
-} from '@/features/leave-request/types/types';
+import { TIME_FILTERS } from '@/features/leave-request/types/types';
+import type { Status, TimeFilter } from '@/features/leave-request/types/types';
 import { useLeaveRequestsQuery } from '@/features/leave-request/hooks/useLeaveRequests';
 import StatusTabBar from '@/features/leave-request/components/StatusTabBar';
 import TimeFilterButton from '@/features/leave-request/components/TimeFilterButton';

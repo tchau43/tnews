@@ -19,7 +19,7 @@ const TimeFilterRadioButton = ({
   onSelect: (time: TimeFilter) => void;
 }) => {
   const { t } = useTranslation('leaveRequest');
-  const { colors: themeColors } = useTheme();
+  const { colors } = useTheme();
 
   const times = Object.values(TIME_FILTERS);
   const isLast = time === times[times.length - 1];
@@ -37,21 +37,21 @@ const TimeFilterRadioButton = ({
         gap={8}
         paddingBottom={16}
         borderBottom={1}
-        borderColor={themeColors.border}
+        borderColor={colors.border}
         marginBottom={isLast ? 0 : 16}
       >
         {isSelected ? (
           <Box
             boxSize={16}
             border={5}
-            borderColor={'#D86024'}
+            borderColor={colors.palette.orange[1]}
             rounded={BorderRadius.FULL}
           ></Box>
         ) : (
           <Box
             boxSize={16}
             border={1}
-            borderColor={themeColors.border}
+            borderColor={colors.border}
             rounded={BorderRadius.FULL}
           ></Box>
         )}

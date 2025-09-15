@@ -1,4 +1,4 @@
-import type { ILeaveRequest, Status } from '../types/types';
+import type { ILeaveRequest } from '../types/types';
 
 export const getLeaveRequests = async ({
   time,

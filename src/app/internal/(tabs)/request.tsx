@@ -1,8 +1,5 @@
 import React from 'react';
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -25,7 +22,7 @@ export default function RequestScreen() {
   return (
     <Box pt={insets.top} bgColor={colors.background}>
       <Box flexDirection='row' alignItems='center' mt={8} px={24}>
-        <GoBackButton onBack={() => router.back()} />
+        <GoBackButton />
         <Box flex={1} alignItems='center' mr={40}>
           <Text fontSize={18} fontWeight='semibold' color={colors.text}>
             {t('request')}
@@ -51,13 +48,19 @@ export default function RequestScreen() {
               </Text>
             </Box>
             <TouchableOpacity
-              style={[styles.iconButton, { borderColor: colors.border }]}
+              style={[
+                styles.iconButton,
+                { borderColor: colors.border, backgroundColor: colors.card },
+              ]}
             >
               <Pencil />
             </TouchableOpacity>
             <Box ml={8}>
               <TouchableOpacity
-                style={[styles.iconButton, { borderColor: colors.border }]}
+                style={[
+                  styles.iconButton,
+                  { borderColor: colors.border, backgroundColor: colors.card },
+                ]}
                 onPress={() =>
                   router.push('/internal/leave-request/leave-request-history')
                 }
@@ -84,13 +87,19 @@ export default function RequestScreen() {
               </Text>
             </Box>
             <TouchableOpacity
-              style={[styles.iconButton, { borderColor: colors.border }]}
+              style={[
+                styles.iconButton,
+                { borderColor: colors.border, backgroundColor: colors.card },
+              ]}
             >
               <Pencil />
             </TouchableOpacity>
             <Box ml={8}>
               <TouchableOpacity
-                style={[styles.iconButton, { borderColor: colors.border }]}
+                style={[
+                  styles.iconButton,
+                  { borderColor: colors.border, backgroundColor: colors.card },
+                ]}
               >
                 <Reader />
               </TouchableOpacity>
@@ -125,6 +134,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 9999,
     borderWidth: 1,
-    backgroundColor: '#FDF9F8',
   },
 });
