@@ -13,11 +13,12 @@ const TrendingScreen = () => {
   const { top } = useSafeAreaInsets();
   const { colors } = useTheme();
 
-  const { data: trendingNews, isPending } = useTrendingNews();
+  const { data: trendingNews } = useTrendingNews();
 
   return (
     <Box paddingTop={top} flex={1} backgroundColor={colors.surface}>
       <Header title={t('trendingNews')} />
+
       <FlatList
         data={trendingNews}
         keyExtractor={item => item.id.toString()}

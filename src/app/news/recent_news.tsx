@@ -19,7 +19,7 @@ const RecentNewsScreen = () => {
     <Box paddingTop={top} flex={1} backgroundColor={colors.surface}>
       <Header title={t('recentNews')} />
       <Box marginTop={28} flex={1}>
-        {recentNews && <RecentNewsSection data={recentNews} />}
+        <RecentNewsSection data={recentNews} />
       </Box>
     </Box>
   );

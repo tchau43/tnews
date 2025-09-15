@@ -97,14 +97,14 @@ const HomeScreen = () => {
           data={recentNews?.slice(0, 3) || []}
           title={t('recentNews')}
           onPressItem={handleNavigatePostDetail}
-          onPressSeeAll={() => router.push('/recent_news')}
+          onPressSeeAll={() => router.push('/news/recent_news')}
           scrollEnable={false}
         />
         <TrendingNewsSection
           data={trendingNews?.slice(0, 3) || []}
           title={t('trendingNews')}
           onPressItem={handleNavigatePostDetail}
-          onPressSeeAll={() => router.push('/trending')}
+          onPressSeeAll={() => router.push('/news/trending')}
         />
       </ScrollView>
     </Box>

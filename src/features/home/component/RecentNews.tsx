@@ -8,7 +8,7 @@ import { RecentNewsCard } from './RecentNewsCard';
 import type { INews } from '@/features/news/types/type';
 
 type SectionProps = {
-  data: INews[];
+  data: INews[] | undefined;
   onPressItem?: (item: INews) => void;
   onPressSeeAll?: () => void;
   title?: string;
@@ -44,15 +44,24 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
           </Box>
         </Box>
       )}
-      <FlatList
-        data={data}
-        scrollEnabled={scrollEnable}
-        keyExtractor={it => it.id}
-        showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <RecentNewsCard item={item} onPress={onPressItem} />
-        )}
-      />
+
+      {data === undefined ? (
+        <Box alignItems='center' justifyContent='center' paddingY={20}>
+          <Text fontSize={14} color={colors.textSecondary}>
+            {t('noData')}
+          </Text>
+        </Box>
+      ) : (
+        <FlatList
+          data={data}
+          scrollEnabled={scrollEnable}
+          keyExtractor={it => it.id}
+          showsVerticalScrollIndicator={false}
+          renderItem={({ item }) => (
+            <RecentNewsCard item={item} onPress={onPressItem} />
+          )}
+        />
+      )}
     </Box>
   );
 };
