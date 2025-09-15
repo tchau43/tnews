@@ -35,7 +35,7 @@ export function DateTimePickerModal({
       onCancel={onClose}
       maximumDate={maxDate}
       minimumDate={minDate}
-      title="Select Date & Time"
+      title={null}
       confirmText="OK"
       cancelText="Cancel"
       locale="en"

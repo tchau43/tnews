@@ -58,9 +58,7 @@ export default function OTRequestScreen() {
     const day = dateTime.getDate().toString().padStart(2, '0');
     const month = (dateTime.getMonth() + 1).toString().padStart(2, '0');
     const year = dateTime.getFullYear();
-    
-    // Format time with AM/PM
-    let hours = dateTime.getHours();
+        let hours = dateTime.getHours();
     const minutes = dateTime.getMinutes().toString().padStart(2, '0');
     const ampm = hours >= 12 ? 'PM' : 'AM';
     hours = hours % 12;
@@ -174,7 +172,7 @@ export default function OTRequestScreen() {
                     fontSize={16}
                     color={fromDateTime ? colors.text : colors.placeholder}
                   >
-                    {fromDateTime ? formatDateTime(fromDateTime) : 'DD/MM/YYYY  --:-- AM'}
+                    {fromDateTime ? formatDateTime(fromDateTime) : 'DD/MM/YYYY  --:--'}
                   </Text>
                   <ChevronDown size={20} color={colors.text} />
                 </Box>
@@ -208,7 +206,7 @@ export default function OTRequestScreen() {
                     fontSize={16}
                     color={toDateTime ? colors.text : colors.placeholder}
                   >
-                    {toDateTime ? formatDateTime(toDateTime) : 'DD/MM/YYYY  --:-- AM'}
+                    {toDateTime ? formatDateTime(toDateTime) : 'DD/MM/YYYY  --:--'}
                   </Text>
                   <ChevronDown size={20} color={colors.text} />
                 </Box>
