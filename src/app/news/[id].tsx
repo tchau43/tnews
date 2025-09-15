@@ -15,7 +15,6 @@ import type { BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
 import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
 import { ThemeProvider, useTheme } from '@react-navigation/native';
 import { router } from 'expo-router';
-import { Reactions } from '@/features/saved/types/api';
 import React, {
   useCallback,
   useEffect,
@@ -29,7 +28,6 @@ import Animated, { FadeInUp, FadeOutDown } from 'react-native-reanimated';
 import { Header } from '@/components/common/Header/Header';
 import { MoreButton } from '@/components/common/Header/HeaderMoreButton';
 import { useDeleteBookmarks } from '@/features/news/hooks/useDeleteBookmarks';
-import { useGetReactions } from '@/features/news/hooks/useGetReactions';
 import { usePostBookmark } from '@/features/news/hooks/usePostBookmarks';
 import { useBookmarks } from '@/features/saved/hooks/useBookmarks';
 import {
@@ -138,10 +136,10 @@ const NewsDetailsContent = () => {
   const { mutate: addBookmark } = usePostBookmark();
   const { mutate: deleteBookmark } = useDeleteBookmarks();
 
-  const { data: likeData, isLoading: likeLoading } = useGetReactions({
-    reactionsId:Reactions
-    type: 'like',
-  });
+  // const { data: likeData, isLoading: likeLoading } = useGetReactions({
+  //   reactionsId:Reactions
+  //   type: 'like',
+  // });
 
   const { data: bookmarksData } = useBookmarks({ limit: 10 });
   const isBookmarked = useMemo(
@@ -507,7 +505,8 @@ const NewsDetailsContent = () => {
           <FloatingActionBar
             onHeartPress={() => handleChangeSocial('heart')}
             onBookmarkPress={() => handleToggleBookMark()}
-            heartCount={likeData?.data.count}
+            // heartCount={likeData?.data.count}
+            heartCount={heartCount}
             isLiked={social.heart}
             isBookmarked={social.like}
           />
