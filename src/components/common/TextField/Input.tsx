@@ -32,7 +32,9 @@ export default function Input<
       ref={ref}
       value={value}
       onFocus={() => {
-        // Focus handler - no action needed for form state
+        // Call upstream onFocus if provided so screens can react (e.g., scroll-to-view)
+        // @ts-expect-error: Component prop types may not declare onFocus explicitly
+        props?.onFocus?.();
       }}
       onBlur={() => {
         onBlur();

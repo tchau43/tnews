@@ -1,5 +1,6 @@
 import React from 'react';
-import { ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { ScrollView, findNodeHandle } from 'react-native';
+import ReactNative from 'react-native';
 import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
@@ -9,11 +10,12 @@ import { Box } from '@/components/common/Layout/Box';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
 import Button from '@/components/common/Button/Button';
-import { Text } from '@/components/common/Text/Text';
+import TextAreaWithCounter from '@/components/common/TextField/TextAreaWithCounter';
 import Avatars from '@/assets/icons/svg/Avatars';
 import { FontSize } from '@/theme/fonts';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+// Use manual scroll-to-view; keyboard-controller lacks a typed helper export here
 
 type ProfileForm = {
   fullName: string;
@@ -27,7 +29,7 @@ export default function ProfileScreen() {
   const router = useRouter();
   const { t } = useTranslation('setupAccount');
 
-  const { control, handleSubmit, watch } = useForm<ProfileForm>({
+  const { control, handleSubmit } = useForm<ProfileForm>({
     defaultValues: {
       fullName: '',
       username: '',
@@ -35,9 +37,7 @@ export default function ProfileScreen() {
     },
   });
 
-  const bioValue = watch('bio');
-  const bioCharCount = bioValue?.length || 0;
-  const maxBioLength = 200;
+
 
   const onSubmit = (data: ProfileForm) => {
     if (__DEV__) {
@@ -46,22 +46,39 @@ export default function ProfileScreen() {
     router.replace('/get-started');
   };
 
+  // refs for manual scroll helper
+  const scrollRef = React.useRef<ScrollView>(null);
+  const bioRef = React.useRef<any>(null);
+
+  const scrollInputIntoView = (ref: any) => {
+    const node = findNodeHandle(ref);
+    if (!node || !scrollRef.current) return;
+    ReactNative.UIManager.measureLayout(
+      node,
+      findNodeHandle(scrollRef.current) as number,
+      () => {},
+      (left, top) => {
+        const extra = 16;
+        scrollRef.current?.scrollTo({ y: Math.max(top - extra, 0), animated: true });
+      },
+    );
+  };
+
   return (
     <Box flex={1} bgColor={colors.surface} pb={bottom}>
       <Box backgroundColor={colors.surface} flex={1}>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          style={{ flex: 1 }}
+        <ScrollView
+          keyboardShouldPersistTaps='handled'
+          keyboardDismissMode='interactive'
+          automaticallyAdjustKeyboardInsets
+          ref={scrollRef}
+          contentContainerStyle={{
+            paddingHorizontal: 20,
+            paddingTop: 40,
+            paddingBottom: 24,
+          }}
+          showsVerticalScrollIndicator={false}
         >
-          <ScrollView
-            keyboardShouldPersistTaps='handled'
-            contentContainerStyle={{
-              paddingHorizontal: 20,
-              paddingTop: 40,
-              paddingBottom: 12,
-            }}
-            showsVerticalScrollIndicator={false}
-          >
             <Box alignItems='center' mb={32}>
               <Avatars
                 size={64}
@@ -97,53 +114,43 @@ export default function ProfileScreen() {
               }}
             />
 
-            <Box mb={16}>
-              <Box position='relative'>
-                <Input
-                  as={TextField}
-                  control={control}
-                  name='bio'
-                  label={t('profile.labels.bio')}
-                  placeholder={t('profile.placeholders.bio')}
-                  multiline
-                  numberOfLines={4}
-                  textAlignVertical='top'
-                  maxLength={maxBioLength}
-                  innerInputWrapper={{
-                    backgroundColor: colors.background,
-                    borderRadius: 12,
-                    height: 120,
-                    alignItems: 'flex-start',
-                    paddingBottom: 20, // Tạo space cho counter
-                  }}
-                />
-                <Box position='absolute' bottom={24} left={12}>
-                  <Text fontSize={12} color={colors.textSecondary}>
-                    {bioCharCount}/{maxBioLength}
-                  </Text>
-                </Box>
-              </Box>
-            </Box>
-          </ScrollView>
+            <Input
+              as={TextAreaWithCounter}
+              control={control}
+              name='bio'
+              label={t('profile.labels.bio')}
+              placeholder={t('profile.placeholders.bio')}
+              maxLength={200}
+              counterPosition='bottom-left'
+              backgroundColor={colors.background}
+              textAreaStyle={{
+                borderRadius: 12,
+                height: 120,
+                alignItems: 'flex-start',
+              }}
+              // focus/measure to bring entire input above keyboard
+              ref={bioRef}
+              onFocus={() => scrollInputIntoView(bioRef.current)}
+            />
+        </ScrollView>
 
-          <Button
+        <Button
             text={t('profile.actions.continue')}
             onPress={handleSubmit(onSubmit)}
             style={{
               backgroundColor: colors.primary,
               borderRadius: 40,
-              height: 56,
-              alignItems: 'center',
               justifyContent: 'center',
+              marginHorizontal: 20,
               marginBottom: bottom,
             }}
             textStyle={{
+              paddingVertical: 4,
               color: colors.onPrimary,
               fontSize: FontSize.LARGE,
               fontWeight: 'bold',
             }}
           />
-        </KeyboardAvoidingView>
       </Box>
     </Box>
   );
