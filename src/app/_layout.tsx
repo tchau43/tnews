@@ -17,12 +17,12 @@ import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 
 initI18n();
-void SplashScreen.preventAutoHideAsync().catch(() => {});
+void SplashScreen.preventAutoHideAsync().catch(() => { });
 
 function SplashFallback() {
   useEffect(
     () => () => {
-      SplashScreen.hideAsync().catch(() => {});
+      SplashScreen.hideAsync().catch(() => { });
     },
     [],
   );
@@ -47,7 +47,7 @@ export default function RootLayout() {
                   <BottomSheetModalProvider>
                     <Stack
                       screenOptions={{ headerShown: false }}
-                      // initialRouteName='setup_account'
+                    // initialRouteName='setup_account'
                     >
                       <Stack.Screen name='index' />
                       <Stack.Screen name='onboarding' />
