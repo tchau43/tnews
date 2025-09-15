@@ -17,7 +17,7 @@ export const MOCK_POSTS = [
     postImageUrl: 'https://i.im.ge/2025/09/06/nqMSG0.post1.jpeg',
     title: 'Sport and Society: How Major Events Impact Global Culture',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-    readMins: 6,
+    readMins: 1,
   },
   {
     id: 'p2',

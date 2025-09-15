@@ -56,7 +56,10 @@ export default function PublisherItem(props: PublisherItemProps) {
           <Box ml={12} justifyContent='center'>
             <Text fontWeight='bold'>{props.name}</Text>
             <Text color={colors.textSecondary}>
-              {`${formatCompact(props.postNum)} ${t('posts', { count: props.postNum })}`}
+              {t('posts', {
+                count: props.postNum,
+                replace: { count: formatCompact(props.postNum) },
+              })}
             </Text>
           </Box>
         </Box>

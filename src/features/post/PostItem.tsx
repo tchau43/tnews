@@ -9,6 +9,7 @@ import { useTheme } from '@react-navigation/native';
 
 export default function PostItem(props: Post) {
   const { t } = useTranslation('post');
+
   const { colors } = useTheme();
   return (
     <Box backgroundColor={colors.card} m={8} mt={4} borderRadius={12} p={12}>
@@ -31,7 +32,7 @@ export default function PostItem(props: Post) {
             <PostMeta createdAt={props.createdAt} />
             <Text color={colors.timeText}>•</Text>
             <Text color={colors.timeText}>
-              {props.readMins} {t('readMins')}
+              {t('readMins', { count: props.readMins })}
             </Text>
           </Box>
         </Box>

@@ -93,7 +93,9 @@ export default function PublisherItem(props: PublisherDetail) {
           <Text fontWeight='bold' fontSize={18}>
             {props.storiesCount.toLocaleString()}
           </Text>
-          <Text color={colors.textSecondary}>{t('stories')}</Text>
+          <Text color={colors.textSecondary}>
+            {t('stories', { count: props.storiesCount })}
+          </Text>
         </Box>
         <Box
           flex={1}
@@ -105,7 +107,9 @@ export default function PublisherItem(props: PublisherDetail) {
           <Text fontWeight='bold' fontSize={18}>
             {props.followersCount.toLocaleString()}
           </Text>
-          <Text color={colors.textSecondary}>{t('followers')}</Text>
+          <Text color={colors.textSecondary}>
+            {t('followers', { count: props.followersCount })}
+          </Text>
         </Box>
       </Box>
     </Box>
