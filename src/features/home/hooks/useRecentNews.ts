@@ -5,6 +5,6 @@ export const useRecentNews = () => {
   return useQuery({
     queryKey: ['recentNews'],
     queryFn: () => getRecentNews(),
-    staleTime: 0,
+    staleTime: 12 * 60 * 60 * 1000,
   });
 };

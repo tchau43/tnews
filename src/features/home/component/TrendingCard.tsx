@@ -55,7 +55,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
             justifyContent='flex-start'
           >
             <Text fontSize={20} fontWeight='bold' color={textColor}>
-              {index + 1}
+              {(index + 1).toString().padStart(2, '0')}
             </Text>
           </Box>
 
@@ -73,7 +73,6 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
                 />
               </Box>
               <Text
-                numberOfLines={1}
                 fontSize={13}
                 fontWeight='semibold'
                 color={colors.textSecondary}
