@@ -44,6 +44,8 @@ export const lightColors = {
   timeText: colors.greyscale[400],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  toggleInactive: colors.greyscale[50],
 };
 
 export const darkColors: ColorType = {
@@ -87,6 +89,8 @@ export const darkColors: ColorType = {
   rank1Bg: colors.blue[600],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  toggleInactive: colors.greyscale[200],
 };
 
 export const lightColorsInternal: ColorType = {
@@ -130,6 +134,8 @@ export const lightColorsInternal: ColorType = {
   timeText: colors.greyscale[400],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  toggleInactive: colors.greyscale[50],
 };
 
 export const darkColorsInternal: ColorType = {
@@ -173,6 +179,8 @@ export const darkColorsInternal: ColorType = {
   rank1Bg: colors.orange[6],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  toggleInactive: colors.greyscale[200],
 };
 
 export const lightTheme = {

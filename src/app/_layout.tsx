@@ -15,6 +15,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
+import { useThemeStore } from '@/store/themeStore';
 
 initI18n();
 void SplashScreen.preventAutoHideAsync().catch(() => { });
@@ -31,6 +32,7 @@ function SplashFallback() {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const themeMode = useThemeStore(s => s.themeMode);
 
   return (
     <>
@@ -42,7 +44,11 @@ export default function RootLayout() {
             <SafeAreaProvider>
               <QueryClientProvider client={queryClient}>
                 <ThemeProvider
-                  value={colorScheme === 'dark' ? darkTheme : lightTheme}
+                  value={
+                    (themeMode === 'system' ? colorScheme === 'dark' : themeMode === 'dark')
+                      ? darkTheme
+                      : lightTheme
+                  }
                 >
                   <BottomSheetModalProvider>
                     <Stack
