@@ -1,5 +1,8 @@
 import React from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 import { TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -17,11 +20,10 @@ import Pulling from '@/assets/icons/Pulling';
 export default function RequestScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('leaveRequest');
+  const insets = useSafeAreaInsets();
 
   return (
-    <SafeAreaView
-      style={[styles.safeArea, { backgroundColor: colors.background }]}
-    >
+    <Box pt={insets.top} bgColor={colors.background}>
       <Box flexDirection='row' alignItems='center' mt={8} px={24}>
         <GoBackButton onBack={() => router.back()} />
         <Box flex={1} alignItems='center' mr={40}>
@@ -57,7 +59,7 @@ export default function RequestScreen() {
               <TouchableOpacity
                 style={[styles.iconButton, { borderColor: colors.border }]}
                 onPress={() =>
-                  router.push('/(internal)/leave-request/leave-request-history')
+                  router.push('/internal/leave-request/leave-request-history')
                 }
               >
                 <Reader />
@@ -96,14 +98,11 @@ export default function RequestScreen() {
           </Box>
         </Box>
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-  },
   container: {
     paddingHorizontal: 25,
   },
