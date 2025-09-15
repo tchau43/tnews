@@ -19,7 +19,7 @@ export default function FollowButton({
   const [state, setState] = useState<'follow' | 'following'>(initialState);
   const { t } = useTranslation('common');
 
-  const styles = colors[state];
+  const styles = state === 'follow' ? colors.follow : colors.following;
 
   const paddings = {
     small: { paddingVertical: 8, paddingHorizontal: 12 },
@@ -35,6 +35,7 @@ export default function FollowButton({
 
   return (
     <Pressable
+      accessibilityRole='button'
       onPress={handlePress}
       style={[
         {

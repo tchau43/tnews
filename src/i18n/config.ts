@@ -19,7 +19,7 @@ const newResources = Object.keys(resources).reduce(
 );
 
 export const initI18n = () => {
-  i18n.use(initReactI18next).init({
+  return i18n.use(initReactI18next).init({
     fallbackLng: 'en',
     debug: process.env.NODE_ENV !== 'production',
     resources: newResources,

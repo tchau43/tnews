@@ -28,7 +28,7 @@ export default function Publishers() {
     if (publishersData && following.length === 0) {
       setFollowing(publishersData.filter(p => p.isFollowing).map(p => p.id));
     }
-  }, [publishersData]);
+  }, [publishersData, following]);
 
   const handleToggleFollow = useCallback((id: string) => {
     setFollowing(prev =>
@@ -62,7 +62,7 @@ export default function Publishers() {
               <ActivityIndicator color={colors.primary} />
             ) : isError ? (
               <Text style={{ textAlign: 'center', color: colors.notification }}>
-                Failed to load. Pull to retry.
+                {t('failed_to_load')}
               </Text>
             ) : null
           }
