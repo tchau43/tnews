@@ -10,5 +10,8 @@ export const attendance = {
   continue: 'Tiếp tục làm việc',
   checkout: 'Tiếp tục checkout',
   inTime: 'Giờ vào',
-  outTime: 'Giờ ra'
+  outTime: 'Giờ ra',
+  checkInButton: 'Check in',
+  checkOutButton: 'Check out',
+  goodNight: 'Good Night',
 };

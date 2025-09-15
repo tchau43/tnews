@@ -9,6 +9,9 @@ export const attendance = {
   subTitle2: 'Do you still want to check out now?',
   continue: 'Continue working',
   checkout: 'Check out anyway',
+  checkInButton: 'Check in',
+  checkOutButton: 'Check out',
+  goodNight: 'Good Night',
   inTime: 'In time',
   outTime: 'Out time'
 };

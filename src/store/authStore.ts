@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { MMKV } from 'react-native-mmkv';
 import { getMe } from '@/features/auth/apis/authMe';
-import type { User } from '@/types/user';
+import type { User } from '@/types/types';
 import { clearAllAuth } from '@/storage/authStorage';
 
 const userStorage = new MMKV({ id: 'auth-user' });

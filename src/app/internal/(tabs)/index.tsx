@@ -1,36 +1,52 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Image, TouchableOpacity, Modal } from 'react-native';
+import { Image, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@react-navigation/native';
-import { format } from 'date-fns';
+import dayjs from 'dayjs';
+import 'dayjs/locale/vi';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import GreetingHeader from '@/features/attendance/components/GreetingHeader';
 import { useAuthStore } from '@/store/authStore';
 import { formatHm, workedDurationExcludingLunch } from '@/utils/time';
-import { useAttendanceStore } from '@/store/attendanceStore';
-import { useTodayAttendance } from '@/features/attendance/hooks/useGetTodayAttendance';
 import { useCheckAction } from '@/features/attendance/hooks/useCheckAction';
 import type { CheckActionMode } from '@/features/attendance/hooks/useCheckAction';
 import { useTranslation } from 'react-i18next';
+import { useTodayAttendance } from '@/features/attendance/hooks/useGetTodayAttendance';
+import { BackGroundUp } from '@/assets/svg/attendance/BackGroundUp';
+import { BackGroundDown } from '@/assets/svg/attendance/BackGroundDown';
+import { useDeviceSize } from '@/hooks/useDeviceSize';
+import SimpleModal from '@/components/modal/SimpleModal';
+import { Alert } from '@/assets/svg/attendance/Alert';
 
 const IndexScreen = () => {
   const { top } = useSafeAreaInsets();
   const { colors } = useTheme();
   const { user } = useAuthStore();
-  const { t } = useTranslation('attendance');
-  const [now, setNow] = useState(new Date());
-  useTodayAttendance();
-  const checkIn = useAttendanceStore(s => s.checkIn);
-  const checkOut = useAttendanceStore(s => s.checkOut);
-  const getNow = useCallback(() => new Date(), []);
-  const checkActionOpts = useMemo(() => ({ getNow, manual: true }), [getNow]);
-  const { onPress, isSubmitting, showPopup, setShowPopup, forceCheckout } =
-    useCheckAction(checkActionOpts);
+  const { t, i18n } = useTranslation('attendance');
+  const { width, height } = useDeviceSize();
 
   useEffect(() => {
-    const t = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(t);
+    dayjs.locale(i18n.language.startsWith('vi') ? 'vi' : 'en');
+  }, [i18n.language]);
+
+  const [now, setNow] = useState(new Date());
+  const { data } = useTodayAttendance();
+  const checkIn = data?.checkIn ?? null;
+  const checkOut = data?.checkOut ?? null;
+
+  const getNow = useCallback(() => new Date(), []);
+  const { onPress, isSubmitting, showPopup, setShowPopup, forceCheckout } =
+    useCheckAction({
+      getNow,
+      manual: true,
+      checkInIso: checkIn,
+      invalidateKey: ['attendance', 'current'],
+    });
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
   }, []);
 
   const hour = now.getHours();
@@ -42,26 +58,27 @@ const IndexScreen = () => {
     [checkIn, now],
   );
 
-  const titleByTime = useMemo(() => {
-    if (hour < 12) return t('goodMorning');
-    if (hour < 18) return t('goodAfternoon');
-    return t('goodEvening');
-  }, [hour]);
-
   const fromHasValue = !!checkIn;
   const fromText = fromHasValue
-    ? format(new Date(checkIn!), 'hh:mm a').toUpperCase()
+    ? dayjs(checkIn!).format('hh:mm A')
     : t('inTime');
 
   const toHasValue = !!checkOut;
   const toDisplayText = toHasValue
-    ? format(new Date(checkOut!), 'hh:mm a').toUpperCase()
+    ? dayjs(checkOut!).format('hh:mm A')
     : t('outTime');
+
+  const titleByTime = useMemo(() => {
+    if (hour < 12) return t('goodMorning');
+    if (hour < 18) return t('goodAfternoon');
+    return t('goodEvening');
+  }, [hour, t]);
+
   const centerImageSource = isEvening
-    ? require('@/assets/images/Checkout.png')
+    ? t('goodNight')
     : isCheckedIn
-      ? require('@/assets/images/Checkout.png')
-      : require('@/assets/images/Checkin.png');
+      ? t('checkInButton')
+      : t('checkOutButton');
 
   const centerMode: CheckActionMode = useMemo(() => {
     if (isEvening) {
@@ -77,44 +94,35 @@ const IndexScreen = () => {
   return (
     <Box paddingTop={top + 16} paddingX={24}>
       <GreetingHeader title={titleByTime} hashtag={user?.name} />
-
-      <Box marginTop={24} alignItems='center'>
-        <Box
-          width={327}
-          height={235}
-          borderRadius={16}
-          overflow='hidden'
-          alignItems='center'
-          justifyContent='center'
-        >
-          <Image source={require('@/assets/images/AttendanceBg1.png')} />
-          <Box
-            position='absolute'
-            top={16}
-            left={16}
-            right={16}
-            alignItems='center'
-          >
+      <Box alignItems='center'>
+        <Box borderRadius={16} overflow='hidden'>
+          <BackGroundUp width={width - 48} />
+          <Box position='absolute' top={30} alignItems='center' width={'100%'}>
             <Text fontWeight='bold' fontSize={40} color={colors.background}>
-              {format(now, 'hh:mm a').toUpperCase()}
+              {dayjs(now).format('hh:mm A')}
             </Text>
             <Text fontWeight='bold' fontSize={12} color={colors.background}>
-              {format(now, 'EEEE, MMMM-dd, yyyy')}
+              {dayjs(now).format('dddd, MMMM-DD, YYYY')}
             </Text>
           </Box>
         </Box>
 
-        <Box
-          width={327}
-          height={283}
-          borderRadius={24}
-          overflow='hidden'
-          marginTop={33}
-        >
-          <Image
-            source={require('@/assets/images/AttendanceBg3.png')}
-            resizeMode='cover'
-          />
+        <Box borderRadius={24} marginTop={20} overflow='hidden'>
+          <BackGroundDown width={width - 48} />
+          <Box
+            zIndex={100}
+            position='absolute'
+            borderRadius={24}
+            overflow='hidden'
+            bottom={4}
+            right={0}
+          >
+            <Image
+              source={require('@/assets/images/fox.png')}
+              resizeMode='cover'
+            />
+          </Box>
+
           <Box
             position='absolute'
             top={40}
@@ -156,117 +164,70 @@ const IndexScreen = () => {
           </Box>
         </Box>
 
-        <Box
-          width={206}
-          height={206}
-          position='absolute'
-          top={142}
-          alignItems='center'
-        >
+        <Box position='absolute' top={188} alignItems='center'>
           <TouchableOpacity
             onPress={pressHandler}
             disabled={isSubmitting}
             activeOpacity={0.8}
           >
             <Box opacity={isSubmitting ? 0.6 : 1}>
-              <Image source={centerImageSource} resizeMode='cover' />
+              <Image
+                source={require('@/assets/images/Touch.png')}
+                resizeMode='cover'
+                style={{ width: 225, height: 225 }}
+              />
+              <Box position='absolute' top={140} left={60}>
+                <Text fontWeight='bold' fontSize={14}>
+                  {centerImageSource}
+                </Text>
+              </Box>
             </Box>
           </TouchableOpacity>
         </Box>
       </Box>
 
-      <Modal
+      <SimpleModal
         visible={showPopup}
-        transparent
-        animationType='fade'
-        onRequestClose={() => setShowPopup(false)}
-      >
-        <Box
-          flex={1}
-          backgroundColor='rgba(0,0,0,0.5)'
-          alignItems='center'
-          justifyContent='center'
-        >
-          <Box
-            width='100%'
-            maxWidth={350}
-            borderRadius={20}
-            paddingX={24}
-            paddingY={32}
-            alignItems='center'
-            backgroundColor={colors.background}
-          >
+        showCloseButton={false}
+        handleClose={() => setShowPopup(false)}
+        buttonText={t('continue')}
+        buttonVariant='primary'
+        handlePressButton={() => setShowPopup(false)}
+        secondaryButtonText={isSubmitting ? t('continue') : t('checkout')}
+        onPressSecondaryButton={forceCheckout}
+        loading={isSubmitting}
+        bodyStyle={{ alignItems: 'center' }}
+        footerStyle={{ gap: 12 }}
+        secondaryButtonProps={{ textStyle: { color: colors.text } }}
+        contentComponent={
+          <Box alignItems='center'>
             <Box
               width={80}
               height={80}
               alignItems='center'
               justifyContent='center'
-              marginBottom={24}
+              marginBottom={16}
             >
-              <Image
-                source={require('@/assets/images/Alert.png')}
-                resizeMode='cover'
-              />
+              <Alert />
             </Box>
-
-            <Box mt={15} mb={5}>
+            <Box mt={15} mb={10}>
               <Text fontSize={16} fontWeight='bold' color={colors.text}>
                 {t('title')}
                 <Text fontSize={17} fontWeight='bold' color='#FF8C42'>
-                  {' '}
                   {formatHm(workedMsNow)}
                 </Text>
               </Text>
             </Box>
-
-            <Text fontSize={12} color={colors.textSecondary} align='center'>
-              {t('subTitle1')}
-              {'\n'}
-              {t('subTitle2')}
-            </Text>
-
-            <Box width='100%' gap={12}>
-              <TouchableOpacity
-                onPress={() => setShowPopup(false)}
-                activeOpacity={0.8}
-              >
-                <Box
-                  width='100%'
-                  height={48}
-                  borderRadius={100}
-                  alignItems='center'
-                  justifyContent='center'
-                  backgroundColor={colors.primary}
-                  mt={24}
-                  mb={8}
-                >
-                  <Text fontSize={16} fontWeight='medium' color='white'>
-                    {t('continue')}
-                  </Text>
-                </Box>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                onPress={forceCheckout}
-                activeOpacity={0.8}
-                disabled={isSubmitting}
-              >
-                <Box
-                  width='100%'
-                  height={48}
-                  borderRadius={24}
-                  alignItems='center'
-                  justifyContent='center'
-                >
-                  <Text fontSize={16} fontWeight='medium' color={colors.text}>
-                    {isSubmitting ? t('continue') : t('checkout')}
-                  </Text>
-                </Box>
-              </TouchableOpacity>
+            <Box mb={20}>
+              <Text fontSize={12} align='center' color={colors.textSecondary}>
+                {t('subTitle1')}
+                {'\n'}
+                {t('subTitle2')}
+              </Text>
             </Box>
           </Box>
-        </Box>
-      </Modal>
+        }
+      />
     </Box>
   );
 };

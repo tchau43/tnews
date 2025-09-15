@@ -1,5 +1,5 @@
 import apiManager from '@/managers/APIManager';
-import type { User } from '@/types/user';
+import type { User } from '@/types/types';
 
 export async function getMe(): Promise<User> {
   const res = await apiManager.get<User>('/api/auth/me');

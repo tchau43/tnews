@@ -1,20 +1,11 @@
-import React from 'react';
-import type { KeyboardAvoidingViewProps } from 'react-native-keyboard-controller';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { getTodayAttendance } from '@/features/attendance/apis/getTodayAttendance';
+import type { Attendance } from '@/features/attendance/types/attendance';
+import { useQuery } from '@tanstack/react-query';
 
-type KeyboardViewProps = KeyboardAvoidingViewProps & {
-  children: React.ReactNode;
-};
 
-const KeyboardView = ({ children, ...props }: KeyboardViewProps) => (
-  <KeyboardAwareScrollView
-    keyboardShouldPersistTaps='handled'
-    keyboardDismissMode='interactive'
-    alwaysBounceVertical={false}
-    {...props}
-  >
-    {children}
-  </KeyboardAwareScrollView>
-);
-
-export default KeyboardView;
+export function useTodayAttendance() {
+  return useQuery<Attendance | null, Error>({
+    queryKey: ['attendance', 'today'],
+    queryFn: getTodayAttendance,
+  });
+}
