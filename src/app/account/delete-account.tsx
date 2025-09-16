@@ -2,12 +2,12 @@ import KeyboardView from '@/components/common/KeyboardView';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import TextAreaWithCounter from '@/components/common/TextField/TextAreaWithCounter';
-import DeleteAccountButton from '@/features/account/components/DeleteAccountButton';
-import DeleteReasonRadioButton from '@/features/account/components/DeleteReasonRadioButton';
+import DeleteAccountButton from '@/features/account/account/components/DeleteAccountButton';
+import DeleteReasonRadioButton from '@/features/account/account/components/DeleteReasonRadioButton';
 import {
   DELETE_REASONS,
   type DeleteReason,
-} from '@/features/account/types/deleteAccount.types';
+} from '@/features/account/account/types/deleteAccount.types';
 import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';

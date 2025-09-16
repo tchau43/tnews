@@ -16,6 +16,7 @@ import ChevronRight from '@/assets/icons/svg/ChevronRight';
 import QuestionCircle from '@/assets/icons/svg/QuestionCircle';
 import DocumentKey from '@/assets/icons/svg/DocumentKey20';
 import Logout05 from '@/assets/icons/svg/Logout05';
+import { Moon01 } from '@/assets/icons/svg/Moon01';
 
 const icons = {
   UserCircle,
@@ -29,6 +30,7 @@ const icons = {
   QuestionCircle,
   DocumentKey,
   Logout05,
+  Moon01,
 };
 
 type IconName = Exclude<keyof typeof icons, 'ChevronRight'>;

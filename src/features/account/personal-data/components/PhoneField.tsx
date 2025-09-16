@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { TouchableOpacity, BackHandler } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import Animated, {
@@ -13,9 +13,12 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
-import { CountryPicker } from 'react-native-country-codes-picker';
+import CountryPickerSheet, {
+  type CountryPickerSheetRef,
+} from '@/components/common/CountryPickerSheet/CountryPickerSheet';
 import type { Control, FieldValues, Path } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+// import { Search01 } from '@/assets/icons/svg/Search01';
 
 export interface PhoneFieldProps<FV extends FieldValues> {
   control: Control<FV>;
@@ -30,17 +33,20 @@ export function PhoneField<FV extends FieldValues>({
 }: PhoneFieldProps<FV>) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
-  const [country, setCountry] = useState<{ dialCode: string; flag: string }>({
-    dialCode: '+84',
+  const [country, setCountry] = useState<{ flag: string }>({
+    // dialCode: '+84',
     flag: '🇻🇳',
   });
   const [showCountryPicker, setShowCountryPicker] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const chevronAnimation = useSharedValue(0);
+  const pickerRef = useRef<CountryPickerSheetRef>(null);
 
   useEffect(() => {
     if (!showCountryPicker) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       setShowCountryPicker(false);
+      pickerRef.current?.close();
       return true;
     });
     return () => sub.remove();
@@ -60,43 +66,60 @@ export function PhoneField<FV extends FieldValues>({
   });
 
   return (
-    <Box >
-      <Text fontSize={FontSize.MEDIUM} color={colors.text} style={{ marginBottom: -8 }}>
+    <Box mb={12}>
+      <Text
+        fontSize={FontSize.MEDIUM}
+        color={colors.text}
+        style={{ marginBottom: 8 }}
+      >
         {t('labels.phoneNumber')}
       </Text>
-      <Box flexDirection='row' alignItems='center'>
+      {/* Unified bordered container */}
+      <Box
+        flexDirection='row'
+        alignItems='center'
+        borderWidth={1}
+        borderRadius={12}
+        height={52}
+        borderColor={isFocused ? colors.primary : colors.border}
+        backgroundColor={colors.background}
+      >
         <TouchableOpacity
           accessibilityRole='button'
           accessibilityLabel={t('accessibility.selectCountryCode')}
           accessibilityState={{ expanded: showCountryPicker }}
-          onPress={() => setShowCountryPicker(true)}
+          onPress={() => {
+            setShowCountryPicker(true);
+            setIsFocused(true);
+            pickerRef.current?.open();
+          }}
           activeOpacity={0.8}
           style={[
             {
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'center',
-              paddingHorizontal: 12,
-              borderWidth: 1,
               minWidth: 90,
-              backgroundColor: colors.background,
-              borderColor: colors.border,
-              borderRadius: 12,
-              borderTopRightRadius: 0,
-              borderBottomRightRadius: 0,
-              borderRightWidth: 0,
-              height: 52,
+              height: '100%',
             },
           ]}
         >
-          <Text fontSize={FontSize.MEDIUM} color={colors.text}>
-            {country.flag} {country.dialCode}
+          <Text
+            fontSize={FontSize.EXTRA_EXTRA_LARGE}
+            color={colors.text}
+            style={{ transform: [{ translateY: 0 }] }}
+          >
+            {country.flag}
           </Text>
           <Animated.View style={[chevronAnimatedStyle, { marginLeft: 8 }]}>
-            <ChevronDown size={16} color={colors.textSecondary ?? colors.text} />
+            <ChevronDown
+              size={16}
+              color={colors.textSecondary ?? colors.text}
+            />
           </Animated.View>
+          <Box w={1} height={24} backgroundColor={colors.border} mx={8} />
         </TouchableOpacity>
-        <Box style={{ flex: 1 }}>
+        <Box style={{ flex: 1 }} ml={-16}>
           <Input
             as={TextField}
             control={control}
@@ -105,47 +128,33 @@ export function PhoneField<FV extends FieldValues>({
             keyboardType='phone-pad'
             textContentType='telephoneNumber'
             autoComplete='tel'
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
             innerInputWrapper={{
-              backgroundColor: colors.background,
-              marginTop: -8,
-              borderRadius: 12,
-              borderTopLeftRadius: 0,
-              borderBottomLeftRadius: 0,
-              borderLeftWidth: 0,
+              backgroundColor: 'transparent',
+              borderWidth: 0,
+              marginTop: 0,
+              borderRadius: 0,
               height: 52,
+              paddingBottom: 8,
             }}
           />
         </Box>
       </Box>
 
-        <CountryPicker
-          // lang={i18n.language?.startsWith('vi') ? 'vi' : 'en'}
-          lang={'en'}
-          inputPlaceholder={t('countryPicker.searchPlaceholder')}
-          pickerButtonOnPress={(item: { dial_code: string; flag: string }) => {
-            setCountry({ dialCode: item.dial_code, flag: item.flag });
-            onCountryChange?.(item.dial_code);
-            setShowCountryPicker(false);
-          }}
-          show={showCountryPicker}
-          onBackdropPress={() => setShowCountryPicker(false)}
-          searchMessage={t('countryPicker.noResultsFound')}
-          enableModalAvoiding={true}
-          onRequestClose={() => setShowCountryPicker(false)}
-        style={{
-          modal: {
-            height: '70%',
-            backgroundColor: colors.surface ?? colors.card,
-          },
-          countryName: {
-            color: colors.text,
-          },
-          dialCode: {
-            color: colors.textSecondary ?? colors.text,
-          },
+      <CountryPickerSheet
+        ref={pickerRef}
+        onClose={() => {
+          setShowCountryPicker(false);
+          setIsFocused(false);
+        }}
+        onSelect={item => {
+          setCountry({ flag: item.flag });
+          onCountryChange?.(item.dial_code);
+          setShowCountryPicker(false);
+          setIsFocused(false);
         }}
       />
     </Box>
   );
 }
-

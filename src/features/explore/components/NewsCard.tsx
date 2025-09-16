@@ -1,12 +1,12 @@
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import type { INews } from '@/features/news/types/type';
 import { BorderRadius } from '@/theme/borderRadius';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-import { useCallback } from 'react';
+import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, TouchableOpacity } from 'react-native';
-import type { INews } from '../types/index';
 import { HighlightedTitle } from './HighlightedTitle';
 
 const NewsCard = ({
@@ -18,7 +18,7 @@ const NewsCard = ({
 }) => {
   const router = useRouter();
   const { colors: themeColors } = useTheme();
-  const { t } = useTranslation('saved');
+  const { t } = useTranslation('explore');
 
   const handleNavigatePostDetail = useCallback(() => {
     router.push(`/news/${news.id}`);
