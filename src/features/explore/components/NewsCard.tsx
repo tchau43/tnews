@@ -3,10 +3,10 @@ import { Text } from '@/components/common/Text/Text';
 import { BorderRadius } from '@/theme/borderRadius';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-import { default as React, default as React, useCallback } from 'react';
+import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, TouchableOpacity } from 'react-native';
-import type { INews } from '../types';
+import type { INews } from '../types/index';
 import { HighlightedTitle } from './HighlightedTitle';
 
 const NewsCard = ({
