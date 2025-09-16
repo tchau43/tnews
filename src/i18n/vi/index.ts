@@ -1,9 +1,12 @@
-import { supportCenter } from '@/features/support-center/translation/support-center.vi';
-import { personalData } from '@/features/personal-data/translation/personal-data.vi';
-import { account } from '@/features/account/translation/account.vi';
-import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.vi';
-import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.vi';
+import { supportCenter } from '@/features/account/support-center/translation/support-center.vi';
+import { personalData } from '@/features/account/personal-data/translation/personal-data.vi';
+import { account } from '@/features/account/account/translation/account.vi';
+import { privacyPolicy } from '@/features/account/privacy-policy/translation/privacy-policy.vi';
+import { termAndConditions } from '@/features/account/termAndConditions/translation/termAndConditions.vi';
 import { explore } from '@/features/explore/translations/explore.vi';
+import { publishers } from '@/features/publishers/translation/publishers.vi';
+import { publisherDetail } from '@/features/author/translation/publisherDetail.vi';
+import { post } from '@/features/author/translation/post.vi';
 
 export const vi = {
   common: {
@@ -23,6 +26,8 @@ export const vi = {
     next: 'Tiếp theo',
     submit: 'Gửi',
     select: 'Chọn',
+    follow: 'Theo dõi',
+    following: 'Đang theo dõi',
   },
   screens: {
     home: 'Trang chủ',
@@ -60,4 +65,7 @@ export const vi = {
     },
   },
   explore,
+  publishers,
+  publisherDetail,
+  post,
 };

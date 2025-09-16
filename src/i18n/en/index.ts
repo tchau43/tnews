@@ -1,16 +1,18 @@
-import { account } from '@/features/account/translation/account.en';
+import { account } from '@/features/account/account/translation/account.en';
 import { auth } from '@/features/auth/translation/auth.en';
-import { explore } from '@/features/explore/translations/explore.en';
+import { publishers } from '@/features/publishers/translation/publishers.en';
 import { home } from '@/features/home/translation/home.en';
+import { post } from '@/features/author/translation/post.en';
+import { explore } from '@/features/explore/translations/explore.en';
 import { newsdetails } from '@/features/news/translations/newsdetails.en';
-import { personalData } from '@/features/personal-data/translation/personal-data.en';
-import { privacyPolicy } from '@/features/privacy-policy/translation/privacy-policy.en';
+import { personalData } from '@/features/account/personal-data/translation/personal-data.en';
+import { privacyPolicy } from '@/features/account/privacy-policy/translation/privacy-policy.en';
 import { saved } from '@/features/saved/translations/saved.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
-import { supportCenter } from '@/features/support-center/translation/support-center.en';
-import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.en';
+import { supportCenter } from '@/features/account/support-center/translation/support-center.en';
+import { termAndConditions } from '@/features/account/termAndConditions/translation/termAndConditions.en';
 import { topic } from '@/features/topics/translation/topic.en';
-import { publishers } from '@/features/publishers/translation/publishers.en';
+import { publisherDetail } from '@/features/author/translation/publisherDetail.en';
 
 export const en = {
   common: {
@@ -34,6 +36,8 @@ export const en = {
     maybeLater: 'Maybe later',
     select: 'Select',
     continue: 'Continue',
+    follow: 'Follow',
+    following: 'Following',
   },
   onboarding: {
     skip: 'Skip',
@@ -74,7 +78,7 @@ export const en = {
     deleteAccount: 'Delete Account',
     about: 'About',
     supportCenter: 'Support Center',
-    privacyPolicy: 'Privacy Policy',
+    privacyPolicy: 'Privacy & Policy',
     language: 'Language',
     pushNotification: 'Push Notifications',
     termsAndConditions: 'Terms and Conditions',
@@ -111,7 +115,20 @@ export const en = {
   newsdetails,
   saved,
   auth,
+  publisherDetail,
   publishers,
+  timeSince: {
+    justNow: 'Just now',
+    second_one: '{{count}} second ago',
+    second_other: '{{count}} seconds ago',
+    minute_one: '{{count}} minute ago',
+    minute_other: '{{count}} minutes ago',
+    hour_one: '{{count}} hour ago',
+    hour_other: '{{count}} hours ago',
+    day_one: '{{count}} day ago',
+    day_other: '{{count}} days ago',
+  },
+  post,
 };
 
 export default en;

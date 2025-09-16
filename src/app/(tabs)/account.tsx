@@ -5,11 +5,12 @@ import { FontSize } from '@/theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/common/Text/Text';
 import { useTranslation } from 'react-i18next';
-import { UserProfile } from '@/features/account/components/UserProfile';
-import { Section } from '@/features/account/components/Section';
-import { Item } from '@/features/account/components/Item';
+import { UserProfile } from '@/features/account/account/components/UserProfile';
+import { Section } from '@/features/account/account/components/Section';
+import { Item } from '@/features/account/account/components/Item';
 import { useTheme } from '@react-navigation/native';
 import ToggleSwitch from '@/components/common/Toggle/ToggleButton';
+import { useThemeStore } from '@/store/themeStore';
 import { LogoutDialog } from '@/features/account/components/LogoutDialog';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 
@@ -20,6 +21,8 @@ export default function AccountScreen() {
   const [showLogoutDialog, setShowLogoutDialog] = React.useState(false);
   const { height: windowHeight } = useWindowDimensions();
   const [scrollEnabled, setScrollEnabled] = React.useState(false);
+  const themeMode = useThemeStore(s => s.themeMode);
+  const setThemeMode = useThemeStore(s => s.setThemeMode);
   const { logout, user, isAuthenticated } = useAuth();
   const [isLoggingOut, setIsLoggingOut] = React.useState(false);
 
@@ -96,9 +99,23 @@ export default function AccountScreen() {
                       containerStyle={{ width: 44, height: 24 }}
                       circleStyle={{ width: 20, height: 20, marginRight: 20 }}
                       activeColor={colors.primary}
-                      inactiveColor={colors.border}
+                      inactiveColor={colors.toggleInactive}
                       value={true}
                       onToggle={() => {}}
+                    />
+                  }
+                />
+                <Item
+                  icon='Moon01'
+                  label={t('items.darkMode')}
+                  rightExtra={
+                    <ToggleSwitch
+                      containerStyle={{ width: 44, height: 24 }}
+                      circleStyle={{ width: 20, height: 20, marginRight: 20 }}
+                      activeColor={colors.primary}
+                      inactiveColor={colors.toggleInactive}
+                      value={themeMode === 'dark'}
+                      onToggle={(v: boolean) => setThemeMode(v ? 'dark' : 'light')}
                     />
                   }
                 />
@@ -143,13 +160,7 @@ export default function AccountScreen() {
 
 const styles = StyleSheet.create({
   card: {
-    // backgroundColor: 'white',
     borderRadius: 16,
     paddingHorizontal: 28,
-    // shadowColor: '#000',
-    // shadowOffset: { width: 0, height: 2 },
-    // shadowOpacity: 0.1,
-    // shadowRadius: 3.84,
-    // elevation: 1,
   },
 });

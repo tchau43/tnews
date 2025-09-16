@@ -11,22 +11,22 @@ import Button from '@/components/common/Button/Button';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
 import DiscordIcon from '@/assets/icons/DiscordIcon';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FontSize } from '@/theme/fonts';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ScrollView } from 'react-native';
+import KeyboardView from '@/components/common/KeyboardView';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useDiscordAuth } from '@/features/auth/hooks/useDiscordAuth';
 
 export default function RegisterScreen() {
+  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { t } = useTranslation('auth');
-  const insets = useSafeAreaInsets();
-
-  // ← SỬ DỤNG MUTATION VÀ ERROR STATE
   const { registerMutation, clearError, isRegisterLoading } = useAuth();
 
   const {
@@ -157,29 +157,30 @@ export default function RegisterScreen() {
   const isLoading = isRegisterLoading || discordLoading;
 
   return (
-    <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
-      {/* Header */}
-      <Box mt={16} mb={10} px={24} backgroundColor={colors.surface}>
-        <Box height={40}>
-          <Text fontSize={24} fontWeight='bold'>
-            {t('login.signup.title')}
-          </Text>
+    <KeyboardView style={{ flex: 1 }}>
+      <Box flex={1} bgColor={colors.surface} pt={insets.top}>
+        <Box mt={16} mb={10} px={24} backgroundColor={colors.surface}>
+          <Box height={40}>
+            <Text fontSize={24} fontWeight='bold'>
+              {t('login.signup.title')}
+            </Text>
+          </Box>
+          <Box height={48}>
+            <Text fontSize={14}>{t('login.signup.description')}</Text>
+          </Box>
         </Box>
-        <Box height={48}>
-          <Text fontSize={14}>{t('login.signup.description')}</Text>
-        </Box>
-      </Box>
 
-      {/* Form Container */}
-      <Box
-        borderTopLeftRadius={24}
-        borderTopRightRadius={24}
-        backgroundColor={colors.background}
-        flex={1}
-      >
-        {/* Email Input */}
-        <Box mt={32} mb={16} px={24}>
-          <Input
+        <Box
+          borderTopLeftRadius={24}
+          borderTopRightRadius={24}
+          px={24}
+          pt={32}
+          pb={insets.bottom + 6}
+          backgroundColor={colors.background}
+          flex={1}
+        >
+          <Box justifyContent='space-between'>
+            <Input
             as={TextField}
             control={control}
             name='email'
@@ -194,12 +195,8 @@ export default function RegisterScreen() {
             innerInputWrapper={{ borderRadius: 10, marginTop: 6 }}
             onFocus={() => handleInputFocus('email')}
             editable={!isLoading}
-          />
-        </Box>
-
-        {/* Password Input */}
-        <Box px={24}>
-          <Input
+            />
+            <Input
             as={TextField}
             control={control}
             name='password'
@@ -217,22 +214,19 @@ export default function RegisterScreen() {
             editable={!isLoading}
             right={
               <TouchableOpacity
-                onPress={() => setShowPassword(v => !v)}
                 disabled={isLoading}
+                onPress={() => setShowPassword(v => !v)}
               >
                 <Ionicons
                   name={showPassword ? 'eye-outline' : 'eye-off-outline'}
                   size={20}
-                  color={isLoading ? colors.textSecondary : colors.text}
                 />
+                  color={isLoading ? colors.textSecondary : colors.text}
               </TouchableOpacity>
-            }
-          />
-        </Box>
+              }
+            />
 
-        {/* Confirm Password Input */}
-        <Box px={24} mt={16}>
-          <Input
+            <Input
             as={TextField}
             control={control}
             name='confirmPassword'
@@ -249,26 +243,25 @@ export default function RegisterScreen() {
             onFocus={() => handleInputFocus('confirmPassword')}
             editable={!isLoading}
             right={
-              <TouchableOpacity
                 onPress={() => setShowConfirmPassword(v => !v)}
                 disabled={isLoading}
+              <TouchableOpacity
               >
                 <Ionicons
-                  name={showConfirmPassword ? 'eye-outline' : 'eye-off-outline'}
-                  size={20}
                   color={isLoading ? colors.textSecondary : colors.text}
+                  size={20}
+                  name={showConfirmPassword ? 'eye-outline' : 'eye-off-outline'}
                 />
               </TouchableOpacity>
             }
-          />
-        </Box>
+            />
+          </Box>
 
-        {/* Register Button */}
-        <Box px={24} height={52} mt={40}>
-          <Button
+          <Box mt={40}>
+            <Button
             text={
               isRegisterLoading
-                ? t('creating_account') || 'Đang tạo tài khoản...'
+                ? t('creating_account')
                 : t('login.signup.register')
             }
             variant='primary'
@@ -277,14 +270,13 @@ export default function RegisterScreen() {
             disabled={isLoading}
             textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 4 }}
             onPress={handleSubmit(onSubmit)}
-          />
-        </Box>
+            />
+          </Box>
 
-        {/* Terms and Privacy */}
-        <Box px={24} mt={16} alignItems='center'>
-          <Text fontSize={FontSize.MEDIUM}>
-            {t('login.signup.byRegistering')}
-          </Text>
+          <Box mt={16} alignItems='center'>
+            <Text fontSize={FontSize.MEDIUM}>
+              {t('login.signup.byRegistering')}
+            </Text>
           <Box flexDirection='row' alignItems='center' justifyContent='center'>
             <TouchableOpacity
               onPress={() => router.push('/account/terms-and-conditions')}
@@ -316,28 +308,46 @@ export default function RegisterScreen() {
             </TouchableOpacity>
           </Box>
         </Box>
-
-        {/* Discord Registration */}
-        <Box px={24} mt={24} mb={58} flex={1}>
-          <Box flexDirection='row' alignItems='center'>
             <Box
-              flex={1}
-              height={1}
-              backgroundColor={colors.palette.greyscale[200]}
-            />
-            <Text
-              fontSize={14}
-              color={colors.textSecondary}
-              style={{ marginHorizontal: 16 }}
+              flexDirection='row'
+              alignItems='center'
+              justifyContent='center'
             >
-              {t('login.or')}
-            </Text>
-            <Box
-              flex={1}
-              height={1}
-              backgroundColor={colors.palette.greyscale[200]}
-            />
+              <TouchableOpacity onPress={() => {}}>
+                <Text color={colors.palette.blue[500]} fontWeight='semibold'>
+                  {t('login.signup.termsAndConditions')}{' '}
+                </Text>
+              </TouchableOpacity>
+              <Text fontSize={FontSize.MEDIUM}>{t('login.signup.and')}</Text>
+              <TouchableOpacity onPress={() => {}}>
+                <Text color={colors.palette.blue[500]} fontWeight='semibold'>
+                  {' '}
+                  {t('login.signup.privacyPolicy')}
+                </Text>
+              </TouchableOpacity>
+            </Box>
           </Box>
+          {/* Discord Login */}
+          <Box mt={24} mb={38}>
+            <Box flexDirection='row' alignItems='center'>
+              <Box
+                flex={1}
+                height={1}
+                backgroundColor={colors.palette.greyscale[200]}
+              />
+              <Text
+                fontSize={14}
+                color={colors.textSecondary}
+                style={{ marginHorizontal: 16 }}
+              >
+                {t('login.or')}
+              </Text>
+              <Box
+                flex={1}
+                height={1}
+                backgroundColor={colors.palette.greyscale[200]}
+              />
+            </Box>
 
           <Box alignItems='center'>
             <TouchableOpacity
@@ -363,7 +373,7 @@ export default function RegisterScreen() {
               </Box>
               <Text fontSize={16} fontWeight='semibold'>
                 {discordLoading
-                  ? t('connecting') || 'Đang kết nối...'
+                  ? t('connecting')
                   : t('login.continueWithDiscord')}
               </Text>
             </TouchableOpacity>
@@ -404,6 +414,6 @@ export default function RegisterScreen() {
             </TouchableOpacity>
         </Box>
       </Box>
-    </Box>
+    </KeyboardView>
   );
 }

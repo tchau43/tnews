@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ImageBackground } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
@@ -16,6 +16,8 @@ export default function GetStarted() {
 
   const insets = useSafeAreaInsets();
 
+  const bgTransform = useMemo(() => [{ scale: 1.4 }, { translateY: 30 }], []);
+
   return (
     <Box
       flex={1}
@@ -24,11 +26,12 @@ export default function GetStarted() {
       pb={insets.bottom}
     >
       <ImageBackground
+        accessible={false}
+        importantForAccessibility='no-hide-descendants'
         source={require('../assets/images/get-started.jpg')}
         style={{
           flex: 1,
-          justifyContent: 'flex-end',
-          transform: [{ scale: 1.5 }],
+          transform: bgTransform,
         }}
         resizeMode='cover'
       />
@@ -38,8 +41,9 @@ export default function GetStarted() {
         borderTopLeftRadius={24}
         borderTopRightRadius={24}
         pt={40}
+        px={24}
       >
-        <Box mb={16} px={24}>
+        <Box>
           <Text
             fontSize={24}
             align='center'
@@ -50,26 +54,57 @@ export default function GetStarted() {
           >
             {tStarted('title')}
           </Text>
-        </Box>
-        <Box mb={32}>
+
           <Text fontSize={14} align='center'>
             {tStarted('description')}
           </Text>
         </Box>
-        <Box mb={20} px={20}>
+
+        <Box mt={32}>
           <Button
             text={t('signin')}
             variant='primary'
             onPress={() => {
-              router.push('/(auth)/login');
+              router.replace('/(auth)/login');
             }}
             rounded
             textStyle={{
-              color: colors.palette.greyscale[0],
               paddingVertical: 4,
               fontSize: 16,
             }}
           />
+
+          <Box mt={16}>
+            <Button
+              text={t('createAccount')}
+              variant={'text'}
+              onPress={() => {
+                router.replace('/(auth)/register');
+              }}
+              rounded
+              textStyle={{
+                color: colors.primary,
+                paddingVertical: 4,
+                fontSize: 16,
+              }}
+            />
+          </Box>
+
+          <Box mt={8}>
+            <Button
+              text={t('maybeLater')}
+              variant={'text'}
+              onPress={() => {
+                router.replace('/(tabs)');
+              }}
+              rounded
+              textStyle={{
+                color: colors.primary,
+                paddingVertical: 4,
+                fontSize: 16,
+              }}
+            />
+          </Box>
         </Box>
         <Box mb={20} px={20}>
           <Button

@@ -20,13 +20,11 @@ declare module 'i18next' {
       screens: Translation<typeof en.screens>;
       account: Translation<typeof en.account>;
       personalData: Translation<typeof en.personalData>;
-      explore: Translation<typeof en.explore>;
       topic: Translation<typeof en.topic>;
       termAndConditions: Translation<typeof en.termAndConditions>;
       supportCenter: Translation<typeof en.supportCenter>;
       privacyPolicy: Translation<typeof en.privacyPolicy>;
       language: Translation<typeof en.language>;
-      topic: Translation<typeof en.topic>;
       explore: Translation<typeof en.explore>;
       setupAccount: Translation<typeof en.setupAccount>;
       newsdetails: Translation<typeof en.newsdetails>;
@@ -34,6 +32,9 @@ declare module 'i18next' {
       home: Translation<typeof en.home>;
       auth: Translation<typeof en.auth>;
       publishers: Translation<typeof en.publishers>;
+      timeSince: Translation<typeof en.timeSince>;
+      publisherDetail: Translation<typeof en.publisherDetail>;
+      post: Translation<typeof en.post>;
     };
   }
 }

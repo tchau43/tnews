@@ -1,4 +1,5 @@
-import initI18n from '@/i18n/config';
+import 'react-native-gesture-handler';
+import { initI18n } from '@/i18n/config';
 import { queryClient } from '@/lib/react-query';
 import { darkTheme, lightTheme } from '@/theme';
 import { ThemeProvider } from '@react-navigation/native';
@@ -11,17 +12,18 @@ import { Linking, useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
+import { useThemeStore } from '@/store/themeStore';
 import { useTranslation } from 'react-i18next';
 initI18n();
-void SplashScreen.preventAutoHideAsync().catch(() => {});
+void SplashScreen.preventAutoHideAsync().catch(() => { });
 
 function SplashFallback() {
   useEffect(
     () => () => {
-      SplashScreen.hideAsync().catch(() => {});
+      SplashScreen.hideAsync().catch(() => { });
     },
     [],
   );
@@ -30,6 +32,7 @@ function SplashFallback() {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const themeMode = useThemeStore(s => s.themeMode);
   const router = useRouter();
   const { t } = useTranslation('auth');
 
@@ -94,30 +97,35 @@ export default function RootLayout() {
         <FontLoader />
         <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
         <GestureHandlerRootView style={{ flex: 1 }}>
-          <SafeAreaProvider>
-            <QueryClientProvider client={queryClient}>
-              <ThemeProvider
-                value={colorScheme === 'dark' ? darkTheme : lightTheme}
-              >
-                <BottomSheetModalProvider>
-                  <Stack
-                    screenOptions={{ headerShown: false }}
+          <KeyboardProvider>
+            <SafeAreaProvider>
+              <QueryClientProvider client={queryClient}>
+                <ThemeProvider
+                  value={
+                    (themeMode === 'system' ? colorScheme === 'dark' : themeMode === 'dark')
+                      ? darkTheme
+                      : lightTheme
+                  }
+                >
+                  <BottomSheetModalProvider>
+                    <Stack
+                      screenOptions={{ headerShown: false }}
                     // initialRouteName='setup_account'
-                  >
-                    <Stack.Screen name='index' />
-                    <Stack.Screen name='onboarding' />
-                    <Stack.Screen name='get-started' />
-                    {/* <Stack.Screen name='setup_account' /> */}
-                    <Stack.Screen name='(auth)' />
-                    <Stack.Screen name='(tabs)' />
-                    <Stack.Screen name='+not-found' />
-                    <Stack.Screen name='account' />
-                    <Stack.Screen name='oauth-callback' />
-                  </Stack>
-                </BottomSheetModalProvider>
-              </ThemeProvider>
-            </QueryClientProvider>
-          </SafeAreaProvider>
+                    >
+                      <Stack.Screen name='index' />
+                      <Stack.Screen name='onboarding' />
+                      <Stack.Screen name='get-started' />
+                      {/* <Stack.Screen name='setup_account' /> */}
+                      <Stack.Screen name='(auth)' />
+                      <Stack.Screen name='(tabs)' />
+                      <Stack.Screen name='+not-found' />
+                        <Stack.Screen name='oauth-callback' />
+                    </Stack>
+                  </BottomSheetModalProvider>
+                </ThemeProvider>
+              </QueryClientProvider>
+            </SafeAreaProvider>
+          </KeyboardProvider>
         </GestureHandlerRootView>
       </Suspense>
     </>

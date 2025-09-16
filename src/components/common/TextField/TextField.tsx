@@ -72,21 +72,24 @@ const TextField = forwardRef<any, TextFieldProps>(
     const onLayout = (e: LayoutChangeEvent) => {
       onLayoutProp?.(e);
     };
-    const placeholderTimer = useRef<number>(null);
+    const placeholderTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const displayedValue =
       mask && value
         ? rnmtMask(value, mask.pattern, mask.type, mask.options)
         : value?.toString();
 
+
     useEffect(() => {
       if (!isFocused) {
         const placeholderProp = props.placeholder;
         if (placeholderProp) {
-          placeholderTimer.current = setTimeout(
-            () => setPlaceholder(placeholderProp),
-            50,
-          ) as unknown as number;
+          // Show placeholder immediately if there's no value, otherwise use the delay
+          if (!value || value.length === 0) {
+            setPlaceholder(placeholderProp);
+          } else {
+            placeholderTimer.current = setTimeout(() => setPlaceholder(placeholderProp), 50);
+          }
         }
       } else {
         setPlaceholder('');
@@ -95,9 +98,10 @@ const TextField = forwardRef<any, TextFieldProps>(
       return () => {
         if (placeholderTimer.current) {
           clearTimeout(placeholderTimer.current);
+          placeholderTimer.current = null;
         }
       };
-    }, [isFocused, label, props.placeholder]);
+    }, [isFocused, label, props.placeholder, value]);
 
     return (
       <Box

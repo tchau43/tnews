@@ -99,8 +99,7 @@ export default function LoginScreen() {
   const isLoading = isLoginLoading || discordLoading;
 
   return (
-    <Box flex={1} bgColor={colors.surface} pt={top} pb={bottom}>
-      {/* Header */}
+    <Box flex={1} bgColor={colors.surface} pt={top}>
       <Box mt={16} mb={32} px={24} backgroundColor={colors.surface}>
         <Box mb={2} height={40}>
           <Text fontSize={24} fontWeight='bold'>
@@ -118,6 +117,7 @@ export default function LoginScreen() {
         borderTopRightRadius={24}
         backgroundColor={colors.background}
         flex={1}
+        pb={bottom + 6}
       >
         {/* Email Input */}
         <Box mt={32} mb={16} px={24}>

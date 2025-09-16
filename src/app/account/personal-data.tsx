@@ -1,9 +1,5 @@
 import React from 'react';
-import {
-  StyleSheet,
-  ScrollView,
-  Image,
-} from 'react-native';
+import { StyleSheet, ScrollView, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useForm } from 'react-hook-form';
@@ -11,12 +7,13 @@ import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
-import { PhoneField } from '@/features/personal-data/components/PhoneField';
-import { GenderField } from '@/features/personal-data/components/GenderField';
+import { PhoneField } from '@/features/account/personal-data/components/PhoneField';
+import { GenderField } from '@/features/account/personal-data/components/GenderField';
+import { DateField } from '@/features/account/personal-data/components/DateField';
 import Button from '@/components/common/Button/Button';
 import { FontSize } from '@/theme/fonts';
 import { useTranslation } from 'react-i18next';
-import { Gender } from '@/features/personal-data/types/gender';
+import { Gender } from '@/features/account/personal-data/types/gender';
 
 type PersonalDataForm = {
   fullName: string;
@@ -29,9 +26,7 @@ type PersonalDataForm = {
 export default function PersonalDataScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
-  const { bottom } = useSafeAreaInsets();
   const insets = useSafeAreaInsets();
-
 
   const { control, handleSubmit, setValue, watch } = useForm<PersonalDataForm>({
     defaultValues: {
@@ -44,6 +39,7 @@ export default function PersonalDataScreen() {
   });
 
   const genderValue = watch('gender');
+  const dateOfBirthValue = watch('dateOfBirth');
 
   const onSubmit = (data: PersonalDataForm) => {
     if (__DEV__) {
@@ -60,89 +56,87 @@ export default function PersonalDataScreen() {
           behavior={Platform.select({ ios: 'padding', android: 'height' })}
           style={{ flex: 1 }}
         >
-        <ScrollView
-          keyboardDismissMode="on-drag"
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{
-            paddingHorizontal: 20,
-            paddingBottom: 12,
-          }}
-          showsVerticalScrollIndicator={false}
-        >
-          <Box alignItems='center' mb={8}>
-            <Box
-              w={80}
-              h={80}
-              borderRadius={50}
-              alignItems='center'
-              justifyContent='center'
-              backgroundColor={colors.border}
-            >
-              <Image
-                source={{
-                  uri: 'https://via.placeholder.com/160/808080/FFFFFF?text=JD',
-                }}
-                style={styles.avatar}
-                resizeMode='cover'
-              />
+          <ScrollView
+            keyboardDismissMode='on-drag'
+            keyboardShouldPersistTaps='handled'
+            contentContainerStyle={{
+              paddingHorizontal: 20,
+              paddingBottom: 12,
+            }}
+            showsVerticalScrollIndicator={false}
+          >
+            <Box alignItems='center' mb={8}>
+              <Box
+                w={80}
+                h={80}
+                borderRadius={50}
+                alignItems='center'
+                justifyContent='center'
+                backgroundColor={colors.border}
+              >
+                <Image
+                  source={{
+                    uri: 'https://via.placeholder.com/160/808080/FFFFFF?text=JD',
+                  }}
+                  style={styles.avatar}
+                  resizeMode='cover'
+                />
+              </Box>
             </Box>
-          </Box>
 
-          <Input
-            as={TextField}
-            control={control}
-            name='fullName'
-            label={t('labels.fullName')}
-            placeholder={t('placeholders.fullName')}
-            innerInputWrapper={{
-              backgroundColor: colors.background,
-              // marginTop: -16,
-              borderRadius: 12,
-            }}
-          />
+            <Input
+              as={TextField}
+              control={control}
+              name='fullName'
+              label={t('labels.fullName')}
+              placeholder={t('placeholders.fullName')}
+              innerInputWrapper={{
+                backgroundColor: colors.background,
+                // marginTop: -16,
+                borderRadius: 12,
+              }}
+            />
 
-          <PhoneField control={control} name='phoneNumber' />
+            <PhoneField control={control} name='phoneNumber' />
 
-          <Input
-            as={TextField}
-            control={control}
-            name='email'
-            label={t('labels.email')}
-            placeholder={t('placeholders.email')}
-            keyboardType='email-address'
-            innerInputWrapper={{
-              backgroundColor: colors.background,
-              // marginTop: -16,
-              borderRadius: 12,
-            }}
-          />
+            <Input
+              as={TextField}
+              control={control}
+              name='email'
+              label={t('labels.email')}
+              placeholder={t('placeholders.email')}
+              keyboardType='email-address'
+              innerInputWrapper={{
+                backgroundColor: colors.background,
+                // marginTop: -16,
+                borderRadius: 12,
+              }}
+            />
 
-          <Input
-            as={TextField}
-            control={control}
-            name='dateOfBirth'
-            label={t('labels.dateOfBirth')}
-            placeholder={t('placeholders.dateOfBirth')}
-            innerInputWrapper={{
-              backgroundColor: colors.background,
-              // marginTop: -16,
-              borderRadius: 12,
-            }}
-          />
+            <DateField
+              value={dateOfBirthValue}
+              label={t('labels.dateOfBirth')}
+              onChange={date => {
+                setValue('dateOfBirth', date, {
+                  shouldDirty: true,
+                  shouldTouch: true,
+                  shouldValidate: true,
+                });
+              }}
+            />
 
-          <GenderField
-            value={genderValue}
-            onChange={val =>
-              setValue('gender', val, {
-                shouldDirty: true,
-                shouldTouch: true,
-                shouldValidate: true,
-              })
-            }
-          />
-
-        </ScrollView>
-          <Box mt={24} mb={bottom + 16} mx={24}>
+            <GenderField
+              value={genderValue}
+              onChange={val =>
+                setValue('gender', val, {
+                  shouldDirty: true,
+                  shouldTouch: true,
+                  shouldValidate: true,
+                })
+              }
+            />
+          </ScrollView>
+          <Box mt={24} mx={24}>
             <Button
               text={t('actions.saveChanges')}
               onPress={handleSubmit(onSubmit)}

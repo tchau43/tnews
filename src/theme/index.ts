@@ -44,6 +44,19 @@ export const lightColors = {
   timeText: colors.greyscale[400],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  toggleInactive: colors.greyscale[50],
+
+  follow: {
+    text: colors.white,
+    border: 'transparent',
+    bgColor: colors.blue[500],
+  },
+  following: {
+    text: colors.black,
+    border: colors.greyscale[100],
+    bgColor: colors.white,
+  },
 };
 
 export const darkColors: ColorType = {
@@ -87,6 +100,19 @@ export const darkColors: ColorType = {
   rank1Bg: colors.blue[600],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  toggleInactive: colors.greyscale[200],
+
+  follow: {
+    text: colors.white,
+    border: 'transparent',
+    bgColor: colors.blue[500],
+  },
+  following: {
+    text: colors.white,
+    border: colors.greyscale[700],
+    bgColor: colors.greyscale[800],
+  },
 };
 
 export const lightColorsInternal: ColorType = {
@@ -130,6 +156,19 @@ export const lightColorsInternal: ColorType = {
   timeText: colors.greyscale[400],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  toggleInactive: colors.greyscale[50],
+
+  follow: {
+    text: colors.white,
+    border: 'transparent',
+    bgColor: colors.blue[500],
+  },
+  following: {
+    text: colors.black,
+    border: colors.greyscale[100],
+    bgColor: colors.greyscale[0],
+  },
 };
 
 export const darkColorsInternal: ColorType = {
@@ -173,6 +212,19 @@ export const darkColorsInternal: ColorType = {
   rank1Bg: colors.orange[6],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  toggleInactive: colors.greyscale[200],
+
+  follow: {
+    text: colors.white,
+    border: 'transparent',
+    bgColor: colors.blue[500],
+  },
+  following: {
+    text: colors.white,
+    border: colors.greyscale[700],
+    bgColor: colors.greyscale[800],
+  },
 };
 
 export const lightTheme = {
