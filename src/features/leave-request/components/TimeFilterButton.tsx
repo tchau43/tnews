@@ -4,30 +4,27 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { TIME_FILTERS } from '../types/types';
-import type { TimeFilter } from '../types/types';
+import { TIME_FILTERS, TimeFilterKey } from '../types/types';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Button from '@/components/common/Button';
 import { FontSize } from '@/theme/fonts';
 import TimeFilterRadioButton from './TimeFilterRadioButton';
 import FilterLeftIcon from '@/assets/icons/FilterLeftIcon';
-import { BottomSheet } from '@/components/common/BottomSheet/BottomSheet';
+import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
 
 const TimeFilterButton = ({
   value,
   onChange,
 }: {
-  value: TimeFilter;
-  onChange: (timeFilter: TimeFilter) => void;
+  value: TimeFilterKey;
+  onChange: (timeFilter: TimeFilterKey) => void;
 }) => {
   const { t } = useTranslation('leaveRequest');
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const bottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const [tempValue, setTempValue] = useState<TimeFilter>(
-    TIME_FILTERS['thisMonth'],
-  );
+  const [tempValue, setTempValue] = useState<TimeFilterKey>('thisMonth');
 
   const openSheet = useCallback(() => bottomSheetRef.current?.present(), []);
 
@@ -36,7 +33,7 @@ const TimeFilterButton = ({
   }, []);
 
   const handleReset = () => {
-    onChange(TIME_FILTERS['thisMonth']);
+    onChange('thisMonth');
     bottomSheetRef.current?.close();
   };
   const handleApply = () => {
@@ -81,7 +78,7 @@ const TimeFilterButton = ({
       >
         <Box px={24} pt={11} pb={insets.bottom}>
           <Box py={16}>
-            {(Object.keys(TIME_FILTERS) as TimeFilter[]).map(time => (
+            {(Object.keys(TIME_FILTERS) as TimeFilterKey[]).map(time => (
               <TimeFilterRadioButton
                 key={time}
                 time={time}

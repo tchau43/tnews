@@ -5,13 +5,13 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import type { ILeaveRequest } from '../types/types';
+import type { LeaveRequest } from '../types/types';
 import DeleteButton from './DeleteButton';
 import DurationLabel from './DurationLabel';
 import StatusLabel from './StatusLabel';
 import PenLinearIcon from '@/assets/icons/PenLinearIcon';
 
-const LeaveRequestItem = ({ item }: { item: ILeaveRequest }) => {
+const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
   const { colors } = useTheme();
   const { t } = useTranslation('leaveRequest');
 
