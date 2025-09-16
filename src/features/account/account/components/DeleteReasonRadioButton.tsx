@@ -21,7 +21,7 @@ const DeleteReasonRadioButton = ({
   onSelect: (reason: DeleteReason) => void;
 }) => {
   const { t } = useTranslation('account');
-  const { colors: themeColors } = useTheme();
+  const { colors } = useTheme();
 
   const handleSelect = () => {
     onSelect(reason);
@@ -41,25 +41,25 @@ const DeleteReasonRadioButton = ({
         gap={8}
         paddingBottom={16}
         borderBottom={reason === DELETE_REASONS['other'] ? 0 : 1}
-        borderColor={themeColors.border}
+        borderColor={colors.border}
         marginBottom={reason === DELETE_REASONS['other'] ? 0 : 16}
       >
         {isSelected ? (
           <Box
             boxSize={16}
-            border={5}
-            borderColor={themeColors.primary}
+            border={4.8}
+            borderColor={colors.primary}
             rounded={BorderRadius.FULL}
           ></Box>
         ) : (
           <Box
             boxSize={16}
             border={1}
-            borderColor={themeColors.border}
+            borderColor={colors.palette.greyscale[100]}
             rounded={BorderRadius.FULL}
           ></Box>
         )}
-        <Text fontSize={FontSize.LARGE}>
+        <Text numberOfLines={1} fontSize={FontSize.LARGE} style={{ flex: 1 }}>
           {t(`deleteAccount.deleteReasons.${reason}`)}
         </Text>
       </Box>
