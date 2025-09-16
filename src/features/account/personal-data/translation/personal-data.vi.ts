@@ -6,6 +6,7 @@ export const personalData = {
     dateOfBirth: 'Ngày sinh',
     gender: 'Giới tính',
     selectGender: 'Chọn giới tính',
+    selectDateOfBirth: 'Chọn ngày sinh',
   },
   placeholders: {
     fullName: 'Nhập họ và tên của bạn',
@@ -19,12 +20,13 @@ export const personalData = {
   options: {
     male: 'Nam',
     female: 'Nữ',
+    other: 'Khác',
   },
   accessibility: {
     selectCountryCode: 'Chọn mã quốc gia',
   },
   countryPicker: {
-    searchPlaceholder: 'Tìm kiếm quốc gia của bạn',
+    searchPlaceholder: 'Tìm kiếm',
     noResultsFound: 'Xin lỗi, chúng tôi không thể tìm thấy quốc gia của bạn :(',
   },
 } as const;

@@ -2,16 +2,15 @@ import React from 'react';
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Header } from '@/components/common/Header';
-
 export default function AccountStackLayout() {
   const { t } = useTranslation('screens');
-  
+
   const headerFor = (key: string) => {
     const HeaderForKey = () => <Header title={t(key as any)} />;
     HeaderForKey.displayName = `Header(${key})`;
     return HeaderForKey;
   };
-  
+
   return (
     <Stack>
       {[
@@ -34,9 +33,9 @@ export default function AccountStackLayout() {
         <Stack.Screen
           key={name}
           name={name}
-          options={{ 
+          options={{
             header: headerFor(key),
-            ...options
+            ...options,
           }}
         />
       ))}

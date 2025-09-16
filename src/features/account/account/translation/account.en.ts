@@ -17,6 +17,7 @@ export const account = {
     deleteAccount: 'Delete Account',
     cacheSize: '{{size}} MB',
     logout: 'Logout',
+    darkMode: 'Dark Mode',
   },
   logout: {
     title: 'Logout',

@@ -17,6 +17,7 @@ export const account = {
     deleteAccount: 'Xóa tài khoản',
     cacheSize: '{{size}} MB',
     logout: 'Đăng xuất',
+    darkMode: 'Chế độ tối',
   },
   logout: {
     title: 'Đăng xuất',
