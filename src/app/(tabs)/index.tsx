@@ -1,4 +1,3 @@
-import React from 'react';
 import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { Box } from '@/components/common/Layout/Box';
 import { categories, featuredEvent } from '@/features/home/api';
@@ -12,7 +11,7 @@ import { useTrendingNews } from '@/features/home/hooks/useTrendingNews';
 import type { INews } from '@/features/news/types/type';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

@@ -29,7 +29,7 @@ export const EventCard: React.FC<Props> = ({
         activeOpacity={0.85}
         accessibilityRole='button'
         accessibilityLabel={title}
-        onPress={() => onPressCard}
+        onPress={() => onPressCard('0b2bc0e3-957b-44fd-9822-94f2813c8297')}
       >
         <Box borderRadius={16} overflow='hidden'>
           <ImageBackground
