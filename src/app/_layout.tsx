@@ -1,15 +1,20 @@
-import 'react-native-gesture-handler';
+import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 import { initI18n } from '@/i18n/config';
 import { queryClient } from '@/lib/react-query';
+import { useNewsDetailZustand } from '@/store/newsDetailZustand';
+import { useThemeStore } from '@/store/themeStore';
 import { darkTheme, lightTheme } from '@/theme';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { ThemeProvider } from '@react-navigation/native';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import React, { Suspense, use, useEffect } from 'react';
+import 'react-native-gesture-handler';
 import { Linking, useColorScheme } from 'react-native';
+import React, { Suspense, use, useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
@@ -33,6 +38,10 @@ function SplashFallback() {
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const themeMode = useThemeStore(s => s.themeMode);
+  const { setOveride } = useNewsDetailZustand();
+  useEffect(() => {
+    setOveride(false);
+  }, [themeMode]);
   const router = useRouter();
   const { t } = useTranslation('auth');
 
