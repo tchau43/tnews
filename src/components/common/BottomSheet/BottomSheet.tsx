@@ -22,10 +22,11 @@ import {
   type FlatListProps,
 } from 'react-native';
 import { useKeyboardHandler } from 'react-native-keyboard-controller';
-import { runOnJS } from 'react-native-reanimated';
+import { runOnJS, useAnimatedProps, interpolate, Extrapolation } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { BlurView } from 'expo-blur';
+import Animated from 'react-native-reanimated';
 
 export interface AppBottomSheetRef {
   present: () => void;
@@ -99,24 +100,38 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
     });
 
     const CustomBackdrop = useCallback(
-      ({ animatedIndex, style }: BottomSheetBackdropProps) => (
-        <>
-          <BlurView
-            tint={dark ? 'dark' : 'light'}
-            intensity={5}
-            style={[StyleSheet.absoluteFillObject, style]}
-          />
-          <Pressable
-            style={[
-              StyleSheet.absoluteFillObject,
-              { backgroundColor: 'rgba(0,0,0,0.2)' },
-            ]}
-            onPress={() =>
-              enableBackdropClose && bottomSheetModalRef.current?.close()
-            }
-          />
-        </>
-      ),
+      ({ animatedIndex, style }: BottomSheetBackdropProps) => {
+        const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
+        
+        const animatedProps = useAnimatedProps(() => {
+          const intensity = interpolate(
+            animatedIndex.value,
+            [-1, 0],
+            [0, 20],
+            Extrapolation.CLAMP
+          );
+          
+          return {
+            intensity,
+          };
+        });
+
+        return (
+          <>
+            <AnimatedBlurView
+              animatedProps={animatedProps}
+              tint={dark ? 'dark' : 'light'}
+              style={[StyleSheet.absoluteFillObject, style]}
+            />
+            <Pressable
+              style={[StyleSheet.absoluteFillObject]}
+              onPress={() =>
+                enableBackdropClose && bottomSheetModalRef.current?.close()
+              }
+            />
+          </>
+        );
+      },
       [enableBackdropClose, dark],
     );
 
