@@ -128,24 +128,10 @@ const IndexScreen = () => {
           width={'100%'}
           alignItems='center'
           paddingTop={58}
-          paddingX={20}
+          paddingX={25}
         >
           <Box position='absolute' bottom={0}>
             <BackGroundDown />
-          </Box>
-
-          <Box
-            zIndex={100}
-            position='absolute'
-            borderRadius={24}
-            overflow='hidden'
-            bottom={11}
-            right={10}
-          >
-            <Image
-              source={require('@/assets/images/fox.png')}
-              resizeMode='cover'
-            />
           </Box>
           <Box
             width={'100%'}
@@ -183,6 +169,11 @@ const IndexScreen = () => {
               </Text>
             </Box>
           </Box>
+          <Image
+            source={require('@/assets/images/fox1.png')}
+            resizeMode='cover'
+            style={{ borderRadius: 24 }}
+          />
         </Box>
 
         <Box position='absolute' top={parentH * 0.28}>
@@ -200,7 +191,7 @@ const IndexScreen = () => {
                   height: 200,
                   justifyContent: 'flex-end',
                   alignItems: 'center',
-                  paddingBottom: 50
+                  paddingBottom: 50,
                 }}
               >
                 <Text fontWeight='bold' fontSize={14}>
