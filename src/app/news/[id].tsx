@@ -141,7 +141,7 @@ const NewsDetailsContent = () => {
   // const id = '172220fd-a913-4940-9180-046cec43dc29';
   const id = '414e40a2-6154-481a-8ccf-d87ed8a7dfd3';
   const userId = '047eb7b9-e2a7-41b9-9126-5c077665eafc';
-  const bookmarkId = '0deecbf8-40b9-4859-bfa9-bca627daafd9';
+  const bookmarkId = '2ec3d85a-d7bd-48fd-bdb9-24426b0c03ac';
 
   const dataAddReaction = {
     postId: id,
