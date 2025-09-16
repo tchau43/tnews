@@ -1,8 +1,6 @@
 export const publishers = {
-  publishersTitle: 'Nhà xuất bản',
-  posts: 'bài viết',
-  follow: 'Theo dõi',
-  following: 'Đang theo dõi',
+  publishersTitle: 'Kênh tin tức',
+  posts_one: '{{count }} bài viết',
+  posts_other: '{{ count }} bài viết',
+  failed_to_load: 'Tải dữ liệu không thành công',
 };
-
-

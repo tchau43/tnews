@@ -5,6 +5,7 @@ import TrendingCard from '@/features/home/component/TrendingCard';
 import { useTheme } from '@react-navigation/native';
 import type { TrendingItemProps } from '@/features/home/types';
 import { useTranslation } from 'react-i18next';
+import { FlatList } from 'react-native-gesture-handler';
 
 export function TrendingNewsSection({
   title = 'Trending News',
@@ -38,13 +39,22 @@ export function TrendingNewsSection({
           </Text>
         </Box>
       </Box>
-      <Box>
-        {data.map((item, index) => (
-          <Box key={item.id}>
-            <TrendingCard item={item} onPress={onPressItem} index={index} />
+      <FlatList
+        data={data}
+        keyExtractor={item => item.id}
+        scrollEnabled={false}
+        showsVerticalScrollIndicator={false}
+        renderItem={({ item, index }) => (
+          <TrendingCard item={item} onPress={onPressItem} index={index} />
+        )}
+        ListEmptyComponent={
+          <Box alignItems='center' justifyContent='center' paddingY={20}>
+            <Text fontSize={14} color={colors.textSecondary}>
+              {t('noData')}
+            </Text>
           </Box>
-        ))}
-      </Box>
+        }
+      />
     </Box>
   );
 }

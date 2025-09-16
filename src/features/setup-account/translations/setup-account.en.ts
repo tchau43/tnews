@@ -24,6 +24,12 @@ export const setupAccount = {
     },
     continue: 'Continue',
     skip: 'Skip',
+    follow: 'Follow',
+    following: 'Following',
+  },
+  publisher: {
+    title: 'Follow official publishers',
+    subTitle: 'Stay updated by following trusted publishers and news sources.',
   },
   country: {
     welcome: 'Welcome',
@@ -39,5 +45,23 @@ export const setupAccount = {
       'Turn on notifications to get breaking news and updates in real time.',
     enableNotifications: 'Enable Notifications',
     noThanks: 'No, thanks',
+  },
+  profile: {
+    title: 'Create your profile',
+    subTitle:
+      'Fill in your basic information so your account feels more personal and recognizable.',
+    labels: {
+      fullName: 'Full Name',
+      username: 'Username',
+      bio: 'Bio',
+    },
+    placeholders: {
+      fullName: 'Enter your full name',
+      username: 'Enter your username',
+      bio: 'Add a bio to your profile',
+    },
+    actions: {
+      continue: 'Continue',
+    },
   },
 };

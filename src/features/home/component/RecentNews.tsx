@@ -4,12 +4,12 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import type { RecentNewsItem } from '../types';
 import { RecentNewsCard } from './RecentNewsCard';
+import type { INews } from '@/features/news/types/type';
 
 type SectionProps = {
-  data: RecentNewsItem[];
-  onPressItem?: (item: RecentNewsItem) => void;
+  data: INews[] | undefined;
+  onPressItem?: (item: INews) => void;
   onPressSeeAll?: () => void;
   title?: string;
   scrollEnable?: boolean;
@@ -44,11 +44,19 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
           </Box>
         </Box>
       )}
+
       <FlatList
-        data={data}
+        data={data ?? []}
         scrollEnabled={scrollEnable}
         keyExtractor={it => it.id}
         showsVerticalScrollIndicator={false}
+        ListEmptyComponent={
+          <Box alignItems='center' justifyContent='center' paddingY={20}>
+            <Text fontSize={14} color={colors.textSecondary}>
+              {t('noData')}
+            </Text>
+          </Box>
+        }
         renderItem={({ item }) => (
           <RecentNewsCard item={item} onPress={onPressItem} />
         )}

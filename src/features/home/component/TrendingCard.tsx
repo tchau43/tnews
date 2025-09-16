@@ -4,11 +4,12 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import { withOpacity } from '@/utils/colors';
-import type { TrendingItem } from '@/features/home/types';
+import { timeAgo } from '@/utils/date';
+import type { INews } from '@/features/news/types/type';
 
 type Props = {
-  item: TrendingItem;
-  onPress?: (item: TrendingItem) => void;
+  item: INews;
+  onPress?: (item: INews) => void;
   rank?: boolean;
   index: number;
 };
@@ -52,7 +53,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
             justifyContent='flex-start'
           >
             <Text fontSize={20} fontWeight='bold' color={textColor}>
-              {index + 1}
+              {(index + 1).toString().padStart(2, '0')}
             </Text>
           </Box>
 
@@ -65,12 +66,11 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
             >
               <Box width={20} height={20} borderRadius={10} overflow='hidden'>
                 <Image
-                  source={{ uri: item.authorAvatar }}
+                  source={{ uri: item.authorUrl }}
                   style={styles.imageContainer}
                 />
               </Box>
               <Text
-                numberOfLines={1}
                 fontSize={13}
                 fontWeight='semibold'
                 color={colors.textSecondary}
@@ -81,13 +81,13 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
 
             <Box marginBottom={8}>
               <Text numberOfLines={2} fontSize={16} fontWeight='bold'>
-                {item.title}
+                {item.content.trim()}
               </Text>
             </Box>
 
             <Box flexDirection='row' alignItems='center'>
               <Text fontSize={12} color={colors.textSecondary}>
-                {item.timeText}
+                {timeAgo(item.updatedAt)}
               </Text>
               <Box
                 width={4}
@@ -97,7 +97,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
                 marginX={6}
               />
               <Text fontSize={12} color={colors.textSecondary}>
-                {item.category}
+                {item.source}
               </Text>
             </Box>
           </Box>
