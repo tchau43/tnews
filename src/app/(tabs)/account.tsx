@@ -132,6 +132,7 @@ export default function AccountScreen() {
                   label={t('items.deleteAccount')}
                   href='/account/delete-account'
                 />
+
                 <Item
                   icon='Logout05'
                   label={t('items.logout')}
