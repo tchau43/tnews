@@ -7,7 +7,7 @@ import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'expo-router';
-import { INews } from '@/features/news/types/type';
+import type { INews } from '@/features/news/types/type';
 
 const NewsCard = ({
   news,
