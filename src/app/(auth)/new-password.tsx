@@ -80,8 +80,6 @@ export default function NewPasswordScreen() {
 
         if (
           serverMessage.toLowerCase().includes('otp') ||
-          serverMessage.toLowerCase().includes('token') ||
-          serverMessage.toLowerCase().includes('code') ||
           serverMessage.toLowerCase().includes('invalid') ||
           serverMessage.toLowerCase().includes('expired')
         ) {

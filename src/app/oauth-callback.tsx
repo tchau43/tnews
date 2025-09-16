@@ -3,7 +3,6 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Box } from '@/components/common/Layout/Box';
 import { useDiscordAuth } from '@/features/auth/hooks/useDiscordAuth';
 
-
 export default function OAuthCallbackScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
@@ -21,21 +20,15 @@ export default function OAuthCallbackScreen() {
       try {
         hasProcessed.current = true;
 
-        const accessToken = params.accessToken as string;
-        const refreshToken = params.refreshToken as string;
+        const pick = (v: string | string[] | undefined) =>
+          Array.isArray(v) ? v[0] : v;
+        const accessToken = pick(params.accessToken);
+        const refreshToken = pick(params.refreshToken);
         const error = params.error as string;
         const errorDescription = params.error_description as string;
 
-        console.log('OAuth Callback params:', {
-          hasAccessToken: !!accessToken,
-          hasRefreshToken: !!refreshToken,
-          error,
-        });
-
         if (error && error !== '') {
-          throw new Error(
-            errorDescription || error || 'Discord authentication failed',
-          );
+          throw new Error(errorDescription || error);
         }
 
         if (
@@ -44,27 +37,30 @@ export default function OAuthCallbackScreen() {
           accessToken === '' ||
           refreshToken === ''
         ) {
-          throw new Error('Missing tokens from Discord authentication');
+          throw new Error(error);
         }
 
         await processDiscordCallback({ accessToken, refreshToken });
 
-        setTimeout(() => {
-          router.replace('/');
+        const timer = setTimeout(() => {
+          router.replace('/'); // consider '/(tabs)' for consistency with other routes
         }, 500);
+        return () => clearTimeout(timer);
       } catch (error: any) {
-        console.error('OAuth callback error:', error);
+        console.error(error);
         hasProcessed.current = false;
       }
     };
-
+    let timer: ReturnType<typeof setTimeout> | null = null;
     if (params && Object.keys(params).length > 0 && !hasProcessed.current) {
-      handleOAuthCallback();
+      handleOAuthCallback().then(() => {
+        timer = setTimeout(() => router.replace('/'), 500);
+      });
     }
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, [params, router, processDiscordCallback]);
 
-  return (
-    <Box>
-    </Box>
-  );
+  return <Box></Box>;
 }

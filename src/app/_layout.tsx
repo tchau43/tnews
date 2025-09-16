@@ -18,12 +18,12 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { useThemeStore } from '@/store/themeStore';
 import { useTranslation } from 'react-i18next';
 initI18n();
-void SplashScreen.preventAutoHideAsync().catch(() => { });
+void SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function SplashFallback() {
   useEffect(
     () => () => {
-      SplashScreen.hideAsync().catch(() => { });
+      SplashScreen.hideAsync().catch(() => {});
     },
     [],
   );
@@ -38,27 +38,18 @@ export default function RootLayout() {
 
   useEffect(() => {
     const handleDeepLink = (url: string) => {
-      if (url.includes('accessToken') && url.includes('refreshToken')) {
+      if (url.startsWith('teasernews://')) {
         let urlObj;
         try {
-          if (url.startsWith('teasernews://oauth-callback')) {
-            urlObj = new URL(
-              url.replace('teasernews://', 'https://dummy.com/'),
-            );
-          } else if (url.startsWith('teasernews://?')) {
-            urlObj = new URL(
-              url.replace('teasernews://', 'https://dummy.com/'),
-            );
-          } else {
-            throw new Error(t('error.err'));
-          }
+          const normalized = url.replace('teasernews://', 'https://dummy.com/');
+          urlObj = new URL(normalized);
 
           const accessToken = urlObj.searchParams.get('accessToken');
           const refreshToken = urlObj.searchParams.get('refreshToken');
           const error = urlObj.searchParams.get('error');
           const errorDescription = urlObj.searchParams.get('error_description');
 
-          router.push({
+          router.replace({
             pathname: '/oauth-callback',
             params: {
               accessToken: accessToken || '',
@@ -68,7 +59,7 @@ export default function RootLayout() {
             },
           });
         } catch {
-          router.push({
+          router.replace({
             pathname: '/oauth-callback',
             params: {
               error: 'parse_error',
@@ -89,7 +80,7 @@ export default function RootLayout() {
     });
 
     return () => subscription?.remove();
-  }, [router]);
+  }, [router, t]);
 
   return (
     <>
@@ -102,7 +93,11 @@ export default function RootLayout() {
               <QueryClientProvider client={queryClient}>
                 <ThemeProvider
                   value={
-                    (themeMode === 'system' ? colorScheme === 'dark' : themeMode === 'dark')
+                    (
+                      themeMode === 'system'
+                        ? colorScheme === 'dark'
+                        : themeMode === 'dark'
+                    )
                       ? darkTheme
                       : lightTheme
                   }
@@ -110,7 +105,7 @@ export default function RootLayout() {
                   <BottomSheetModalProvider>
                     <Stack
                       screenOptions={{ headerShown: false }}
-                    // initialRouteName='setup_account'
+                      // initialRouteName='setup_account'
                     >
                       <Stack.Screen name='index' />
                       <Stack.Screen name='onboarding' />
@@ -119,7 +114,7 @@ export default function RootLayout() {
                       <Stack.Screen name='(auth)' />
                       <Stack.Screen name='(tabs)' />
                       <Stack.Screen name='+not-found' />
-                        <Stack.Screen name='oauth-callback' />
+                      <Stack.Screen name='oauth-callback' />
                     </Stack>
                   </BottomSheetModalProvider>
                 </ThemeProvider>

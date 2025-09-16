@@ -78,11 +78,7 @@ export const useDiscordAuth = () => {
     onSuccess: async authData => {
       queryClient.setQueryData(['user'], authData.user);
 
-      await new Promise(resolve => setTimeout(resolve, 100));
-
       await queryClient.invalidateQueries({ queryKey: ['user'] });
-
-      await new Promise(resolve => setTimeout(resolve, 200));
     },
     onError: error => {
       console.error(error);

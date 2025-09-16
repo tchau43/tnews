@@ -214,8 +214,8 @@ export default function RegisterScreen() {
                   <Ionicons
                     name={showPassword ? 'eye-outline' : 'eye-off-outline'}
                     size={20}
+                    color={isLoading ? colors.textSecondary : colors.text}
                   />
-                  color={isLoading ? colors.textSecondary : colors.text}
                 </TouchableOpacity>
               }
             />
