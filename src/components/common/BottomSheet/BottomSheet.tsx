@@ -22,9 +22,11 @@ import {
   type FlatListProps,
 } from 'react-native';
 import { useKeyboardHandler } from 'react-native-keyboard-controller';
-import { runOnJS } from 'react-native-reanimated';
+import { runOnJS, useAnimatedProps, interpolate, Extrapolation } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
+import { BlurView } from 'expo-blur';
+import Animated from 'react-native-reanimated';
 
 export interface AppBottomSheetRef {
   present: () => void;
@@ -37,7 +39,7 @@ type ContentMode = 'view' | 'scroll' | 'flatlist' | 'auto';
 export interface AppBottomSheetProps
   extends Omit<
     BottomSheetModalProps,
-    'children' | 'ref' | 'snapPoints' | 'index'
+    'children' | 'ref' | 'index'
   > {
   children?: React.ReactNode;
   initialIndex?: number;
@@ -69,7 +71,7 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
     ref,
   ) => {
     const bottomSheetModalRef = useRef<BottomSheetModal>(null);
-    const { colors } = useTheme();
+    const { colors, dark } = useTheme();
     const insets = useSafeAreaInsets();
     const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
     const [keyboardHeight, setKeyboardHeight] = useState(0);
@@ -97,23 +99,38 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       },
     });
 
-    const CustomBackdrop = useCallback(
-      ({ animatedIndex, style }: BottomSheetBackdropProps) => (
-        <Pressable
-          style={[
-            StyleSheet.absoluteFillObject,
-            {
-              backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            },
-            style,
-          ]}
-          onPress={() =>
-            enableBackdropClose && bottomSheetModalRef.current?.close()
-          }
-        />
-      ),
-      [enableBackdropClose],
-    );
+    const CustomBackdrop = ({ animatedIndex, style }: BottomSheetBackdropProps) => {
+      const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
+      
+      const animatedProps = useAnimatedProps(() => {
+        const intensity = interpolate(
+          animatedIndex.value,
+          [-1, 0],
+          [0, 20],
+          Extrapolation.CLAMP
+        );
+        
+        return {
+          intensity,
+        };
+      });
+
+      return (
+        <>
+          <AnimatedBlurView
+            animatedProps={animatedProps}
+            tint={dark ? 'dark' : 'light'}
+            style={[StyleSheet.absoluteFillObject, style]}
+          />
+          <Pressable
+            style={[StyleSheet.absoluteFillObject]}
+            onPress={() =>
+              enableBackdropClose && bottomSheetModalRef.current?.close()
+            }
+          />
+        </>
+      );
+    };
 
     const calculatedTopInset = useMemo(() => {
       return topInset !== undefined ? topInset : insets.top;
@@ -128,14 +145,14 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
         if (data && data.length > autoThreshold) {
           return 'flatlist';
         }
-        return 'scroll';
+        return 'view';
       }
       return contentMode;
     }, [contentMode, data, autoThreshold]);
 
     const renderContent = useMemo(() => {
       const baseStyle = {
-        paddingBottom: Math.max(16, insets.top),
+        paddingBottom: Math.max(insets.bottom, 16),
       };
 
       switch (actualContentMode) {

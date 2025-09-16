@@ -2,7 +2,7 @@ import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { TermsAndConditionsContent } from '@/features/termAndConditions/components/TermsAndConditionsContent';
+import { TermsAndConditionsContent } from '@/features/account/termAndConditions/components/TermsAndConditionsContent';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TermsAndConditionsScreen() {
