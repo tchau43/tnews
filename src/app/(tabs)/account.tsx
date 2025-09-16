@@ -41,7 +41,7 @@ export default function AccountScreen() {
   }, []);
 
   return (
-    <Box flex={1} backgroundColor={colors.surface}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ backgroundColor: colors.surface }}>
       <Box flex={1}>
         <UserProfile name='John Doe' email='johndoe@example.com' />
         <Box
@@ -133,6 +133,7 @@ export default function AccountScreen() {
 
                 <Item
                   icon='Logout05'
+                  size={24}
                   label={t('items.logout')}
                   onPress={handleLogout}
                   labelColor={colors.error}
@@ -149,7 +150,7 @@ export default function AccountScreen() {
         onClose={handleCancelLogout}
         onConfirm={handleConfirmLogout}
       />
-    </Box>
+    </ScrollView>
   );
 }
 
