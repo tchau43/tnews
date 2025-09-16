@@ -145,7 +145,7 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
         if (data && data.length > autoThreshold) {
           return 'flatlist';
         }
-        return 'scroll';
+        return 'view';
       }
       return contentMode;
     }, [contentMode, data, autoThreshold]);
