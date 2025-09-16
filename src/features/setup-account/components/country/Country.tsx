@@ -1,27 +1,31 @@
-import React from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useTheme } from '@react-navigation/native';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import {
-  type CountryItem,
-  CountryPicker,
-} from 'react-native-country-codes-picker';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { StyleSheet, TouchableOpacity } from 'react-native';
 import { FontSize } from '@/theme/fonts';
 import Button from '@/components/common/Button';
 import ChevronDownIcon from '@/assets/icons/ChevronDownIcon';
-import i18next from 'i18next';
+import CountryPickerSheet, {
+  type CountryPickerSheetRef,
+} from '@/components/common/CountryPickerSheet/CountryPickerSheet';
+import { COUNTRIES } from '@/constants/country';
 
 const Country = ({ onNext }: { onNext: () => void }) => {
-  const [show, setShow] = useState(false);
-  const [country, setCountry] = useState<CountryItem | null>(null);
+  const [countryCode, setCountryCode] = useState<string | null>(null);
 
   const { t } = useTranslation('setupAccount');
   const insets = useSafeAreaInsets();
   const { colors: themeColors } = useTheme();
+
+  const pickerRef = useRef<CountryPickerSheetRef>(null);
+
+  const selectedCountry = useMemo(
+    () => COUNTRIES.find(item => item.code === countryCode),
+    [countryCode],
+  );
 
   return (
     <Box height={'100%'} flex={1} mt={16}>
@@ -52,7 +56,7 @@ const Country = ({ onNext }: { onNext: () => void }) => {
         </Text>
 
         <TouchableOpacity
-          onPress={() => setShow(true)}
+          onPress={() => pickerRef.current?.open()}
           style={[
             styles.countryButton,
             {
@@ -61,13 +65,13 @@ const Country = ({ onNext }: { onNext: () => void }) => {
             },
           ]}
         >
-          {country ? (
+          {countryCode ? (
             <Box flexDirection='row' alignItems='center' gap={8}>
               <Text fontSize={FontSize.MEDIUM} color={themeColors.text}>
-                {country?.flag}
+                {selectedCountry?.flag}
               </Text>
               <Text color={themeColors.textSecondary}>
-                {country.name[i18next.language] ?? country.name.en}
+                {selectedCountry?.name}
               </Text>
             </Box>
           ) : (
@@ -79,25 +83,11 @@ const Country = ({ onNext }: { onNext: () => void }) => {
           <ChevronDownIcon />
         </TouchableOpacity>
 
-        <CountryPicker
-          show={show}
-          lang='en'
-          pickerButtonOnPress={item => {
-            setCountry(item);
-            setShow(false);
-          }}
-          onBackdropPress={() => setShow(false)}
-          style={{
-            modal: {
-              height: '70%',
-              backgroundColor: themeColors.surface,
-            },
-            countryName: {
-              color: themeColors.text,
-            },
-            dialCode: {
-              color: themeColors.textSecondary,
-            },
+        <CountryPickerSheet
+          ref={pickerRef}
+          onSelect={item => {
+            setCountryCode(item.code);
+            pickerRef.current?.close();
           }}
         />
       </Box>
@@ -124,5 +114,6 @@ const styles = StyleSheet.create({
     padding: 12,
     justifyContent: 'space-between',
     borderWidth: 1,
+    borderRadius: 10,
   },
 });

@@ -12,7 +12,6 @@ import { router } from 'expo-router';
 
 const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
   const insets = useSafeAreaInsets();
-  const { colors: themeColors } = useTheme();
   const { t } = useTranslation('setupAccount');
 
   const [selectedTopics, setSelectedTopics] = useState<TopicKey[]>([]);
@@ -66,7 +65,7 @@ const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
           text={t('topics.skip')}
           contentStyle={{ paddingHorizontal: 13.5 }}
           textStyle={{ fontWeight: 'semibold', fontSize: 16 }}
-          onPress={() => router.push('/(tabs)/explore')}
+          onPress={onNext}
         />
       </Box>
     </Box>
