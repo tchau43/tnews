@@ -13,7 +13,6 @@ import { supportCenter } from '@/features/support-center/translation/support-cen
 import { termAndConditions } from '@/features/termAndConditions/translation/termAndConditions.en';
 import { topic } from '@/features/topics/translation/topic.en';
 import { publisherDetail } from '@/features/author/translation/publisherDetail.en';
-import { publishers } from '@/features/publishers/translation/publishers.en';
 import { attendance } from '@/features/attendance/translation/attendance.en';
 
 export const en = {

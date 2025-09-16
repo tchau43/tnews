@@ -43,7 +43,7 @@ export const initI18n = () => {
       'home',
       'auth',
       'publishers',
-      'attendance'
+      'attendance',
       'publisherDetail',
       'post',
     ],

@@ -66,7 +66,7 @@ export const vi = {
     },
   },
   explore,
-  attendance
+  attendance,
   publishers,
   publisherDetail,
   post,
