@@ -99,41 +99,38 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       },
     });
 
-    const CustomBackdrop = useCallback(
-      ({ animatedIndex, style }: BottomSheetBackdropProps) => {
-        const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
-        
-        const animatedProps = useAnimatedProps(() => {
-          const intensity = interpolate(
-            animatedIndex.value,
-            [-1, 0],
-            [0, 20],
-            Extrapolation.CLAMP
-          );
-          
-          return {
-            intensity,
-          };
-        });
-
-        return (
-          <>
-            <AnimatedBlurView
-              animatedProps={animatedProps}
-              tint={dark ? 'dark' : 'light'}
-              style={[StyleSheet.absoluteFillObject, style]}
-            />
-            <Pressable
-              style={[StyleSheet.absoluteFillObject]}
-              onPress={() =>
-                enableBackdropClose && bottomSheetModalRef.current?.close()
-              }
-            />
-          </>
+    const CustomBackdrop = ({ animatedIndex, style }: BottomSheetBackdropProps) => {
+      const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
+      
+      const animatedProps = useAnimatedProps(() => {
+        const intensity = interpolate(
+          animatedIndex.value,
+          [-1, 0],
+          [0, 20],
+          Extrapolation.CLAMP
         );
-      },
-      [enableBackdropClose, dark],
-    );
+        
+        return {
+          intensity,
+        };
+      });
+
+      return (
+        <>
+          <AnimatedBlurView
+            animatedProps={animatedProps}
+            tint={dark ? 'dark' : 'light'}
+            style={[StyleSheet.absoluteFillObject, style]}
+          />
+          <Pressable
+            style={[StyleSheet.absoluteFillObject]}
+            onPress={() =>
+              enableBackdropClose && bottomSheetModalRef.current?.close()
+            }
+          />
+        </>
+      );
+    };
 
     const calculatedTopInset = useMemo(() => {
       return topInset !== undefined ? topInset : insets.top;

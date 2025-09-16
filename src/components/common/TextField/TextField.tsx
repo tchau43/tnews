@@ -72,20 +72,13 @@ const TextField = forwardRef<any, TextFieldProps>(
     const onLayout = (e: LayoutChangeEvent) => {
       onLayoutProp?.(e);
     };
-    const placeholderTimer = useRef<number>(null);
+    const placeholderTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const displayedValue =
       mask && value
         ? rnmtMask(value, mask.pattern, mask.type, mask.options)
         : value?.toString();
 
-    // Initialize placeholder on mount
-    useEffect(() => {
-      const placeholderProp = props.placeholder;
-      if (placeholderProp && (!value || value.length === 0)) {
-        setPlaceholder(placeholderProp);
-      }
-    }, []);
 
     useEffect(() => {
       if (!isFocused) {
@@ -95,10 +88,7 @@ const TextField = forwardRef<any, TextFieldProps>(
           if (!value || value.length === 0) {
             setPlaceholder(placeholderProp);
           } else {
-            placeholderTimer.current = setTimeout(
-              () => setPlaceholder(placeholderProp),
-              50,
-            ) as unknown as number;
+            placeholderTimer.current = setTimeout(() => setPlaceholder(placeholderProp), 50);
           }
         }
       } else {
@@ -108,6 +98,7 @@ const TextField = forwardRef<any, TextFieldProps>(
       return () => {
         if (placeholderTimer.current) {
           clearTimeout(placeholderTimer.current);
+          placeholderTimer.current = null;
         }
       };
     }, [isFocused, label, props.placeholder, value]);

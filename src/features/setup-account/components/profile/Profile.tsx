@@ -15,7 +15,6 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 type ProfileForm = {
   fullName: string;
-  username: string;
   bio: string;
 };
 
@@ -28,7 +27,6 @@ export default function ProfileScreen() {
   const { control, handleSubmit } = useForm<ProfileForm>({
     defaultValues: {
       fullName: '',
-      username: '',
       bio: '',
     },
   });
@@ -50,7 +48,7 @@ export default function ProfileScreen() {
           keyboardShouldPersistTaps='handled'
           keyboardDismissMode='interactive'
           contentContainerStyle={{
-            // paddingHorizontal: 20,
+            paddingHorizontal: 20,
             paddingTop: 40,
             paddingBottom: 24 + bottom,
           }}
