@@ -1,6 +1,4 @@
-import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 import { Box } from '@/components/common/Layout/Box';
-import { Text } from '@/components/common/Text/Text';
 import React, { useRef, useState, useCallback, useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StyleSheet, Animated, useWindowDimensions } from 'react-native';
@@ -35,15 +33,6 @@ export default function OnboardingPager() {
       }
     },
   ).current;
-
-  const goBack = useCallback(() => {
-    if (activeIndex > 0) {
-      listRef.current?.scrollToIndex({
-        index: activeIndex - 1,
-        animated: true,
-      });
-    }
-  }, [activeIndex]);
 
   const goNext = useCallback(() => {
     if (activeIndex < total - 1) {
@@ -111,9 +100,6 @@ export default function OnboardingPager() {
           />
         </Box>
       </Box>
-      <Box my={24} paddingX={24.5}>
-        <GoBackButton onBack={goBack} />
-      </Box>
 
       <Animated.FlatList
         ref={listRef}
@@ -140,12 +126,6 @@ export default function OnboardingPager() {
     </Box>
   );
 }
-
-const DemoStep = ({ onNext }: { onNext: () => void }) => (
-  <Box width='100%'>
-    <Text>You’re ready to go 🎉</Text>
-  </Box>
-);
 
 const styles = StyleSheet.create({
   progressFill: {

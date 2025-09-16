@@ -30,7 +30,6 @@ export default function AccountScreen() {
   const handleConfirmLogout = useCallback(async () => {
     try {
       setShowLogoutDialog(false);
-      // Add your logout logic here
       console.log('User logged out');
     } catch (e) {
       console.warn('Logout failed', e);
@@ -46,7 +45,6 @@ export default function AccountScreen() {
       <Box flex={1}>
         <UserProfile name='John Doe' email='johndoe@example.com' />
         <Box
-          // mt={32}
           py={32}
           backgroundColor={colors.background}
           borderTopLeftRadius={16}
@@ -132,6 +130,7 @@ export default function AccountScreen() {
                   label={t('items.deleteAccount')}
                   href='/account/delete-account'
                 />
+
                 <Item
                   icon='Logout05'
                   label={t('items.logout')}
