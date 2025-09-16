@@ -1,6 +1,5 @@
-import React, { useRef } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useTheme } from '@react-navigation/native';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Box } from '@/components/common/Layout/Box';
@@ -10,7 +9,7 @@ import { FontSize } from '@/theme/fonts';
 import Button from '@/components/common/Button';
 import ChevronDownIcon from '@/assets/icons/ChevronDownIcon';
 import CountryPickerSheet, {
-  CountryPickerSheetRef,
+  type CountryPickerSheetRef,
 } from '@/components/common/CountryPickerSheet/CountryPickerSheet';
 import { COUNTRIES } from '@/constants/country';
 
@@ -22,6 +21,11 @@ const Country = ({ onNext }: { onNext: () => void }) => {
   const { colors: themeColors } = useTheme();
 
   const pickerRef = useRef<CountryPickerSheetRef>(null);
+
+  const selectedCountry = useMemo(
+    () => COUNTRIES.find(item => item.code === countryCode),
+    [countryCode],
+  );
 
   return (
     <Box height={'100%'} flex={1} mt={16}>
@@ -64,10 +68,10 @@ const Country = ({ onNext }: { onNext: () => void }) => {
           {countryCode ? (
             <Box flexDirection='row' alignItems='center' gap={8}>
               <Text fontSize={FontSize.MEDIUM} color={themeColors.text}>
-                {COUNTRIES.find(item => item.code === countryCode)?.flag}
+                {selectedCountry?.flag}
               </Text>
               <Text color={themeColors.textSecondary}>
-                {COUNTRIES.find(item => item.code === countryCode)?.name}
+                {selectedCountry?.name}
               </Text>
             </Box>
           ) : (
@@ -83,6 +87,7 @@ const Country = ({ onNext }: { onNext: () => void }) => {
           ref={pickerRef}
           onSelect={item => {
             setCountryCode(item.code);
+            pickerRef.current?.close();
           }}
         />
       </Box>
