@@ -1,11 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
-import type { ILeaveRequest } from '../types/types';
+import { useMutation } from '@tanstack/react-query';
+import type { ILeaveRequest, SearchLeaveRequestParams } from '../types/types';
 import { getLeaveRequests } from '../api/getLeaveRequests';
 
-export function useLeaveRequestsQuery(variables: { time: string }) {
-  const { time } = variables;
-  return useQuery<ILeaveRequest[], Error>({
-    queryKey: ['leaveRequests', time],
-    queryFn: () => getLeaveRequests({ time }),
+export function useLeaveRequestsMutation() {
+  return useMutation<ILeaveRequest[], Error, SearchLeaveRequestParams>({
+    mutationFn: getLeaveRequests,
   });
 }

@@ -1,3 +1,5 @@
+import { SearchParams } from '@/types/api';
+
 export interface ILeaveRequest {
   id: number;
   reason: string;
@@ -25,3 +27,8 @@ export const STATUS = {
 export type Status = keyof typeof STATUS;
 
 export type Duration = 'morning' | 'afternoon' | 'allDay';
+
+export interface SearchLeaveRequestParams extends SearchParams {
+  filter?: 'this_month' | 'last_month' | 'last_three_months' | 'this_year';
+  status?: Status;
+}

@@ -18,3 +18,12 @@ export interface User {
   name: string;
   phone: string | null;
 }
+
+export interface SearchParams {
+  afterCursor?: string;
+  beforeCursor?: string;
+  limit?: number;
+  q?: string;
+  sortBy?: string;
+  order?: string;
+}
