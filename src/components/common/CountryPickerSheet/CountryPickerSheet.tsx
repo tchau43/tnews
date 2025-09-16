@@ -28,7 +28,7 @@ export interface CountryPickerSheetRef {
 }
 
 export interface CountryPickerSheetProps {
-  onSelect: (item: { dial_code: string; flag: string }) => void;
+  onSelect: (item: { dial_code: string; flag: string; code: string }) => void;
   onClose?: () => void;
   title?: string;
 }
@@ -69,7 +69,11 @@ const CountryPickerSheet = forwardRef<
   const renderCountryItem = ({ item }: { item: Country }) => (
     <TouchableOpacity
       onPress={() => {
-        onSelect({ dial_code: item.dial_code, flag: item.flag });
+        onSelect({
+          dial_code: item.dial_code,
+          flag: item.flag,
+          code: item.code,
+        });
         bottomSheetRef.current?.close();
       }}
       style={{ backgroundColor: colors.background, paddingVertical: 12 }}
@@ -97,56 +101,61 @@ const CountryPickerSheet = forwardRef<
     </TouchableOpacity>
   );
 
-    return (
-      <BottomSheet
-        ref={bottomSheetRef}
-        contentMode='flatlist'
-        // snapPoints={['50%']}
-        data={filteredCountries}
-        renderItem={renderCountryItem}
-        keyboardBehavior="extend"
-        keyboardBlurBehavior="restore"
-        android_keyboardInputMode="adjustResize"
-        onDismiss={() => {
-          onClose?.();
-          setSearchValue(''); 
-        }}
-        flatListProps={{
-          keyExtractor: (item: Country) => item.code,
-          showsVerticalScrollIndicator: false,
-          stickyHeaderIndices: [0],
-          ListHeaderComponent: (
-            <Box backgroundColor={colors.card}>
-               <Box px={16} pt={12} pb={12}>
-                 <TextField
-                   value={searchValue}
-                   onChangeText={setSearchValue}
-                   placeholder={t('countryPicker.searchPlaceholder')}
-                   left={<Search01 size={24} color={colors.text} style={{ marginLeft: 4 }}/>}
-                   containerStyle={{ marginBottom: 0 }}
-                   innerInputWrapper={{
-                     backgroundColor: colors.surface,
-                     borderRadius: 100,
-                     height: 52,
-                     paddingHorizontal: 12,
-                     borderWidth: 0,
-                   }}
-                 />
-               </Box>
+  return (
+    <BottomSheet
+      ref={bottomSheetRef}
+      contentMode='flatlist'
+      // snapPoints={['50%']}
+      data={filteredCountries}
+      renderItem={renderCountryItem}
+      keyboardBehavior='extend'
+      keyboardBlurBehavior='restore'
+      android_keyboardInputMode='adjustResize'
+      onDismiss={() => {
+        onClose?.();
+        setSearchValue('');
+      }}
+      flatListProps={{
+        keyExtractor: (item: Country) => item.code,
+        showsVerticalScrollIndicator: false,
+        stickyHeaderIndices: [0],
+        ListHeaderComponent: (
+          <Box backgroundColor={colors.card}>
+            <Box px={16} pt={12} pb={12}>
+              <TextField
+                value={searchValue}
+                onChangeText={setSearchValue}
+                placeholder={t('countryPicker.searchPlaceholder')}
+                left={
+                  <Search01
+                    size={24}
+                    color={colors.text}
+                    style={{ marginLeft: 4 }}
+                  />
+                }
+                containerStyle={{ marginBottom: 0 }}
+                innerInputWrapper={{
+                  backgroundColor: colors.surface,
+                  borderRadius: 100,
+                  height: 52,
+                  paddingHorizontal: 12,
+                  borderWidth: 0,
+                }}
+              />
             </Box>
-          ),
-          ListEmptyComponent: (
-            <Box py={20} alignItems='center'>
-              <Text fontSize={FontSize.LARGE} color={colors.textSecondary}>
-                {t('countryPicker.noResultsFound')}
-              </Text>
-            </Box>
-          ),
-        }}
-      />
-    );
-  },
-);
+          </Box>
+        ),
+        ListEmptyComponent: (
+          <Box py={20} alignItems='center'>
+            <Text fontSize={FontSize.LARGE} color={colors.textSecondary}>
+              {t('countryPicker.noResultsFound')}
+            </Text>
+          </Box>
+        ),
+      }}
+    />
+  );
+});
 
 CountryPickerSheet.displayName = 'CountryPickerSheet';
 

@@ -5,6 +5,7 @@ import { useWindowDimensions } from 'react-native';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import type { Step } from '../types/setup-account';
+import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 
 export function ScreenItem({ item }: { item: Step }) {
   const { colors: themeColors } = useTheme();
@@ -12,6 +13,8 @@ export function ScreenItem({ item }: { item: Step }) {
 
   return (
     <Box width={width} paddingX={24}>
+      <Box my={24}>{Number(item.key) !== 1 && <GoBackButton />}</Box>
+
       {item?.title && (
         <Text fontWeight='semibold' fontSize={24}>
           {item.title}
@@ -26,7 +29,7 @@ export function ScreenItem({ item }: { item: Step }) {
           {item.subTitle}
         </Text>
       )}
-      
+
       <Box flex={1}>
         <item.render />
       </Box>
