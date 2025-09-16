@@ -22,7 +22,6 @@ export function TrendingNewsSection({
         alignItems='center'
         justifyContent='space-between'
         marginY={18}
-        paddingX={24}
       >
         <Text fontSize={18} fontWeight='semibold' color={colors.text}>
           {title}

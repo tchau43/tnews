@@ -26,7 +26,7 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
   const { t } = useTranslation('home');
 
   return (
-    <Box paddingX={24} flex={1}>
+    <Box flex={1}>
       {title && (
         <Box
           flexDirection='row'
