@@ -1,7 +1,4 @@
-import { Header } from '@/components/common/Header/Header';
-import { MoreButton } from '@/components/common/Header/HeaderMoreButton';
 import { Box } from '@/components/common/Layout/Box';
-import { Text } from '@/components/common/Text/Text';
 import FloatingActionBar from '@/features/news/components/ActionBar/FloatingActionBar';
 import NewsDetailDisplaySheet from '@/features/news/components/DisplaySetting/NewsDetailDisplaySheet';
 import NewsDetailMenu from '@/features/news/components/Menu/NewsDetailMenu';
@@ -9,7 +6,7 @@ import ModalAuthentication from '@/features/news/components/Modal/ModalAuthentic
 import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
 import type { UpNextItemType } from '@/features/news/components/UpNextList/UpNextList';
 import UpNextList from '@/features/news/components/UpNextList/UpNextList';
-import { ExploreThemeBg } from '@/features/news/types/type';
+import type { ExploreThemeBg } from '@/features/news/types/type';
 import { useNewsDetailZustand } from '@/store/newsDetailZustand';
 import { darkTheme, lightTheme } from '@/theme';
 import type { FontKey } from '@/types/fonts';
@@ -25,23 +22,38 @@ import React, {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import Animated, { FadeInUp, FadeOutDown } from 'react-native-reanimated';
 
+import { Header } from '@/components/common/Header/Header';
+import { MoreButton } from '@/components/common/Header/HeaderMoreButton';
+import { useDeleteBookmarks } from '@/features/news/hooks/useDeleteBookmarks';
+import { useDeleteReactions } from '@/features/news/hooks/useDeleteReactions';
+import { useGetNewsDetails } from '@/features/news/hooks/useGetNewsDetails';
+import { useGetReactions } from '@/features/news/hooks/useGetReactions';
+import { usePostBookmark } from '@/features/news/hooks/usePostBookmarks';
+import { usePostReactions } from '@/features/news/hooks/usePostReactions';
+import { useBookmarks } from '@/features/saved/hooks/useBookmarks';
 import {
   Alert,
   Image,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
   Pressable,
   ScrollView,
   Share,
   useWindowDimensions,
 } from 'react-native';
 import RenderHtml from 'react-native-render-html';
+
 const NewsDetailsScreen = () => {
-  const { colorScheme } = useNewsDetailZustand();
+  const { colorScheme, overide } = useNewsDetailZustand();
   const localTheme = useMemo(
     () => (colorScheme === 'dark' ? darkTheme : lightTheme),
     [colorScheme],
   );
-
+  if (overide == false) {
+    return <NewsDetailsContent />;
+  }
   return (
     <ThemeProvider value={localTheme}>
       <NewsDetailsContent />
@@ -60,6 +72,7 @@ const NewsDetailsContent = () => {
     colorScheme,
     setColorScheme,
     reset,
+    setOveride,
   } = useNewsDetailZustand();
   const { t } = useTranslation('newsdetails');
   // UI controls
@@ -117,17 +130,84 @@ const NewsDetailsContent = () => {
   const displaySheetRef = useRef<BottomSheetModal>(null);
 
   const [social, setSocial] = useState({
-    heart: false,
-    like: false,
+    react: false,
+    bookmark: false,
+    reactCount: 0,
+  });
+  // const id = '172220fd-a913-4940-9180-046cec43dc29';
+  const id = '414e40a2-6154-481a-8ccf-d87ed8a7dfd3';
+  const userId = '047eb7b9-e2a7-41b9-9126-5c077665eafc';
+  const bookmarkId = 'fd5e47ef-9d39-4b85-a6ba-4a5c4b8215bf';
+
+  const dataAddReaction = {
+    postId: id,
+    type: 'like',
+  };
+
+  const { mutate: addBookmark } = usePostBookmark();
+  const { mutate: deleteBookmark } = useDeleteBookmarks();
+  const { mutate: addReaction } = usePostReactions();
+  const { mutate: deleteReaction } = useDeleteReactions();
+  const {
+    data: reactionsData,
+    isLoading,
+    error,
+  } = useGetReactions({
+    reactionsId: id,
   });
 
-  const handleChangeSocial = (name: keyof typeof social) => {
-    if (name == 'heart' && social.heart == false) {
-      setHeartCount(heartCount + 1);
-    } else if (name == 'heart' && social.heart == true) {
-      setHeartCount(heartCount - 1);
+  const { data: bookmarksData } = useBookmarks({ limit: 10 });
+  const isBookmarked = useMemo(
+    () => !!bookmarksData?.data?.some(b => b.post.id === String(id)),
+    [bookmarksData, id],
+  );
+  const { data: newsDetailsData } = useGetNewsDetails({
+    postId: id,
+    userId: userId,
+  });
+  console.log('🚀 ~ NewsDetailsContent ~ newsDetailsData:', newsDetailsData);
+
+  useEffect(() => {
+    if (newsDetailsData?.data) {
+      setSocial({
+        react: newsDetailsData.data.isReacted || false,
+        bookmark: newsDetailsData.data.isBookmarked || false, // mình đoán đúng tên field
+        reactCount: newsDetailsData.data.reactionCount || 0,
+      });
     }
-    setSocial(pre => ({ ...pre, [name]: !pre[name] }));
+  }, [newsDetailsData]);
+
+  useEffect(() => {
+    setSocial(prev => ({ ...prev, bookmark: isBookmarked }));
+  }, [isBookmarked]);
+
+  const handleToggleBookMark = () => {
+    console.log('0');
+    if (!social.bookmark) {
+      console.log(social.bookmark);
+      console.log('2');
+      addBookmark(String(id), {
+        onSuccess: () => setSocial(prev => ({ ...prev, bookmark: true })),
+      });
+    } else {
+      deleteBookmark(String(bookmarkId), {
+        onSuccess: () => setSocial(prev => ({ ...prev, bookmark: false })),
+      });
+    }
+  };
+
+  const handleToggleReactions = () => {
+    if (!social.react) {
+      console.log('🚀 ~ handleToggleReactions ~ social.react:', social.react);
+      console.log('---------------------------------------------------------');
+      addReaction(dataAddReaction, {
+        onSuccess: () => setSocial(prev => ({ ...prev, react: true })),
+      });
+    } else {
+      deleteReaction(dataAddReaction, {
+        onSuccess: () => setSocial(prev => ({ ...prev, react: false })),
+      });
+    }
   };
 
   const handleBack = () => {
@@ -157,9 +237,7 @@ const NewsDetailsContent = () => {
   };
 
   const handleShowDisplay = useCallback(() => {
-    // setFont(fontFamily);
     setShowMenu(false);
-
     displaySheetRef.current?.present();
   }, []);
 
@@ -191,6 +269,7 @@ const NewsDetailsContent = () => {
   // hàm setBg yêu cầu type ExploreThemeBg =>  themToColorMap phải trả về ExploreThemBg anh à :<
 
   const handleApply = () => {
+    setOveride(true);
     setFontFamily(font);
     setBackgroundColor(bg);
     setValue(currentValue);
@@ -199,7 +278,7 @@ const NewsDetailsContent = () => {
       setColorScheme(selectedTheme as 'light' | 'dark');
     }
 
-    // closeDisplay();
+    closeDisplay();
   };
 
   useEffect(() => {
@@ -232,11 +311,26 @@ const NewsDetailsContent = () => {
     }
   };
 
+  const [showSocial, setShowSocial] = useState(true);
+  const scrollRef = useRef(0);
+
+  const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const scrollY = e.nativeEvent.contentOffset.y;
+
+    if (scrollY > scrollRef.current) {
+      setShowSocial(false);
+    } else {
+      setShowSocial(true);
+    }
+
+    scrollRef.current = scrollY;
+  };
+
   return (
-    <>
-      <Box pb={20} pt={40} px={24} backgroundColor={colors.backgroundNews}>
+    <Box flex={1}>
+      <Box backgroundColor={colors.backgroundNews}>
         <Header
-          title='News Details'
+          title={t('newsDetails')}
           showBackButton={true}
           showMore={true}
           rightComponent={<MoreButton onPressIn={handleShowMenu} />}
@@ -270,20 +364,25 @@ const NewsDetailsContent = () => {
           </Box>
         </>
       )}
-      <ScrollView>
+      <ScrollView
+        style={{ flex: 1, backgroundColor: colors.backgroundNews }}
+        contentInsetAdjustmentBehavior='never'
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
+      >
         <Box
           bgColor={colors.backgroundNews}
           w='100%'
           h='100%'
           px={24}
-          pb={20}
+          py={20}
           position='relative'
         >
           {/* Content */}
           <Box>
             <Box marginBottom={24}>
               <Image
-                source={require('@/assets/images/newDetails1.png')}
+                source={{ uri: newsDetailsData?.data?.imageUrl }}
                 style={{ width: '100%', height: 224, borderRadius: 16 }}
                 resizeMode='cover'
               />
@@ -294,6 +393,11 @@ const NewsDetailsContent = () => {
                 <Box flexDirection='row' alignItems='center'>
                   <Image
                     source={require('@/assets/images/iconNews.png')}
+                    // source={
+                    //   newsDetailsData?.data?.sourceUrl
+                    //     ? { uri: newsDetailsData.data.sourceUrl }
+                    //     : require('@/assets/images/iconNews.png')
+                    // }
                     style={{
                       width: 24,
                       height: 24,
@@ -308,20 +412,8 @@ const NewsDetailsContent = () => {
                       fontWeight='bold'
                       color={colors.text}
                     >
-                      BBC News
+                      {newsDetailsData?.data?.source || ''}
                     </NewsDetailText>
-                  </Box>
-                  <Box>
-                    {/* <NewsDetailText
-                      fontSize={16}
-                      fontWeight='bold'
-                      color={colors.link}
-                    >
-                      {t('following')}
-                    </NewsDetailText> */}
-                    <Text fontSize={16} fontWeight='bold' color={colors.link}>
-                      {t('following')}
-                    </Text>
                   </Box>
                 </Box>
                 <Box>
@@ -330,8 +422,7 @@ const NewsDetailsContent = () => {
                     fontWeight='bold'
                     color={colors.text}
                   >
-                    Dưỡng Hamiltonnnn feels &apos;invigorated&apos; ahead of new
-                    F1 season for Ferrari
+                    Dưỡng feels &apos;invigorated&apos; ahead of new F1 season
                   </NewsDetailText>
                 </Box>
               </Box>
@@ -341,7 +432,7 @@ const NewsDetailsContent = () => {
           <Box mb={16}>
             <RenderHtml
               contentWidth={width}
-              source={{ html: htmlContent }}
+              source={{ html: newsDetailsData?.data.content || htmlContent }}
               defaultTextProps={{ selectable: true }}
               tagsStyles={{
                 p: {
@@ -398,6 +489,7 @@ const NewsDetailsContent = () => {
           setBg(themeToColorMap[colorScheme] as ExploreThemeBg);
         }}
         onReset={() => {
+          setOveride(true);
           setFontFamily('Inter');
           setColorScheme('light');
           setFontScale(1);
@@ -411,14 +503,19 @@ const NewsDetailsContent = () => {
       />
 
       {/* Floating Action Bar */}
-      <FloatingActionBar
-        onHeartPress={() => handleChangeSocial('heart')}
-        onBookmarkPress={() => handleChangeSocial('like')}
-        heartCount={heartCount}
-        isLiked={social.heart}
-        isBookmarked={social.like}
-      />
-    </>
+      {showSocial && (
+        <Animated.View entering={FadeInUp} exiting={FadeOutDown}>
+          <FloatingActionBar
+            onHeartPress={() => handleToggleReactions()}
+            onBookmarkPress={() => handleToggleBookMark()}
+            // heartCount={likeData?.data.count}
+            heartCount={social.reactCount || 0}
+            isLiked={social.react}
+            isBookmarked={social.bookmark}
+          />
+        </Animated.View>
+      )}
+    </Box>
   );
 };
 

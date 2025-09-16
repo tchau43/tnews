@@ -5,4 +5,6 @@ export const explore = {
   suggestedCreator: 'Suggested Creator',
   seeAll: 'See All',
   by: 'by',
+  minsRead_one: '{{count}} min read',
+  minsRead_other: '{{count}} mins read',
 };

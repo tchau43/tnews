@@ -1,7 +1,7 @@
 export const newsdetails = {
   following: 'Đang theo dõi',
   upNext: 'Tiếp theo',
-  newsDetails: 'Chi tiết tin',
+  newsDetails: 'Chi tiết tin tức',
 
   hoursAgo_one: '{{count}} giờ trước',
   hoursAgo_other: '{{count}} giờ trước',
@@ -23,5 +23,3 @@ export const newsdetails = {
   unlockMore: 'Mở khoá thêm tính năng',
   toAccessThis: 'Để dùng tính năng này, hãy đăng nhập vào tài khoản',
 };
-
-
