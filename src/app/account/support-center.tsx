@@ -3,9 +3,9 @@ import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import { FAQAccordion } from '@/features/support-center/components/FAQAccordion';
-import { SearchBar } from '@/features/support-center/components/SearchBar';
-import type { FAQItem } from '@/features/support-center/types';
+import { FAQAccordion } from '@/features/account/support-center/components/FAQAccordion';
+import { SearchBar } from '@/features/account/support-center/components/SearchBar';
+import type { FAQItem } from '@/features/account/support-center/types';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 

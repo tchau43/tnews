@@ -45,6 +45,8 @@ export const lightColors = {
   rank1: colors.error[50],
   rank2: colors.warning[100],
 
+  toggleInactive: colors.greyscale[50],
+
   follow: {
     text: colors.white,
     border: 'transparent',
@@ -98,6 +100,8 @@ export const darkColors: ColorType = {
   rank1Bg: colors.blue[600],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  toggleInactive: colors.greyscale[200],
 
   follow: {
     text: colors.white,
@@ -153,6 +157,8 @@ export const lightColorsInternal: ColorType = {
   rank1: colors.error[50],
   rank2: colors.warning[100],
 
+  toggleInactive: colors.greyscale[50],
+
   follow: {
     text: colors.white,
     border: 'transparent',
@@ -206,6 +212,8 @@ export const darkColorsInternal: ColorType = {
   rank1Bg: colors.orange[6],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+
+  toggleInactive: colors.greyscale[200],
 
   follow: {
     text: colors.white,

@@ -1,3 +1,4 @@
+import 'react-native-gesture-handler';
 import { initI18n } from '@/i18n/config';
 import { queryClient } from '@/lib/react-query';
 import { darkTheme, lightTheme } from '@/theme';
@@ -11,18 +12,18 @@ import { useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
+import { useThemeStore } from '@/store/themeStore';
 
 initI18n();
-void SplashScreen.preventAutoHideAsync().catch(() => {});
+void SplashScreen.preventAutoHideAsync().catch(() => { });
 
 function SplashFallback() {
   useEffect(
     () => () => {
-      SplashScreen.hideAsync().catch(() => {});
+      SplashScreen.hideAsync().catch(() => { });
     },
     [],
   );
@@ -31,6 +32,7 @@ function SplashFallback() {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const themeMode = useThemeStore(s => s.themeMode);
 
   return (
     <>
@@ -42,12 +44,16 @@ export default function RootLayout() {
             <SafeAreaProvider>
               <QueryClientProvider client={queryClient}>
                 <ThemeProvider
-                  value={colorScheme === 'dark' ? darkTheme : lightTheme}
+                  value={
+                    (themeMode === 'system' ? colorScheme === 'dark' : themeMode === 'dark')
+                      ? darkTheme
+                      : lightTheme
+                  }
                 >
                   <BottomSheetModalProvider>
                     <Stack
                       screenOptions={{ headerShown: false }}
-                      // initialRouteName='setup_account'
+                    // initialRouteName='setup_account'
                     >
                       <Stack.Screen name='index' />
                       <Stack.Screen name='onboarding' />

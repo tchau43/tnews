@@ -39,7 +39,7 @@ export const termAndConditions = {
     privacy: {
       title: '5. Privacy',
       content:
-        'Your use of Teaser News is also governed by our Privacy Policy, which explains how we collect and protect your data.',
+        'Your use of Teaser News is also governed by our Privacy & Policy, which explains how we collect and protect your data.',
     },
 
     limitationOfLiability: {

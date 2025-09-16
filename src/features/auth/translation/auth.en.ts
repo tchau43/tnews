@@ -34,7 +34,7 @@ export const auth = {
       continueWithDiscord: 'Continue with Discord',
       byRegistering: 'By registering you agree to',
       termsAndConditions: 'Terms & Conditions',
-      privacyPolicy: 'Privacy Policy',
+      privacyPolicy: 'Privacy & Policy',
       and: 'and',
     },
     forgotPasswordScreen: {
