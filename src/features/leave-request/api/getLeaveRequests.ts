@@ -1,4 +1,4 @@
-import type { ILeaveRequest, SearchLeaveRequestParams } from '../types/types';
+import type { LeaveRequest, SearchLeaveRequestParams } from '../types/types';
 import apiManager from '@/managers/APIManager';
 
 export const getLeaveRequests = async ({
@@ -10,7 +10,7 @@ export const getLeaveRequests = async ({
   order,
   filter,
   status,
-}: SearchLeaveRequestParams): Promise<ILeaveRequest[]> => {
+}: SearchLeaveRequestParams): Promise<LeaveRequest[]> => {
   const params = new URLSearchParams();
 
   if (afterCursor) params.append('afterCursor', afterCursor);
@@ -22,8 +22,8 @@ export const getLeaveRequests = async ({
   if (filter) params.append('filter', filter);
   if (status) params.append('status', status);
 
-  const { response, error } = await apiManager.get<ILeaveRequest[]>(
-    '/api/posts/trending',
+  const { response, error } = await apiManager.get<LeaveRequest[]>(
+    '/api/leave-request',
     { params },
   );
 
