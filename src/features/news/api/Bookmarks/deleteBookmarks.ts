@@ -1,4 +1,4 @@
-import { apiClient } from '@/lib/axios';
+import apiClient from '@/lib/axios';
 import type { ApiResponse } from '../../../saved/types/api';
 import type { Bookmark } from '../../types/api';
 

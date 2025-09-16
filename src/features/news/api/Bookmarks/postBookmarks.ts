@@ -1,5 +1,5 @@
 import type { ApiResponse, Bookmark } from '@/features/saved/types/api';
-import { apiClient } from '@/lib/axios';
+import apiClient from '@/lib/axios';
 
 export const postBookmark = async (
   postId: string,

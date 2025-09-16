@@ -1,9 +1,9 @@
 import { ApiResponse } from '@/features/saved/types/api';
-import { apiClient } from '@/lib/axios';
-import { getParamsPostReactions, Reactions } from './../../../saved/types/api';
+import apiClient from '@/lib/axios';
+import { GetParamsPostReactions, Reactions } from './../../../saved/types/api';
 
 export const deleteReactions = async (
-  params: getParamsPostReactions,
+  params: GetParamsPostReactions,
 ): Promise<ApiResponse<Reactions>> => {
   const { data } = await apiClient.delete<ApiResponse<Reactions>>(
     `/api/reactions`,

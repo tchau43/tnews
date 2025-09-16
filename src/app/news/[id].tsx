@@ -1,5 +1,4 @@
 import { Box } from '@/components/common/Layout/Box';
-import { Text } from '@/components/common/Text/Text';
 import FloatingActionBar from '@/features/news/components/ActionBar/FloatingActionBar';
 import NewsDetailDisplaySheet from '@/features/news/components/DisplaySetting/NewsDetailDisplaySheet';
 import NewsDetailMenu from '@/features/news/components/Menu/NewsDetailMenu';
@@ -52,10 +51,7 @@ const NewsDetailsScreen = () => {
     () => (colorScheme === 'dark' ? darkTheme : lightTheme),
     [colorScheme],
   );
-
-  useEffect(() => {}, [overide]);
-
-  if (overide === false) {
+  if (overide == false) {
     return <NewsDetailsContent />;
   }
   return (
@@ -141,7 +137,7 @@ const NewsDetailsContent = () => {
   // const id = '172220fd-a913-4940-9180-046cec43dc29';
   const id = '414e40a2-6154-481a-8ccf-d87ed8a7dfd3';
   const userId = '047eb7b9-e2a7-41b9-9126-5c077665eafc';
-  const bookmarkId = '2ec3d85a-d7bd-48fd-bdb9-24426b0c03ac';
+  const bookmarkId = 'fd5e47ef-9d39-4b85-a6ba-4a5c4b8215bf';
 
   const dataAddReaction = {
     postId: id,
@@ -321,14 +317,10 @@ const NewsDetailsContent = () => {
   const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollY = e.nativeEvent.contentOffset.y;
 
-    if (scrollY < 200) {
-      setShowSocial(true);
+    if (scrollY > scrollRef.current) {
+      setShowSocial(false);
     } else {
-      if (scrollY > scrollRef.current) {
-        setShowSocial(false);
-      } else {
-        setShowSocial(true);
-      }
+      setShowSocial(true);
     }
 
     scrollRef.current = scrollY;
@@ -422,11 +414,6 @@ const NewsDetailsContent = () => {
                     >
                       {newsDetailsData?.data?.source || ''}
                     </NewsDetailText>
-                  </Box>
-                  <Box>
-                    <Text fontSize={16} fontWeight='bold' color={colors.link}>
-                      • {t('following')}
-                    </Text>
                   </Box>
                 </Box>
                 <Box>

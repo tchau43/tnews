@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL;
+const API_BASE_URL = process.env.EXPO_PUBLIC_BASE_URL;
 const EXPO_PUBLIC_DEV_TOKEN = process.env.EXPO_PUBLIC_DEV_TOKEN;
 
 const baseConfig = {
@@ -13,14 +13,12 @@ const baseConfig = {
   },
 };
 
-// ✅ Export default để khớp với import trong các file khác
 export default axios.create({
   baseURL: `${API_BASE_URL}`,
   ...baseConfig,
 });
 
-// ✅ Hoặc export named để khớp với tên đang dùng
-export const apiClient = axios.create({
-  baseURL: `${API_BASE_URL}`,
-  ...baseConfig,
-});
+// export const apiClient = axios.create({
+//   baseURL: `${API_BASE_URL}`,
+//   ...baseConfig,
+// });

@@ -1,8 +1,8 @@
 import { ApiResponse } from '@/features/home/types';
-import { getParamsPostReactions, Reactions } from '@/features/saved/types/api';
-import { apiClient } from '@/lib/axios';
+import { GetParamsPostReactions, Reactions } from '@/features/saved/types/api';
+import apiClient from '@/lib/axios';
 export const postReactions = async (
-  params: getParamsPostReactions,
+  params: GetParamsPostReactions,
 ): Promise<ApiResponse<Reactions>> => {
   console.log(params);
   const { data } = await apiClient.post<ApiResponse<Reactions>>(

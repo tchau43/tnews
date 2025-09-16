@@ -1,6 +1,7 @@
 import { FontLoader } from '@/components/common/FontLoader/FontLoader';
 import { initI18n } from '@/i18n/config';
 import { queryClient } from '@/lib/react-query';
+import { useNewsDetailZustand } from '@/store/newsDetailZustand';
 import { useThemeStore } from '@/store/themeStore';
 import { darkTheme, lightTheme } from '@/theme';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
@@ -33,7 +34,10 @@ function SplashFallback() {
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const themeMode = useThemeStore(s => s.themeMode);
-
+  const { setOveride } = useNewsDetailZustand();
+  useEffect(() => {
+    setOveride(false);
+  }, [themeMode]);
   return (
     <>
       <Suspense fallback={<SplashFallback />}>

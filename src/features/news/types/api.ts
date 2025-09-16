@@ -41,7 +41,7 @@ export type User = {
   phone: string | null;
 };
 
-export type getRequestBody = {
+export type GetRequestBody = {
   postId: string;
 };
 

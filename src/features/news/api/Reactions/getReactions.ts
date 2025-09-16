@@ -1,6 +1,6 @@
 import type { ApiResponse, Reactions } from '@/features/saved/types/api';
 import { GetReactionsParams } from '@/features/saved/types/api';
-import { apiClient } from '@/lib/axios';
+import apiClient from '@/lib/axios';
 export type params = {
   reactionsId: string;
   type?: string;

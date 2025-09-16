@@ -64,7 +64,7 @@ const NewsCard = ({
           </Text>
 
           <Text fontSize={12} color={colors.textSecondary}>
-            {t('minsRead_other', { count: readMins })}
+            {t('minsRead', { count: readMins })}
           </Text>
         </Box>
       </Box>

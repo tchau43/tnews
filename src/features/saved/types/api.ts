@@ -85,7 +85,7 @@ export type GetParamsPostDetails = {
   userId?: string;
 };
 
-export type getParamsPostReactions = {
+export type GetParamsPostReactions = {
   postId: string;
   type: string;
 };
@@ -131,47 +131,3 @@ export type MutationConfig<
   onSuccess?: (data: any) => void;
   onError?: (error: any) => void;
 };
-
-/*
-  {
-      "data": [
-        {
-          "id": "a0c83f2d-7fa2-4ad2-ac00-7b08e5cad3a8",
-          "createdAt": "2023-01-01T00:00:00Z",
-          "updatedAt": "2023-01-01T00:00:00Z",
-          "post": {
-            "id": "a0c83f2d-7fa2-4ad2-ac00-7b08e5cad3a8",
-            "createdAt": "2023-01-01T00:00:00Z",
-            "updatedAt": "2023-01-01T00:00:00Z",
-            "content": "Content about AI that is very detailed...",
-            "imageUrl": "https://example.com/image.jpg",
-            "source": "medium",
-            "sourceUrl": "https://vnexpress.net/ai-thay-doi-the-gioi-123456.html",
-            "sourceId": "vnexpress-123456",
-            "originalAuthor": "author-name",
-            "originalAuthorUrl": "https://vnexpress.net/tac-gia/nguyenvana",
-            "userId": "18f50f6d-1f40-4c8c-83d4-e999aeafd393",
-            "sourceLink": "https://techcrunch.com/ai-news"
-          },
-          "user": {
-            "id": "a0c83f2d-7fa2-4ad2-ac00-7b08e5cad3a8",
-            "createdAt": "2023-01-01T00:00:00Z",
-            "updatedAt": "2023-01-01T00:00:00Z",
-            "discordId": "123456789012345678",
-            "email": "user@example.com",
-            "name": "John Doe",
-            "phone": "+1234567890"
-          }
-        }
-      ],
-      "pagination": {
-        "limit": 0,
-        "afterCursor": "string",
-        "beforeCursor": "string",
-        "totalRecords": 0
-      },
-      "statusCode": 0,
-      "message": "string",
-      "timestamp": "2025-09-11T03:01:59.060Z"
-    }
-    */
