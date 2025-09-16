@@ -87,8 +87,8 @@ export const colors = {
   orange: {
     1: '#D86024',
     2: '#FBD9C2',
-    3: '#FFF0E7',
-    4: '#FDEED5',
+    3: '#FDEED5',
+    4: '#FFF0E7',
     5: '#FFF7E9',
     6: '#FDF9F8',
   },

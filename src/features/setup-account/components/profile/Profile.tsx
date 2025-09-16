@@ -9,7 +9,6 @@ import {
   TextField,
 } from '@/components/common/TextField';
 import Button from '@/components/common/Button/Button';
-import TextAreaWithCounter from '@/components/common/TextField/TextAreaWithCounter';
 import Avatars from '@/assets/icons/svg/Avatars';
 import { FontSize } from '@/theme/fonts';
 import { useRouter } from 'expo-router';
