@@ -5,4 +5,6 @@ export const explore = {
   suggestedCreator: 'Người sáng tạo',
   seeAll: 'Xem tất cả',
   by: 'bởi',
+  minsRead_one: '{{count}} phút đọc',
+  minsRead_other: '{{count}} phút đọc',
 };
