@@ -8,5 +8,8 @@ export const useDeleteBookmarks = () => {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['bookmarks'] });
     },
+    onError: error => {
+      console.error('❌ useDeleteBookmarks error:', error);
+    },
   });
 };

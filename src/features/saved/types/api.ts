@@ -13,7 +13,12 @@ export type ApiResponse<T = any> = {
 };
 
 export type Reactions = {
-  count: number;
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  type: string;
+  post: PostReactions;
+  user: User;
 };
 
 // Error response structure
@@ -46,6 +51,45 @@ export type Post = {
   sourceLink: string;
 };
 
+export type PostReactions = {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  content: string;
+  imageUrl?: string;
+  source: string;
+  sourceUrl: string;
+  sourceId: string;
+  author: string;
+  authorUrl: string;
+};
+
+export type PostDetail = {
+  id: string;
+  createdAt: string; // ISO date string
+  updatedAt: string; // ISO date string
+  content: string;
+  imageUrl: string;
+  source: string;
+  sourceUrl: string;
+  sourceId: string;
+  author: string;
+  authorUrl: string | null;
+  reactionCount: number;
+  isReacted: boolean;
+  isBookmarked: boolean;
+};
+
+export type GetParamsPostDetails = {
+  postId: string;
+  userId?: string;
+};
+
+export type getParamsPostReactions = {
+  postId: string;
+  type: string;
+};
+
 export type User = {
   id: string;
   createdAt: string;
@@ -69,6 +113,10 @@ export type GetBookmarksParams = {
   limit?: number;
   afterCursor?: string;
   beforeCursor?: string;
+};
+export type GetReactionsParams = {
+  reactionsId: string;
+  type?: string;
 };
 
 // Query config types

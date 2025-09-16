@@ -238,14 +238,15 @@ const SearchNewsScreen = () => {
     data: bookmarkData,
     isLoading,
     error,
+    isError,
     refetch,
   } = useBookmarks({
     limit: 10,
   });
-  console.log('🚀 ~ SearchNewsScreen ~ bookmarkData:', bookmarkData);
+  // console.log('🚀 ~ SearchNewsScreen ~ bookmarkData:', bookmarkData);
 
   const allNews = bookmarkData || [];
-  console.log(allNews);
+  // console.log(allNews);
 
   const itemNewsCard: BookmarkCardItem[] =
     bookmarkData?.data.map((item, index) => toBookmarkCardItem(item)) || [];
@@ -277,7 +278,7 @@ const SearchNewsScreen = () => {
     );
   }
 
-  if (error) {
+  if (error || isError) {
     return (
       <Box style={{ flex: 1, backgroundColor: colors.surface }}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />

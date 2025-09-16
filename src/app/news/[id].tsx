@@ -28,7 +28,11 @@ import Animated, { FadeInUp, FadeOutDown } from 'react-native-reanimated';
 import { Header } from '@/components/common/Header/Header';
 import { MoreButton } from '@/components/common/Header/HeaderMoreButton';
 import { useDeleteBookmarks } from '@/features/news/hooks/useDeleteBookmarks';
+import { useDeleteReactions } from '@/features/news/hooks/useDeleteReactions';
+import { useGetNewsDetails } from '@/features/news/hooks/useGetNewsDetails';
+import { useGetReactions } from '@/features/news/hooks/useGetReactions';
 import { usePostBookmark } from '@/features/news/hooks/usePostBookmarks';
+import { usePostReactions } from '@/features/news/hooks/usePostReactions';
 import { useBookmarks } from '@/features/saved/hooks/useBookmarks';
 import {
   Alert,
@@ -129,69 +133,85 @@ const NewsDetailsContent = () => {
   ];
   const displaySheetRef = useRef<BottomSheetModal>(null);
 
-  const id = '172220fd-a913-4940-9180-046cec43dc29';
-  // const id = '414e40a2-6154-481a-8ccf-d87ed8a7dfd3';
-  const bookmarkId = '73cff88b-d024-420b-8d34-1b8b1a549699';
+  const [social, setSocial] = useState({
+    react: false,
+    bookmark: false,
+    reactCount: 0,
+  });
+  // const id = '172220fd-a913-4940-9180-046cec43dc29';
+  const id = '414e40a2-6154-481a-8ccf-d87ed8a7dfd3';
+  const userId = '047eb7b9-e2a7-41b9-9126-5c077665eafc';
+  const bookmarkId = '5104c728-64c8-4942-978f-06efa1d16f0f';
+
+  const dataAddReaction = {
+    postId: id,
+    type: 'like',
+  };
 
   const { mutate: addBookmark } = usePostBookmark();
   const { mutate: deleteBookmark } = useDeleteBookmarks();
-
-  // const { data: likeData, isLoading: likeLoading } = useGetReactions({
-  //   reactionsId:Reactions
-  //   type: 'like',
-  // });
+  const { mutate: addReaction } = usePostReactions();
+  const { mutate: deleteReaction } = useDeleteReactions();
+  const {
+    data: reactionsData,
+    isLoading,
+    error,
+  } = useGetReactions({
+    reactionsId: id,
+  });
 
   const { data: bookmarksData } = useBookmarks({ limit: 10 });
   const isBookmarked = useMemo(
     () => !!bookmarksData?.data?.some(b => b.post.id === String(id)),
     [bookmarksData, id],
   );
-
-  const [social, setSocial] = useState({
-    heart: false,
-    like: false,
+  const { data: newsDetailsData } = useGetNewsDetails({
+    postId: id,
+    userId: userId,
   });
+  console.log('🚀 ~ NewsDetailsContent ~ newsDetailsData:', newsDetailsData);
 
   useEffect(() => {
-    setSocial(prev => ({ ...prev, like: isBookmarked }));
+    if (newsDetailsData?.data) {
+      setSocial({
+        react: newsDetailsData.data.isReacted || false,
+        bookmark: newsDetailsData.data.isBookmarked || false, // mình đoán đúng tên field
+        reactCount: newsDetailsData.data.reactionCount || 0,
+      });
+    }
+  }, [newsDetailsData]);
+
+  useEffect(() => {
+    setSocial(prev => ({ ...prev, bookmark: isBookmarked }));
   }, [isBookmarked]);
 
   const handleToggleBookMark = () => {
-    if (!social.like) {
+    console.log('0');
+    if (!social.bookmark) {
+      console.log(social.bookmark);
+      console.log('2');
       addBookmark(String(id), {
-        onSuccess: () => setSocial(prev => ({ ...prev, like: true })),
+        onSuccess: () => setSocial(prev => ({ ...prev, bookmark: true })),
       });
     } else {
       deleteBookmark(String(bookmarkId), {
-        onSuccess: () => setSocial(prev => ({ ...prev, like: false })),
+        onSuccess: () => setSocial(prev => ({ ...prev, bookmark: false })),
       });
     }
   };
 
   const handleToggleReactions = () => {
-    if (!social.heart) {
+    if (!social.react) {
+      console.log('🚀 ~ handleToggleReactions ~ social.react:', social.react);
+      console.log('---------------------------------------------------------');
+      addReaction(dataAddReaction, {
+        onSuccess: () => setSocial(prev => ({ ...prev, react: true })),
+      });
     } else {
+      deleteReaction(dataAddReaction, {
+        onSuccess: () => setSocial(prev => ({ ...prev, react: false })),
+      });
     }
-  };
-
-  const handleChangeSocial = (name: keyof typeof social) => {
-    if (name == 'heart') {
-      if (social.heart == false) {
-        setHeartCount(heartCount + 1);
-      } else if (social.heart == true) {
-        setHeartCount(heartCount - 1);
-      }
-    } else {
-      if (social.like == false) {
-        addBookmark(String(id), {
-          onSuccess: () => setSocial(prev => ({ ...prev, like: true })),
-        });
-      } else if (social.like == true) {
-        setHeartCount(heartCount - 1);
-      }
-    }
-
-    setSocial(pre => ({ ...pre, [name]: !pre[name] }));
   };
 
   const handleBack = () => {
@@ -300,7 +320,6 @@ const NewsDetailsContent = () => {
 
   const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollY = e.nativeEvent.contentOffset.y;
-    console.log(scrollY);
 
     if (scrollY < 200) {
       setShowSocial(true);
@@ -371,7 +390,7 @@ const NewsDetailsContent = () => {
           <Box>
             <Box marginBottom={24}>
               <Image
-                source={require('@/assets/images/newDetails1.png')}
+                source={{ uri: newsDetailsData?.data?.imageUrl }}
                 style={{ width: '100%', height: 224, borderRadius: 16 }}
                 resizeMode='cover'
               />
@@ -382,6 +401,11 @@ const NewsDetailsContent = () => {
                 <Box flexDirection='row' alignItems='center'>
                   <Image
                     source={require('@/assets/images/iconNews.png')}
+                    // source={
+                    //   newsDetailsData?.data?.sourceUrl
+                    //     ? { uri: newsDetailsData.data.sourceUrl }
+                    //     : require('@/assets/images/iconNews.png')
+                    // }
                     style={{
                       width: 24,
                       height: 24,
@@ -396,17 +420,10 @@ const NewsDetailsContent = () => {
                       fontWeight='bold'
                       color={colors.text}
                     >
-                      BBC News
+                      {newsDetailsData?.data?.source || ''}
                     </NewsDetailText>
                   </Box>
                   <Box>
-                    {/* <NewsDetailText
-                      fontSize={16}
-                      fontWeight='bold'
-                      color={colors.link}
-                    >
-                      {t('following')}
-                    </NewsDetailText> */}
                     <Text fontSize={16} fontWeight='bold' color={colors.link}>
                       • {t('following')}
                     </Text>
@@ -418,8 +435,7 @@ const NewsDetailsContent = () => {
                     fontWeight='bold'
                     color={colors.text}
                   >
-                    Dưỡng Hamiltonnnn feels &apos;invigorated&apos; ahead of new
-                    F1 season for Ferrari
+                    Dưỡng feels &apos;invigorated&apos; ahead of new F1 season
                   </NewsDetailText>
                 </Box>
               </Box>
@@ -429,7 +445,7 @@ const NewsDetailsContent = () => {
           <Box mb={16}>
             <RenderHtml
               contentWidth={width}
-              source={{ html: htmlContent }}
+              source={{ html: newsDetailsData?.data.content || htmlContent }}
               defaultTextProps={{ selectable: true }}
               tagsStyles={{
                 p: {
@@ -503,12 +519,12 @@ const NewsDetailsContent = () => {
       {showSocial && (
         <Animated.View entering={FadeInUp} exiting={FadeOutDown}>
           <FloatingActionBar
-            onHeartPress={() => handleChangeSocial('heart')}
+            onHeartPress={() => handleToggleReactions()}
             onBookmarkPress={() => handleToggleBookMark()}
             // heartCount={likeData?.data.count}
-            heartCount={heartCount}
-            isLiked={social.heart}
-            isBookmarked={social.like}
+            heartCount={social.reactCount || 0}
+            isLiked={social.react}
+            isBookmarked={social.bookmark}
           />
         </Animated.View>
       )}

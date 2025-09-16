@@ -1,12 +1,21 @@
 import type { ApiResponse, Reactions } from '@/features/saved/types/api';
-import apiClient from '@/lib/axios';
+import { GetReactionsParams } from '@/features/saved/types/api';
+import { apiClient } from '@/lib/axios';
+export type params = {
+  reactionsId: string;
+  type?: string;
+};
 
-export type Params = { reactionsId: Reactions; type?: string };
-
-export const getReactions = async ({ reactionsId, type }: Params) => {
+export const getReactions = async (
+  params: GetReactionsParams,
+): Promise<ApiResponse<Reactions>> => {
   const { data } = await apiClient.get<ApiResponse<Reactions>>(
-    `/api/reactions/${reactionsId}`,
-    { params: { type } },
+    `/api/reactions/${params.reactionsId}`,
+    {
+      params: {
+        type: params.type,
+      },
+    },
   );
   return data;
 };

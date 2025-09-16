@@ -1,5 +1,6 @@
 // src/features/saved/api/getBookmarks.ts
-import apiClient from '@/lib/axios';
+
+import { apiClient } from '@/lib/axios';
 import type { ApiResponse, Bookmark, GetBookmarksParams } from '../types/api';
 
 export const getBookmarks = async (
