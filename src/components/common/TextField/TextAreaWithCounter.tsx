@@ -1,5 +1,4 @@
-import React, { forwardRef, memo, useState, useEffect } from 'react';
-import { StyleSheet } from 'react-native';
+import React, { forwardRef, memo } from 'react';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
