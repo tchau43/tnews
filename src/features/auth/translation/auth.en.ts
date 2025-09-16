@@ -24,8 +24,6 @@ export const auth = {
     resetPasswordFailed: 'ⓘ Failed to reset password',
     cantOpenDiscord: 'ⓘ Unable to open Discord',
     discordLoginFailed: 'ⓘ Discord login failed',
-    emailFailed: 'ⓘ Failed to send email',
-
   },
   login: {
     title: 'Welcome Back!',

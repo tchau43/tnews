@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { StyleSheet, ScrollView, useWindowDimensions, Alert } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -19,7 +19,6 @@ export default function AccountScreen() {
   const { top } = useSafeAreaInsets();
   const { t } = useTranslation('account');
   const [showLogoutDialog, setShowLogoutDialog] = React.useState(false);
-  const { height: windowHeight } = useWindowDimensions();
   const [scrollEnabled, setScrollEnabled] = React.useState(false);
   const themeMode = useThemeStore(s => s.themeMode);
   const setThemeMode = useThemeStore(s => s.setThemeMode);

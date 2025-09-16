@@ -11,7 +11,7 @@ import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-gesture-handler';
-import { Linking, useColorScheme } from 'react-native';
+import { Linking, Platform, useColorScheme } from 'react-native';
 import React, { Suspense, useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
@@ -54,15 +54,16 @@ export default function RootLayout() {
           const error = urlObj.searchParams.get('error');
           const errorDescription = urlObj.searchParams.get('error_description');
 
-          router.replace({
-            pathname: '/oauth-callback',
-            params: {
-              accessToken: accessToken || '',
-              refreshToken: refreshToken || '',
-              error: error || '',
-              error_description: errorDescription || '',
-            },
-          });
+          const params: Record<string, string> = {
+            error: error || '',
+            error_description: errorDescription || '',
+          };
+          // Avoid leaking tokens into URL on web
+          if (Platform.OS !== 'web') {
+            params.accessToken = accessToken || '';
+            params.refreshToken = refreshToken || '';
+          }
+          router.replace({ pathname: '/oauth-callback', params });
         } catch {
           router.replace({
             pathname: '/oauth-callback',

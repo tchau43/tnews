@@ -13,7 +13,6 @@ export default function OAuthCallbackScreen() {
   useEffect(() => {
     const handleOAuthCallback = async () => {
       if (hasProcessed.current) {
-        console.log('OAuth callback already processed, skipping...');
         return;
       }
 
@@ -37,25 +36,29 @@ export default function OAuthCallbackScreen() {
           accessToken === '' ||
           refreshToken === ''
         ) {
-          throw new Error(error);
+          throw new Error('oauth_missing_tokens');
         }
 
         await processDiscordCallback({ accessToken, refreshToken });
 
         const timer = setTimeout(() => {
-          router.replace('/'); // consider '/(tabs)' for consistency with other routes
-        }, 500);
+          router.replace('/(tabs)');
+        }, 100);
         return () => clearTimeout(timer);
-      } catch (error: any) {
+      } catch (error: unknown) {
         console.error(error);
         hasProcessed.current = false;
+        setTimeout(() => router.replace('/(auth)/login'), 50);
       }
     };
     let timer: ReturnType<typeof setTimeout> | null = null;
     if (params && Object.keys(params).length > 0 && !hasProcessed.current) {
-      handleOAuthCallback().then(() => {
-        timer = setTimeout(() => router.replace('/'), 500);
-      });
+      handleOAuthCallback()
+        .then(() => {
+          timer = setTimeout(() => router.replace('/(tabs)'), 100);
+        })
+        .catch(() => {
+        });
     }
     return () => {
       if (timer) clearTimeout(timer);
