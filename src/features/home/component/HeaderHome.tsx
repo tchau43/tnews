@@ -24,7 +24,7 @@ export const HeaderHome: React.FC<HeaderProps> = ({
       justifyContent='space-between'
       alignItems='center'
       paddingTop={10}
-      paddingX={24}
+      mb={5}
     >
       <Box>
         <Text fontSize={20} fontWeight='semibold' color={colors.text}>
