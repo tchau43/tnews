@@ -34,6 +34,8 @@ declare module 'i18next' {
       publishers: Translation<typeof en.publishers>;
       timeSince: Translation<typeof en.timeSince>;
       overtime: Translation<typeof en.overtime>;
+      publisherDetail: Translation<typeof en.publisherDetail>;
+      post: Translation<typeof en.post>;
     };
   }
 }

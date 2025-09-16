@@ -4,4 +4,5 @@ export type Publisher = {
   name: string;
   postNum: number;
   isFollowing?: boolean;
+  clickable?: boolean;
 };

@@ -18,7 +18,7 @@ const newResources = Object.keys(resources).reduce(
   {} as Record<keyof typeof resources, ResourceLanguage>,
 );
 
-const initI18n = () => {
+export const initI18n = () => {
   i18n.use(initReactI18next).init({
     fallbackLng: 'en',
     debug: process.env.NODE_ENV !== 'production',
@@ -44,10 +44,12 @@ const initI18n = () => {
       'auth',
       'overtime',
       'publishers',
+      'publisherDetail',
+      'post',
     ],
   });
 };
 
 export type LanguagesKeys = keyof typeof resources;
 
-export default initI18n;
+export default i18n;

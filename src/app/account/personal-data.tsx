@@ -116,7 +116,6 @@ export default function PersonalDataScreen() {
             <DateField
               value={dateOfBirthValue}
               label={t('labels.dateOfBirth')}
-              placeholder={t('placeholders.dateOfBirth')}
               onChange={date => {
                 setValue('dateOfBirth', date, {
                   shouldDirty: true,

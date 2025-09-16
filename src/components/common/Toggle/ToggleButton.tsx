@@ -48,7 +48,7 @@ const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
   const translateX = useRef(new Animated.Value(value ? translateOn : translateOff)).current;
   const { colors } = useTheme();
   const activeTrack = activeColor ?? colors.primary;
-  const inactiveTrack = inactiveColor ?? colors.border;
+  const inactiveTrack = inactiveColor ?? colors.toggleInactive;
 
   useEffect(() => {
     if (value !== isOn) {

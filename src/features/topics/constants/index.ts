@@ -1,4 +1,4 @@
-import type { Topic } from '@/types/topic';
+import { Topic } from "../types/topic";
 
 export const MOCK_TOPICS = [
   {

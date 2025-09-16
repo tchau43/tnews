@@ -5,6 +5,9 @@ import { privacyPolicy } from '@/features/account/privacy-policy/translation/pri
 import { termAndConditions } from '@/features/account/termAndConditions/translation/termAndConditions.vi';
 import { explore } from '@/features/explore/translations/explore.vi';
 import { overtime } from '@/features/overtime/translations/overtime.vi';
+import { publishers } from '@/features/publishers/translation/publishers.vi';
+import { publisherDetail } from '@/features/author/translation/publisherDetail.vi';
+import { post } from '@/features/author/translation/post.vi';
 
 export const vi = {
   common: {
@@ -24,6 +27,8 @@ export const vi = {
     next: 'Tiếp theo',
     submit: 'Gửi',
     select: 'Chọn',
+    follow: 'Theo dõi',
+    following: 'Đang theo dõi',
   },
   screens: {
     home: 'Trang chủ',
@@ -62,4 +67,7 @@ export const vi = {
     },
   },
   explore,
+  publishers,
+  publisherDetail,
+  post,
 };

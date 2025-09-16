@@ -97,61 +97,56 @@ const CountryPickerSheet = forwardRef<
     </TouchableOpacity>
   );
 
-  return (
-    <BottomSheet
-      ref={bottomSheetRef}
-      contentMode='flatlist'
-      snapPoints={['50%']}
-      data={filteredCountries}
-      renderItem={renderCountryItem}
-      keyboardBehavior='extend'
-      keyboardBlurBehavior='restore'
-      android_keyboardInputMode='adjustResize'
-      onDismiss={() => {
-        onClose?.();
-        setSearchValue('');
-      }}
-      flatListProps={{
-        keyExtractor: (item: Country) => item.code,
-        showsVerticalScrollIndicator: false,
-        stickyHeaderIndices: [0],
-        ListHeaderComponent: (
-          <Box backgroundColor={colors.card}>
-            <Box px={16} pt={12} pb={12}>
-              <TextField
-                value={searchValue}
-                onChangeText={setSearchValue}
-                placeholder={t('countryPicker.searchPlaceholder')}
-                left={
-                  <Search01
-                    size={24}
-                    color={colors.text}
-                    style={{ marginLeft: 4 }}
-                  />
-                }
-                containerStyle={{ marginBottom: 0 }}
-                innerInputWrapper={{
-                  backgroundColor: colors.surface,
-                  borderRadius: 100,
-                  height: 52,
-                  paddingHorizontal: 12,
-                  borderWidth: 0,
-                }}
-              />
+    return (
+      <BottomSheet
+        ref={bottomSheetRef}
+        contentMode='flatlist'
+        // snapPoints={['50%']}
+        data={filteredCountries}
+        renderItem={renderCountryItem}
+        keyboardBehavior="extend"
+        keyboardBlurBehavior="restore"
+        android_keyboardInputMode="adjustResize"
+        onDismiss={() => {
+          onClose?.();
+          setSearchValue(''); 
+        }}
+        flatListProps={{
+          keyExtractor: (item: Country) => item.code,
+          showsVerticalScrollIndicator: false,
+          stickyHeaderIndices: [0],
+          ListHeaderComponent: (
+            <Box backgroundColor={colors.card}>
+               <Box px={16} pt={12} pb={12}>
+                 <TextField
+                   value={searchValue}
+                   onChangeText={setSearchValue}
+                   placeholder={t('countryPicker.searchPlaceholder')}
+                   left={<Search01 size={24} color={colors.text} style={{ marginLeft: 4 }}/>}
+                   containerStyle={{ marginBottom: 0 }}
+                   innerInputWrapper={{
+                     backgroundColor: colors.surface,
+                     borderRadius: 100,
+                     height: 52,
+                     paddingHorizontal: 12,
+                     borderWidth: 0,
+                   }}
+                 />
+               </Box>
             </Box>
-          </Box>
-        ),
-        ListEmptyComponent: (
-          <Box py={20} alignItems='center'>
-            <Text fontSize={FontSize.LARGE} color={colors.textSecondary}>
-              {t('countryPicker.noResultsFound')}
-            </Text>
-          </Box>
-        ),
-      }}
-    />
-  );
-});
+          ),
+          ListEmptyComponent: (
+            <Box py={20} alignItems='center'>
+              <Text fontSize={FontSize.LARGE} color={colors.textSecondary}>
+                {t('countryPicker.noResultsFound')}
+              </Text>
+            </Box>
+          ),
+        }}
+      />
+    );
+  },
+);
 
 CountryPickerSheet.displayName = 'CountryPickerSheet';
 
