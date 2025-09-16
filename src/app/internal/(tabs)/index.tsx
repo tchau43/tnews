@@ -131,7 +131,7 @@ const IndexScreen = () => {
           paddingX={25}
         >
           <Box position='absolute' bottom={0}>
-            <BackGroundDown width={width - 48} height={300} />
+            <BackGroundDown width={width - 48} />
           </Box>
           <Box
             width={'100%'}
@@ -172,7 +172,12 @@ const IndexScreen = () => {
           <Image
             source={require('@/assets/images/fox.png')}
             resizeMode='cover'
-            style={{ borderRadius: 24, position:'absolute', bottom: 0, right: 0 }}
+            style={{
+              borderRadius: 24,
+              position: 'absolute',
+              bottom: 0,
+              right: 0,
+            }}
           />
         </Box>
 
