@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { TouchableOpacity, Alert } from 'react-native';
+import React, { useState } from 'react';
+import { TouchableOpacity } from 'react-native';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -15,7 +15,8 @@ import { FontSize } from '@/theme/fonts';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useSignUp } from '@/features/auth/hooks/useSignUp';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { useDiscordAuth } from '@/features/auth/hooks/useDiscordAuth';
 
 export default function RegisterScreen() {
   const { colors } = useTheme();
@@ -24,12 +25,21 @@ export default function RegisterScreen() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { t } = useTranslation('auth');
   const insets = useSafeAreaInsets();
-  const { register, isPending, error, success, clearError } = useSignUp();
+
+  // ← SỬ DỤNG MUTATION VÀ ERROR STATE
+  const { registerMutation, clearError, isRegisterLoading } = useAuth();
+
+  const {
+    loginWithDiscord,
+    isUrlLoading: discordLoading,
+    urlError: discordError,
+  } = useDiscordAuth();
+
   const authSchema = z
     .object({
       email: z.string().email(t('error.emailError')),
-      password: z.string().min(6, t('error.passwordError')),
-      confirmPassword: z.string().min(6, t('error.passwordError')),
+      password: z.string().min(8, t('error.passwordError')),
+      confirmPassword: z.string().min(8, t('error.confirmPasswordError')),
     })
     .refine(data => data.password === data.confirmPassword, {
       message: t('error.confirmPasswordError'),
@@ -40,6 +50,8 @@ export default function RegisterScreen() {
     control,
     handleSubmit,
     formState: { errors },
+    setError,
+    clearErrors,
   } = useForm({
     resolver: zodResolver(authSchema),
     defaultValues: { email: '', password: '', confirmPassword: '' },
@@ -51,35 +63,102 @@ export default function RegisterScreen() {
     password: string;
     confirmPassword: string;
   }) => {
+    clearErrors();
+    clearError();
+
     const { confirmPassword, ...payload } = data;
 
-    const result = await register(payload);
+    try {
+      await registerMutation.mutateAsync(payload);
+      
+    } catch (error: any) {
+      let errorMessage = t('error.registerFailed');
+      let errorField: 'email' | 'password' = 'password';
 
-    if (!result.success) {
-      // Hiện thông báo lỗi
-      console.log('Đăng ký thất bại:', result.error);
 
-      Alert.alert(
-        t('error.registerFailed') || 'Đăng ký thất bại',
-        result.error || 'Vui lòng kiểm tra lại thông tin đăng ký',
-        [{ text: 'OK', onPress: clearError }],
-      );
+      if (error.response?.status === 409 || error.response?.status === 400) {
+        const serverMessage = error.response?.data?.message || '';
+        
+
+        if (
+          serverMessage.toLowerCase().includes('email') && (
+            serverMessage.toLowerCase().includes('already') ||
+            serverMessage.toLowerCase().includes('exists') ||
+            serverMessage.toLowerCase().includes('taken') ||
+            serverMessage.toLowerCase().includes('đã tồn tại') ||
+            serverMessage.toLowerCase().includes('duplicate')
+          )
+        ) {
+          errorMessage = t('error.emailInUse');
+          errorField = 'email';
+        } else if (serverMessage.toLowerCase().includes('email')) {
+          errorMessage = t('error.emailError');
+          errorField = 'email';
+        } else if (serverMessage.toLowerCase().includes('password')) {
+          errorMessage = t('error.passwordTooWeak');
+          errorField = 'password';
+        } else if (serverMessage) {
+          errorMessage = serverMessage;
+        }
+      } else if (error.response?.status === 422) {
+        const serverMessage = error.response?.data?.message || '';
+        
+        if (serverMessage.toLowerCase().includes('email')) {
+          if (
+            serverMessage.toLowerCase().includes('format') ||
+            serverMessage.toLowerCase().includes('invalid')
+          ) {
+            errorMessage = t('error.emailError');
+            errorField = 'email';
+          } else if (
+            serverMessage.toLowerCase().includes('exists') ||
+            serverMessage.toLowerCase().includes('taken')
+          ) {
+            errorMessage = t('error.emailInUse');
+            errorField = 'email';
+          }
+        } else {
+          errorMessage = serverMessage || t('error.invalidData');
+        }
+      } else if (error.response?.status === 429) {
+        errorMessage = t('error.tryAgain');
+      } else if (error.response?.data?.message) {
+        errorMessage = error.response.data.message;
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+
+      setError(errorField, {
+        type: 'manual',
+        message: errorMessage,
+      });
     }
   };
 
-  // Clear error khi user bắt đầu nhập lại
-  useEffect(() => {
-    if (error) {
-      const timer = setTimeout(() => {
-        clearError();
-      }, 5000); // Auto clear error sau 5s
+  const handleDiscordRegister = async () => {
+    try {
+      await loginWithDiscord();
 
-      return () => clearTimeout(timer);
+    } catch (error: any) {
+      console.error(error);
+
     }
-  }, [error, clearError]);
+  };
+
+  const handleInputFocus = (
+    fieldName: 'email' | 'password' | 'confirmPassword',
+  ) => {
+    clearErrors(fieldName);
+    if (fieldName === 'email' || fieldName === 'password') {
+      clearError();
+    }
+  };
+
+  const isLoading = isRegisterLoading || discordLoading;
 
   return (
     <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
+      {/* Header */}
       <Box mt={16} mb={10} px={24} backgroundColor={colors.surface}>
         <Box height={40}>
           <Text fontSize={24} fontWeight='bold'>
@@ -91,28 +170,15 @@ export default function RegisterScreen() {
         </Box>
       </Box>
 
+      {/* Form Container */}
       <Box
         borderTopLeftRadius={24}
         borderTopRightRadius={24}
         backgroundColor={colors.background}
         flex={1}
       >
-        {/* Hiển thị error message */}
-        {error && (
-          <Box
-            mx={24}
-            mt={16}
-            p={12}
-            backgroundColor={colors.palette.red?.[50]}
-            borderRadius={8}
-          >
-            <Text fontSize={14} color={colors.palette.red?.[500]}>
-              {error}
-            </Text>
-          </Box>
-        )}
-
-        <Box mt={error || success ? 16 : 32} mb={16} px={24}>
+        {/* Email Input */}
+        <Box mt={32} mb={16} px={24}>
           <Input
             as={TextField}
             control={control}
@@ -126,10 +192,12 @@ export default function RegisterScreen() {
             textContentType='emailAddress'
             error={errors.email?.message}
             innerInputWrapper={{ borderRadius: 10, marginTop: 6 }}
-            onFocus={clearError} // Clear error khi focus
+            onFocus={() => handleInputFocus('email')}
+            editable={!isLoading}
           />
         </Box>
 
+        {/* Password Input */}
         <Box px={24}>
           <Input
             as={TextField}
@@ -143,19 +211,26 @@ export default function RegisterScreen() {
               marginTop: 6,
             }}
             secureTextEntry={!showPassword}
-            onFocus={clearError} // Clear error khi focus
+            autoComplete='new-password'
+            textContentType='newPassword'
+            onFocus={() => handleInputFocus('password')}
+            editable={!isLoading}
             right={
-              <TouchableOpacity onPress={() => setShowPassword(v => !v)}>
+              <TouchableOpacity
+                onPress={() => setShowPassword(v => !v)}
+                disabled={isLoading}
+              >
                 <Ionicons
                   name={showPassword ? 'eye-outline' : 'eye-off-outline'}
                   size={20}
-                  color={colors.text}
+                  color={isLoading ? colors.textSecondary : colors.text}
                 />
               </TouchableOpacity>
             }
           />
         </Box>
 
+        {/* Confirm Password Input */}
         <Box px={24} mt={16}>
           <Input
             as={TextField}
@@ -169,44 +244,72 @@ export default function RegisterScreen() {
               marginTop: 6,
             }}
             secureTextEntry={!showConfirmPassword}
-            onFocus={clearError} // Clear error khi focus
+            autoComplete='new-password'
+            textContentType='newPassword'
+            onFocus={() => handleInputFocus('confirmPassword')}
+            editable={!isLoading}
             right={
-              <TouchableOpacity onPress={() => setShowConfirmPassword(v => !v)}>
+              <TouchableOpacity
+                onPress={() => setShowConfirmPassword(v => !v)}
+                disabled={isLoading}
+              >
                 <Ionicons
                   name={showConfirmPassword ? 'eye-outline' : 'eye-off-outline'}
                   size={20}
-                  color={colors.text}
+                  color={isLoading ? colors.textSecondary : colors.text}
                 />
               </TouchableOpacity>
             }
           />
         </Box>
 
+        {/* Register Button */}
         <Box px={24} height={52} mt={40}>
           <Button
-            text={t('login.signup.register')}
+            text={
+              isRegisterLoading
+                ? t('creating_account') || 'Đang tạo tài khoản...'
+                : t('login.signup.register')
+            }
             variant='primary'
             rounded
-            disabled={isPending}
-            loading={isPending}
+            loading={isRegisterLoading}
+            disabled={isLoading}
             textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 4 }}
             onPress={handleSubmit(onSubmit)}
           />
         </Box>
 
+        {/* Terms and Privacy */}
         <Box px={24} mt={16} alignItems='center'>
           <Text fontSize={FontSize.MEDIUM}>
             {t('login.signup.byRegistering')}
           </Text>
           <Box flexDirection='row' alignItems='center' justifyContent='center'>
-            <TouchableOpacity onPress={() => {}}>
-              <Text color={colors.palette.blue[500]} fontWeight='semibold'>
+            <TouchableOpacity
+              onPress={() => router.push('/account/terms-and-conditions')}
+              disabled={isLoading}
+            >
+              <Text
+                color={
+                  isLoading ? colors.textSecondary : colors.palette.blue[500]
+                }
+                fontWeight='semibold'
+              >
                 {t('login.signup.termsAndConditions')}{' '}
               </Text>
             </TouchableOpacity>
             <Text fontSize={FontSize.MEDIUM}>{t('login.signup.and')}</Text>
-            <TouchableOpacity onPress={() => {}}>
-              <Text color={colors.palette.blue[500]} fontWeight='semibold'>
+            <TouchableOpacity
+              onPress={() => router.push('/account/privacy-policy')}
+              disabled={isLoading}
+            >
+              <Text
+                color={
+                  isLoading ? colors.textSecondary : colors.palette.blue[500]
+                }
+                fontWeight='semibold'
+              >
                 {' '}
                 {t('login.signup.privacyPolicy')}
               </Text>
@@ -214,7 +317,7 @@ export default function RegisterScreen() {
           </Box>
         </Box>
 
-        {/* Discord Login */}
+        {/* Discord Registration */}
         <Box px={24} mt={24} mb={58} flex={1}>
           <Box flexDirection='row' alignItems='center'>
             <Box
@@ -249,24 +352,34 @@ export default function RegisterScreen() {
                 width: '100%',
                 justifyContent: 'center',
                 marginTop: 4,
-                opacity: isPending ? 0.6 : 1,
+                opacity: isLoading ? 0.6 : 1,
               }}
               activeOpacity={0.8}
-              disabled={isPending}
-              onPress={() => {
-                router.push('/');
-              }}
+              disabled={isLoading}
+              onPress={handleDiscordRegister}
             >
               <Box style={{ marginRight: 10 }}>
                 <DiscordIcon />
               </Box>
               <Text fontSize={16} fontWeight='semibold'>
-                {t('login.continueWithDiscord')}
+                {discordLoading
+                  ? t('connecting') || 'Đang kết nối...'
+                  : t('login.continueWithDiscord')}
               </Text>
             </TouchableOpacity>
           </Box>
+
+          {/* Discord Error Display */}
+          {discordError && (
+            <Box mt={12} px={16}>
+              <Text fontSize={12} color={colors.palette.red[500]} >
+                {discordError.message || t('error.discordLoginFailed')}
+              </Text>
+            </Box>
+          )}
         </Box>
 
+        {/* Login Link */}
         <Box
           alignItems='center'
           mb={6}
@@ -277,11 +390,18 @@ export default function RegisterScreen() {
           <Text fontSize={14} color={colors.textSecondary}>
             {t('login.signup.alreadyHaveAccount')}{' '}
           </Text>
-          <TouchableOpacity onPress={() => router.replace('/login')}>
-            <Text fontSize={14} color={colors.primary} fontWeight='semibold'>
+          <TouchableOpacity
+            onPress={() => router.replace('/(auth)/login')}
+            disabled={isLoading}
+          >
+            <Text
+              fontSize={14}
+              color={isLoading ? colors.textSecondary : colors.primary}
+              fontWeight='semibold'
+            >
               {t('login.signup.login')}
             </Text>
-          </TouchableOpacity>
+            </TouchableOpacity>
         </Box>
       </Box>
     </Box>

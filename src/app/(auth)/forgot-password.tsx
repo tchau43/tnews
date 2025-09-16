@@ -19,29 +19,79 @@ export default function ForgotPasswordScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
   const insets = useSafeAreaInsets();
-  const { sendForgotPasswordEmail, isLoading } =
-    useForgotPassword();
+
+  const {
+    sendForgotPasswordMutation,
+    isSendingEmail,
+    sendEmailError,
+    clearError,
+  } = useForgotPassword();
+
   const schema = z.object({
     email: z.email(t('error.emailError')),
   });
+
   const {
     control,
     handleSubmit,
     formState: { errors },
+    setError,
+    clearErrors,
   } = useForm({
     resolver: zodResolver(schema),
     defaultValues: { email: '' },
+    mode: 'onBlur',
   });
 
   const handleContinue = async (data: { email: string }) => {
-    const result = await sendForgotPasswordEmail(data);
+    clearErrors();
+    clearError();
 
-    if (result.success) {
+    try {
+      await sendForgotPasswordMutation.mutateAsync(data);
+
       router.push({
         pathname: '/(auth)/OTP',
         params: { email: data.email },
       });
+    } catch (error: any) {
+      let errorMessage = t('error.failedToSendEmail');
+
+      if (error.response?.status === 404) {
+        errorMessage = t('error.emailNotFound');
+      } else if (error.response?.status === 429) {
+        errorMessage = t('error.tryAgain');
+      } else if (error.response?.status === 400) {
+        const serverMessage = error.response?.data?.message || '';
+        if (serverMessage.toLowerCase().includes('email')) {
+          errorMessage = t('error.emailError');
+        } else {
+          errorMessage = serverMessage || errorMessage;
+        }
+      } else if (error.response?.status === 422) {
+        const serverMessage = error.response?.data?.message || '';
+        if (serverMessage.toLowerCase().includes('email')) {
+          errorMessage = t('error.emailError');
+        } else {
+          errorMessage = serverMessage || t('error.invalidData');
+        }
+      } else if (error.response?.data?.message) {
+        errorMessage = error.response.data.message;
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+
+      setError('email', {
+        type: 'manual',
+        message: errorMessage,
+      });
     }
+  };
+
+  // ← CLEAR FORM ERRORS ON INPUT FOCUS
+  const handleEmailFocus = () => {
+    clearErrors('email');
+    clearError();
   };
 
   return (
@@ -49,6 +99,7 @@ export default function ForgotPasswordScreen() {
       <Box px={24} pt={16}>
         <Header title={t('login.forgotPasswordScreen.title')} />
       </Box>
+
       <Box
         mt={28}
         flex={1}
@@ -69,6 +120,7 @@ export default function ForgotPasswordScreen() {
             {t('login.forgotPasswordScreen.description')}
           </Text>
         </Box>
+
         <Box mt={24} flex={1}>
           <Input
             as={TextField}
@@ -78,18 +130,27 @@ export default function ForgotPasswordScreen() {
             placeholder='johndoe@example.com'
             keyboardType='email-address'
             autoCapitalize='none'
+            autoCorrect={false}
+            autoComplete='email'
+            textContentType='emailAddress'
             error={errors.email?.message}
             innerInputWrapper={{ borderRadius: 10, marginTop: 6 }}
+            onFocus={handleEmailFocus}
+            editable={!isSendingEmail}
           />
         </Box>
 
         <Box mb={6}>
           <Button
-            text={t('login.forgotPasswordScreen.continue')}
+            text={
+              isSendingEmail
+                ? t('sending') || 'Đang gửi...'
+                : t('login.forgotPasswordScreen.continue')
+            }
             variant='primary'
             onPress={handleSubmit(handleContinue)}
-            loading={isLoading}
-            disabled={isLoading}
+            loading={isSendingEmail}
+            disabled={isSendingEmail}
             rounded
             textStyle={{
               paddingVertical: 4,
@@ -97,6 +158,14 @@ export default function ForgotPasswordScreen() {
             }}
           />
         </Box>
+
+        {sendEmailError && !errors.email && (
+          <Box mb={16} px={16}>
+            <Text fontSize={12} color={colors.palette.red[500]}>
+              {sendEmailError.message || t('error.failedToSendEmail')}
+            </Text>
+          </Box>
+        )}
       </Box>
     </Box>
   );

@@ -6,9 +6,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { useTranslation } from 'react-i18next';
-import {
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function GetStarted() {
   const router = useRouter();
@@ -19,7 +17,12 @@ export default function GetStarted() {
   const insets = useSafeAreaInsets();
 
   return (
-    <Box flex={1} bgColor={colors.background} pt={insets.top} pb={insets.bottom}>
+    <Box
+      flex={1}
+      bgColor={colors.background}
+      pt={insets.top}
+      pb={insets.bottom}
+    >
       <ImageBackground
         source={require('../assets/images/get-started.jpg')}
         style={{
@@ -73,7 +76,7 @@ export default function GetStarted() {
             text={t('createAccount')}
             variant={'text'}
             onPress={() => {
-              router.replace('/(auth)/register');
+              router.push('/(auth)/register');
             }}
             rounded
             textStyle={{

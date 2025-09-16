@@ -1,6 +1,12 @@
 export const auth = {
+  logging_in: 'Logging in...',
+  connecting: 'Connecting...',
+  creating_account: 'Creating account...',
+  sending: 'Sending...',
+  loading: 'Loading...',
+  resetting_password: 'Resetting password...',
+
   error: {
-    emailError: 'ⓘ Please check the format and try again',
     passwordError: 'ⓘ Password must be at least 8 characters with a mix of uppercase, lowercase, numbers, and special characters',
     confirmPasswordError: 'ⓘ Passwords do not match',
     loginFailed: 'ⓘ Login failed',
@@ -12,6 +18,13 @@ export const auth = {
     tryAgain: 'Try again',
     err: 'Error',
     emailNotFound: 'ⓘ Email not found',
+    emailError: 'ⓘ Email is not valid',
+    emailorPasswordError: 'ⓘ Email or password is incorrect',
+    failedToSendEmail: 'ⓘ Failed to send email',
+    resetPasswordFailed: 'ⓘ Failed to reset password',
+    cantOpenDiscord: 'ⓘ Unable to open Discord',
+    discordLoginFailed: 'ⓘ Discord login failed',
+    emailFailed: 'ⓘ Failed to send email',
 
   },
   login: {

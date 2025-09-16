@@ -1,62 +1,58 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'expo-router';
 import { useDeviceStore } from '@/store/deviceStore';
-import { Box } from '@/components/common/Layout/Box';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { storage } from '@/lib/storage'; 
-import { useAuth } from '@/features/auth/hooks/useAuth'; 
+import { getAccessToken } from '@/storage/authStorage';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 
 export default function Index() {
   const router = useRouter();
   const { hasSeenOnboarding } = useDeviceStore();
-  const { bottom } = useSafeAreaInsets();
-  const { isAuthenticated, user } = useAuth(); 
-  const [isChecking, setIsChecking] = useState(true); 
+  const [isChecking, setIsChecking] = useState(true);
+  const { user, isLoading: userLoading } = useAuth();
+  const hasNavigated = useRef(false);
 
   useEffect(() => {
     const checkAuthAndNavigate = async () => {
-      console.log('=== INDEX SCREEN - CHECKING AUTH ===');
-      
-      // Kiểm tra token trong storage
-      const accessToken = storage.getString('access_token');
-      const userData = storage.getString('user_data');
-      
-      console.log('Access token:', accessToken ? `${accessToken.substring(0, 30)}...` : 'null');
-      console.log('User data:', userData ? JSON.parse(userData) : 'null');
-      console.log('Auth hook isAuthenticated:', isAuthenticated);
-      console.log('Auth hook user:', user);
-      console.log('Has seen onboarding:', hasSeenOnboarding);
-      
-      // Đợi một chút để auth hook có thời gian load
-      await new Promise(resolve => setTimeout(resolve, 100));
-      
-      // Logic navigation
-      if (!hasSeenOnboarding) {
-        // Chưa xem onboarding -> đi onboarding
-        console.log('Navigating to onboarding (first time user)');
-        router.replace('/onboarding');
-      } else if (accessToken && userData) {
-        // Có token và user data -> đã đăng nhập -> vào app
-        console.log('User is authenticated, navigating to main app');
-        router.replace('/(tabs)');
-      } else {
-        // Không có token -> chưa đăng nhập -> get-started
-        console.log('User not authenticated, navigating to get-started');
-        router.replace('/get-started');
+      try {
+        if (userLoading) {
+          return;
+        }
+
+        if (hasNavigated.current) {
+          return;
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 300));
+
+        const accessToken = await getAccessToken();
+
+        hasNavigated.current = true;
+
+        if (!hasSeenOnboarding) {
+          router.replace('/onboarding');
+        } else if (accessToken && user) {
+          router.replace('/(tabs)');
+        } else {
+          router.replace('/get-started');
+        }
+      } catch (error) {
+        hasNavigated.current = true;
+        router.replace(hasSeenOnboarding ? '/get-started' : '/onboarding');
+      } finally {
+        setIsChecking(false);
       }
-      
-      console.log('======================================');
-      setIsChecking(false);
     };
 
     checkAuthAndNavigate();
-  }, [hasSeenOnboarding, router]);
+  }, [hasSeenOnboarding, router, user, userLoading]);
 
-  // Loading screen
-return (
-    <Box flex={1} pb={bottom}>
-      <Box flex={1} justifyContent="center" alignItems="center">
-      </Box>
-    </Box>
-  );
+  useEffect(() => {
+    hasNavigated.current = false;
+  }, [user]);
+
+  if (isChecking || userLoading) {
+    return null;
+  }
+
+  return null;
 }

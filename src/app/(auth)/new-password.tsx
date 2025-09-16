@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Alert, TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -13,9 +14,7 @@ import { z } from 'zod';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
-import { resetPassword } from '@/features/auth/api/authApi';
 
 interface NewPasswordFormData {
   password: string;
@@ -27,128 +26,140 @@ export default function NewPasswordScreen() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
-  const insets = useSafeAreaInsets();
   const params = useLocalSearchParams();
   const otpFromParams = params.otp as string;
   const emailFromParams = params.email as string;
-  const [isLoading, setIsLoading] = useState(false);
 
-  console.log('=== NEW PASSWORD SCREEN INIT ===');
-  console.log('All params received:', params);
-  console.log('OTP from params:', otpFromParams);
-  console.log('Email from params raw:', params.email);
-  console.log('Email from params casted:', emailFromParams);
-
-  const { resetUserPassword, error, clearError } = useForgotPassword();
+  const {
+    resetPasswordMutation,
+    isResettingPassword,
+    resetPasswordError,
+    clearError,
+  } = useForgotPassword();
 
   const authSchema = z
     .object({
-      password: z.string().min(6, t('error.passwordError')),
-      confirmPassword: z.string().min(6, t('error.passwordError')),
+      password: z.string().min(8, t('error.passwordError')),
+      confirmPassword: z.string().min(8, t('error.confirmPasswordError')),
     })
     .refine(data => data.password === data.confirmPassword, {
       message: t('error.confirmPasswordError'),
       path: ['confirmPassword'],
     });
+
   const {
     control,
     handleSubmit,
     formState: { errors },
+    setError,
+    clearErrors,
   } = useForm({
     resolver: zodResolver(authSchema),
     defaultValues: { password: '', confirmPassword: '' },
+    mode: 'onBlur',
   });
 
   const handleContinue = async (data: NewPasswordFormData) => {
-  console.log('=== HANDLE CONTINUE CALLED ===');
-  console.log('Form data:', data);
-  console.log('OTP from params:', otpFromParams);
+    clearErrors();
+    clearError();
 
-  if (otpFromParams) {
-    console.log('About to call resetPassword...');
-
-    // Lấy email từ params
-    const emailFromParams = params.email as string;
-    console.log('Email from params:', emailFromParams);
-
-    if (!emailFromParams) {
-      Alert.alert('Lỗi', 'Không tìm thấy email. Vui lòng thử lại từ đầu.');
-      router.replace('/(auth)/forgot-password');
-      return;
-    }
-
-    // Gọi API resetPassword
     try {
-      setIsLoading(true);
-
-      const response = await resetPassword({
+      await resetPasswordMutation.mutateAsync({
         email: emailFromParams,
         otp: otpFromParams,
         newPassword: data.password,
       });
-
-      console.log('Reset password response:', response);
-
-      if (response.statusCode === 200 || response.statusCode === 0) {
-        Alert.alert('Thành công', 'Mật khẩu đã được thay đổi thành công!', [
-          { text: 'OK', onPress: () => router.replace('/(auth)/login') },
-        ]);
-      } else {
-        throw new Error(response.message || 'Đặt lại mật khẩu thất bại');
-      }
-      
     } catch (error: any) {
-      console.error('Reset password error:', error);
-      console.error('Error status:', error.response?.status);
-      console.error('Error data:', error.response?.data);
+      let errorMessage = t('error.resetPasswordFailed');
+      let errorField: 'password' | 'confirmPassword' = 'password';
 
       if (error.response?.status === 422) {
-        const errorData = error.response?.data;
-        const errorMessage = errorData?.message || '';
-        
-        // Kiểm tra nếu lỗi liên quan đến OTP
-        if (errorMessage.toLowerCase().includes('otp') || 
-            errorMessage.toLowerCase().includes('token') ||
-            errorMessage.toLowerCase().includes('code') ||
-            errorMessage.toLowerCase().includes('invalid') ||
-            errorMessage.toLowerCase().includes('expired')) {
-          
-          // ← OTP SAI HOẶC HẾT HẠN - QUAY VỀ FORGOT PASSWORD
-          Alert.alert(
-            'OTP không hợp lệ', 
-            'Mã OTP không đúng hoặc đã hết hạn. Vui lòng thử lại từ đầu.', 
-            [
-              {
-                text: 'Thử lại',
-                onPress: () => router.replace('/(auth)/forgot-password')
-              }
-            ]
-          );
+        const serverMessage = error.response?.data?.message || '';
+
+        if (
+          serverMessage.toLowerCase().includes('otp') ||
+          serverMessage.toLowerCase().includes('token') ||
+          serverMessage.toLowerCase().includes('code') ||
+          serverMessage.toLowerCase().includes('invalid') ||
+          serverMessage.toLowerCase().includes('expired')
+        ) {
+          errorMessage = t('error.otpInvalid');
+
+          Alert.alert(t('error.otpInvalid'), t('error.otpInvalid'), [
+            {
+              text: 'OK',
+              onPress: () => {
+                router.push({
+                  pathname: '/(auth)/OTP',
+                  params: { email: emailFromParams },
+                });
+              },
+            },
+          ]);
+          return;
+        } else if (serverMessage.toLowerCase().includes('password')) {
+          errorMessage = t('error.passwordTooWeak');
+          errorField = 'password';
         } else {
-          // Lỗi khác (có thể password validation)
-          Alert.alert('Lỗi', errorMessage);
+          errorMessage = serverMessage || errorMessage;
         }
-      } else {
-        // Lỗi network hoặc server khác
-        const errorMessage = error.response?.data?.message || error.message || 'Có lỗi xảy ra';
-        Alert.alert('Lỗi', errorMessage);
+      } else if (error.response?.status === 404) {
+        errorMessage = t('error.emailNotFound');
+
+        return;
+      } else if (error.response?.status === 400) {
+        const serverMessage = error.response?.data?.message || '';
+
+        if (
+          serverMessage.toLowerCase().includes('otp') ||
+          serverMessage.toLowerCase().includes('code')
+        ) {
+          errorMessage = t('error.otpInvalid');
+
+          Alert.alert(t('error.otpInvalid'), errorMessage, [
+            {
+              text: 'OK',
+              onPress: () => {
+                router.push({
+                  pathname: '/(auth)/OTP',
+                  params: { email: emailFromParams },
+                });
+              },
+            },
+          ]);
+          return;
+        } else if (serverMessage.toLowerCase().includes('password')) {
+          errorMessage = t('error.passwordTooWeak');
+          errorField = 'password';
+        } else {
+          errorMessage = serverMessage || errorMessage;
+        }
+      } else if (error.response?.status === 429) {
+        errorMessage = t('error.tryAgain');
+      } else if (error.response?.data?.message) {
+        errorMessage = error.response.data.message;
+      } else if (error.message) {
+        errorMessage = error.message;
       }
-    } finally {
-      setIsLoading(false);
+
+      setError(errorField, {
+        type: 'manual',
+        message: errorMessage,
+      });
     }
-  } else {
-    console.log('No OTP found in params!');
-    Alert.alert('Lỗi', 'Không tìm thấy OTP. Vui lòng thử lại từ đầu.', [
-      { text: 'OK', onPress: () => router.replace('/(auth)/forgot-password') }
-    ]);
-  }
-};
+  };
+
+  const handleInputFocus = (fieldName: 'password' | 'confirmPassword') => {
+    clearErrors(fieldName);
+    clearError();
+  };
 
   return (
-    <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
       <Box px={24} pt={16}>
         <Header title={t('login.forgotPasswordScreen.title')} />
       </Box>
+
       <Box
         mt={28}
         flex={1}
@@ -184,14 +195,22 @@ export default function NewPasswordScreen() {
               }}
               autoCapitalize='none'
               autoCorrect={false}
+              autoComplete='new-password'
               textContentType='newPassword'
               secureTextEntry={!showPassword}
+              onFocus={() => handleInputFocus('password')}
+              editable={!isResettingPassword}
               right={
-                <TouchableOpacity onPress={() => setShowPassword(v => !v)}>
+                <TouchableOpacity
+                  onPress={() => setShowPassword(v => !v)}
+                  disabled={isResettingPassword}
+                >
                   <Ionicons
                     name={showPassword ? 'eye-outline' : 'eye-off-outline'}
                     size={20}
-                    color={colors.text}
+                    color={
+                      isResettingPassword ? colors.textSecondary : colors.text
+                    }
                   />
                 </TouchableOpacity>
               }
@@ -199,54 +218,73 @@ export default function NewPasswordScreen() {
           </Box>
 
           <Box mt={24}>
-            <Box style={{ position: 'relative' }}>
-              <Input
-                as={TextField}
-                control={control}
-                name='confirmPassword'
-                label={t('login.forgotPasswordScreen.confirmPassword')}
-                placeholder={t('login.forgotPasswordScreen.yourPassword')}
-                error={errors.confirmPassword?.message}
-                innerInputWrapper={{
-                  borderRadius: 10,
-                  marginTop: 6,
-                }}
-                autoCapitalize='none'
-                autoCorrect={false}
-                textContentType='newPassword'
-                secureTextEntry={!showConfirmPassword}
-                right={
-                  <TouchableOpacity
-                    onPress={() => setShowConfirmPassword(v => !v)}
-                  >
-                    <Ionicons
-                      name={
-                        showConfirmPassword ? 'eye-outline' : 'eye-off-outline'
-                      }
-                      size={20}
-                      color={colors.text}
-                    />
-                  </TouchableOpacity>
-                }
-              />
-            </Box>
+            <Input
+              as={TextField}
+              control={control}
+              name='confirmPassword'
+              label={t('login.forgotPasswordScreen.confirmPassword')}
+              placeholder={t('login.forgotPasswordScreen.yourPassword')}
+              error={errors.confirmPassword?.message}
+              innerInputWrapper={{
+                borderRadius: 10,
+                marginTop: 6,
+              }}
+              autoCapitalize='none'
+              autoCorrect={false}
+              autoComplete='new-password'
+              textContentType='newPassword'
+              secureTextEntry={!showConfirmPassword}
+              onFocus={() => handleInputFocus('confirmPassword')}
+              editable={!isResettingPassword}
+              right={
+                <TouchableOpacity
+                  onPress={() => setShowConfirmPassword(v => !v)}
+                  disabled={isResettingPassword}
+                >
+                  <Ionicons
+                    name={
+                      showConfirmPassword ? 'eye-outline' : 'eye-off-outline'
+                    }
+                    size={20}
+                    color={
+                      isResettingPassword ? colors.textSecondary : colors.text
+                    }
+                  />
+                </TouchableOpacity>
+              }
+            />
           </Box>
+
+          {resetPasswordError &&
+            !errors.password &&
+            !errors.confirmPassword && (
+              <Box mt={16} px={16}>
+                <Text fontSize={12} color={colors.palette.red[500]}>
+                  {resetPasswordError.message || t('error.resetPasswordFailed')}
+                </Text>
+              </Box>
+            )}
         </Box>
 
         <Box mb={6}>
           <Button
-            text={t('login.forgotPasswordScreen.submit')}
+            text={
+              isResettingPassword
+                ? t('resetting_password')
+                : t('login.forgotPasswordScreen.submit')
+            }
             variant='primary'
             rounded
-            loading={isLoading}
-            disabled={isLoading || !otpFromParams}
-            onPress={() => {
-              console.log('Button pressed!');
-              handleSubmit(handleContinue)();
+            loading={isResettingPassword}
+            disabled={isResettingPassword || !otpFromParams || !emailFromParams}
+            onPress={handleSubmit(handleContinue)}
+            textStyle={{
+              paddingVertical: 4,
+              fontSize: 16,
             }}
           />
         </Box>
       </Box>
-    </Box>
+    </SafeAreaView>
   );
 }
