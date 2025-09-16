@@ -42,13 +42,13 @@ export default function ProfileScreen() {
   // Không cần thiết nữa!
 
   return (
-    <Box flex={1} bgColor={colors.surface} pb={bottom}>
+    <Box flex={1} bgColor={colors.surface} pb={Math.max(bottom, 16)}>
       <Box backgroundColor={colors.surface} flex={1}>
         <KeyboardAwareScrollView
           keyboardShouldPersistTaps='handled'
           keyboardDismissMode='interactive'
           contentContainerStyle={{
-            paddingHorizontal: 20,
+            // paddingHorizontal: 20,
             paddingTop: 40,
             paddingBottom: 24 + bottom,
           }}
@@ -109,23 +109,23 @@ export default function ProfileScreen() {
               alignItems: 'flex-start',
             }}
           />
-          <Button
-            text={t('profile.actions.continue')}
-            onPress={handleSubmit(onSubmit)}
-            style={{
-              backgroundColor: colors.primary,
-              borderRadius: 40,
-              justifyContent: 'center',
-              marginHorizontal: 20,
-            }}
-            textStyle={{
-              paddingVertical: 4,
-              color: colors.onPrimary,
-              fontSize: FontSize.LARGE,
-              fontWeight: 'bold',
-            }}
-          />
         </KeyboardAwareScrollView>
+        <Button
+          text={t('profile.actions.continue')}
+          onPress={handleSubmit(onSubmit)}
+          style={{
+            backgroundColor: colors.primary,
+            borderRadius: 40,
+            justifyContent: 'center',
+            // marginHorizontal: 20,
+          }}
+          textStyle={{
+            paddingVertical: 4,
+            color: colors.onPrimary,
+            fontSize: FontSize.LARGE,
+            fontWeight: 'bold',
+          }}
+        />
       </Box>
     </Box>
   );
