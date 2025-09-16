@@ -15,7 +15,7 @@ export const BackGroundUp: React.FC<Props> = ({
   ...rest
 }) => {
   const defaultW = 327;
-  const defaultH = 309;
+  const defaultH = 235;
   const w = size ?? width ?? defaultW;
   const h = size ?? height ?? defaultH;
 

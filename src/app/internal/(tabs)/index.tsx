@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Image, TouchableOpacity } from 'react-native';
+import { Image, ImageBackground, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@react-navigation/native';
 import dayjs from 'dayjs';
@@ -25,6 +25,7 @@ const IndexScreen = () => {
   const { user } = useAuthStore();
   const { t, i18n } = useTranslation('attendance');
   const { width, height } = useDeviceSize();
+  const [parentH, setParentH] = useState(0);
 
   useEffect(() => {
     dayjs.locale(i18n.language.startsWith('vi') ? 'vi' : 'en');
@@ -94,10 +95,22 @@ const IndexScreen = () => {
   return (
     <Box paddingTop={top + 16} paddingX={24}>
       <GreetingHeader title={titleByTime} hashtag={user?.name} />
-      <Box alignItems='center'>
-        <Box borderRadius={16} overflow='hidden'>
-          <BackGroundUp width={width - 48} />
-          <Box position='absolute' top={30} alignItems='center' width={'100%'}>
+      <Box
+        alignItems='center'
+        onLayout={e => setParentH(e.nativeEvent.layout.height)}
+      >
+        <Box
+          borderRadius={16}
+          height={235}
+          width={'100%'}
+          alignItems='center'
+          mt={24}
+        >
+          <Box position='absolute' top={0}>
+            <BackGroundUp />
+          </Box>
+
+          <Box alignItems='center' width={'100%'}>
             <Text fontWeight='bold' fontSize={40} color={colors.background}>
               {dayjs(now).format('hh:mm A')}
             </Text>
@@ -107,27 +120,35 @@ const IndexScreen = () => {
           </Box>
         </Box>
 
-        <Box borderRadius={24} marginTop={20} overflow='hidden'>
-          <BackGroundDown width={width - 48} />
+        <Box
+          borderRadius={24}
+          marginTop={25}
+          overflow='hidden'
+          height={309}
+          width={'100%'}
+          alignItems='center'
+          paddingTop={58}
+          paddingX={20}
+        >
+          <Box position='absolute' bottom={0}>
+            <BackGroundDown />
+          </Box>
+
           <Box
             zIndex={100}
             position='absolute'
             borderRadius={24}
             overflow='hidden'
-            bottom={4}
-            right={0}
+            bottom={11}
+            right={10}
           >
             <Image
               source={require('@/assets/images/fox.png')}
               resizeMode='cover'
             />
           </Box>
-
           <Box
-            position='absolute'
-            top={40}
-            left={16}
-            right={16}
+            width={'100%'}
             flexDirection='row'
             alignItems='center'
             justifyContent='space-between'
@@ -164,23 +185,28 @@ const IndexScreen = () => {
           </Box>
         </Box>
 
-        <Box position='absolute' top={188} alignItems='center'>
+        <Box position='absolute' top={parentH * 0.28}>
           <TouchableOpacity
             onPress={pressHandler}
             disabled={isSubmitting}
             activeOpacity={0.8}
           >
             <Box opacity={isSubmitting ? 0.6 : 1}>
-              <Image
+              <ImageBackground
                 source={require('@/assets/images/Touch.png')}
                 resizeMode='cover'
-                style={{ width: 225, height: 225 }}
-              />
-              <Box position='absolute' top={140} left={60}>
+                style={{
+                  width: 200,
+                  height: 200,
+                  justifyContent: 'flex-end',
+                  alignItems: 'center',
+                  paddingBottom: 50
+                }}
+              >
                 <Text fontWeight='bold' fontSize={14}>
                   {centerImageSource}
                 </Text>
-              </Box>
+              </ImageBackground>
             </Box>
           </TouchableOpacity>
         </Box>
