@@ -1,7 +1,9 @@
 import { account } from '@/features/account/account/translation/account.en';
 import { auth } from '@/features/auth/translation/auth.en';
-import { explore } from '@/features/explore/translations/explore.en';
+import { publishers } from '@/features/publishers/translation/publishers.en';
 import { home } from '@/features/home/translation/home.en';
+import { post } from '@/features/author/translation/post.en';
+import { explore } from '@/features/explore/translations/explore.en';
 import { newsdetails } from '@/features/news/translations/newsdetails.en';
 import { personalData } from '@/features/account/personal-data/translation/personal-data.en';
 import { privacyPolicy } from '@/features/account/privacy-policy/translation/privacy-policy.en';
@@ -10,7 +12,7 @@ import { setupAccount } from '@/features/setup-account/translations/setup-accoun
 import { supportCenter } from '@/features/account/support-center/translation/support-center.en';
 import { termAndConditions } from '@/features/account/termAndConditions/translation/termAndConditions.en';
 import { topic } from '@/features/topics/translation/topic.en';
-import { publishers } from '@/features/publishers/translation/publishers.en';
+import { publisherDetail } from '@/features/author/translation/publisherDetail.en';
 
 export const en = {
   common: {
@@ -34,6 +36,8 @@ export const en = {
     maybeLater: 'Maybe later',
     select: 'Select',
     continue: 'Continue',
+    follow: 'Follow',
+    following: 'Following',
   },
   onboarding: {
     skip: 'Skip',
@@ -111,6 +115,7 @@ export const en = {
   newsdetails,
   saved,
   auth,
+  publisherDetail,
   publishers,
   timeSince: {
     justNow: 'Just now',
@@ -123,6 +128,7 @@ export const en = {
     day_one: '{{count}} day ago',
     day_other: '{{count}} days ago',
   },
+  post,
 };
 
 export default en;

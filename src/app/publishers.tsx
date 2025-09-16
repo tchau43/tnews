@@ -8,10 +8,12 @@ import { useTheme } from '@react-navigation/native';
 import { useGetPublishers } from '@/features/publishers/hooks/useGetPublishers';
 import PublisherItem from '@/features/publishers/components/PublisherItem';
 import { Text } from '@/components/common/Text/Text';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function Publishers() {
   const { t } = useTranslation('publishers');
   const { colors } = useTheme();
+  const { top } = useSafeAreaInsets();
   const [following, setFollowing] = useState<string[]>([]);
 
   const {
@@ -26,7 +28,7 @@ export default function Publishers() {
     if (publishersData && following.length === 0) {
       setFollowing(publishersData.filter(p => p.isFollowing).map(p => p.id));
     }
-  }, [publishersData]);
+  }, [publishersData, following]);
 
   const handleToggleFollow = useCallback((id: string) => {
     setFollowing(prev =>
@@ -35,37 +37,40 @@ export default function Publishers() {
   }, []);
 
   return (
-    <Box flex={1} bgColor={colors.surface}>
+    <Box flex={1} bgColor={colors.surface} paddingTop={top}>
       <Header title={t('publishersTitle')} />
-      <FlatList<Publisher>
-        data={publishersData ?? []}
-        keyExtractor={item => item.id}
-        extraData={following}
-        renderItem={({ item }) => (
-          <PublisherItem
-            {...item}
-            isFollowing={following.includes(item.id)}
-            onToggleFollow={() => handleToggleFollow(item.id)}
-          />
-        )}
-        contentContainerStyle={
-          (publishersData?.length ?? 0) === 0
-            ? { flexGrow: 1, justifyContent: 'center', alignItems: 'center' }
-            : undefined
-        }
-        ListEmptyComponent={
-          isLoading ? (
-            <ActivityIndicator color={colors.primary} />
-          ) : isError ? (
-            <Text style={{ textAlign: 'center', color: colors.notification }}>
-              Failed to load. Pull to retry.
-            </Text>
-          ) : null
-        }
-        refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={refetch} />
-        }
-      />
+      <Box px={16}>
+        <FlatList<Publisher>
+          data={publishersData ?? []}
+          keyExtractor={item => item.id}
+          extraData={following}
+          renderItem={({ item }) => (
+            <PublisherItem
+              {...item}
+              clickable
+              isFollowing={following.includes(item.id)}
+              onToggleFollow={() => handleToggleFollow(item.id)}
+            />
+          )}
+          contentContainerStyle={
+            (publishersData?.length ?? 0) === 0
+              ? { flexGrow: 1, justifyContent: 'center', alignItems: 'center' }
+              : undefined
+          }
+          ListEmptyComponent={
+            isLoading ? (
+              <ActivityIndicator color={colors.primary} />
+            ) : isError ? (
+              <Text style={{ textAlign: 'center', color: colors.notification }}>
+                {t('failed_to_load')}
+              </Text>
+            ) : null
+          }
+          refreshControl={
+            <RefreshControl refreshing={isRefetching} onRefresh={refetch} />
+          }
+        />
+      </Box>
     </Box>
   );
 }

@@ -79,14 +79,27 @@ const TextField = forwardRef<any, TextFieldProps>(
         ? rnmtMask(value, mask.pattern, mask.type, mask.options)
         : value?.toString();
 
+    // Initialize placeholder on mount
+    useEffect(() => {
+      const placeholderProp = props.placeholder;
+      if (placeholderProp && (!value || value.length === 0)) {
+        setPlaceholder(placeholderProp);
+      }
+    }, []);
+
     useEffect(() => {
       if (!isFocused) {
         const placeholderProp = props.placeholder;
         if (placeholderProp) {
-          placeholderTimer.current = setTimeout(
-            () => setPlaceholder(placeholderProp),
-            50,
-          ) as unknown as number;
+          // Show placeholder immediately if there's no value, otherwise use the delay
+          if (!value || value.length === 0) {
+            setPlaceholder(placeholderProp);
+          } else {
+            placeholderTimer.current = setTimeout(
+              () => setPlaceholder(placeholderProp),
+              50,
+            ) as unknown as number;
+          }
         }
       } else {
         setPlaceholder('');
@@ -97,7 +110,7 @@ const TextField = forwardRef<any, TextFieldProps>(
           clearTimeout(placeholderTimer.current);
         }
       };
-    }, [isFocused, label, props.placeholder]);
+    }, [isFocused, label, props.placeholder, value]);
 
     return (
       <Box
