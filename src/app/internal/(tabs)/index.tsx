@@ -107,7 +107,7 @@ const IndexScreen = () => {
           mt={24}
         >
           <Box position='absolute' top={0}>
-            <BackGroundUp />
+            <BackGroundUp width={width - 48} height={245} />
           </Box>
 
           <Box alignItems='center' width={'100%'}>
@@ -131,7 +131,7 @@ const IndexScreen = () => {
           paddingX={25}
         >
           <Box position='absolute' bottom={0}>
-            <BackGroundDown />
+            <BackGroundDown width={width - 48} height={300} />
           </Box>
           <Box
             width={'100%'}
@@ -170,9 +170,9 @@ const IndexScreen = () => {
             </Box>
           </Box>
           <Image
-            source={require('@/assets/images/fox1.png')}
+            source={require('@/assets/images/fox.png')}
             resizeMode='cover'
-            style={{ borderRadius: 24 }}
+            style={{ borderRadius: 24, position:'absolute', bottom: 0, right: 0 }}
           />
         </Box>
 
