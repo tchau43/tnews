@@ -14,35 +14,68 @@ import LoadingPlaceholder from '@/features/overtime/components/LoadingPlaceholde
 // BottomSheet provider is already at app root
 
 // Hooks
-import { useOTRequests } from '@/features/overtime/hooks/useOTRequests';
+// import { useOTRequests } from '@/features/overtime/hooks/useOTRequests';
+import { useGetOvertimeRequests } from '@/features/overtime/hooks/useGetOvertimeRequests';
 
 // Types
-import type { OTRequest } from '@/features/overtime/types';
+import type { OTRequest, OTStatus } from '@/features/overtime/types';
 import { Header } from '@/components/common/Header/Header';
 import TimeFilter from '@/features/overtime/components/TimeFilter';
 
 export default function OTRequestHistoryScreen() {
-  const router = useRouter();
   const { colors } = useTheme();
   const { t } = useTranslation('overtime');
   type TimePeriodKey = 'thisMonth' | 'lastMonth' | 'lastThreeMonths' | 'thisYear';
   const [selectedPeriod, setSelectedPeriod] = React.useState<TimePeriodKey>('thisMonth');
 
-  const {
-    requests,
-    selectedStatus,
-    loading,
-    handleStatusChange,
-    handleEditRequest,
-    handleDeleteRequest,
-    refreshRequests,
-    getStatusStats,
-    isEmpty,
-    isInitialLoading,
-    isRefreshing,
-  } = useOTRequests();
+  // Local UI state replacing useOTRequests
+  const [selectedStatus, setSelectedStatus] = React.useState<OTStatus>('pending');
 
-  const statusStats = getStatusStats();
+  // Map local period key to API filter values
+  const apiFilter = React.useMemo(() => {
+    switch (selectedPeriod) {
+      case 'thisMonth':
+        return 'this_month';
+      case 'lastMonth':
+        return 'last_month';
+      case 'lastThreeMonths':
+        return 'last_three_months';
+      case 'thisYear':
+        return 'this_year';
+      default:
+        return undefined;
+    }
+  }, [selectedPeriod]);
+
+  // Backend expects lowercase status ('pending' | 'approved' | 'rejected')
+  const apiStatus = selectedStatus;
+
+  const {
+    data,
+    isLoading: isInitialLoading,
+    isFetching: isRefreshing,
+    refetch: refreshRequests,
+  } = useGetOvertimeRequests({
+    status: apiStatus,
+    filter: apiFilter,
+    limit: 10,
+    sortBy: 'createdAt',
+    order: 'DESC',
+  });
+  console.log('data', data);
+
+  // Derive list items from API response shape
+  const requests: OTRequest[] = React.useMemo(() => {
+    const payload = data?.data as any;
+    if (!payload) return [];
+    if (Array.isArray(payload)) return payload as OTRequest[];
+    if (Array.isArray(payload?.items)) return payload.items as OTRequest[];
+    return [];
+  }, [data]);
+
+  const handleStatusChange = (s: OTStatus) => setSelectedStatus(s);
+  const handleEditRequest = (_item: OTRequest) => {};
+  const handleDeleteRequest = (_item: OTRequest) => {};
 
   const renderOTRequestItem = ({ item }: { item: OTRequest }) => (
     <OTRequestItem

@@ -124,7 +124,7 @@ export default function OTRequestScreen() {
 
       <Box flex={1} justifyContent='space-between'>
         <Box paddingY={20} margin={24}>
-          <Box bgColor={colors.warning} padding={16} borderRadius={16} mb={24}>
+          <Box bgColor={colors.warning} padding={16} borderRadius={12} mb={24}>
             <Box flexDirection='row' alignItems='center'>
               <Box mr={12}>
                 <InformationCircle size={24} color={colors.warning[100]} />
@@ -237,7 +237,7 @@ export default function OTRequestScreen() {
           contentStyle={{
             paddingVertical: 20,
             backgroundColor: !isFormValid
-              ? colors.primaryVariant2
+              ? colors.primaryVariant
               : colors.primary,
           }}
         />

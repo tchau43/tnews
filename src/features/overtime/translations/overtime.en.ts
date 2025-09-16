@@ -10,7 +10,8 @@ export const overtime = {
     "This form goes to Teaser Fox. Don't share passwords or sensitive info",
 
   // Form Fields
-  date: 'Date',
+  from: 'From',
+  to: 'To',
   startTime: 'Start time',
   endTime: 'End time',
   reasonForOT: 'Reason for OT',
@@ -25,7 +26,8 @@ export const overtime = {
 
   // Validation Messages
   errors: {
-    dateRequired: 'Please select a date',
+    fromRequired: 'Please select a from',
+    toRequired: 'Please select a to',
     startTimeRequired: 'Please select start time',
     endTimeRequired: 'Please select end time',
     endTimeInvalid: 'End time must be after start time',

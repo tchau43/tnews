@@ -10,7 +10,8 @@ export const overtime = {
     'Form này gửi đến Teaser Fox. Không chia sẻ mật khẩu hoặc thông tin nhạy cảm',
 
   // Form Fields
-  date: 'Ngày',
+  from: 'Từ',
+  to: 'Đến',
   startTime: 'Giờ bắt đầu',
   endTime: 'Giờ kết thúc',
   reasonForOT: 'Lý do làm thêm giờ',
@@ -25,7 +26,8 @@ export const overtime = {
 
   // Validation Messages
   errors: {
-    dateRequired: 'Vui lòng chọn ngày',
+    fromRequired: 'Vui lòng chọn từ',
+    toRequired: 'Vui lòng chọn đến',
     startTimeRequired: 'Vui lòng chọn giờ bắt đầu',
     endTimeRequired: 'Vui lòng chọn giờ kết thúc',
     endTimeInvalid: 'Giờ kết thúc phải sau giờ bắt đầu',

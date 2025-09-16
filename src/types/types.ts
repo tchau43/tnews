@@ -4,7 +4,8 @@ export interface OvertimeRequest {
     reason: string;
   }
 
-export type SortOrder = 'asc' | 'desc';
+export type SortOrder = 'ASC' | 'DESC';
+export type Status = 'pending' | 'approved' | 'rejected';
 
 export interface LimitParam {
   limit?: number;

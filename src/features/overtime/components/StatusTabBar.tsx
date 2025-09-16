@@ -56,8 +56,8 @@ export default function StatusTabBar({
         onLayout={(event) => {
           const { width } = event.nativeEvent.layout;
           setContainerWidth(width);
-          console.log('Container width:', width);
-          console.log('Tab width:', width / 3);
+          // console.log('Container width:', width);
+          // console.log('Tab width:', width / 3);
         }}
       >
         {/* Animated background - di chuyển giữa 3 phần */}
@@ -98,7 +98,7 @@ export default function StatusTabBar({
               w={tabWidth}
               onLayout={(event) => {
                 const { width } = event.nativeEvent.layout;
-                console.log(`Tab ${tab.key} width:`, width);
+                // console.log(`Tab ${tab.key} width:`, width);
               }}
             >
               <TouchableOpacity

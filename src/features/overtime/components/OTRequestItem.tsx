@@ -9,6 +9,7 @@ import { Trash } from '@/assets/icons/svg/Trash';
 import Pencil from '@/assets/icons/Pencil';
 import { FontSize } from '@/theme/fonts';
 import { useRouter } from 'expo-router';
+import dayjs from '@/lib/dayjs';
 
 interface OTRequestItemProps {
   item: OTRequest;
@@ -61,13 +62,9 @@ export default function OTRequestItem({
   const statusConfig = getStatusConfig(item.status);
   const router = useRouter();
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-GB');
-  };
-
-  const formatTime = (timeString: string) => {
-    return timeString;
+  const formatDateTime = (isoString?: string) => {
+    if (!isoString) return '';
+    return dayjs(isoString).format('DD/MM/YYYY hh:mm A');
   };
 
   const getReviewerInfo = () => {
@@ -120,14 +117,14 @@ export default function OTRequestItem({
                 color={colors.textSecondary}
                 style={{ marginBottom: 2, width: 40 }}
               >
-                {t('date')}
+                {t('from')}
               </Text>
               <Text
                 fontSize={FontSize.MEDIUM}
                 fontWeight='medium'
                 color={colors.textSecondary}
               >
-                {formatDate(item.date)}
+                {formatDateTime((item as any).startDateTime || (item as any).date)}
               </Text>
             </Box>
 
@@ -137,21 +134,21 @@ export default function OTRequestItem({
                 color={colors.textSecondary}
                 style={{ marginBottom: 2, width: 40 }}
               >
-                {t('time')}
+                {t('to')}
               </Text>
               <Text
                 fontSize={FontSize.MEDIUM}
                 fontWeight='medium'
                 color={colors.textSecondary}
               >
-                {formatTime(item.startTime)} - {formatTime(item.endTime)}
+                {formatDateTime((item as any).endDateTime || (item as any).date)}
               </Text>
             </Box>
           </Box>
 
           {/* Action Icons (for pending only) */}
           {statusConfig.showActions && (
-            <Box flexDirection='row' gap={12}>
+            <Box flexDirection='row' gap={8} mt={-12}>
               <TouchableOpacity
                 onPress={() => {
                   // Navigate to edit screen with prefill params for pending items
@@ -170,15 +167,14 @@ export default function OTRequestItem({
                   }
                   onEdit?.(item);
                 }}
-                style={styles.actionButton}
               >
                 <Box
-                  width={40}
-                  height={40}
+                  width={32}
+                  height={32}
                   borderRadius={20}
-                  backgroundColor='#F5F5F5'
+                  backgroundColor={colors.palette.orange[6]}
                   borderWidth={1}
-                  borderColor='#E0E0E0'
+                  borderColor={colors.border}
                   alignItems='center'
                   justifyContent='center'
                 >
@@ -188,15 +184,14 @@ export default function OTRequestItem({
 
               <TouchableOpacity
                 onPress={() => onDelete?.(item)}
-                style={styles.actionButton}
               >
                 <Box
-                  width={40}
-                  height={40}
+                  width={32}
+                  height={32}
                   borderRadius={20}
-                  backgroundColor='#F5F5F5'
+                  backgroundColor={colors.palette.orange[6]}
                   borderWidth={1}
-                  borderColor='#E0E0E0'
+                  borderColor={colors.border}
                   alignItems='center'
                   justifyContent='center'
                 >
@@ -264,9 +259,3 @@ export default function OTRequestItem({
     </Box>
   );
 }
-
-const styles = StyleSheet.create({
-  actionButton: {
-    padding: 4,
-  },
-});
