@@ -3,24 +3,18 @@ import { useTheme } from '@react-navigation/native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import {
-  type CountryItem,
-  CountryPicker,
-} from 'react-native-country-codes-picker';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { StyleSheet, TouchableOpacity } from 'react-native';
 import { FontSize } from '@/theme/fonts';
 import Button from '@/components/common/Button';
 import ChevronDownIcon from '@/assets/icons/ChevronDownIcon';
-import i18next from 'i18next';
 import CountryPickerSheet, {
   CountryPickerSheetRef,
 } from '@/components/common/CountryPickerSheet/CountryPickerSheet';
 import { COUNTRIES } from '@/constants/country';
 
 const Country = ({ onNext }: { onNext: () => void }) => {
-  const [show, setShow] = useState(false);
   const [countryCode, setCountryCode] = useState<string | null>(null);
 
   const { t } = useTranslation('setupAccount');
@@ -28,8 +22,6 @@ const Country = ({ onNext }: { onNext: () => void }) => {
   const { colors: themeColors } = useTheme();
 
   const pickerRef = useRef<CountryPickerSheetRef>(null);
-
-  const selectedCountry = COUNTRIES.find(item => item.code === countryCode);
 
   return (
     <Box height={'100%'} flex={1} mt={16}>
@@ -87,27 +79,6 @@ const Country = ({ onNext }: { onNext: () => void }) => {
           <ChevronDownIcon />
         </TouchableOpacity>
 
-        {/* <CountryPicker
-          show={show}
-          lang='en'
-          pickerButtonOnPress={item => {
-            setCountry(item);
-            setShow(false);
-          }}
-          onBackdropPress={() => setShow(false)}
-          style={{
-            modal: {
-              height: '70%',
-              backgroundColor: themeColors.surface,
-            },
-            countryName: {
-              color: themeColors.text,
-            },
-            dialCode: {
-              color: themeColors.textSecondary,
-            },
-          }}
-        /> */}
         <CountryPickerSheet
           ref={pickerRef}
           onSelect={item => {
