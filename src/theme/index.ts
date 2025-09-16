@@ -96,7 +96,7 @@ export const darkColors: ColorType = {
 
   card: colors.greyscale[800],
   rankPrimary: colors.greyscale[200],
-  timeText: colors.greyscale[400],
+  timeText: colors.greyscale[0],
   rank1Bg: colors.blue[600],
   rank1: colors.error[50],
   rank2: colors.warning[100],

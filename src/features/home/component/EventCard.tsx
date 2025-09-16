@@ -24,13 +24,12 @@ export const EventCard: React.FC<Props> = ({
   };
 
   return (
-    <Box paddingX={24}>
+    <Box>
       <TouchableOpacity
         activeOpacity={0.85}
         accessibilityRole='button'
         accessibilityLabel={title}
-        onPress={() => onPressCard('123')}
-        style={styles.card}
+        onPress={() => onPressCard}
       >
         <Box borderRadius={16} overflow='hidden'>
           <ImageBackground
@@ -38,12 +37,9 @@ export const EventCard: React.FC<Props> = ({
             style={styles.image}
             resizeMode='cover'
           >
-            <Box p={14} gap={8} flex={1}>
+            <Box p={14} gap={8} flex={1} paddingY={10} maxHeight={200}>
               <Box
                 alignSelf='flex-start'
-                position='absolute'
-                top={20}
-                left={10}
                 px={10}
                 py={6}
                 borderRadius={15}
@@ -57,16 +53,18 @@ export const EventCard: React.FC<Props> = ({
                   {category}
                 </Text>
               </Box>
-              <Text
-                numberOfLines={2}
-                fontSize={16}
-                fontWeight='bold'
-                color={colors.onPrimary}
-                style={styles.title}
-              >
-                {title}
-              </Text>
-              <Box mt={2} flexDirection='row' alignItems='center' gap={8}>
+              <Box flex={1} justifyContent='flex-end'>
+                <Text
+                  numberOfLines={2}
+                  fontSize={16}
+                  fontWeight='bold'
+                  color={colors.onPrimary}
+                  style={styles.title}
+                >
+                  {title}
+                </Text>
+              </Box>
+              <Box flexDirection='row' alignItems='center' gap={8}>
                 <Text fontSize={12} color={colors.timeText}>
                   {timeText}
                 </Text>
@@ -89,16 +87,12 @@ export const EventCard: React.FC<Props> = ({
 };
 
 const styles = StyleSheet.create({
-  card: {
-    width: '100%',
-  },
   image: {
     height: 200,
     width: '100%',
     justifyContent: 'flex-end',
   },
   title: {
-    paddingTop: 100,
     lineHeight: 22,
   },
 });

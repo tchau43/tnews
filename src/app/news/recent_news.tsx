@@ -1,4 +1,4 @@
-import { Header } from '@/components/common/Header/HeaderBar';
+import { Header } from '@/components/common/Header/Header';
 import { Box } from '@/components/common/Layout/Box';
 import { recentNews } from '@/features/home/api';
 import { RecentNewsSection } from '@/features/home/component/RecentNews';
@@ -17,9 +17,9 @@ const RecentNewsScreen = () => {
   const { data: recentNews, isPending } = useRecentNews();
 
   return (
-    <Box paddingTop={top} flex={1} backgroundColor={colors.surface}>
+    <Box flex={1} backgroundColor={colors.surface}>
       <Header title={t('recentNews')} />
-      <Box marginTop={28} flex={1}>
+      <Box marginTop={20} flex={1} paddingX={24}>
         {isPending ? (
           <Box flex={1} alignItems='center' justifyContent='center'>
             <ActivityIndicator color={colors.primary} />

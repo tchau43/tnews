@@ -51,21 +51,25 @@ const HomeScreen = () => {
   );
 
   return (
-    <Box paddingTop={top} backgroundColor={colors.surface} flex={1}>
+    <Box
+      paddingX={24}
+      paddingTop={top}
+      backgroundColor={colors.surface}
+      flex={1}
+    >
       <HeaderHome
         name='Polina Shemanova'
         greeting={t('greetings')}
         hasNotification
         onPressNotification={() => router.push('/notification')}
       />
-      <Box paddingX={24}>
+      <Box>
         <Box
           flexDirection='row'
           alignItems='center'
           backgroundColor={colors.card}
           borderRadius={24}
           paddingX={16}
-          // height={52}
           marginY={10}
         >
           <SearchIcon color={colors.textSecondary} size={18} />

@@ -1,5 +1,4 @@
 import SearchIcon from '@/assets/icons/svg/SearchIcon';
-import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import SuggestedCreatorItem from '@/features/explore/components/SuggestedCreatorItem';
@@ -83,15 +82,6 @@ const ExploreScreen = () => {
             <Text fontWeight='semibold' fontSize={16}>
               {t('trendingTopics')}
             </Text>
-            <Button
-              variant='text'
-              text={t('seeAll')}
-              onPress={() => router.push('/topics')}
-              textStyle={{
-                color: colors.primary,
-                fontSize: FontSize.MEDIUM,
-              }}
-            />
           </Box>
 
           <Box flexDirection='row' flexWrap='wrap' gap={10} marginTop={16}>
@@ -110,16 +100,6 @@ const ExploreScreen = () => {
             <Text fontWeight='semibold' fontSize={16}>
               {t('suggestedCreator')}
             </Text>
-
-            <Button
-              variant='text'
-              text={t('seeAll')}
-              onPress={() => router.push('/publishers')}
-              textStyle={{
-                color: colors.primary,
-                fontSize: FontSize.MEDIUM,
-              }}
-            />
           </Box>
 
           <FlatList
