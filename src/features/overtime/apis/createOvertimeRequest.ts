@@ -6,5 +6,5 @@ export const createOvertimeRequest = async (data: OvertimeRequest) => {
   if (error) {
     throw error;
   }
-  return response?.data;
+  return response;
 };

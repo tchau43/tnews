@@ -5,10 +5,10 @@ import 'dayjs/locale/vi';
 import i18n from '@/i18n/config';
 
 dayjs.extend(relativeTime);
-const normalizeLang = (lng: string) => lng.split('-')[0];
-dayjs.locale(normalizeLang(i18n.language));
+const normalizeLang = (lng?: string) => (lng ? lng.split('-')[0] : 'en');
+dayjs.locale(normalizeLang(i18n?.language));
 
-i18n.on('languageChanged', lng => {
+i18n?.on('languageChanged', (lng?: string) => {
   dayjs.locale(normalizeLang(lng));
 });
 

@@ -7,7 +7,8 @@ import { useEffect } from "react";
 const InternalScreen = () => {
   const router = useRouter();
   useEffect(() => {
-    router.replace('/overtime/otRequest');
+    // router.replace('/overtime/otRequest');
+    router.replace('/overtime/otRequestHistory');
   }, []);
   return (
     <Box>

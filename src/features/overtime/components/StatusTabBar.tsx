@@ -42,7 +42,7 @@ export default function StatusTabBar({
   // Account for container horizontal padding (padding={4} → left+right = 8)
   const containerHorizontalPadding = 8;
   const tabWidth = (containerWidth - containerHorizontalPadding) / 3; // Dynamic width for each tab
-  console.log('Current tabWidth:', tabWidth);
+  // console.log('Current tabWidth:', tabWidth);
 
   return (
     <Box px={16} py={16} position='relative'>

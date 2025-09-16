@@ -15,6 +15,7 @@ import { FontSize } from '@/theme/fonts';
 import { DateTimePickerModal } from '@/components/common/DateTimePickerModal';
 import { useCreateOvertimeRequest } from '@/features/overtime/hooks/useCreateOvertimeRequest';
 import toast from '@/utils/toast';
+import dayjs from '@/lib/dayjs';
 
 export default function OTRequestScreen() {
   const router = useRouter();
@@ -33,7 +34,7 @@ export default function OTRequestScreen() {
   const [reason, setReason] = useState('');
   const [editingId, setEditingId] = useState<string | undefined>(undefined);
 
-  const { mutate: createOvertimeRequest, isPending: isCreatingOvertimeRequest } = useCreateOvertimeRequest();
+  const { mutateAsync: createOvertimeRequest, isPending: isCreatingOvertimeRequest } = useCreateOvertimeRequest();
 
   // Prefill from navigation params once (avoid infinite loops when params object identity changes)
   const prefilledRef = useRef(false);
@@ -100,16 +101,21 @@ export default function OTRequestScreen() {
     if (!isFormValid) return;
     setIsSubmitting(true);
     try {
-      createOvertimeRequest({
-        startDateTime: fromDateTime?.toISOString(),
-        endDateTime: toDateTime?.toISOString(),
+      const formattedStart = dayjs(fromDateTime as Date).format('YYYY-MM-DD HH:mm');
+      const formattedEnd = dayjs(toDateTime as Date).format('YYYY-MM-DD HH:mm');
+      const response = await createOvertimeRequest({
+        startDateTime: formattedStart,
+        endDateTime: formattedEnd,
         reason,
       });
+      console.log('>>>>response', response)
     } catch (error) {
-      toast.error(t('submitError'));
+      console.log('>>>>error1', error)
+      // toast.error(t('submitError'));
     } finally {
       setIsSubmitting(false);
     }
+    // router.replace('/overtime/otRequestHistory');
   };
 
   return (

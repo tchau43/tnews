@@ -4,6 +4,7 @@ const K_ACCESS = 'auth.accessToken';
 const K_REFRESH = 'auth.refreshToken';
 const UNSET = Symbol('unset');
 let _cachedAccessToken: string | undefined | typeof UNSET = UNSET;
+_cachedAccessToken = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImUxMjEyNDcyLTNkNjgtNGJiOS04OTZlLTYzY2IwNzQ3Mjk5NiIsImVtYWlsIjoidXNlcjRAZXhhbXBsZS5jb20iLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3NTgwMDY5NjQsImF1ZCI6ImFjY2VzcyIsInN1YiI6ImUxMjEyNDcyLTNkNjgtNGJiOS04OTZlLTYzY2IwNzQ3Mjk5NiJ9.okY2c7gQ0n4WLF0kSHk3rygIvhNzv0QQrwMGkgX10C2u4YgH5eOhyUctvzO1jpemIL4uCaXqcPvyzZ5UuVMpTPp8YpzWdz6G5sga6NhVtyS4K8tpLeAUI9BerOycAmUigcZ4u-pBckxp62YZdiY1B-OCcEy7cjrwhSuJG81JQ_qW9UOW6LvYi4DcwiAZRlsREVG-FysDryMCnCxXW4jk8w4cDMHGws3GHcSmEPIl71lpHb3ZWCWQGzg6niD_tJaERFSlZgEeHXhMRQxdMPULGGPb3RXFox57sLynTtzMnfZa3DcBs3GanxZQpLAeic7gSgO-yjb6DAVyr41be2LDhw"
 let _cachedRefreshToken: string | undefined | typeof UNSET = UNSET;
 
 const SECURE_OPTS: SecureStore.SecureStoreOptions = {
