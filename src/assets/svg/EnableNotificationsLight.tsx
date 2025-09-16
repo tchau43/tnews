@@ -1,7 +1,7 @@
 import * as React from 'react';
 import Svg, { Path } from 'react-native-svg';
 
-export const EnableNotificationsImage = () => {
+export const EnableNotificationsLight = () => {
   return (
     <Svg width='327' height='309' viewBox='0 0 327 309' fill='none'>
       <Path
