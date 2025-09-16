@@ -133,7 +133,7 @@ export default function OTPScreen() {
   const isLoading = isSendingEmail;
 
   return (
-    <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
+    <Box flex={1} bgColor={colors.surface} pb={insets.bottom + 6}>
       <Box px={24} pt={16}>
         <Header title={t('login.forgotPasswordScreen.title')} />
       </Box>

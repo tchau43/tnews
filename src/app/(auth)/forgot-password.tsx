@@ -88,14 +88,13 @@ export default function ForgotPasswordScreen() {
     }
   };
 
-  // ← CLEAR FORM ERRORS ON INPUT FOCUS
   const handleEmailFocus = () => {
     clearErrors('email');
     clearError();
   };
 
   return (
-    <Box flex={1} bgColor={colors.surface} pt={insets.top} pb={insets.bottom}>
+    <Box flex={1} bgColor={colors.surface} pb={insets.bottom + 6}>
       <Box px={24} pt={16}>
         <Header title={t('login.forgotPasswordScreen.title')} />
       </Box>
@@ -142,14 +141,9 @@ export default function ForgotPasswordScreen() {
 
         <Box mb={6}>
           <Button
-            text={
-              isSendingEmail
-                ? t('sending') || 'Đang gửi...'
-                : t('login.forgotPasswordScreen.continue')
-            }
+            text={t('login.forgotPasswordScreen.continue')}
             variant='primary'
             onPress={handleSubmit(handleContinue)}
-            loading={isSendingEmail}
             disabled={isSendingEmail}
             rounded
             textStyle={{

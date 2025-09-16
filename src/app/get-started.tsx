@@ -65,7 +65,7 @@ export default function GetStarted() {
             text={t('signin')}
             variant='primary'
             onPress={() => {
-              router.replace('/(auth)/login');
+              router.push('/(auth)/login');
             }}
             rounded
             textStyle={{
@@ -79,7 +79,7 @@ export default function GetStarted() {
               text={t('createAccount')}
               variant={'text'}
               onPress={() => {
-                router.replace('/(auth)/register');
+                router.push('/(auth)/register');
               }}
               rounded
               textStyle={{
@@ -105,36 +105,6 @@ export default function GetStarted() {
               }}
             />
           </Box>
-        </Box>
-        <Box mb={20} px={20}>
-          <Button
-            text={t('createAccount')}
-            variant={'text'}
-            onPress={() => {
-              router.push('/(auth)/register');
-            }}
-            rounded
-            textStyle={{
-              color: colors.primary,
-              paddingVertical: 4,
-              fontSize: 16,
-            }}
-          />
-        </Box>
-        <Box px={24}>
-          <Button
-            text={t('maybeLater')}
-            variant={'text'}
-            onPress={() => {
-              router.replace('/(tabs)');
-            }}
-            rounded
-            textStyle={{
-              color: colors.primary,
-              paddingVertical: 4,
-              fontSize: 16,
-            }}
-          />
         </Box>
       </Box>
     </Box>

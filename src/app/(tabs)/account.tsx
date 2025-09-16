@@ -10,8 +10,8 @@ import { Section } from '@/features/account/account/components/Section';
 import { Item } from '@/features/account/account/components/Item';
 import { useTheme } from '@react-navigation/native';
 import ToggleSwitch from '@/components/common/Toggle/ToggleButton';
+import { LogoutDialog } from '@/features/account/account/components/LogoutDialog';
 import { useThemeStore } from '@/store/themeStore';
-import { LogoutDialog } from '@/features/account/components/LogoutDialog';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 
 export default function AccountScreen() {

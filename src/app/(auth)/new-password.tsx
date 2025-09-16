@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Alert, TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -27,6 +27,8 @@ export default function NewPasswordScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
   const params = useLocalSearchParams();
+  const insets = useSafeAreaInsets();
+  
   const otpFromParams = params.otp as string;
   const emailFromParams = params.email as string;
 
@@ -155,7 +157,7 @@ export default function NewPasswordScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
+    <Box flex={1} bgColor={colors.surface} pb={insets.bottom + 6}>
       <Box px={24} pt={16}>
         <Header title={t('login.forgotPasswordScreen.title')} />
       </Box>
@@ -285,6 +287,6 @@ export default function NewPasswordScreen() {
           />
         </Box>
       </Box>
-    </SafeAreaView>
+    </Box>
   );
 }
