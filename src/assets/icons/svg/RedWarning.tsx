@@ -13,8 +13,8 @@ const RedWarning: React.FC<RedWarningProps> = ({
   ...rest
 }) => (
   <Svg
-    width={size}
-    height={(size * 27) / 27}
+    width={(31 / 27) * size}
+    height={size}
     viewBox="0 0 31 27"
     fill="none"
     accessibilityRole="image"

@@ -1,12 +1,16 @@
 import * as React from 'react';
 import Svg, { Path, type SvgProps } from 'react-native-svg';
-const Pencil: React.FC<{ size?: number; color?: string } & SvgProps> = React.memo(
-({ size = 16, color = '#6B6B6B', ...svgProps }) => (
+
+type PencilProps = { size?: number; color?: string } & SvgProps;
+
+function Pencil({ size = 16, color = '#6B6B6B', ...svgProps }: PencilProps) {
+  return (
   <Svg
     width={size}
     height={size}
     viewBox="0 0 16 16"
     fill="none"
+    accessibilityRole="image"
     {...svgProps}
   >
     <Path
@@ -15,5 +19,8 @@ const Pencil: React.FC<{ size?: number; color?: string } & SvgProps> = React.mem
       strokeWidth={2}
     />
   </Svg>
-));
-export default Pencil;
+  );
+}
+
+Pencil.displayName = 'Pencil';
+export default React.memo(Pencil);

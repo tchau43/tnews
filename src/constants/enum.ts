@@ -3,4 +3,6 @@ export const BREAKPOINTS = {
   MD: 768,
   LG: 992,
   XL: 1200,
-};  
+} as const;  
+
+export type BreakpointKey = keyof typeof BREAKPOINTS;

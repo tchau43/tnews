@@ -51,14 +51,14 @@ export default function TimeFilter({
           alignItems='center'
           gap={8}
           px={12}
-          py={12}
-          borderRadius={20}
+          py={8}
+          borderRadius={9999}
           borderWidth={1}
           borderColor={colors.border}
           bgColor={colors.card}
           alignSelf='flex-start'
         >
-          <BiFilterLeft size={16} color={colors.textSecondary} />
+          <BiFilterLeft size={24} strokeWidth={1} strokeColor={colors.textSecondary} color={colors.textSecondary} />
           <Text fontSize={FontSize.MEDIUM} fontWeight='medium' color={colors.text}>
             {t(currentPeriod)}
           </Text>

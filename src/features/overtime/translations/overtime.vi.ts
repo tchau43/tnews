@@ -82,4 +82,10 @@ export const overtime = {
   viewSubmissionHistory: 'Xem lịch sử gửi yêu cầu',
   backToHome: 'Quay về trang chủ',
   cancelRequest: 'Hủy yêu cầu',
+
+  // Empty states (History)
+  emptyTitle: 'Không có yêu cầu {{status}}',
+  emptyPendingSubtitle: 'Hiện bạn không có yêu cầu làm thêm giờ đang chờ.',
+  emptyGenericSubtitle: 'Không tìm thấy yêu cầu làm thêm giờ {{status}} trong khoảng thời gian này.',
+
 };

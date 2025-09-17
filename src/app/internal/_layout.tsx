@@ -13,8 +13,7 @@ export default function InternalLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <BottomSheetModalProvider>
         <ThemeProvider value={colorScheme === 'dark' ? darkThemeInternal : lightThemeInternal}>
-          <Stack screenOptions={{ headerShown: false }}>
-          </Stack>
+          <Stack screenOptions={{ headerShown: false }} />
         </ThemeProvider>
       </BottomSheetModalProvider>
     </GestureHandlerRootView>

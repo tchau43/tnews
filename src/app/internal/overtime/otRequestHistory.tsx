@@ -174,14 +174,14 @@ export default function OTRequestHistoryScreen() {
                     📋
                   </Text>
                 </Box>
-                <Text
+              <Text
                   fontSize={16}
                   fontWeight='medium'
                   color={colors.text}
                   align='center'
                   style={{ marginBottom: 8 }}
                 >
-                  No {selectedStatus} requests
+                  {t('emptyTitle', { status: t(selectedStatus) })}
                 </Text>
                 <Text
                   fontSize={14}
@@ -190,8 +190,8 @@ export default function OTRequestHistoryScreen() {
                   style={{ lineHeight: 20 }}
                 >
                   {selectedStatus === 'pending'
-                    ? 'You have no pending overtime requests at the moment.'
-                    : `No ${selectedStatus} overtime requests found for this period.`}
+                    ? t('emptyPendingSubtitle')
+                    : t('emptyGenericSubtitle', { status: t(selectedStatus) })}
                 </Text>
               </Box>
             }

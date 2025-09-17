@@ -81,19 +81,10 @@ export default function OTRequestScreen() {
     setShowToPicker(true);
   };
 
-  const getDurationInHours = () => {
-    if (!fromDateTime || !toDateTime) return 0;
-    const diffInMs = toDateTime.getTime() - fromDateTime.getTime();
-    return diffInMs / (1000 * 60 * 60); // Convert to hours
-  };
-
-  const durationInHours = getDurationInHours();
-  // const isDurationValid = durationInHours >= 0.5;
-
   const isFormValid =
     fromDateTime &&
     toDateTime &&
-    reason.trim() &&
+    !!reason.trim() &&
     (fromDateTime && toDateTime ? fromDateTime < toDateTime : false);
     // && isDurationValid;
     // isDurationValid;
@@ -142,10 +133,10 @@ export default function OTRequestScreen() {
 
       <Box flex={1} justifyContent='space-between'>
         <Box paddingY={20} margin={24}>
-          <Box bgColor={colors.warning} padding={16} borderRadius={12} mb={24}>
+          <Box bgColor={colors.warning} padding={16} borderRadius={12} mb={12}>
             <Box flexDirection='row' alignItems='center'>
-              <Box mr={12}>
-                <InformationCircle size={24} color={colors.warning[100]} />
+              <Box mr={8}>
+                <InformationCircle size={24} color={colors.warning[200]} />
               </Box>
               <Box flex={1}>
                 <Text
@@ -273,12 +264,7 @@ export default function OTRequestScreen() {
           onPress={handleSubmit}
           loading={isSubmitting || isCreatingOvertimeRequest || isUpdatingOvertimeRequest}
           disabled={isSubmitting || isCreatingOvertimeRequest || isUpdatingOvertimeRequest || !isFormValid}
-          contentStyle={{
-            paddingVertical: 16,
-            backgroundColor: !isFormValid
-              ? colors.primaryVariant
-              : colors.primary,
-          }}
+          contentStyle={{ paddingVertical: 16 }}
         />
       </Box>
 
@@ -288,7 +274,7 @@ export default function OTRequestScreen() {
         onConfirm={handleFromDateTimeConfirm}
         initialDateTime={fromDateTime}
         mode="datetime"
-        minDate={new Date()}
+        minDate={isEditMode ? undefined : new Date()}
       />
 
       <DateTimePickerModal
@@ -297,7 +283,7 @@ export default function OTRequestScreen() {
         onConfirm={handleToDateTimeConfirm}
         initialDateTime={toDateTime}
         mode="datetime"
-        minDate={fromDateTime || new Date()}
+        minDate={fromDateTime || (isEditMode ? undefined : new Date())}
       />
 
       <SimpleModal

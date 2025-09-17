@@ -1,12 +1,16 @@
 import * as React from 'react';
 import Svg, { Path, type SvgProps } from 'react-native-svg';
-const Reader: React.FC<{ size?: number; color?: string } & SvgProps> = React.memo(
-({ size = 18, color = '#6B6B6B', ...svgProps }) => (
+
+type ReaderProps = { size?: number; color?: string } & SvgProps;
+
+function Reader({ size = 18, color = '#6B6B6B', ...svgProps }: ReaderProps) {
+  return (
   <Svg
-    width={(14/18)*size}
+    width={(14 / 18) * size}
     height={size}
     viewBox="0 0 14 18"
     fill="none"
+    accessibilityRole="image"
     {...svgProps}
   >
     <Path
@@ -14,5 +18,8 @@ const Reader: React.FC<{ size?: number; color?: string } & SvgProps> = React.mem
       fill={color}
     />
   </Svg>
-));
-export default Reader;
+  );
+}
+
+Reader.displayName = 'Reader';
+export default React.memo(Reader);

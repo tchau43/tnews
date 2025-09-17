@@ -18,6 +18,7 @@ const GreenSuccess: React.FC<GreenSuccessProps> = ({
     viewBox="0 0 35 35"
     fill="none"
     accessibilityRole="image"
+    accessibilityLabel={(rest as any).accessibilityLabel ?? 'Success'}
     {...rest}
   >
     <Path
@@ -29,6 +30,7 @@ const GreenSuccess: React.FC<GreenSuccessProps> = ({
   </Svg>
 );
 
+GreenSuccess.displayName = 'GreenSuccess';
 export default React.memo(GreenSuccess);
 
 

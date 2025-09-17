@@ -41,6 +41,18 @@ export interface OTRequestFilters {
   month?: ISOYearMonth;
 }
 
+// API filtering periods used by UI and backend
+export type OTListFilter = 'this_month' | 'last_month' | 'last_three_months' | 'this_year';
+
+// Params shape aligned with getOvertimeRequests usage
+export interface GetOTRequestsParams {
+  status?: OTStatus;
+  filter?: OTListFilter;
+  limit?: number;
+  sortBy?: 'createdAt' | 'startDateTime' | 'endDateTime';
+  order?: 'ASC' | 'DESC';
+}
+
 // OT Request API Response
 export interface OvertimeRequestListResponse {
   data: OTRequest[];

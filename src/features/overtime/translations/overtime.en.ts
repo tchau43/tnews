@@ -52,7 +52,7 @@ export const overtime = {
   noReasonProvided: 'No reason provided',
 
   // Character Counter
-  characterCount: '0/200',
+  characterCount: '{{count}}/200',
 
   // Common
   ok: 'OK',
@@ -65,7 +65,7 @@ export const overtime = {
   // Sample Reasons (từ hình ảnh)
   taskReason: 'Task: EH-6464, EH-6465, EH-6566',
   workFromHomeReason: 'Work from home due to weather',
-  remoteMorningReason: 'Remote in the morning due to flooded roads to office',
+  remoteMorningReason: 'Remote in the morning due to flooded roads to the office',
 
   // Time Period Filter
   thisMonth: 'This month',
@@ -76,6 +76,11 @@ export const overtime = {
   // Filter Actions
   reset: 'Reset',
   apply: 'Apply',
+
+  // Empty states (History)
+  emptyTitle: 'No {{status}} requests',
+  emptyPendingSubtitle: 'You have no pending overtime requests at the moment.',
+  emptyGenericSubtitle: 'No {{status}} overtime requests found for this period.',
 
   // Success Modal
   submitSuccessHeader: 'Form Submitted Successfully',

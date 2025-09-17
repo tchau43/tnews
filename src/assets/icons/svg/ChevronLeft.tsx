@@ -1,10 +1,10 @@
 import React from 'react';
-import { Svg, Path, type SvgProps } from 'react-native-svg';
+import { Svg, Path, type SvgProps, type NumberProp } from 'react-native-svg';
 
-interface ChevronLeftProps extends SvgProps {
+interface ChevronLeftProps extends Omit<SvgProps, 'strokeWidth'> {
   size?: number;
   color?: string;
-  strokeWidth?: number;
+  strokeWidth?: NumberProp;
 }
 
 export const ChevronLeft = React.memo<ChevronLeftProps>(

@@ -1,3 +1,4 @@
+import { colors } from '@/theme/colors';
 import React from 'react';
 import Svg, { Path } from 'react-native-svg';
 import type { SvgProps } from 'react-native-svg';
@@ -9,7 +10,7 @@ export interface InformationCircleProps extends Pick<SvgProps, 'style' | 'testID
 
 const InformationCircle: React.FC<InformationCircleProps> = ({
   size = 24,
-  color = '#818898',
+  color = colors.warning[200],
   style,
   testID,
   accessibilityLabel,

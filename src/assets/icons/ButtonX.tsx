@@ -3,7 +3,7 @@ import * as React from 'react';
 import Svg, { Path, type SvgProps } from 'react-native-svg';
 import type { ColorValue } from 'react-native';
 
-export default function ButtonX({
+function ButtonX({
   size = 16,
   color,
   ...props
@@ -11,7 +11,7 @@ export default function ButtonX({
   const { colors } = useTheme();
 
   return (
-    <Svg width={size} height={size} fill="none" viewBox="0 0 16 16" {...props}>
+    <Svg width={size} height={size} fill="none" viewBox="0 0 16 16" accessibilityRole="image" {...props}>
       <Path
         stroke={color || colors.text}
         strokeLinecap="round"
@@ -21,3 +21,4 @@ export default function ButtonX({
     </Svg>
   );
 }
+export default React.memo(ButtonX);
