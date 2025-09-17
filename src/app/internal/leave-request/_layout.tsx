@@ -6,15 +6,15 @@ export default function LeaveRequestLayout() {
   return (
     <Stack
       screenOptions={{
-        ...(Platform.OS === 'ios'
-          ? { animation: 'simple_push', animationDuration: 300 }
-          : { animation: 'slide_from_right' }),
-        headerTitleAlign: 'center',
         headerShown: false,
+        ...Platform.select({
+          ios: { animation: 'simple_push', animationDuration: 300 },
+          android: { animation: 'slide_from_right' },
+          default: { animation: 'slide_from_right' },
+        }),
       }}
     >
-      <Stack.Screen name='index' options={{ headerShown: false }} />
-      <Stack.Screen name='leave-request-history' />
+      <Stack.Screen name='create-leave-request' />
     </Stack>
   );
 }

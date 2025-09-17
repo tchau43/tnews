@@ -17,23 +17,8 @@ import LeaveTypeSelector from '@/features/leave-request/components/LeaveTypeSele
 import { DatePicker } from '@/features/leave-request/components/DatePicker';
 import { FontSize } from '@/theme/fonts';
 
-const createLeaveRequestSchema = z
-  .object({
-    fromDate: z.coerce.date({
-      error: () => ({ message: 'Vui lòng chọn ngày bắt đầu' }),
-    }),
-    toDate: z.coerce.date({
-      error: () => ({ message: 'Vui lòng chọn ngày kết thúc' }),
-    }),
-    leaveType: z.string().min(1, 'Vui lòng chọn loại nghỉ phép'),
-    reason: z.string().min(1, 'Vui lòng nhập lý do'),
-  })
-  .refine(data => data.fromDate <= data.toDate, {
-    message: 'Ngày bắt đầu phải nhỏ hơn hoặc bằng ngày kết thúc',
-    path: ['toDate'],
-  });
-
-type CreateLeaveRequestForm = z.infer<typeof createLeaveRequestSchema>;
+import { useCreateLeaveRequestMutation } from '@/features/leave-request/hooks/useCreateLeaveRequest';
+import { CreateLeaveRequestForm, createLeaveRequestSchema } from '@/features/leave-request/types/schema';
 
 const CreateLeaveRequestScreen = () => {
   const router = useRouter();
@@ -48,16 +33,26 @@ const CreateLeaveRequestScreen = () => {
   } = useForm<CreateLeaveRequestForm>({
     resolver: zodResolver(createLeaveRequestSchema),
     defaultValues: {
-      fromDate: undefined,
-      toDate: undefined,
-      leaveType: '',
+      validFrom: undefined,
+      validTo: undefined,
+      type: '',
       reason: '',
     },
     mode: 'onChange',
   });
 
+  const { mutate, isPending, isError, error, isSuccess } =
+    useCreateLeaveRequestMutation();
+
   const onSubmit = (data: CreateLeaveRequestForm) => {
-    console.log('Submit:', data);
+    mutate(data, {
+      onSuccess: result => {
+        console.log('Request created:', result);
+      },
+      onError: err => {
+        console.error('Error creating leave request:', err.message);
+      },
+    });
   };
 
   return (
@@ -99,13 +94,13 @@ const CreateLeaveRequestScreen = () => {
               <DatePicker
                 control={control}
                 label={t('createScreen.fromDate')}
-                name='fromDate'
+                name='validFrom'
               />
 
               <DatePicker
                 control={control}
                 label={t('createScreen.toDate')}
-                name='toDate'
+                name='validTo'
               />
 
               <LeaveTypeSelector control={control} />

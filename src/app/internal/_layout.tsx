@@ -11,9 +11,7 @@ export default function InternalLayout() {
     <ThemeProvider
       value={colorScheme === 'dark' ? darkThemeInternal : lightThemeInternal}
     >
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name='(tabs)' />
-      </Stack>
+      <Stack screenOptions={{ headerShown: false }}></Stack>
     </ThemeProvider>
   );
 }

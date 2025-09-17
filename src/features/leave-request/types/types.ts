@@ -1,10 +1,18 @@
-export interface ILeaveRequest {
+import z from 'zod';
+
+export interface User {}
+
+export interface LeaveRequest {
   id: number;
+  validFrom: string;
+  validTo: string;
   reason: string;
-  duration: Duration;
-  startTime: string;
-  endTime: string;
+  type: LeaveType;
   status: Status;
+  approvedBy?: User;
+  rejectedBy?: User;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export const TIME_FILTERS = {
@@ -24,4 +32,4 @@ export const STATUS = {
 
 export type Status = keyof typeof STATUS;
 
-export type Duration = 'morning' | 'afternoon' | 'allDay';
+export type LeaveType = 'morning' | 'afternoon' | 'allDay';
