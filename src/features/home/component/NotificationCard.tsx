@@ -1,10 +1,11 @@
-import React, { memo, useCallback } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
 import { Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import type { ViewStyle, StyleProp } from 'react-native';
 import type { NotificationItem } from '../types';
+import type { ColorType } from '@/theme';
 
 type Props = {
   item: NotificationItem;
@@ -21,7 +22,7 @@ export const NotificationItemCard = memo(function NotificationItemCard({
 }: Props) {
   const { colors } = useTheme();
 
-  const styles = createStyles(colors, mode);
+  const styles = useMemo(() => createStyles(colors, mode), [colors, mode]);
 
   const handlePress = useCallback(() => {
     onPress?.(item);
@@ -93,7 +94,7 @@ export const NotificationItemCard = memo(function NotificationItemCard({
   );
 });
 
-const createStyles = (colors: any, mode: 'internal' | 'external') =>
+const createStyles = (colors: ColorType, mode: 'internal' | 'external') =>
   StyleSheet.create({
     card: {
       flexDirection: 'row',
@@ -119,6 +120,6 @@ const createStyles = (colors: any, mode: 'internal' | 'external') =>
     },
     cardRead: {
       backgroundColor: colors.card,
-      borderColor: mode == 'internal' ? colors.borderCard : colors.transparent,
+      borderColor: mode === 'internal' ? colors.borderCard : colors.transparent,
     },
   });

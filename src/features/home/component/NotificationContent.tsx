@@ -1,3 +1,4 @@
+import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { NotificationSection } from './NotificationSection';
 import { useTheme } from '@react-navigation/native';
@@ -23,7 +24,7 @@ export default function NotificationContent({
   if (isLoading) {
     return (
       <Box padding={top}>
-        <Text>Loading</Text>
+        <Text>{t('loading')}</Text>
       </Box>
     );
   }
@@ -31,7 +32,7 @@ export default function NotificationContent({
   if (isError || !sections) {
     return (
       <Box padding={top}>
-        <Text>Error</Text>
+        <Text>{t('error')}</Text>
       </Box>
     );
   }

@@ -6,4 +6,6 @@ export const home = {
   search: 'Search',
   seeAll: 'See All',
   noData: 'No Data',
+  loading: 'Loading',
+  error: 'Error',
 };

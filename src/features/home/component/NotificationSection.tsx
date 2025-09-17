@@ -30,6 +30,7 @@ export const NotificationSection = memo(function NotificationSection({
         {data.map(item => (
           <Box key={item.id}>
             <NotificationItemCard
+              key={item.id}
               mode={mode}
               item={item}
               onPress={onPressItem}
