@@ -181,7 +181,7 @@ export default function OTRequestItem({
                       endTime: item.endDateTime,
                       reason: item.reason,
                     });
-                    router.push(`/(internal)/overtime/otRequest/${item.id}`);
+                    router.push(`/internal/overtime/otRequest/${item.id}`);
                     return;
                   }
                   onEdit?.(item);

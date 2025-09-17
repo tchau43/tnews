@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, StyleSheet, RefreshControl } from 'react-native';
+import { FlatList, RefreshControl } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { Box } from '@/components/common/Layout/Box';
@@ -18,10 +18,8 @@ export default function OTRequestHistoryScreen() {
   type TimePeriodKey = 'thisMonth' | 'lastMonth' | 'lastThreeMonths' | 'thisYear';
   const [selectedPeriod, setSelectedPeriod] = React.useState<TimePeriodKey>('thisYear');
 
-  // Local UI state replacing useOTRequests
   const [selectedStatus, setSelectedStatus] = React.useState<OTStatus>('pending');
 
-  // Map local period key to API filter values
   const apiFilter = React.useMemo(() => {
     switch (selectedPeriod) {
       case 'thisMonth':
@@ -37,7 +35,6 @@ export default function OTRequestHistoryScreen() {
     }
   }, [selectedPeriod]);
 
-  // Backend expects lowercase status ('pending' | 'approved' | 'rejected')
   const apiStatus = selectedStatus;
 
   const {
@@ -52,9 +49,8 @@ export default function OTRequestHistoryScreen() {
     sortBy: 'createdAt',
     order: 'DESC',
   });
-  console.log('>>>>>>>>>>>>data', data);
+  // console.log('>>>>>>>>>>>>data', data);
 
-  // Derive list items from API response shape
   const requests: OTRequest[] = React.useMemo(() => {
     if (!data) return [];
     if (Array.isArray(data)) return data as OTRequest[];
@@ -76,11 +72,9 @@ export default function OTRequestHistoryScreen() {
     );
   };
 
-  // Helpers to filter by period
   const isInSelectedPeriod = React.useCallback((isoDate: string): boolean => {
     const toDate = new Date();
     const fromDate = new Date();
-    // normalize to start of day for comparisons
     toDate.setHours(23, 59, 59, 999);
     fromDate.setHours(0, 0, 0, 0);
 
@@ -90,16 +84,14 @@ export default function OTRequestHistoryScreen() {
         break;
       }
       case 'lastMonth': {
-        // set to first day of last month
         fromDate.setDate(1);
         fromDate.setMonth(fromDate.getMonth() - 1);
-        // end is last day of last month
-        toDate.setDate(0); // day 0 of current month = last day of previous month
+        toDate.setDate(0); 
         break;
       }
       case 'lastThreeMonths': {
         fromDate.setDate(1);
-        fromDate.setMonth(fromDate.getMonth() - 2); // include current month and previous 2
+        fromDate.setMonth(fromDate.getMonth() - 2);
         break;
       }
       case 'thisYear': {
@@ -110,7 +102,6 @@ export default function OTRequestHistoryScreen() {
         break;
     }
 
-    // For "thisMonth" and others except lastMonth we want end = end of today/current month
     if (selectedPeriod === 'thisMonth' || selectedPeriod === 'lastThreeMonths' || selectedPeriod === 'thisYear') {
       const end = new Date();
       end.setHours(23, 59, 59, 999);
@@ -124,7 +115,6 @@ export default function OTRequestHistoryScreen() {
   const filteredRequests = React.useMemo(() => {
     if (!requests) return [] as OTRequest[];
     const filtered = requests.filter(r => {
-      // Use createdAt for filtering by period
       const iso = r.createdAt;
       if (!iso) return true;
       return isInSelectedPeriod(iso);
@@ -137,12 +127,9 @@ export default function OTRequestHistoryScreen() {
     <Box
       style={[{ flex: 1, backgroundColor: colors.background }]}
     >
-      {/* Header */}
-      {/* <OTHeader onBack={() => router.back()} /> */}
       <Header title={t('title.otRequestHistory')} chevronStrokeWidth={1.5} backgroundColor={colors.background} />
 
       <Box flex={1}>
-        {/* Status Filter Tabs */}
         <StatusTabBar
           selectedStatus={selectedStatus}
           onStatusChange={handleStatusChange}

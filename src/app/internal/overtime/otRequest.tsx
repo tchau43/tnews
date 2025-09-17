@@ -127,10 +127,10 @@ export default function OTRequestScreen() {
       let response;
       if (isEditMode && editingId) {
         response = await updateOvertimeRequest({ id: editingId, data: payload });
-        router.replace('/overtime/otRequestHistory');
+        router.replace('/internal/overtime/otRequestHistory');
       } else {
         response = await createOvertimeRequest(payload);
-        router.replace('/overtime/otRequestHistory');
+        router.replace('/internal/overtime/otRequestHistory');
       }
     } catch (error: any) {
       const errorMessage = error?.message || t('submitError');

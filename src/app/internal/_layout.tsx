@@ -14,7 +14,6 @@ export default function InternalLayout() {
       <BottomSheetModalProvider>
         <ThemeProvider value={colorScheme === 'dark' ? darkThemeInternal : lightThemeInternal}>
           <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name='overtime/otRequestHistory' />
           </Stack>
         </ThemeProvider>
       </BottomSheetModalProvider>
