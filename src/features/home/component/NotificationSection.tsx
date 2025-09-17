@@ -8,12 +8,14 @@ import { useTheme } from '@react-navigation/native';
 type Props = {
   title: string;
   data: ReadonlyArray<ApiNotificationItem>;
+  mode: 'internal' | 'external';
   onPressItem?: (item: ApiNotificationItem) => void;
 };
 
 export const NotificationSection = memo(function NotificationSection({
   title,
   data,
+  mode,
   onPressItem,
 }: Props) {
   const { colors } = useTheme();
@@ -27,7 +29,11 @@ export const NotificationSection = memo(function NotificationSection({
       <Box>
         {data.map(item => (
           <Box key={item.id}>
-            <NotificationItemCard item={item} onPress={onPressItem} />
+            <NotificationItemCard
+              mode={mode}
+              item={item}
+              onPress={onPressItem}
+            />
           </Box>
         ))}
       </Box>

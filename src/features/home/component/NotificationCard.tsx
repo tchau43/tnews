@@ -10,24 +10,34 @@ type Props = {
   item: NotificationItem;
   onPress?: (item: NotificationItem) => void;
   style?: StyleProp<ViewStyle>;
+  mode: 'internal' | 'external';
 };
 
 export const NotificationItemCard = memo(function NotificationItemCard({
   item,
   onPress,
   style,
+  mode,
 }: Props) {
   const { colors } = useTheme();
+
+  const styles = createStyles(colors, mode);
 
   const handlePress = useCallback(() => {
     onPress?.(item);
   }, [onPress, item]);
 
+  const isUnread = mode === 'internal' && item.read === false;
+
   return (
     <TouchableOpacity
       onPress={handlePress}
       activeOpacity={0.7}
-      style={[styles.card, { backgroundColor: colors.card }, style]}
+      style={[
+        styles.card,
+        isUnread ? styles.cardUnread : styles.cardRead,
+        style,
+      ]}
       accessibilityRole='button'
     >
       <Box
@@ -67,27 +77,48 @@ export const NotificationItemCard = memo(function NotificationItemCard({
         <Text fontSize={15} numberOfLines={2} style={styles.text}>
           {item.description}
         </Text>
+        {isUnread && (
+          <Box
+            backgroundColor={colors.unreadNotification.dot}
+            height={8}
+            width={8}
+            position='absolute'
+            top={-8}
+            right={-2}
+            borderRadius={10}
+          />
+        )}
       </Box>
     </TouchableOpacity>
   );
 });
 
-const styles = StyleSheet.create({
-  card: {
-    flexDirection: 'row',
-    paddingVertical: 16,
-    paddingHorizontal: 14,
-    marginVertical: 5,
-    alignItems: 'flex-start',
-    minHeight: 96,
-    borderRadius: 16,
-  },
-  avatar: {
-    width: 48,
-    height: 48,
-    borderRadius: 32,
-  },
-  text: {
-    lineHeight: 16 * 1.55,
-  },
-});
+const createStyles = (colors: any, mode: 'internal' | 'external') =>
+  StyleSheet.create({
+    card: {
+      flexDirection: 'row',
+      paddingVertical: 16,
+      paddingHorizontal: 14,
+      marginVertical: 5,
+      alignItems: 'flex-start',
+      minHeight: 96,
+      borderRadius: 16,
+      borderWidth: 1,
+    },
+    avatar: {
+      width: 48,
+      height: 48,
+      borderRadius: 32,
+    },
+    text: {
+      lineHeight: 16 * 1.55,
+    },
+    cardUnread: {
+      backgroundColor: colors.unreadNotification.bgColor,
+      borderColor: colors.unreadNotification.border,
+    },
+    cardRead: {
+      backgroundColor: colors.card,
+      borderColor: mode == 'internal' ? colors.borderCard : colors.transparent,
+    },
+  });
