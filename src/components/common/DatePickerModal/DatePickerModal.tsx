@@ -268,7 +268,7 @@ export function DatePickerModal({
                 key={index}
                 style={{
                   fontSize: 13,
-                  color: colors.textSecondary,
+                  color: colors.palette.greyscale[200],
                   fontWeight: '500',
                   textAlign: 'center',
                   flex: 1,
