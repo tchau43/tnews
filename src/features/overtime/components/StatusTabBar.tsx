@@ -45,22 +45,20 @@ export default function StatusTabBar({
   // console.log('Current tabWidth:', tabWidth);
 
   return (
-    <Box px={16} py={16} position='relative'>
+    <Box px={16} pb={16} position='relative'>
       {/* Container chứa tất cả animated tabs */}
       <Box 
         flexDirection='row' 
         bgColor={colors.surface} 
         borderRadius={25} 
-        padding={4} 
+        py={8}
+        alignItems='center'
         position='relative'
         onLayout={(event) => {
           const { width } = event.nativeEvent.layout;
           setContainerWidth(width);
-          // console.log('Container width:', width);
-          // console.log('Tab width:', width / 3);
         }}
       >
-        {/* Animated background - di chuyển giữa 3 phần */}
         <Animated.View
           style={[
             {

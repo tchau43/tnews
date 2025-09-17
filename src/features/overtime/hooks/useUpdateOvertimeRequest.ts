@@ -1,18 +1,22 @@
-import { OvertimeRequest } from "@/types/types";
+import { OvertimeRequestPayload } from "../types";
 import updateOvertimeRequest from "../apis/updateOvertimeRequest";
 import { useMutation } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
 const useUpdateOvertimeRequest = () => {
+    const { t } = useTranslation('overtime');
+    
     return useMutation({
-        mutationFn: async ({ id, data }: { id: string, data: OvertimeRequest }) => {
+        mutationFn: async ({ id, data }: { id: string, data: OvertimeRequestPayload }) => {
+            console.log('>>>>>--------updateOvertimeRequest', id, data)
             const response = await updateOvertimeRequest(id, data);
             return response;
         },
         onSuccess: async () => {
-            // toast.success(t('submitSuccess'));
         },
-        onError: (error) => {
-            // toast.error(t('submitError'));
+        onError: (error: any) => {
+            // console.log('>>>>>error', error)
+            const errorMessage = error?.message || t('submitError');
         },
     });
 }

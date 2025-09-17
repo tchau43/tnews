@@ -4,7 +4,7 @@ import { useController } from 'react-hook-form';
 
 interface FormInput<V> {
   value?: V;
-  onChange?: (value: any) => void; // eslint-disable-line  @typescript-eslint/no-explicit-any
+  onChange?: (value: any) => void; 
   onFocus?: () => void;
 }
 
@@ -33,7 +33,6 @@ export default function Input<
       ref={ref}
       value={value}
       onFocus={() => {
-        // Call upstream onFocus if provided so screens can react (e.g., scroll-to-view)
         props?.onFocus?.();
       }}
       onBlur={() => {

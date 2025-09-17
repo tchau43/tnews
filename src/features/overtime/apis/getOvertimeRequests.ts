@@ -1,5 +1,6 @@
 import apiManager from "@/managers/APIManager";
 import { ListQueryParams } from "@/types/types";
+import { OvertimeRequestListResponse } from "../types";
 
 // Customize keys/filters as needed for this endpoint
 export type GetOTRequestsParams = ListQueryParams<
@@ -10,12 +11,13 @@ export type GetOTRequestsParams = ListQueryParams<
   }
 >;
 
-export const getOvertimeRequests = async (params?: GetOTRequestsParams) => {
-  const { response, error } = await apiManager.get('/api/ot-request', params);
+export const getOvertimeRequests = async (params?: GetOTRequestsParams): Promise<OvertimeRequestListResponse> => {
+  // console.log('>>>>>>>>>>>getOvertimeRequests params', params);
+  const { response, error } = await apiManager.get<OvertimeRequestListResponse>('/api/ot-request', params);
   if (error) {
     // console.log('>>>>>>>>>>>getOvertimeRequests error', error);
     throw error;
   }
   // console.log('>>>>>>>>>>>getOvertimeRequests response', response);
-  return response;
+  return response?.data || { data: [], pagination: { limit: 0 } };
 };

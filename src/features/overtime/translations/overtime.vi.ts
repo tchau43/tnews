@@ -2,6 +2,7 @@ export const overtime = {
   // Screen Titles
   title: {
     createOTRequest: 'Tạo yêu cầu làm thêm giờ',
+    editOTRequest: 'Chỉnh sửa yêu cầu làm thêm giờ',
     otRequestHistory: 'Lịch sử yêu cầu làm thêm giờ',
   },
 

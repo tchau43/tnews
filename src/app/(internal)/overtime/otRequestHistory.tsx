@@ -1,23 +1,13 @@
 import React from 'react';
 import { FlatList, StyleSheet, RefreshControl } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-
-// Components
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import OTRequestItem from '@/features/overtime/components/OTRequestItem';
 import StatusTabBar from '@/features/overtime/components/StatusTabBar';
 import LoadingPlaceholder from '@/features/overtime/components/LoadingPlaceholder';
-// BottomSheet provider is already at app root
-
-// Hooks
-// import { useOTRequests } from '@/features/overtime/hooks/useOTRequests';
 import { useGetOvertimeRequests } from '@/features/overtime/hooks/useGetOvertimeRequests';
-
-// Types
 import type { OTRequest, OTStatus } from '@/features/overtime/types';
 import { Header } from '@/components/common/Header/Header';
 import TimeFilter from '@/features/overtime/components/TimeFilter';
@@ -26,7 +16,7 @@ export default function OTRequestHistoryScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('overtime');
   type TimePeriodKey = 'thisMonth' | 'lastMonth' | 'lastThreeMonths' | 'thisYear';
-  const [selectedPeriod, setSelectedPeriod] = React.useState<TimePeriodKey>('thisMonth');
+  const [selectedPeriod, setSelectedPeriod] = React.useState<TimePeriodKey>('thisYear');
 
   // Local UI state replacing useOTRequests
   const [selectedStatus, setSelectedStatus] = React.useState<OTStatus>('pending');
@@ -62,14 +52,12 @@ export default function OTRequestHistoryScreen() {
     sortBy: 'createdAt',
     order: 'DESC',
   });
-  console.log('data', data);
+  console.log('>>>>>>>>>>>>data', data);
 
   // Derive list items from API response shape
   const requests: OTRequest[] = React.useMemo(() => {
-    const payload = data?.data as any;
-    if (!payload) return [];
-    if (Array.isArray(payload)) return payload as OTRequest[];
-    if (Array.isArray(payload?.items)) return payload.items as OTRequest[];
+    if (!data) return [];
+    if (Array.isArray(data)) return data as OTRequest[];
     return [];
   }, [data]);
 
@@ -77,13 +65,16 @@ export default function OTRequestHistoryScreen() {
   const handleEditRequest = (_item: OTRequest) => {};
   const handleDeleteRequest = (_item: OTRequest) => {};
 
-  const renderOTRequestItem = ({ item }: { item: OTRequest }) => (
-    <OTRequestItem
-      item={item}
-      onEdit={handleEditRequest}
-      onDelete={handleDeleteRequest}
-    />
-  );
+  const renderOTRequestItem = ({ item }: { item: OTRequest }) => {
+    // console.log('renderOTRequestItem called with item:', item);
+    return (
+      <OTRequestItem
+        item={item}
+        onEdit={handleEditRequest}
+        onDelete={handleDeleteRequest}
+      />
+    );
+  };
 
   // Helpers to filter by period
   const isInSelectedPeriod = React.useCallback((isoDate: string): boolean => {
@@ -132,12 +123,14 @@ export default function OTRequestHistoryScreen() {
 
   const filteredRequests = React.useMemo(() => {
     if (!requests) return [] as OTRequest[];
-    return requests.filter(r => {
-      // Prefer r.date if available; otherwise skip filtering
-      const iso = r.date as string | undefined;
+    const filtered = requests.filter(r => {
+      // Use createdAt for filtering by period
+      const iso = r.createdAt;
       if (!iso) return true;
       return isInSelectedPeriod(iso);
     });
+    console.log('filteredRequests:', filtered);
+    return filtered;
   }, [requests, isInSelectedPeriod]);
 
   return (

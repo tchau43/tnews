@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -10,6 +10,7 @@ import Pencil from '@/assets/icons/Pencil';
 import { FontSize } from '@/theme/fonts';
 import { useRouter } from 'expo-router';
 import dayjs from '@/lib/dayjs';
+import { useOvertimeEditStore } from '@/store/otEditStore';
 
 interface OTRequestItemProps {
   item: OTRequest;
@@ -18,8 +19,7 @@ interface OTRequestItemProps {
 }
 
 // Status configuration for colors and behavior
-const getStatusConfig = (status: OTRequest['status']) => {
-  const { colors } = useTheme();
+const getStatusConfig = (status: OTRequest['status'], colors: any) => {
   switch (status) {
     case 'pending':
       return {
@@ -59,20 +59,43 @@ export default function OTRequestItem({
 }: OTRequestItemProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('overtime');
-  const statusConfig = getStatusConfig(item.status);
   const router = useRouter();
+  const { setPrefill } = useOvertimeEditStore();
+
+  // Safe status config with fallback
+  const statusConfig = React.useMemo(() => {
+    try {
+      return getStatusConfig(item.status, colors);
+    } catch (error) {
+      console.log('Error getting status config:', error);
+      return {
+        indicatorColor: colors.primary,
+        badgeColor: colors.surface,
+        showActions: true,
+        showBadge: false,
+      };
+    }
+  }, [item.status, colors]);
+
+  // Debug log to check if item data is being passed correctly
+  console.log('OTRequestItem received item:', item);
 
   const formatDateTime = (isoString?: string) => {
     if (!isoString) return '';
-    return dayjs(isoString).format('DD/MM/YYYY hh:mm A');
+    try {
+      return dayjs(isoString).format('DD/MM/YYYY hh:mm A');
+    } catch (error) {
+      console.log('Error formatting date:', error, 'Input:', isoString);
+      return isoString || '';
+    }
   };
 
   const getReviewerInfo = () => {
     if (item.status === 'approved' && item.approvedBy) {
-      return `${t('approvedBy')} ${item.approvedBy}`;
+      return `${t('approvedBy')} ${item.approvedBy.name}`;
     }
     if (item.status === 'rejected' && item.rejectedBy) {
-      return `${t('rejectedBy')} ${item.rejectedBy}`;
+      return `${t('rejectedBy')} ${item.rejectedBy.name}`;
     }
     return null;
   };
@@ -117,14 +140,14 @@ export default function OTRequestItem({
                 color={colors.textSecondary}
                 style={{ marginBottom: 2, width: 40 }}
               >
-                {t('from')}
+                {t('from') || 'From'}
               </Text>
               <Text
                 fontSize={FontSize.MEDIUM}
                 fontWeight='medium'
                 color={colors.textSecondary}
               >
-                {formatDateTime((item as any).startDateTime || (item as any).date)}
+                {formatDateTime(item.startDateTime) || 'No start time'}
               </Text>
             </Box>
 
@@ -134,14 +157,14 @@ export default function OTRequestItem({
                 color={colors.textSecondary}
                 style={{ marginBottom: 2, width: 40 }}
               >
-                {t('to')}
+                {t('to') || 'To'}
               </Text>
               <Text
                 fontSize={FontSize.MEDIUM}
                 fontWeight='medium'
                 color={colors.textSecondary}
               >
-                {formatDateTime((item as any).endDateTime || (item as any).date)}
+                {formatDateTime(item.endDateTime) || 'No end time'}
               </Text>
             </Box>
           </Box>
@@ -151,18 +174,14 @@ export default function OTRequestItem({
             <Box flexDirection='row' gap={8} mt={-12}>
               <TouchableOpacity
                 onPress={() => {
-                  // Navigate to edit screen with prefill params for pending items
+                  // Navigate to edit screen with path param and set prefill in store
                   if (item.status === 'pending') {
-                    router.push({
-                      pathname: '/(internal)/overtime/otRequest',
-                      params: {
-                        id: item.id,
-                        date: (item as any).date ?? '',
-                        startTime: (item as any).startTime ?? '',
-                        endTime: (item as any).endTime ?? '',
-                        reason: (item as any).reason ?? '',
-                      },
+                    setPrefill({
+                      startTime: item.startDateTime,
+                      endTime: item.endDateTime,
+                      reason: item.reason,
                     });
+                    router.push(`/(internal)/overtime/otRequest/${item.id}`);
                     return;
                   }
                   onEdit?.(item);
@@ -227,7 +246,7 @@ export default function OTRequestItem({
             color={colors.textSecondary}
             style={{ marginBottom: 4 }}
           >
-            {t('reason')}
+            {t('reason') || 'Reason'}
           </Text>
           <Box
             borderRadius={8}
@@ -242,7 +261,7 @@ export default function OTRequestItem({
               color={colors.text}
               style={{ lineHeight: 20 }}
             >
-              {item.reason}
+              {item.reason || 'No reason provided'}
             </Text>
           </Box>
         </Box>

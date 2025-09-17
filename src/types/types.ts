@@ -1,11 +1,4 @@
-export interface OvertimeRequest {
-    startDateTime: string;
-    endDateTime: string;
-    reason: string;
-  }
-
 export type SortOrder = 'ASC' | 'DESC';
-export type Status = 'pending' | 'approved' | 'rejected';
 
 export interface LimitParam {
   limit?: number;
@@ -43,5 +36,13 @@ export interface CursorPaginatedResponse<TItem> {
   items: TItem[];
   pageInfo: CursorPageInfo;
 }
+
+// Pagination response from API
+export interface PaginationInfo {
+  limit: number;
+  afterCursor?: string;
+  beforeCursor?: string;
+}
+
 
   

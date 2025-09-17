@@ -1,12 +1,13 @@
 import apiManager from "@/managers/APIManager";
-import { OvertimeRequest } from "@/types/types";
+import { OvertimeRequestPayload, OvertimeRequestResponse } from "../types";
 
-const updateOvertimeRequest = async (id: string, data: OvertimeRequest) => {
-  const { response, error } = await apiManager.put(`/api/ot-request/${id}`, data);
+const updateOvertimeRequest = async (id: string, data: OvertimeRequestPayload) : Promise<OvertimeRequestResponse> => {
+  const { response, error } = await apiManager.patch<OvertimeRequestResponse>(`/api/ot-request/${id}`, data);
+  console.log('>>>>>--------url', `/api/ot-request/${id}`)
   if (error) {
     throw error;
   }
-  return response;
+  return response?.data || { data: {} as any }  ;
 };
 
 export default updateOvertimeRequest;

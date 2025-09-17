@@ -1,10 +1,10 @@
 import apiManager from "@/managers/APIManager";
-import { OvertimeRequest } from "@/types/types";
+import { OvertimeRequestPayload, OvertimeRequestResponse } from "../types";
 
-export const createOvertimeRequest = async (data: OvertimeRequest) => {
-  const { response, error } = await apiManager.post('/api/ot-request', data);
+export const createOvertimeRequest = async (data: OvertimeRequestPayload): Promise<OvertimeRequestResponse> => {
+  const { response, error } = await apiManager.post<OvertimeRequestResponse>('/api/ot-request', data);
   if (error) {
     throw error;
   }
-  return response;
+  return response?.data || { data: {} as any };
 };
