@@ -3,7 +3,7 @@ import {
   SafeAreaView,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-import { Alert, TouchableOpacity } from 'react-native';
+import { Alert, Keyboard, TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
@@ -19,6 +19,7 @@ import TextField from '@/components/common/TextField/TextField';
 import { useTranslation } from 'react-i18next';
 import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
 import PasswordInput from '@/features/auth/components/PasswordInput';
+import KeyboardView from '@/components/common/KeyboardView';
 
 interface NewPasswordFormData {
   password: string;
@@ -170,6 +171,7 @@ export default function NewPasswordScreen() {
   };
 
   return (
+    <KeyboardView style={{ flex: 1 }} contentContainerStyle={{ flex: 1 }}>
     <Box flex={1} bgColor={colors.surface} pb={insets.bottom + 6}>
       <Box px={24} pt={16}>
         <Header title={t('login.forgotPasswordScreen.title')} />
@@ -253,5 +255,6 @@ export default function NewPasswordScreen() {
         </Box>
       </Box>
     </Box>
+    </KeyboardView>
   );
 }
