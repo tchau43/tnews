@@ -44,7 +44,7 @@ export default function RequestScreen() {
             <Running />
             <Box ml={12} flex={1}>
               <Text fontSize={16} fontWeight='medium'>
-                {t('historyScreen.title')}
+                {t('leaveRequest')}
               </Text>
             </Box>
             <TouchableOpacity

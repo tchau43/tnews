@@ -35,7 +35,7 @@ const StatusLabel = ({ status }: { status: Status }) => {
       borderRadius={BorderRadius.FULL}
       alignSelf='flex-start'
     >
-      <Text color={text} fontSize={FontSize.SMALL}>
+      <Text color={text} fontSize={FontSize.SMALL} style={{ lineHeight: 18 }}>
         {t(`historyScreen.${status}`)}
       </Text>
     </Box>

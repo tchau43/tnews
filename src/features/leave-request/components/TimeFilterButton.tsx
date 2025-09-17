@@ -48,7 +48,7 @@ const TimeFilterButton = ({
   return (
     <Box>
       <Button
-        variant='secondary'
+        variant='text'
         icon={<FilterLeftIcon />}
         text={t(`historyScreen.timeFilters.${value}`)}
         contentStyle={{
@@ -101,17 +101,15 @@ const TimeFilterButton = ({
               onPress={handleReset}
             />
             <Button
-              variant='text'
+              variant={'primary'}
               text={t('historyScreen.apply')}
               style={{ flex: 1 }}
               contentStyle={{
-                backgroundColor: colors.palette.orange[1],
-                paddingVertical: 11,
+                backgroundColor: colors.primary,
               }}
               textStyle={{
                 fontSize: FontSize.LARGE,
-                fontWeight: '600',
-                color: colors.background,
+                fontWeight: 'semibold',
               }}
               onPress={handleApply}
             />

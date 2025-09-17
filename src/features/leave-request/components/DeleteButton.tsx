@@ -8,13 +8,17 @@ import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Pressable, StyleSheet } from 'react-native';
+import { Modal, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
 
 const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
   const { t } = useTranslation('leaveRequest');
   const { colors } = useTheme();
 
   const [confirmModalVisible, setConfirmModalVisible] = useState(false);
+
+  const handleKeep = useCallback(() => {
+    setConfirmModalVisible(false);
+  }, []);
 
   const handleCancel = useCallback(() => {
     setConfirmModalVisible(false);
@@ -28,16 +32,19 @@ const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
   return (
     <Box>
       <Box width={'100%'}>
-        <Button
-          variant='tertiary'
-          icon={<DeleteIcon />}
-          contentStyle={{
-            borderWidth: 1,
-            borderColor: '#EFEFEF',
-            backgroundColor: colors.palette.orange[6],
-          }}
-          onPress={() => setConfirmModalVisible(true)}
-        />
+        <TouchableOpacity onPress={() => setConfirmModalVisible(true)}>
+          <Box
+            border={1}
+            borderColor={colors.palette.neutral[8]}
+            borderRadius={BorderRadius.FULL}
+            backgroundColor={colors.palette.orange[6]}
+            padding={4}
+            alignItems='center'
+            justifyContent='center'
+          >
+            <DeleteIcon />
+          </Box>
+        </TouchableOpacity>
       </Box>
 
       <Modal
@@ -91,7 +98,7 @@ const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
                 contentStyle={{
                   backgroundColor: colors.primary,
                 }}
-                onPress={handleCancel}
+                onPress={handleKeep}
               />
             </Box>
 

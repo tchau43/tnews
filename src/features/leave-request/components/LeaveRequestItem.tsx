@@ -1,42 +1,16 @@
 import React from 'react';
-import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import type { LeaveRequest } from '../types/types';
-import DeleteButton from './DeleteButton';
 import DurationLabel from './DurationLabel';
-import StatusLabel from './StatusLabel';
-import PenLinearIcon from '@/assets/icons/PenLinearIcon';
+import ActionBar from './ActionBar';
 
 const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
   const { colors } = useTheme();
   const { t } = useTranslation('leaveRequest');
-
-  const renderStatusLabel = () => {
-    switch (item.status) {
-      case 'pending':
-        return (
-          <Box flexDirection='row' gap={8}>
-            <Button
-              variant='tertiary'
-              icon={<PenLinearIcon />}
-              contentStyle={{
-                borderWidth: 1,
-                borderColor: '#EFEFEF',
-                backgroundColor: colors.palette.orange[6],
-              }}
-            />
-
-            <DeleteButton onDelete={() => {}} />
-          </Box>
-        );
-      default:
-        return <StatusLabel status={item.status} />;
-    }
-  };
 
   return (
     <Box borderRadius={12} border={1} borderColor={colors.border}>
@@ -66,7 +40,8 @@ const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
               {`${item.startTime} - ${item.endTime}`}
             </Text>
           </Box>
-          {renderStatusLabel()}
+
+          <ActionBar item={item} />
         </Box>
         <Box mt={12}>
           <Text
@@ -86,7 +61,11 @@ const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
             borderColor={colors.border}
             bgColor={colors.surface}
           >
-            <Text fontSize={FontSize.LARGE} color={'#120F0D'}>
+            <Text
+              fontSize={FontSize.LARGE}
+              color={colors.palette.neutral[1]}
+              style={{ lineHeight: 26 }}
+            >
               {item.reason}
             </Text>
           </Box>

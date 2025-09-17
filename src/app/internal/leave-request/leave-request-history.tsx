@@ -98,14 +98,6 @@ const LeaveRequestHistory = () => {
           })}
           renderItem={({ item }) => (
             <Box width={width} px={24} mt={16}>
-              <Text
-                fontWeight='semibold'
-                fontSize={FontSize.LARGE}
-                style={{ marginBottom: 12 }}
-              >
-                {item.title}
-              </Text>
-
               <FlatList
                 data={item.data}
                 keyExtractor={row => row.id.toString()}
