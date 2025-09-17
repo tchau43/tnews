@@ -8,8 +8,8 @@ import { BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import Slider from '@react-native-community/slider';
 import { useTheme } from '@react-navigation/native';
 import React, { forwardRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ExploreThemeBg } from '../../types/type';
-
 type Props = {
   min: number;
   max: number;
@@ -45,7 +45,7 @@ const NewsDetailDisplaySheet = forwardRef<BottomSheetModal, Props>(
     ref,
   ) => {
     const { colors } = useTheme();
-
+    const { t } = useTranslation('newsdetails');
     return (
       <AppBottomSheetModal
         ref={ref}
@@ -63,7 +63,7 @@ const NewsDetailDisplaySheet = forwardRef<BottomSheetModal, Props>(
                 fontWeight='bold'
                 color={colors.text}
               >
-                Display Settings
+                {t('displaySettings')}
               </NewsDetailText>
             </Box>
 
@@ -73,7 +73,7 @@ const NewsDetailDisplaySheet = forwardRef<BottomSheetModal, Props>(
                 fontWeight='bold'
                 color={colors.text}
               >
-                Font
+                {t('font')}
               </NewsDetailText>
               <ListFont value={font as any} onChange={onChangeFont as any} />
             </Box>
@@ -84,7 +84,7 @@ const NewsDetailDisplaySheet = forwardRef<BottomSheetModal, Props>(
                 fontWeight='bold'
                 color={colors.text}
               >
-                Font Size
+                {t('fontSize')}
               </NewsDetailText>
               <Slider
                 style={{ width: '100%', height: 40 }}
@@ -92,9 +92,9 @@ const NewsDetailDisplaySheet = forwardRef<BottomSheetModal, Props>(
                 maximumValue={max}
                 step={1}
                 value={value}
-                minimumTrackTintColor='#56CBF5'
+                minimumTrackTintColor={colors.borderBackground}
                 maximumTrackTintColor='#E5E5E5'
-                thumbTintColor='#56CBF5'
+                thumbTintColor={colors.borderBackground}
                 onSlidingComplete={onValueCommit}
               />
             </Box>
@@ -105,17 +105,21 @@ const NewsDetailDisplaySheet = forwardRef<BottomSheetModal, Props>(
                 fontWeight='bold'
                 color={colors.text}
               >
-                Background Color
+                {t('backgroundColor')}
               </NewsDetailText>
               <ListBackground value={bg} onChange={onChangeBg} />
             </Box>
 
             <Box flexDirection='row' gap={16} h={48}>
               <Box flex={1}>
-                <Button text='Reset' variant='secondary' onPress={onReset} />
+                <Button
+                  text={t('reset')}
+                  variant='secondary'
+                  onPress={onReset}
+                />
               </Box>
               <Box flex={1}>
-                <Button text='Apply' variant='primary' onPress={onApply} />
+                <Button text={t('apply')} variant='primary' onPress={onApply} />
               </Box>
             </Box>
           </Box>

@@ -6,21 +6,12 @@ import { useTranslation } from 'react-i18next';
 import type { PublisherDetail } from '../types/publisher';
 import { useRouter } from 'expo-router';
 import { useTheme } from '@react-navigation/native';
-import FollowButton from '@/components/common/Button/FollowButton';
 
 export default function PublisherItem(props: PublisherDetail) {
   const { t } = useTranslation('publisherDetail');
-  const [isFollowed, setIsFollowed] = useState(!!props.isFollowed);
-  const isAuthenticated = true;
   const router = useRouter();
   const { colors } = useTheme();
-  const followState: 'follow' | 'following' = isFollowed
-    ? 'following'
-    : 'follow';
-
-  const handleFollow = () => {
-    if (isAuthenticated) setIsFollowed(prev => !prev);
-  };
+  
   return (
     <Box mx={8} mb={12}>
       <Box
@@ -68,11 +59,6 @@ export default function PublisherItem(props: PublisherDetail) {
             </Box>
           </Box>
         </Box>
-        <FollowButton
-          initialState={followState}
-          size='small'
-          onToggle={handleFollow}
-        />
       </Box>
       <Box
         flexDirection='row'

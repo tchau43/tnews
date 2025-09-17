@@ -1,4 +1,3 @@
-import React from 'react';
 import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { Box } from '@/components/common/Layout/Box';
 import { categories, featuredEvent } from '@/features/home/api';
@@ -12,7 +11,7 @@ import { useTrendingNews } from '@/features/home/hooks/useTrendingNews';
 import type { INews } from '@/features/news/types/type';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -51,21 +50,25 @@ const HomeScreen = () => {
   );
 
   return (
-    <Box paddingTop={top} backgroundColor={colors.surface} flex={1}>
+    <Box
+      paddingX={24}
+      paddingTop={top}
+      backgroundColor={colors.surface}
+      flex={1}
+    >
       <HeaderHome
         name='Polina Shemanova'
         greeting={t('greetings')}
         hasNotification
         onPressNotification={() => router.push('/notification')}
       />
-      <Box paddingX={24}>
+      <Box>
         <Box
           flexDirection='row'
           alignItems='center'
           backgroundColor={colors.card}
           borderRadius={24}
           paddingX={16}
-          // height={52}
           marginY={10}
         >
           <SearchIcon color={colors.textSecondary} size={18} />

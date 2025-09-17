@@ -35,7 +35,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
   }
 
   return (
-    <Box paddingX={24} marginBottom={16}>
+    <Box marginBottom={16}>
       <TouchableOpacity activeOpacity={0.9} onPress={() => onPress?.(item)}>
         <Box
           flexDirection='row'
@@ -44,6 +44,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
           alignItems='stretch'
           gap={10}
           paddingY={8}
+          paddingX={8}
         >
           <Box
             width={42}
@@ -66,7 +67,11 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
             >
               <Box width={20} height={20} borderRadius={10} overflow='hidden'>
                 <Image
-                  source={{ uri: item.authorUrl }}
+                  source={
+                    item.authorUrl
+                      ? { uri: item.authorUrl }
+                      : require('@/assets/images/Avatars.png')
+                  }
                   style={styles.imageContainer}
                 />
               </Box>

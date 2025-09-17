@@ -34,6 +34,7 @@ const TopicItem = ({
         fontSize={FontSize.MEDIUM}
         fontWeight='medium'
         color={isSelected ? themeColors.primary : themeColors.textSecondary}
+        style={{ lineHeight: 24 }}
       >
         {label}
       </Text>

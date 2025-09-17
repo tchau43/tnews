@@ -5,5 +5,3 @@ export const saved = {
   minsRead_one: '{{count}} phút đọc',
   minsRead_other: '{{count}} phút đọc',
 };
-
-

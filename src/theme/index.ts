@@ -80,7 +80,7 @@ export const darkColors: ColorType = {
   onError: colors.white,
   placeholder: colors.greyDarker,
 
-  link: colors.greyscale[0], // #FFFFFF
+  link: colors.success[100], // #40C4AA
   overlay: 'rgba(0,0,0,0.8)',
   font: colors.white,
   fontBg: colors.blue[900],
@@ -96,7 +96,7 @@ export const darkColors: ColorType = {
 
   card: colors.greyscale[800],
   rankPrimary: colors.greyscale[200],
-  timeText: colors.greyscale[400],
+  timeText: colors.greyscale[0],
   rank1Bg: colors.blue[600],
   rank1: colors.error[50],
   rank2: colors.warning[100],

@@ -1,4 +1,4 @@
-import { Header } from '@/components/common/Header/HeaderBar';
+import { Header } from '@/components/common/Header/Header';
 import { Box } from '@/components/common/Layout/Box';
 import TrendingCard from '@/features/home/component/TrendingCard';
 import { useTrendingNews } from '@/features/home/hooks/useTrendingNews';
@@ -16,9 +16,8 @@ const TrendingScreen = () => {
   const { data: trendingNews } = useTrendingNews();
 
   return (
-    <Box paddingTop={top} flex={1} backgroundColor={colors.surface}>
+    <Box flex={1} backgroundColor={colors.surface}>
       <Header title={t('trendingNews')} />
-
       <FlatList
         data={trendingNews ?? []}
         keyExtractor={item => item.id.toString()}
@@ -36,6 +35,6 @@ export default TrendingScreen;
 const styles = StyleSheet.create({
   content: {
     paddingBottom: 10,
-    marginTop: 28,
+    paddingHorizontal: 24,
   },
 });

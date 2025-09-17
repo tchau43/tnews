@@ -27,13 +27,12 @@ const DeleteAccountButton = ({ onDelete }: { onDelete: () => void }) => {
       <Box width={'100%'}>
         <Button
           variant={'tertiary'}
+          style={{ height: 52 }}
           contentStyle={{
-            // paddingHorizontal: 11.5,
             borderWidth: 1,
             borderColor: themeColors.error,
           }}
           textStyle={{
-            paddingVertical: 8,
             color: themeColors.error,
             fontWeight: 'semibold',
             fontSize: FontSize.LARGE,

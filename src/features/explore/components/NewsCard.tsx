@@ -1,13 +1,13 @@
+import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
+import type { INews } from '@/features/news/types/type';
+import { BorderRadius } from '@/theme/borderRadius';
+import { useTheme } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 import React, { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, TouchableOpacity } from 'react-native';
 import { HighlightedTitle } from './HighlightedTitle';
-import { Box } from '@/components/common/Layout/Box';
-import { BorderRadius } from '@/theme/borderRadius';
-import { Text } from '@/components/common/Text/Text';
-import { useTheme } from '@react-navigation/native';
-import { useTranslation } from 'react-i18next';
-import { useRouter } from 'expo-router';
-import type { INews } from '@/features/news/types/type';
 
 const NewsCard = ({
   news,

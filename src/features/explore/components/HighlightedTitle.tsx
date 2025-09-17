@@ -1,7 +1,7 @@
-import React from 'react';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
+import React from 'react';
 
 type HighlightProps = {
   title: string;
@@ -9,16 +9,16 @@ type HighlightProps = {
 };
 
 export const HighlightedTitle = ({ title, searchText }: HighlightProps) => {
-  const { colors: themeColors } = useTheme();
+  const { colors } = useTheme();
 
   if (!searchText) {
     return (
       <Text
         numberOfLines={2}
-        fontSize={FontSize.MEDIUM}
+        fontSize={FontSize.LARGE}
         fontWeight='medium'
         style={{ lineHeight: 22 }}
-        color={themeColors.textTertiary}
+        color={colors.text}
       >
         {title}
       </Text>
@@ -34,7 +34,7 @@ export const HighlightedTitle = ({ title, searchText }: HighlightProps) => {
         part.toLowerCase() === searchText.toLowerCase() ? (
           <Text
             key={index}
-            color={themeColors.text}
+            color={colors.text}
             fontSize={FontSize.MEDIUM}
             fontWeight='medium'
             style={{ lineHeight: 22 }}
@@ -44,7 +44,7 @@ export const HighlightedTitle = ({ title, searchText }: HighlightProps) => {
         ) : (
           <Text
             key={index}
-            color={themeColors.textTertiary}
+            color={colors.textTertiary}
             fontSize={FontSize.MEDIUM}
             fontWeight='medium'
             style={{ lineHeight: 22 }}
