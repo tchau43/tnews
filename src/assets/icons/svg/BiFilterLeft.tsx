@@ -7,7 +7,7 @@ interface BiFilterLeftProps extends SvgProps {
 }
 
 export const BiFilterLeft = React.memo<BiFilterLeftProps>(
-  ({ size = 24, color = 'black', ...svgProps }) => {
+  ({ size = 24, color = '#6B6B6B', ...svgProps }) => {
     return (
       <Svg
         width={size}

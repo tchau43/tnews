@@ -10,12 +10,11 @@ import LoadingPlaceholder from '@/features/overtime/components/LoadingPlaceholde
 import { useGetOvertimeRequests } from '@/features/overtime/hooks/useGetOvertimeRequests';
 import type { OTRequest, OTStatus } from '@/features/overtime/types';
 import { Header } from '@/components/common/Header/Header';
-import TimeFilter from '@/features/overtime/components/TimeFilter';
+import TimeFilter, { type TimePeriodKey } from '@/features/overtime/components/TimeFilter';
 
 export default function OTRequestHistoryScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('overtime');
-  type TimePeriodKey = 'thisMonth' | 'lastMonth' | 'lastThreeMonths' | 'thisYear';
   const [selectedPeriod, setSelectedPeriod] = React.useState<TimePeriodKey>('thisYear');
 
   const [selectedStatus, setSelectedStatus] = React.useState<OTStatus>('pending');
@@ -119,7 +118,6 @@ export default function OTRequestHistoryScreen() {
       if (!iso) return true;
       return isInSelectedPeriod(iso);
     });
-    console.log('filteredRequests:', filtered);
     return filtered;
   }, [requests, isInSelectedPeriod]);
 

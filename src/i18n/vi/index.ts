@@ -54,7 +54,7 @@ export const vi = {
   privacyPolicy,
   supportCenter,
   termAndConditions,
-  overtime: overtime,
+  overtime,
   language: {
     title: 'Ngôn ngữ được đề xuất',
     languages: {

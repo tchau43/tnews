@@ -17,7 +17,9 @@ import { useCreateOvertimeRequest } from '@/features/overtime/hooks/useCreateOve
 import useUpdateOvertimeRequest from '@/features/overtime/hooks/useUpdateOvertimeRequest';
 import dayjs from '@/lib/dayjs';
 import BlockSquare from '@/assets/icons/svg/BlockSquare';
+import GreenSuccess from '@/assets/icons/svg/GreenSuccess';
 import { useOvertimeEditStore } from '@/store/otEditStore';
+import SimpleModal from '@/components/modal/SimpleModal';
 
 export default function OTRequestScreen() {
   const router = useRouter();
@@ -31,22 +33,24 @@ export default function OTRequestScreen() {
   const [reason, setReason] = useState('');
   const [editingId, setEditingId] = useState<string | undefined>(undefined);
   const [backendError, setBackendError] = useState<string | null>(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const { mutateAsync: createOvertimeRequest, isPending: isCreatingOvertimeRequest } = useCreateOvertimeRequest();
   const { mutateAsync: updateOvertimeRequest, isPending: isUpdatingOvertimeRequest } = useUpdateOvertimeRequest();
 
   // Prefill from store (and id from param) once
   const prefilledRef = useRef(false);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (prefilledRef.current) return;
     prefilledRef.current = true;
     if (params?.id) setEditingId(String(params.id));
-    if (prefill?.startTime) {
-      const st = new Date(prefill.startTime);
+    if (prefill?.startDateTime) {
+      const st = new Date(prefill.startDateTime);
       if (!isNaN(st.getTime())) setFromDateTime(st);
     }
-    if (prefill?.endTime) {
-      const et = new Date(prefill.endTime);
+    if (prefill?.endDateTime) {
+      const et = new Date(prefill.endDateTime);
       if (!isNaN(et.getTime())) setToDateTime(et);
     }
     if (typeof prefill?.reason === 'string') setReason(prefill.reason as string);
@@ -57,20 +61,7 @@ export default function OTRequestScreen() {
   const [showFromPicker, setShowFromPicker] = useState(false);
   const [showToPicker, setShowToPicker] = useState(false);
 
-  const formatDateTime = (dateTime: Date | undefined) => {
-    if (!dateTime) return '';
-    const day = dateTime.getDate().toString().padStart(2, '0');
-    const month = (dateTime.getMonth() + 1).toString().padStart(2, '0');
-    const year = dateTime.getFullYear();
-        let hours = dateTime.getHours();
-    const minutes = dateTime.getMinutes().toString().padStart(2, '0');
-    const ampm = hours >= 12 ? 'PM' : 'AM';
-    hours = hours % 12;
-    hours = hours ? hours : 12; // 0 should be 12
-    const hoursStr = hours.toString().padStart(2, '0');
-    
-    return `${day}/${month}/${year}  ${hoursStr}:${minutes} ${ampm}`;
-  };
+  const formatDateTime = (dt?: Date) => (dt ? dayjs(dt).format('DD/MM/YYYY  hh:mm A') : '');
 
   const handleFromDateTimeConfirm = (date: Date) => {
     setFromDateTime(date);
@@ -97,14 +88,15 @@ export default function OTRequestScreen() {
   };
 
   const durationInHours = getDurationInHours();
-  const isDurationValid = durationInHours >= 0.5;
+  // const isDurationValid = durationInHours >= 0.5;
 
   const isFormValid =
     fromDateTime &&
     toDateTime &&
     reason.trim() &&
-    (fromDateTime && toDateTime ? fromDateTime < toDateTime : false) &&
-    isDurationValid;
+    (fromDateTime && toDateTime ? fromDateTime < toDateTime : false);
+    // && isDurationValid;
+    // isDurationValid;
 
   // Check if we're in edit mode
   const isEditMode = !!editingId;
@@ -127,10 +119,10 @@ export default function OTRequestScreen() {
       let response;
       if (isEditMode && editingId) {
         response = await updateOvertimeRequest({ id: editingId, data: payload });
-        router.replace('/internal/overtime/otRequestHistory');
+        setShowSuccessModal(true);
       } else {
         response = await createOvertimeRequest(payload);
-        router.replace('/internal/overtime/otRequestHistory');
+        setShowSuccessModal(true);
       }
     } catch (error: any) {
       const errorMessage = error?.message || t('submitError');
@@ -143,7 +135,10 @@ export default function OTRequestScreen() {
 
   return (
     <SafeAreaView style={[{ flex: 1 }, { backgroundColor: colors.background }]}>
-      <Header title={editingId ? t('title.editOTRequest', { defaultValue: 'Edit OT Request' }) : t('title.createOTRequest')} />
+      <Header title={editingId
+        ? t('title.editOTRequest', { defaultValue: 'Edit OT Request' })
+        : t('title.createOTRequest', { defaultValue: 'Create OT Request' })
+      } />
 
       <Box flex={1} justifyContent='space-between'>
         <Box paddingY={20} margin={24}>
@@ -303,6 +298,33 @@ export default function OTRequestScreen() {
         initialDateTime={toDateTime}
         mode="datetime"
         minDate={fromDateTime || new Date()}
+      />
+
+      <SimpleModal
+        header={t('submitSuccessHeader', { defaultValue: 'Form Submitted Successfully' })}
+        visible={showSuccessModal}
+        handleClose={() => setShowSuccessModal(false)}
+        handlePressButton={() => {
+          setShowSuccessModal(false);
+          router.replace('/internal/overtime/otRequestHistory');
+        }}
+        buttonText={t('viewSubmissionHistory', { defaultValue: 'View Submission History' })}
+        secondaryButtonText={t('cancelRequest', { defaultValue: 'Cancel Request' })}
+        onPressSecondaryButton={() => setShowSuccessModal(false)}
+        contentText={t('submitSuccessContent', { defaultValue: 'Your information has been received.' })}
+        primaryButtonProps={{}}
+        headerIcon={<Box
+          width={80}
+          height={80}
+          borderRadius={80}
+          alignItems='center'
+          justifyContent='center'
+          borderColor={colors.palette.success[100]}
+          bgColor={colors.palette.success[0]}
+          borderWidth={2}
+        >
+          <GreenSuccess size={33.33} color={colors.palette.success[100]} />
+        </Box>}
       />
     </SafeAreaView>
   );

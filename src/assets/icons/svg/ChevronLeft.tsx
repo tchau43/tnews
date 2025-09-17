@@ -4,10 +4,11 @@ import { Svg, Path, type SvgProps } from 'react-native-svg';
 interface ChevronLeftProps extends SvgProps {
   size?: number;
   color?: string;
+  strokeWidth?: number;
 }
 
 export const ChevronLeft = React.memo<ChevronLeftProps>(
-({ size = 24, color = '#000000', ...svgProps }) => {
+({ size = 24, color = '#000000', strokeWidth = 2, ...svgProps }) => {
   return (
     <Svg
       width={size}
@@ -19,7 +20,7 @@ export const ChevronLeft = React.memo<ChevronLeftProps>(
       <Path
         d="M15 18L9 12L15 6"
         stroke={color}
-        strokeWidth={2}
+        strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
       />

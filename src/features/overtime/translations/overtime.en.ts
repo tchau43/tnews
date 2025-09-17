@@ -8,7 +8,7 @@ export const overtime = {
 
   // Warning Message
   warning:
-    "This form goes to Teaser Fox. Don't share passwords or sensitive info",
+    'This form goes to Teaser Fox. Don\'t share passwords or sensitive info',
 
   // Form Fields
   from: 'From',
@@ -27,8 +27,8 @@ export const overtime = {
 
   // Validation Messages
   errors: {
-    fromRequired: 'Please select a from',
-    toRequired: 'Please select a to',
+    fromRequired: 'Please select a start date',
+    toRequired: 'Please select an end date',
     startTimeRequired: 'Please select start time',
     endTimeRequired: 'Please select end time',
     endTimeInvalid: 'End time must be after start time',
@@ -61,8 +61,8 @@ export const overtime = {
 
   // Sample Reasons (từ hình ảnh)
   taskReason: 'Task: EH-6464, EH-6465, EH-6566',
-  workFromHomeReason: 'Work from home do thời tiết',
-  remoteMorningReason: 'Remote buổi sáng do đường đến công ty bị ngập',
+  workFromHomeReason: 'Work from home due to weather',
+  remoteMorningReason: 'Remote in the morning due to flooded roads to office',
 
   // Time Period Filter
   thisMonth: 'This month',

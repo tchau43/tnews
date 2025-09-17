@@ -29,22 +29,15 @@ export default function TimeFilter({
   const [tempPeriod, setTempPeriod] = React.useState<TimePeriodKey>(selectedPeriod);
   const [currentPeriod, setCurrentPeriod] = React.useState<TimePeriodKey>(selectedPeriod);
 
-  React.useEffect(() => {
-    console.log('[TimeFilter] mounted');
-    return () => console.log('[TimeFilter] unmounted');
-  }, []);
 
   React.useEffect(() => {
-    console.log('[TimeFilter] selectedPeriod prop changed ->', selectedPeriod);
     setTempPeriod(selectedPeriod);
     setCurrentPeriod(selectedPeriod);
   }, [selectedPeriod]);
 
   const handlePresent = React.useCallback(() => {
     const hasRef = !!sheetRef.current;
-    console.log('[TimeFilter] pill pressed. hasRef =', hasRef);
     if (!hasRef) {
-      console.log('[TimeFilter] sheetRef.current is null - provider/setup issue?');
       return;
     }
     sheetRef.current?.present();
@@ -83,7 +76,10 @@ export default function TimeFilter({
               const selected = tempPeriod === (opt.key as TimePeriodKey);
               return (
                 <Box key={opt.key}>
-                  <TouchableOpacity onPress={() => { console.log('[TimeFilter] select period ->', opt.key); setTempPeriod(opt.key as TimePeriodKey); }} style={{ paddingVertical: 14 }}>
+                  <TouchableOpacity 
+                    onPress={() => setTempPeriod(opt.key as TimePeriodKey)} 
+                    style={{ paddingVertical: 14 }}
+                  >
                     <Box flexDirection='row' alignItems='center' gap={12}>
                       <Box
                         width={18}
@@ -105,31 +101,7 @@ export default function TimeFilter({
                 </Box>
               );
             })}
-
-            {/* <Box flexDirection='row' gap={12} mt={16}>
-              <Button onPress={() => { setTempPeriod('thisMonth'); }} 
-                variant='custom' contentStyle={{ backgroundColor: colors.palette.white[900] }}
-              >
-                  <Text fontWeight='semibold' color={colors.primary}>
-                    {t('reset', { defaultValue: 'Reset' })}
-                  </Text>
-              </Button>
-
-              <Button
-                onPress={() => {
-                  onPeriodChange?.(tempPeriod);
-                  if (!sheetRef.current) {
-                    console.log('[TimeFilter] apply: sheetRef is null on dismiss');
-                  }
-                  sheetRef.current?.dismiss();
-                }}
-                variant='custom' contentStyle={{ backgroundColor: colors.primary }}
-              >
-                  <Text fontWeight='semibold' color={colors.onPrimary}>
-                    {t('apply', { defaultValue: 'Apply' })}
-                  </Text>
-              </Button>
-            </Box> */}
+            
             <Box flexDirection='row' gap={16} mt={24}>
             <Button
               variant='text'

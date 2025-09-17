@@ -1,10 +1,9 @@
 import { create } from 'zustand';
+import type { OvertimeRequestPayload } from '@/features/overtime/types';
 
-type OvertimeEditPrefill = {
-  startTime?: string;
-  endTime?: string;
-  reason?: string;
-};
+export type OvertimeEditPrefill = Partial<
+  Pick<OvertimeRequestPayload, 'startDateTime' | 'endDateTime' | 'reason'>
+>;
 
 type OvertimeEditStore = {
   prefill: OvertimeEditPrefill | null;

@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
-import { TouchableOpacity, StyleSheet, Animated, View } from 'react-native';
+import { TouchableOpacity, Animated } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTranslation } from 'react-i18next';
 import type { OTStatus } from '../types';
+import type { StyleProp, ViewStyle } from 'react-native';
 import { FontSize } from '@/theme/fonts';
 
 interface StatusTabBarProps {
   selectedStatus: OTStatus;
   onStatusChange: (status: OTStatus) => void;
-  style?: object;
+  style?: StyleProp<ViewStyle>;
 }
 
 export default function StatusTabBar({
@@ -29,29 +30,28 @@ export default function StatusTabBar({
     { key: 'rejected' as OTStatus, label: t('rejected') },
   ];
 
-  const selectedIndex = tabs.findIndex(tab => tab.key === selectedStatus);
+  const selectedIndexRaw = tabs.findIndex(tab => tab.key === selectedStatus);
+  const selectedIndex = selectedIndexRaw < 0 ? 0 : selectedIndexRaw;
   const animatedValue = React.useRef(new Animated.Value(selectedIndex)).current;
 
   React.useEffect(() => {
     Animated.timing(animatedValue, {
       toValue: selectedIndex,
       duration: 200,
-      useNativeDriver: false,
+      useNativeDriver: true,
     }).start();
   }, [selectedIndex, animatedValue]);
-  // Account for container horizontal padding (padding={4} → left+right = 8)
-  const containerHorizontalPadding = 8;
-  const tabWidth = (containerWidth - containerHorizontalPadding) / 3; // Dynamic width for each tab
+  const tabWidth = containerWidth / tabs.length; 
   // console.log('Current tabWidth:', tabWidth);
 
   return (
-    <Box px={16} pb={16} position='relative'>
-      {/* Container chứa tất cả animated tabs */}
+    <Box px={16} pb={16} position='relative' style={style}>
+      <Box px={8} py={8} bgColor={colors.surface} borderRadius={9999}>
       <Box 
         flexDirection='row' 
         bgColor={colors.surface} 
         borderRadius={25} 
-        py={8}
+        // py={8}
         alignItems='center'
         position='relative'
         onLayout={(event) => {
@@ -63,7 +63,7 @@ export default function StatusTabBar({
           style={[
             {
               position: 'absolute',
-              left: 4,
+              // left: 4,
               height: 40,
               borderRadius: 999,
             },
@@ -82,7 +82,6 @@ export default function StatusTabBar({
           ]}
         />
         
-        {/* Chia thành 3 box con căn đều */}
         {tabs.map((tab, index) => {
           const isSelected = selectedStatus === tab.key;
 
@@ -93,11 +92,6 @@ export default function StatusTabBar({
               alignItems='center'
               justifyContent='center'
               py={8}
-              w={tabWidth}
-              onLayout={(event) => {
-                const { width } = event.nativeEvent.layout;
-                // console.log(`Tab ${tab.key} width:`, width);
-              }}
             >
               <TouchableOpacity
                 onPress={() => onStatusChange(tab.key)}
@@ -114,6 +108,7 @@ export default function StatusTabBar({
             </Box>
           );
         })}
+      </Box>
       </Box>
     </Box>
   );

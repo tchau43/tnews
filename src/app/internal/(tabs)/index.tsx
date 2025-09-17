@@ -3,6 +3,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import SimpleModal from '@/components/modal/SimpleModal';
 
 const IndexScreen = () => {
   const router = useRouter();

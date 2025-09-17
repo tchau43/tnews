@@ -1,5 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
-import { getOvertimeRequests, GetOTRequestsParams } from "../apis/getOvertimeRequests";
+import { useQuery, keepPreviousData } from '@tanstack/react-query';
+import { getOvertimeRequests } from '../apis/getOvertimeRequests';
+import type { GetOTRequestsParams } from '../apis/getOvertimeRequests';
 
 export const useGetOvertimeRequests = (params?: GetOTRequestsParams) => {
     // console.log('>>>>>>>>>>>useGetOvertimeRequests', params);

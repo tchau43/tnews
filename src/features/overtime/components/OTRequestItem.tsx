@@ -67,7 +67,6 @@ export default function OTRequestItem({
     try {
       return getStatusConfig(item.status, colors);
     } catch (error) {
-      console.log('Error getting status config:', error);
       return {
         indicatorColor: colors.primary,
         badgeColor: colors.surface,
@@ -77,15 +76,11 @@ export default function OTRequestItem({
     }
   }, [item.status, colors]);
 
-  // Debug log to check if item data is being passed correctly
-  console.log('OTRequestItem received item:', item);
-
   const formatDateTime = (isoString?: string) => {
     if (!isoString) return '';
     try {
       return dayjs(isoString).format('DD/MM/YYYY hh:mm A');
     } catch (error) {
-      console.log('Error formatting date:', error, 'Input:', isoString);
       return isoString || '';
     }
   };
@@ -121,8 +116,6 @@ export default function OTRequestItem({
         height={8}
         width='100%'
         backgroundColor={statusConfig.indicatorColor}
-        // border={8}
-        // borderTop={0}
       />
 
       <Box padding={16} gap={12}>
@@ -177,8 +170,8 @@ export default function OTRequestItem({
                   // Navigate to edit screen with path param and set prefill in store
                   if (item.status === 'pending') {
                     setPrefill({
-                      startTime: item.startDateTime,
-                      endTime: item.endDateTime,
+                      startDateTime: item.startDateTime,
+                      endDateTime: item.endDateTime,
                       reason: item.reason,
                     });
                     router.push(`/internal/overtime/otRequest/${item.id}`);

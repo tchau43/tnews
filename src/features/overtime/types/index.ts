@@ -1,3 +1,6 @@
+import { PaginationInfo } from "@/types/types";
+
+
 // User/Approver types for OT
 export interface User {
   id: string;
@@ -18,7 +21,7 @@ export interface OTRequest {
   endDateTime: string;
   reason: string;
   status: OTStatus;
-  durationHours: string;
+  durationHours: number;
   approvedBy?: User | null;
   rejectedBy?: User | null;
 }
@@ -32,16 +35,10 @@ export interface OvertimeRequestPayload {
 
 export type OTStatus = 'pending' | 'approved' | 'rejected';
 
+export type ISOYearMonth = `${number}${number}${number}${number}-${number}${number}`;
 export interface OTRequestFilters {
   status?: OTStatus;
-  month?: string;
-}
-
-// Pagination response from API
-export interface PaginationInfo {
-  limit: number;
-  afterCursor?: string;
-  beforeCursor?: string;
+  month?: ISOYearMonth;
 }
 
 // OT Request API Response

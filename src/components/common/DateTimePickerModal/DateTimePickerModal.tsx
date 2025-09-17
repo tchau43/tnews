@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import DatePicker from 'react-native-date-picker';
 
 export interface DateTimePickerModalProps {
@@ -20,6 +21,7 @@ export function DateTimePickerModal({
   minDate,
   mode = 'datetime',
 }: DateTimePickerModalProps) {
+  const { t, i18n } = useTranslation('common');
   const handleConfirm = (date: Date) => {
     onConfirm(date);
     onClose();
@@ -36,9 +38,9 @@ export function DateTimePickerModal({
       maximumDate={maxDate}
       minimumDate={minDate}
       title={null}
-      confirmText="OK"
-      cancelText="Cancel"
-      locale="en"
+      confirmText={t('ok')}
+      cancelText={t('cancel')}
+      locale={i18n.language}
       is24hourSource="locale"
     />
   );
