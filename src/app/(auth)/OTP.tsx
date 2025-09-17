@@ -35,9 +35,8 @@ export default function OTPScreen() {
   const emailFromParams = params.email as string;
 
   const {
-    sendForgotPasswordMutation,
+    sendForgotPasswordEmail,
     isSendingEmail,
-    sendEmailError,
     clearError,
   } = useForgotPassword();
 
@@ -91,25 +90,17 @@ export default function OTPScreen() {
     }
 
     try {
-      await sendForgotPasswordMutation.mutateAsync({ email: emailFromParams });
-
-      setOtp(Array(otpLength).fill(''));
-      setCountdown(60);
-      inputRefs.current[0]?.focus();
-    } catch (error: any) {
-      let errorMessage = t('error.failedToSendEmail');
-
-      if (error.response?.status === 404) {
-        errorMessage = t('error.emailNotFound');
-      } else if (error.response?.status === 429) {
-        errorMessage = t('error.tryAgain');
-      } else if (error.response?.data?.message) {
-        errorMessage = error.response.data.message;
-      } else if (error.message) {
-        errorMessage = error.message;
+      const result = await sendForgotPasswordEmail({ email: emailFromParams });
+      
+      if (result.success) {
+        setOtp(Array(otpLength).fill(''));
+        setCountdown(60);
+        inputRefs.current[0]?.focus();
+      } else {
+        setOtpError(result.error || t('error.failedToSendEmail'));
       }
-
-      setOtpError(errorMessage);
+    } catch (error: any) {
+      setOtpError(error.message || t('error.failedToSendEmail'));
     }
   };
 
@@ -143,7 +134,7 @@ export default function OTPScreen() {
 
   return (
     <KeyboardView contentContainerStyle={{ flex: 1 }}>
-      <Box flex={1} bgColor={colors.surface} >
+      <Box flex={1} bgColor={colors.surface}>
         <Box px={24} pt={16}>
           <Header title={t('login.forgotPasswordScreen.title')} />
         </Box>
@@ -155,7 +146,6 @@ export default function OTPScreen() {
           px={24}
           borderTopLeftRadius={24}
           borderTopRightRadius={24}
-          // pb={insets.bottom}
         >
           <Box alignItems='center' flex={1}>
             <Box
@@ -232,10 +222,11 @@ export default function OTPScreen() {
                 />
               ))}
             </Box>
-            {(otpError || sendEmailError) && (
+
+            {otpError && (
               <Box mb={16} px={16}>
                 <Text fontSize={12} color={colors.palette.red[500]}>
-                  {otpError || sendEmailError?.message || t('error.err')}
+                  {otpError}
                 </Text>
               </Box>
             )}
@@ -287,8 +278,7 @@ export default function OTPScreen() {
               variant='primary'
               rounded
               onPress={handleVerify}
-              disabled={!isComplete || isLoading}
-              loading={false}
+              disabled={!isComplete}
               textStyle={{
                 paddingVertical: 4,
                 fontSize: 16,

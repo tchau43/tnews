@@ -96,7 +96,7 @@ export default function LoginScreen() {
   return (
     <KeyboardView style={{ flex: 1 }} contentContainerStyle={{ flex: 1 }}>
       <Box flex={1} bgColor={colors.surface} pt={bottom}>
-        <Box mt={16} mb={32} px={24} backgroundColor={colors.surface}>
+        <Box mt={32} mb={32} px={24} backgroundColor={colors.surface}>
           <Box mb={2} height={40}>
             <Text fontSize={24} fontWeight='bold'>
               {t('login.title')}
@@ -157,12 +157,12 @@ export default function LoginScreen() {
           <Box alignItems='flex-end' mt={16} mb={40} px={24}>
             <TouchableOpacity
               onPress={() => router.push('/forgot-password')}
-              disabled={isLoading}
+              
             >
               <Text
                 fontSize={14}
                 color={
-                  isLoading ? colors.textSecondary : colors.palette.blue[500]
+                  isLoading ? colors.textSecondary : colors.primary
                 }
                 fontWeight='semibold'
               >
@@ -177,7 +177,6 @@ export default function LoginScreen() {
               variant='primary'
               rounded
               loading={isLoginLoading}
-              disabled={isLoading}
               textStyle={{
                 fontSize: 16,
                 fontWeight: '600',
@@ -190,7 +189,7 @@ export default function LoginScreen() {
           {/* Discord Login Section */}
           <Box px={24} mt={24} mb={130} flex={1}>
             {/* Divider */}
-            <Box flexDirection='row' alignItems='center' mb={16}>
+            <Box flexDirection='row' alignItems='center' mb={16} h={18}>
               <Box
                 flex={1}
                 height={1}
@@ -228,7 +227,7 @@ export default function LoginScreen() {
                 }}
                 activeOpacity={0.8}
                 onPress={handleDiscordLogin}
-                disabled={isLoading}
+                
               >
                 <Box style={{ marginRight: 10 }}>
                   <DiscordIcon />
@@ -263,12 +262,11 @@ export default function LoginScreen() {
             </Text>
             <TouchableOpacity
               onPress={() => router.replace('/register')}
-              disabled={isLoading}
             >
               <Text
                 fontSize={14}
                 color={
-                  isLoading ? colors.textSecondary : colors.palette.blue[500]
+                  isLoading ? colors.textSecondary : colors.primary
                 }
                 fontWeight='semibold'
               >

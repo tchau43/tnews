@@ -16,17 +16,14 @@ import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import KeyboardView from '@/components/common/KeyboardView';
 
-
 export default function ForgotPasswordScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
-  const { top, bottom } = useSafeAreaInsets();
+  const { bottom } = useSafeAreaInsets();
   
-
   const {
-    sendForgotPasswordMutation,
+    sendForgotPasswordEmail,
     isSendingEmail,
-    sendEmailError,
     clearError,
   } = useForgotPassword();
 
@@ -51,42 +48,23 @@ export default function ForgotPasswordScreen() {
     clearError();
 
     try {
-      await sendForgotPasswordMutation.mutateAsync(data);
-
-      router.push({
-        pathname: '/(auth)/OTP',
-        params: { email: data.email },
-      });
-    } catch (error: any) {
-      let errorMessage = t('error.failedToSendEmail');
-
-      if (error.response?.status === 404) {
-        errorMessage = t('error.emailNotFound');
-      } else if (error.response?.status === 429) {
-        errorMessage = t('error.tryAgain');
-      } else if (error.response?.status === 400) {
-        const serverMessage = error.response?.data?.message || '';
-        if (serverMessage.toLowerCase().includes('email')) {
-          errorMessage = t('error.emailError');
-        } else {
-          errorMessage = serverMessage || errorMessage;
-        }
-      } else if (error.response?.status === 422) {
-        const serverMessage = error.response?.data?.message || '';
-        if (serverMessage.toLowerCase().includes('email')) {
-          errorMessage = t('error.emailError');
-        } else {
-          errorMessage = serverMessage || t('error.invalidData');
-        }
-      } else if (error.response?.data?.message) {
-        errorMessage = error.response.data.message;
-      } else if (error.message) {
-        errorMessage = error.message;
+      const result = await sendForgotPasswordEmail(data);
+      
+      if (result.success) {
+        router.push({
+          pathname: '/(auth)/OTP',
+          params: { email: data.email },
+        });
+      } else {
+        setError('email', {
+          type: 'manual',
+          message: result.error || t('error.failedToSendEmail'),
+        });
       }
-
+    } catch (error: any) {
       setError('email', {
         type: 'manual',
-        message: errorMessage,
+        message: error.message || t('error.failedToSendEmail'),
       });
     }
   };
@@ -150,6 +128,7 @@ export default function ForgotPasswordScreen() {
               variant='primary'
               onPress={handleSubmit(handleContinue)}
               disabled={isSendingEmail}
+              loading={isSendingEmail}
               rounded
               textStyle={{
                 paddingVertical: 4,
@@ -157,14 +136,6 @@ export default function ForgotPasswordScreen() {
               }}
             />
           </Box>
-
-          {sendEmailError && !errors.email && (
-            <Box mb={16} px={16}>
-              <Text fontSize={12} color={colors.palette.red[500]}>
-                {sendEmailError.message || t('error.failedToSendEmail')}
-              </Text>
-            </Box>
-          )}
         </Box>
       </Box>
     </KeyboardView>

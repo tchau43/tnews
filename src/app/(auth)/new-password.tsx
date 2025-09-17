@@ -27,8 +27,6 @@ interface NewPasswordFormData {
 }
 
 export default function NewPasswordScreen() {
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
   const params = useLocalSearchParams();
@@ -38,9 +36,8 @@ export default function NewPasswordScreen() {
   const emailFromParams = params.email as string;
 
   const {
-    resetPasswordMutation,
+    resetUserPassword,
     isResettingPassword,
-    resetPasswordError,
     clearError,
   } = useForgotPassword();
 
@@ -64,6 +61,7 @@ export default function NewPasswordScreen() {
       message: t('error.passwordsNotMatch'),
       path: ['confirmPassword'],
     });
+
   const {
     control,
     handleSubmit,
@@ -81,27 +79,21 @@ export default function NewPasswordScreen() {
     clearError();
 
     try {
-      await resetPasswordMutation.mutateAsync({
+      const result = await resetUserPassword({
         email: emailFromParams,
         otp: otpFromParams,
         newPassword: data.password,
       });
-      router.replace('/(auth)/login');
-    } catch (error: any) {
-      let errorMessage = t('error.resetPasswordFailed');
-      let errorField: 'password' | 'confirmPassword' = 'password';
 
-      if (error.response?.status === 422) {
-        const serverMessage = error.response?.data?.message || '';
-
+      if (result.success) {
+        router.replace('/(auth)/login');
+      } else {
         if (
-          serverMessage.toLowerCase().includes('otp') ||
-          serverMessage.toLowerCase().includes('invalid') ||
-          serverMessage.toLowerCase().includes('expired')
+          result.error?.toLowerCase().includes('otp') ||
+          result.error?.toLowerCase().includes('invalid') ||
+          result.error?.toLowerCase().includes('expired')
         ) {
-          errorMessage = t('error.otpInvalid');
-
-          Alert.alert(t('error.otpInvalid'), t('error.otpInvalid'), [
+          Alert.alert(t('error.otpInvalid'), result.error, [
             {
               text: 'OK',
               onPress: () => {
@@ -113,54 +105,21 @@ export default function NewPasswordScreen() {
             },
           ]);
           return;
-        } else if (serverMessage.toLowerCase().includes('password')) {
-          errorMessage = t('error.passwordTooWeak');
-          errorField = 'password';
-        } else {
-          errorMessage = serverMessage || errorMessage;
         }
-      } else if (error.response?.status === 404) {
-        errorMessage = t('error.emailNotFound');
 
-        return;
-      } else if (error.response?.status === 400) {
-        const serverMessage = error.response?.data?.message || '';
-
-        if (
-          serverMessage.toLowerCase().includes('otp') ||
-          serverMessage.toLowerCase().includes('code')
-        ) {
-          errorMessage = t('error.otpInvalid');
-
-          Alert.alert(t('error.otpInvalid'), errorMessage, [
-            {
-              text: 'OK',
-              onPress: () => {
-                router.push({
-                  pathname: '/(auth)/OTP',
-                  params: { email: emailFromParams },
-                });
-              },
-            },
-          ]);
-          return;
-        } else if (serverMessage.toLowerCase().includes('password')) {
-          errorMessage = t('error.passwordTooWeak');
-          errorField = 'password';
-        } else {
-          errorMessage = serverMessage || errorMessage;
-        }
-      } else if (error.response?.status === 429) {
-        errorMessage = t('error.tryAgain');
-      } else if (error.response?.data?.message) {
-        errorMessage = error.response.data.message;
-      } else if (error.message) {
-        errorMessage = error.message;
+        // Set error to appropriate field
+        const errorField: 'password' | 'confirmPassword' = 
+          result.error?.toLowerCase().includes('password') ? 'password' : 'confirmPassword';
+        
+        setError(errorField, {
+          type: 'manual',
+          message: result.error || t('error.resetPasswordFailed'),
+        });
       }
-
-      setError(errorField, {
+    } catch (error: any) {
+      setError('password', {
         type: 'manual',
-        message: errorMessage,
+        message: error.message || t('error.resetPasswordFailed'),
       });
     }
   };
@@ -172,89 +131,79 @@ export default function NewPasswordScreen() {
 
   return (
     <KeyboardView style={{ flex: 1 }} contentContainerStyle={{ flex: 1 }}>
-    <Box flex={1} bgColor={colors.surface} pb={insets.bottom + 6}>
-      <Box px={24} pt={16}>
-        <Header title={t('login.forgotPasswordScreen.title')} />
-      </Box>
-
-      <Box
-        mt={28}
-        flex={1}
-        px={24}
-        backgroundColor={colors.background}
-        borderTopLeftRadius={24}
-        borderTopRightRadius={24}
-      >
-        <Box pt={32} p={4}>
-          <Text fontSize={20} fontWeight='bold'>
-            {t('login.forgotPasswordScreen.createPassword')}
-          </Text>
-          <Text
-            fontSize={14}
-            color={colors.textSecondary}
-            style={{ marginTop: 8, lineHeight: 20 }}
-          >
-            {t('login.forgotPasswordScreen.descriptionNewPassword')}
-          </Text>
+      <Box flex={1} bgColor={colors.surface} pb={insets.bottom + 6}>
+        <Box px={24} pt={16}>
+          <Header title={t('login.forgotPasswordScreen.title')} />
         </Box>
-        <Box mt={32} flex={1}>
-          <Box position='relative'>
-            <PasswordInput
-              control={control}
-              name='password'
-              label={t('login.forgotPasswordScreen.password')}
-              placeholder={t('login.forgotPasswordScreen.enterPassword')}
-              error={errors.password?.message}
-              onFocus={() => handleInputFocus('password')}
-              editable={!isResettingPassword}
-              autoComplete='new-password'
-              textContentType='newPassword'
-            />
 
-            <PasswordInput
-              control={control}
-              name='confirmPassword'
-              label={t('login.forgotPasswordScreen.confirmPassword')}
-              placeholder={t('login.forgotPasswordScreen.yourPassword')}
-              error={errors.confirmPassword?.message}
-              onFocus={() => handleInputFocus('confirmPassword')}
-              editable={!isResettingPassword}
-              autoComplete='new-password'
-              textContentType='newPassword'
-            />
+        <Box
+          mt={28}
+          flex={1}
+          px={24}
+          backgroundColor={colors.background}
+          borderTopLeftRadius={24}
+          borderTopRightRadius={24}
+        >
+          <Box pt={32} p={4}>
+            <Text fontSize={20} fontWeight='bold'>
+              {t('login.forgotPasswordScreen.createPassword')}
+            </Text>
+            <Text
+              fontSize={14}
+              color={colors.textSecondary}
+              style={{ marginTop: 8, lineHeight: 20 }}
+            >
+              {t('login.forgotPasswordScreen.descriptionNewPassword')}
+            </Text>
+          </Box>
+          <Box mt={32} flex={1}>
+            <Box position='relative'>
+              <PasswordInput
+                control={control}
+                name='password'
+                label={t('login.forgotPasswordScreen.password')}
+                placeholder={t('login.forgotPasswordScreen.enterPassword')}
+                error={errors.password?.message}
+                onFocus={() => handleInputFocus('password')}
+                editable={!isResettingPassword}
+                autoComplete='new-password'
+                textContentType='newPassword'
+              />
+
+              <PasswordInput
+                control={control}
+                name='confirmPassword'
+                label={t('login.forgotPasswordScreen.confirmPassword')}
+                placeholder={t('login.forgotPasswordScreen.yourPassword')}
+                error={errors.confirmPassword?.message}
+                onFocus={() => handleInputFocus('confirmPassword')}
+                editable={!isResettingPassword}
+                autoComplete='new-password'
+                textContentType='newPassword'
+              />
+            </Box>
           </Box>
 
-          {resetPasswordError &&
-            !errors.password &&
-            !errors.confirmPassword && (
-              <Box mt={16} px={16}>
-                <Text fontSize={12} color={colors.palette.red[500]}>
-                  {resetPasswordError.message || t('error.resetPasswordFailed')}
-                </Text>
-              </Box>
-            )}
-        </Box>
-
-        <Box mb={6}>
-          <Button
-            text={
-              isResettingPassword
-                ? t('resetting_password')
-                : t('login.forgotPasswordScreen.submit')
-            }
-            variant='primary'
-            rounded
-            loading={isResettingPassword}
-            disabled={isResettingPassword || !otpFromParams || !emailFromParams}
-            onPress={handleSubmit(handleContinue)}
-            textStyle={{
-              paddingVertical: 4,
-              fontSize: 16,
-            }}
-          />
+          <Box mb={6}>
+            <Button
+              text={
+                isResettingPassword
+                  ? t('resetting_password')
+                  : t('login.forgotPasswordScreen.submit')
+              }
+              variant='primary'
+              rounded
+              loading={isResettingPassword}
+              disabled={isResettingPassword || !otpFromParams || !emailFromParams}
+              onPress={handleSubmit(handleContinue)}
+              textStyle={{
+                paddingVertical: 4,
+                fontSize: 16,
+              }}
+            />
+          </Box>
         </Box>
       </Box>
-    </Box>
     </KeyboardView>
   );
 }

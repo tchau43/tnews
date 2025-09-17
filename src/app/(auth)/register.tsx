@@ -114,7 +114,7 @@ export default function RegisterScreen() {
   return (
     <KeyboardView style={{ flex: 1 }}>
       <Box flex={1} bgColor={colors.surface} pt={insets.top}>
-        <Box mt={16} mb={10} px={24} flex={1} backgroundColor={colors.surface}>
+        <Box mt={32} mb={10} px={24} flex={1} backgroundColor={colors.surface}>
           <Box height={40}>
             <Text fontSize={24} fontWeight='bold'>
               {t('login.signup.title')}
@@ -206,13 +206,13 @@ export default function RegisterScreen() {
               justifyContent='center'
             >
               <TouchableOpacity onPress={() => {}}>
-                <Text color={colors.palette.blue[500]} fontWeight='semibold'>
+                <Text color={colors.primary} fontWeight='semibold'>
                   {t('login.signup.termsAndConditions')}{' '}
                 </Text>
               </TouchableOpacity>
               <Text fontSize={FontSize.MEDIUM}>{t('login.signup.and')}</Text>
               <TouchableOpacity onPress={() => {}}>
-                <Text color={colors.palette.blue[500]} fontWeight='semibold'>
+                <Text color={colors.primary} fontWeight='semibold'>
                   {' '}
                   {t('login.signup.privacyPolicy')}
                 </Text>
@@ -257,7 +257,6 @@ export default function RegisterScreen() {
                   opacity: isLoading ? 0.6 : 1,
                 }}
                 activeOpacity={0.8}
-                disabled={isLoading}
                 onPress={handleDiscordRegister}
               >
                 <Box style={{ marginRight: 10 }}>
@@ -295,7 +294,6 @@ export default function RegisterScreen() {
             </Text>
             <TouchableOpacity
               onPress={() => router.replace('/(auth)/login')}
-              disabled={isLoading}
             >
               <Text
                 fontSize={14}
