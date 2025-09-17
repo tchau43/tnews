@@ -8,10 +8,7 @@ export default function Layout() {
         headerShown: false,
       }}
     >
-      <Tabs.Screen name='home' />
-      <Tabs.Screen name='requests' />
       <Tabs.Screen name='index' />
-      <Tabs.Screen name='history' />
       <Tabs.Screen name='account' />
     </Tabs>
   );

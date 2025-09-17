@@ -34,7 +34,8 @@ export default function TopTabBar({
 }: TopTabBarProps) {
   const [containerW, setContainerW] = useState(0);
   const selectedIndex = tabs.findIndex(t => t.key === selectedKey);
-  const animValue = useRef(new Animated.Value(selectedIndex)).current;
+  const currentIndex = selectedIndex < 0 ? 0 : selectedIndex;
+  const animValue = useRef(new Animated.Value(currentIndex)).current;
 
   useEffect(() => {
     Animated.spring(animValue, {
@@ -48,8 +49,11 @@ export default function TopTabBar({
     setContainerW(e.nativeEvent.layout.width);
   };
 
+  if (tabs.length === 0) {
+    return null;
+  }
   const tabWidth =
-    containerW > 0 ? (containerW - padding * 2) / tabs.length : 0;
+    containerW > 0 ? (containerW - padding * 2) / Math.max(1, tabs.length) : 0;
 
   return (
     <Box
