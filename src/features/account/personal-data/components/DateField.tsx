@@ -127,7 +127,7 @@ export function DateField({
   return (
     <>
       <Box gap={6} mb={12}>
-        <Text fontSize={FontSize.MEDIUM} color={colors.text}>
+        <Text fontSize={FontSize.MEDIUM} color={colors.text} fontWeight='medium'>
           {label || t('labels.dateOfBirth')}
         </Text>
         <TouchableOpacity

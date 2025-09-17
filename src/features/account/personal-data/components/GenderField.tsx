@@ -23,7 +23,7 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
 
   return (
     <Box gap={6} mb={12}>
-      <Text fontSize={FontSize.MEDIUM} color={colors.text}>
+      <Text fontSize={FontSize.MEDIUM} color={colors.text} fontWeight='medium'>
         {t('labels.gender')}
       </Text>
       <TouchableOpacity

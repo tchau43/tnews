@@ -70,6 +70,7 @@ export function PhoneField<FV extends FieldValues>({
       <Text
         fontSize={FontSize.MEDIUM}
         color={colors.text}
+        fontWeight='medium'
         style={{ marginBottom: 8 }}
       >
         {t('labels.phoneNumber')}
