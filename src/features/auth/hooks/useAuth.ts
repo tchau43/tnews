@@ -7,36 +7,9 @@ import {
   getAccessToken,
   clearAllAuth,
 } from '@/storage/authStorage';
-import apiManager from '@/managers/APIManager';
 import type { User } from '@/types/api';
 import { useTranslation } from 'react-i18next';
-
-interface LoginRequest {
-  email: string;
-  password: string;
-}
-
-interface RegisterRequest {
-  email: string;
-  password: string;
-}
-
-interface AuthData {
-  accessToken: string;
-  refreshToken: string;
-  user: User;
-}
-
-// Register response chỉ có user data
-interface RegisterResponse {
-  id: string;
-  email: string;
-  name: string;
-  phone?: string;
-  createdAt: string;
-  updatedAt: string;
-  discordId?: string;
-}
+import { authAPI, type LoginRequest, type RegisterRequest, type AuthData } from '@/features/auth/api/authAPI';
 
 const useUserQuery = () => {
   return useQuery({
@@ -49,13 +22,7 @@ const useUserQuery = () => {
       }
 
       try {
-        const response = await apiManager.get<User>('/api/auth/me');
-
-        if (response.response?.data) {
-          return response.response.data;
-        }
-
-        throw new Error('Failed to fetch user data');
+        return await authAPI.getMe();
       } catch (error) {
         await clearAllAuth();
         throw error;
@@ -87,19 +54,8 @@ export const useAuth = () => {
   const error = localError || (userError ? t('error.err') : null);
 
   const loginMutation = useMutation({
-    mutationFn: async (credentials: LoginRequest) => {
-      const response = await apiManager.post<AuthData>(
-        '/api/auth/sign-in',
-        credentials,
-      );
-
-      if (!response.response?.data) {
-        throw new Error(response.error?.message || t('error.loginFailed'));
-      }
-
-      return response.response.data;
-    },
-    onSuccess: async authData => {
+    mutationFn: (credentials: LoginRequest) => authAPI.signIn(credentials),
+    onSuccess: async (authData: AuthData) => {
       try {
         // Validate tokens
         if (!authData.accessToken || typeof authData.accessToken !== 'string') {
@@ -114,9 +70,7 @@ export const useAuth = () => {
         await setRefreshToken(authData.refreshToken);
 
         queryClient.setQueryData(['user'], authData.user);
-
         setLocalError(null);
-
         router.replace('/(tabs)');
       } catch (error: any) {
         console.error('Login success handler error:', error);
@@ -126,38 +80,21 @@ export const useAuth = () => {
     },
     onError: (error: any) => {
       console.error('Login mutation error:', error);
-      setLocalError(error.message || t('error.loginFailed'));
+      setLocalError(error.message);
     },
   });
 
   const registerMutation = useMutation({
     mutationFn: async (credentials: RegisterRequest) => {
-      const response = await apiManager.post<RegisterResponse>(
-        '/api/auth/sign-up',
-        credentials,
-      );
-
-      if (!response.response?.data) {
-        throw new Error(response.error?.message || t('error.registerFailed'));
-      }
-
-      return { userData: response.response.data, credentials };
+      const userData = await authAPI.signUp(credentials);
+      return { userData, credentials };
     },
     onSuccess: async ({ userData, credentials }) => {
       try {
         console.log('Registration successful, attempting auto-login:', userData);
         
         // Auto-login sau khi register thành công
-        const loginResponse = await apiManager.post<AuthData>(
-          '/api/auth/sign-in',
-          credentials,
-        );
-
-        if (!loginResponse.response?.data) {
-          throw new Error('Auto-login failed after registration');
-        }
-
-        const authData = loginResponse.response.data;
+        const authData = await authAPI.signIn(credentials);
 
         // Validate tokens từ login response
         if (!authData.accessToken || typeof authData.accessToken !== 'string') {
@@ -172,9 +109,7 @@ export const useAuth = () => {
         await setRefreshToken(authData.refreshToken);
 
         queryClient.setQueryData(['user'], authData.user);
-
         setLocalError(null);
-
         router.replace('/setup_account');
 
       } catch (error: any) {
@@ -187,27 +122,16 @@ export const useAuth = () => {
     },
     onError: (error: any) => {
       console.error('Register mutation error:', error);
-      setLocalError(error.message || t('error.registerFailed'));
+      setLocalError(error.message);
     },
   });
 
   const logoutMutation = useMutation({
-    mutationFn: async () => {
-      try {
-        await apiManager.post('/api/auth/sign-out');
-      } catch (error) {
-        console.warn(
-          'Logout API call failed, but continuing with local cleanup',
-        );
-      }
-    },
+    mutationFn: () => authAPI.signOut(),
     onSettled: async () => {
       await clearAllAuth();
-
       queryClient.clear();
-
       setLocalError(null);
-
       router.replace('/get-started');
     },
   });
@@ -220,11 +144,11 @@ export const useAuth = () => {
       } catch (error: any) {
         return {
           success: false,
-          error: error.message || t('error.loginFailed'),
+          error: error.message,
         };
       }
     },
-    [loginMutation, t],
+    [loginMutation],
   );
 
   const register = useCallback(
@@ -235,11 +159,11 @@ export const useAuth = () => {
       } catch (error: any) {
         return {
           success: false,
-          error: error.message || t('error.registerFailed'),
+          error: error.message,
         };
       }
     },
-    [registerMutation, t],
+    [registerMutation],
   );
 
   const logout = useCallback(async () => {
@@ -256,8 +180,7 @@ export const useAuth = () => {
 
   return {
     user,
-    isLoading:
-      isLoading || loginMutation.isPending || registerMutation.isPending,
+    isLoading: isLoading || loginMutation.isPending || registerMutation.isPending,
     error,
     isAuthenticated,
 

@@ -10,13 +10,14 @@ import { Header } from '@/components/common/Header/Header';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
+import KeyboardView from '@/components/common/KeyboardView';
 
 export default function OTPScreen() {
   const otpLength = 5;
   const [otp, setOtp] = useState(Array(otpLength).fill(''));
   const [otpError, setOtpError] = useState<string | null>(null);
   const [countdown, setCountdown] = useState(0);
-  
+
   useEffect(() => {
     if (countdown <= 0) return;
     const id = setInterval(() => {
@@ -141,158 +142,161 @@ export default function OTPScreen() {
   const isLoading = isSendingEmail;
 
   return (
-    <Box flex={1} bgColor={colors.surface} pb={insets.bottom + 6}>
-      <Box px={24} pt={16}>
-        <Header title={t('login.forgotPasswordScreen.title')} />
-      </Box>
+    <KeyboardView contentContainerStyle={{ flex: 1 }}>
+      <Box flex={1} bgColor={colors.surface} >
+        <Box px={24} pt={16}>
+          <Header title={t('login.forgotPasswordScreen.title')} />
+        </Box>
 
-      <Box
-        mt={28}
-        flex={1}
-        backgroundColor={colors.background}
-        px={24}
-        borderTopLeftRadius={24}
-        borderTopRightRadius={24}
-      >
-        <Box alignItems='center' flex={1}>
-          <Box
-            backgroundColor={colors.palette.blue[50]}
-            borderRadius={40}
-            width={80}
-            height={80}
-            justifyContent='center'
-            alignItems='center'
-            mb={16}
-            mt={32}
-          >
+        <Box
+          mt={28}
+          flex={1}
+          backgroundColor={colors.background}
+          px={24}
+          borderTopLeftRadius={24}
+          borderTopRightRadius={24}
+          // pb={insets.bottom}
+        >
+          <Box alignItems='center' flex={1}>
             <Box
-              backgroundColor={colors.primary}
-              borderRadius={32}
-              width={55}
-              height={55}
+              backgroundColor={colors.palette.blue[50]}
+              borderRadius={40}
+              width={80}
+              height={80}
               justifyContent='center'
               alignItems='center'
+              mb={16}
+              mt={32}
             >
-              <Letter />
+              <Box
+                backgroundColor={colors.primary}
+                borderRadius={32}
+                width={55}
+                height={55}
+                justifyContent='center'
+                alignItems='center'
+              >
+                <Letter />
+              </Box>
             </Box>
-          </Box>
 
-          <Text fontSize={20} fontWeight='bold' style={{ marginBottom: 8 }}>
-            {t('login.forgotPasswordScreen.otp')}
-          </Text>
-
-          <Text
-            fontSize={14}
-            color={colors.textSecondary}
-            align='center'
-            style={{ marginBottom: 32, lineHeight: 20 }}
-          >
-            {t('login.forgotPasswordScreen.enterOtp')}
-          </Text>
-
-          <Box flexDirection='row' justifyContent='center' mb={16}>
-            {otp.map((digit, idx) => (
-              <TextInput
-                key={idx}
-                ref={el => {
-                  inputRefs.current[idx] = el;
-                }}
-                value={digit}
-                onChangeText={text => handleChange(text, idx)}
-                keyboardType='number-pad'
-                textContentType='oneTimeCode'
-                autoComplete='sms-otp'
-                onKeyPress={({ nativeEvent: { key } }) => {
-                  handleKeyPress(key, idx);
-                }}
-                maxLength={1}
-                editable={!isLoading}
-                style={{
-                  width: 52,
-                  height: 48,
-                  borderRadius: 10,
-                  borderWidth: 1,
-                  borderColor: otpError
-                    ? colors.palette.red[400]
-                    : digit
-                      ? colors.primary
-                      : colors.border,
-                  backgroundColor: digit
-                    ? colors.background
-                    : colors.palette.blue[50],
-                  textAlign: 'center',
-                  fontSize: 20,
-                  marginHorizontal: 6,
-                  color: isLoading ? colors.textSecondary : colors.text,
-                }}
-                autoFocus={idx === 0}
-              />
-            ))}
-          </Box>
-          {(otpError || sendEmailError) && (
-            <Box mb={16} px={16}>
-              <Text fontSize={12} color={colors.palette.red[500]}>
-                {otpError || sendEmailError?.message || t('error.err')}
-              </Text>
-            </Box>
-          )}
-
-          <Box
-            flexDirection='row'
-            justifyContent='center'
-            alignItems='center'
-            gap={4}
-            mb={8}
-          >
-            <Text fontSize={14} color={colors.textSecondary} align='center'>
-              {t('login.forgotPasswordScreen.zeroCode')}{' '}
+            <Text fontSize={20} fontWeight='bold' style={{ marginBottom: 8 }}>
+              {t('login.forgotPasswordScreen.otp')}
             </Text>
 
-            <TouchableOpacity
-              onPress={handleResend}
-              disabled={countdown > 0 || isLoading}
+            <Text
+              fontSize={14}
+              color={colors.textSecondary}
+              align='center'
+              style={{ marginBottom: 32, lineHeight: 20 }}
             >
-              <Text
-                color={
-                  countdown > 0 || isLoading
-                    ? colors.textSecondary
-                    : colors.primary
-                }
-                fontWeight='semibold'
-              >
-                {countdown > 0
-                  ? `${t('login.forgotPasswordScreen.resend')} (${countdown}s)`
-                  : isLoading
-                    ? t('sending') || 'Đang gửi...'
-                    : t('login.forgotPasswordScreen.resend')}
+              {t('login.forgotPasswordScreen.enterOtp')}
+            </Text>
+
+            <Box flexDirection='row' justifyContent='center' mb={16}>
+              {otp.map((digit, idx) => (
+                <TextInput
+                  key={idx}
+                  ref={el => {
+                    inputRefs.current[idx] = el;
+                  }}
+                  value={digit}
+                  onChangeText={text => handleChange(text, idx)}
+                  keyboardType='number-pad'
+                  textContentType='oneTimeCode'
+                  autoComplete='sms-otp'
+                  onKeyPress={({ nativeEvent: { key } }) => {
+                    handleKeyPress(key, idx);
+                  }}
+                  maxLength={1}
+                  editable={!isLoading}
+                  style={{
+                    width: 52,
+                    height: 48,
+                    borderRadius: 10,
+                    borderWidth: 1,
+                    borderColor: otpError
+                      ? colors.palette.red[400]
+                      : digit
+                        ? colors.primary
+                        : colors.border,
+                    backgroundColor: digit
+                      ? colors.background
+                      : colors.palette.blue[50],
+                    textAlign: 'center',
+                    fontSize: 20,
+                    marginHorizontal: 6,
+                    color: isLoading ? colors.textSecondary : colors.text,
+                  }}
+                  autoFocus={idx === 0}
+                />
+              ))}
+            </Box>
+            {(otpError || sendEmailError) && (
+              <Box mb={16} px={16}>
+                <Text fontSize={12} color={colors.palette.red[500]}>
+                  {otpError || sendEmailError?.message || t('error.err')}
+                </Text>
+              </Box>
+            )}
+
+            <Box
+              flexDirection='row'
+              justifyContent='center'
+              alignItems='center'
+              gap={4}
+              mb={8}
+            >
+              <Text fontSize={14} color={colors.textSecondary} align='center'>
+                {t('login.forgotPasswordScreen.zeroCode')}{' '}
               </Text>
-            </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={handleResend}
+                disabled={countdown > 0 || isLoading}
+              >
+                <Text
+                  color={
+                    countdown > 0 || isLoading
+                      ? colors.textSecondary
+                      : colors.primary
+                  }
+                  fontWeight='semibold'
+                >
+                  {countdown > 0
+                    ? `${t('login.forgotPasswordScreen.resend')} (${countdown}s)`
+                    : isLoading
+                      ? t('sending') || 'Đang gửi...'
+                      : t('login.forgotPasswordScreen.resend')}
+                </Text>
+              </TouchableOpacity>
+            </Box>
+
+            {isLoading && (
+              <Box mb={16}>
+                <Text fontSize={12} color={colors.primary}>
+                  {t('sending')}
+                </Text>
+              </Box>
+            )}
           </Box>
 
-          {isLoading && (
-            <Box mb={16}>
-              <Text fontSize={12} color={colors.primary}>
-                {t('sending')}
-              </Text>
-            </Box>
-          )}
-        </Box>
-
-        <Box mb={6} flex={1} justifyContent='flex-end'>
-          <Button
-            text={t('login.forgotPasswordScreen.verify')}
-            variant='primary'
-            rounded
-            onPress={handleVerify}
-            disabled={!isComplete || isLoading}
-            loading={false}
-            textStyle={{
-              paddingVertical: 4,
-              fontSize: 16,
-            }}
-          />
+          <Box mb={6} flex={1} justifyContent='flex-end'>
+            <Button
+              text={t('login.forgotPasswordScreen.verify')}
+              variant='primary'
+              rounded
+              onPress={handleVerify}
+              disabled={!isComplete || isLoading}
+              loading={false}
+              textStyle={{
+                paddingVertical: 4,
+                fontSize: 16,
+              }}
+            />
+          </Box>
         </Box>
       </Box>
-    </Box>
+    </KeyboardView>
   );
 }

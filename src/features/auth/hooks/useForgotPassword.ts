@@ -1,41 +1,14 @@
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { useTranslation } from 'react-i18next';
-import apiManager from '@/managers/APIManager';
-
-interface ForgotPasswordRequest {
-  email: string;
-}
-
-interface ResetPasswordRequest {
-  email: string;
-  otp: string;
-  newPassword: string;
-}
-
-interface APIResponse {
-  data?: any;
-  message?: string;
-  statusCode?: number;
-}
+import { authAPI, type ForgotPasswordRequest, type ResetPasswordRequest } from '@/features/auth/api/authAPI';
 
 export const useForgotPassword = () => {
-  const { t } = useTranslation('auth');
-  
   const [email, setEmail] = useState('');
   const [isEmailSent, setIsEmailSent] = useState(false);
   const [isPasswordReset, setIsPasswordReset] = useState(false);
 
   const sendForgotPasswordMutation = useMutation({
-    mutationFn: async (data: ForgotPasswordRequest) => {
-      const response = await apiManager.post<APIResponse>('/api/auth/forgot-password', data);
-      
-      if (!response?.response) {
-        throw new Error(response.error?.message || t('error.failedToSendEmail'));
-      }
-      
-      return response.response;
-    },
+    mutationFn: (data: ForgotPasswordRequest) => authAPI.forgotPassword(data),
     onSuccess: (response, variables) => {
       console.log('Forgot password email sent successfully');
       setEmail(variables.email);
@@ -48,19 +21,7 @@ export const useForgotPassword = () => {
   });
 
   const resetPasswordMutation = useMutation({
-    mutationFn: async (data: ResetPasswordRequest) => {
-      const response = await apiManager.post<APIResponse>('/api/auth/reset-password', {
-        email: data.email,
-        otp: data.otp,
-        newPassword: data.newPassword,
-      });
-      
-      if (!response?.response) {
-        throw new Error(response.error?.message || t('error.resetPasswordFailed'));
-      }
-      
-      return response.response;
-    },
+    mutationFn: (data: ResetPasswordRequest) => authAPI.resetPassword(data),
     onSuccess: () => {
       console.log('Password reset successfully');
       setIsPasswordReset(true);
@@ -76,19 +37,7 @@ export const useForgotPassword = () => {
       const result = await sendForgotPasswordMutation.mutateAsync(data);
       return { success: true, message: result.message };
     } catch (error: any) {
-      let errorMessage = t('error.failedToSendEmail');
-
-      if (error.response?.status === 404) {
-        errorMessage = t('error.emailNotFound');
-      } else if (error.response?.status === 429) {
-        errorMessage = t('error.tryAgain');
-      } else if (error.response?.data?.message) {
-        errorMessage = error.response.data.message;
-      } else if (error.message) {
-        errorMessage = error.message;
-      }
-
-      return { success: false, error: errorMessage };
+      return { success: false, error: error.message };
     }
   };
 
@@ -97,31 +46,7 @@ export const useForgotPassword = () => {
       await resetPasswordMutation.mutateAsync(data);
       return { success: true };
     } catch (error: any) {
-      let errorMessage = t('error.resetPasswordFailed');
-      
-      if (error.response?.status === 422) {
-        const serverMessage = error.response?.data?.message || '';
-        
-        if (serverMessage.toLowerCase().includes('otp') || 
-            serverMessage.toLowerCase().includes('token') ||
-            serverMessage.toLowerCase().includes('code') ||
-            serverMessage.toLowerCase().includes('invalid') ||
-            serverMessage.toLowerCase().includes('expired')) {
-          errorMessage = t('error.otpInvalid');
-        } else if (serverMessage.toLowerCase().includes('password')) {
-          errorMessage = t('error.passwordTooWeak');
-        } else {
-          errorMessage = serverMessage || errorMessage;
-        }
-      } else if (error.response?.status === 404) {
-        errorMessage = t('error.emailNotFound');
-      } else if (error.response?.data?.message) {
-        errorMessage = error.response.data.message;
-      } else if (error.message) {
-        errorMessage = error.message;
-      }
-      
-      return { success: false, error: errorMessage };
+      return { success: false, error: error.message };
     }
   };
 

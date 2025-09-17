@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 import { Alert, TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -15,6 +18,7 @@ import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
 import { useTranslation } from 'react-i18next';
 import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
+import PasswordInput from '@/features/auth/components/PasswordInput';
 
 interface NewPasswordFormData {
   password: string;
@@ -28,7 +32,7 @@ export default function NewPasswordScreen() {
   const { t } = useTranslation('auth');
   const params = useLocalSearchParams();
   const insets = useSafeAreaInsets();
-  
+
   const otpFromParams = params.otp as string;
   const emailFromParams = params.email as string;
 
@@ -41,14 +45,24 @@ export default function NewPasswordScreen() {
 
   const authSchema = z
     .object({
-      password: z.string().min(8, t('error.passwordError')),
+      password: z
+        .string()
+        .min(8, t('error.passwordError'))
+        .refine(v => /^(?=.*[A-Z]).+$/g.test(v), {
+          message: t('error.passwordUppercase'),
+        })
+        .refine(v => /^(?=.*[0-9]).+$/g.test(v), {
+          message: t('error.passwordDigit'),
+        })
+        .refine(v => /^(?=.*[^a-zA-Z0-9]).+$/g.test(v), {
+          message: t('error.passwordSymbol'),
+        }),
       confirmPassword: z.string().min(8, t('error.confirmPasswordError')),
     })
     .refine(data => data.password === data.confirmPassword, {
-      message: t('error.confirmPasswordError'),
+      message: t('error.passwordsNotMatch'),
       path: ['confirmPassword'],
     });
-
   const {
     control,
     handleSubmit,
@@ -71,6 +85,7 @@ export default function NewPasswordScreen() {
         otp: otpFromParams,
         newPassword: data.password,
       });
+      router.replace('/(auth)/login');
     } catch (error: any) {
       let errorMessage = t('error.resetPasswordFailed');
       let errorField: 'password' | 'confirmPassword' = 'password';
@@ -182,76 +197,28 @@ export default function NewPasswordScreen() {
         </Box>
         <Box mt={32} flex={1}>
           <Box position='relative'>
-            <Input
-              as={TextField}
+            <PasswordInput
               control={control}
               name='password'
               label={t('login.forgotPasswordScreen.password')}
               placeholder={t('login.forgotPasswordScreen.enterPassword')}
               error={errors.password?.message}
-              innerInputWrapper={{
-                borderRadius: 10,
-                marginTop: 6,
-              }}
-              autoCapitalize='none'
-              autoCorrect={false}
-              autoComplete='new-password'
-              textContentType='newPassword'
-              secureTextEntry={!showPassword}
               onFocus={() => handleInputFocus('password')}
               editable={!isResettingPassword}
-              right={
-                <TouchableOpacity
-                  onPress={() => setShowPassword(v => !v)}
-                  disabled={isResettingPassword}
-                >
-                  <Ionicons
-                    name={showPassword ? 'eye-outline' : 'eye-off-outline'}
-                    size={20}
-                    color={
-                      isResettingPassword ? colors.textSecondary : colors.text
-                    }
-                  />
-                </TouchableOpacity>
-              }
+              autoComplete='new-password'
+              textContentType='newPassword'
             />
-          </Box>
 
-          <Box mt={24}>
-            <Input
-              as={TextField}
+            <PasswordInput
               control={control}
               name='confirmPassword'
               label={t('login.forgotPasswordScreen.confirmPassword')}
               placeholder={t('login.forgotPasswordScreen.yourPassword')}
               error={errors.confirmPassword?.message}
-              innerInputWrapper={{
-                borderRadius: 10,
-                marginTop: 6,
-              }}
-              autoCapitalize='none'
-              autoCorrect={false}
-              autoComplete='new-password'
-              textContentType='newPassword'
-              secureTextEntry={!showConfirmPassword}
               onFocus={() => handleInputFocus('confirmPassword')}
               editable={!isResettingPassword}
-              right={
-                <TouchableOpacity
-                  onPress={() => setShowConfirmPassword(v => !v)}
-                  disabled={isResettingPassword}
-                >
-                  <Ionicons
-                    name={
-                      showConfirmPassword ? 'eye-outline' : 'eye-off-outline'
-                    }
-                    size={20}
-                    color={
-                      isResettingPassword ? colors.textSecondary : colors.text
-                    }
-                  />
-                </TouchableOpacity>
-              }
+              autoComplete='new-password'
+              textContentType='newPassword'
             />
           </Box>
 

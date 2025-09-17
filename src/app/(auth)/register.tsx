@@ -19,6 +19,7 @@ import { ScrollView } from 'react-native';
 import KeyboardView from '@/components/common/KeyboardView';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useDiscordAuth } from '@/features/auth/hooks/useDiscordAuth';
+import PasswordInput from '@/features/auth/components/PasswordInput';
 
 export default function RegisterScreen() {
   const insets = useSafeAreaInsets();
@@ -37,12 +38,23 @@ export default function RegisterScreen() {
 
   const authSchema = z
     .object({
-      email: z.string().email(t('error.emailError')),
-      password: z.string().min(8, t('error.passwordError')),
+      email: z.email(t('error.emailError')),
+      password: z
+        .string()
+        .min(8, t('error.passwordError'))
+        .refine(v => /^(?=.*[A-Z]).+$/g.test(v), {
+          message: t('error.passwordUppercase'),
+        })
+        .refine(v => /^(?=.*[0-9]).+$/g.test(v), {
+          message: t('error.passwordDigit'),
+        })
+        .refine(v => /^(?=.*[^a-zA-Z0-9]).+$/g.test(v), {
+          message: t('error.passwordSymbol'),
+        }),
       confirmPassword: z.string().min(8, t('error.confirmPasswordError')),
     })
     .refine(data => data.password === data.confirmPassword, {
-      message: t('error.confirmPasswordError'),
+      message: t('error.passwordsNotMatch'),
       path: ['confirmPassword'],
     });
 
@@ -59,77 +71,26 @@ export default function RegisterScreen() {
   });
 
   const onSubmit = async (data: {
-    email: string;
-    password: string;
-    confirmPassword: string;
-  }) => {
-    clearErrors();
-    clearError();
+  email: string;
+  password: string;
+  confirmPassword: string;
+}) => {
+  clearErrors();
+  clearError();
 
-    const { confirmPassword, ...payload } = data;
+  const { confirmPassword, ...payload } = data;
 
-    try {
-      await registerMutation.mutateAsync(payload);
-    } catch (error: any) {
-      let errorMessage = t('error.registerFailed');
-      let errorField: 'email' | 'password' = 'password';
-
-      if (error.response?.status === 409 || error.response?.status === 400) {
-        const serverMessage = error.response?.data?.message || '';
-
-        if (
-          serverMessage.toLowerCase().includes('email') &&
-          (serverMessage.toLowerCase().includes('already') ||
-            serverMessage.toLowerCase().includes('exists') ||
-            serverMessage.toLowerCase().includes('taken') ||
-            serverMessage.toLowerCase().includes('đã tồn tại') ||
-            serverMessage.toLowerCase().includes('duplicate'))
-        ) {
-          errorMessage = t('error.emailInUse');
-          errorField = 'email';
-        } else if (serverMessage.toLowerCase().includes('email')) {
-          errorMessage = t('error.emailError');
-          errorField = 'email';
-        } else if (serverMessage.toLowerCase().includes('password')) {
-          errorMessage = t('error.passwordTooWeak');
-          errorField = 'password';
-        } else if (serverMessage) {
-          errorMessage = serverMessage;
-        }
-      } else if (error.response?.status === 422) {
-        const serverMessage = error.response?.data?.message || '';
-
-        if (serverMessage.toLowerCase().includes('email')) {
-          if (
-            serverMessage.toLowerCase().includes('format') ||
-            serverMessage.toLowerCase().includes('invalid')
-          ) {
-            errorMessage = t('error.emailError');
-            errorField = 'email';
-          } else if (
-            serverMessage.toLowerCase().includes('exists') ||
-            serverMessage.toLowerCase().includes('taken')
-          ) {
-            errorMessage = t('error.emailInUse');
-            errorField = 'email';
-          }
-        } else {
-          errorMessage = serverMessage || t('error.invalidData');
-        }
-      } else if (error.response?.status === 429) {
-        errorMessage = t('error.tryAgain');
-      } else if (error.response?.data?.message) {
-        errorMessage = error.response.data.message;
-      } else if (error.message) {
-        errorMessage = error.message;
-      }
-
-      setError(errorField, {
-        type: 'manual',
-        message: errorMessage,
-      });
-    }
-  };
+  try {
+    await registerMutation.mutateAsync(payload);
+  } catch (error: any) {
+    const errorField: 'email' | 'password' = error.message.toLowerCase().includes('email') ? 'email' : 'password';
+    
+    setError(errorField, {
+      type: 'manual',
+      message: error.message,
+    });
+  }
+};
 
   const handleDiscordRegister = async () => {
     try {
@@ -151,7 +112,7 @@ export default function RegisterScreen() {
   const isLoading = isRegisterLoading || discordLoading;
 
   return (
-    <KeyboardView>
+    <KeyboardView style={{ flex: 1 }}>
       <Box flex={1} bgColor={colors.surface} pt={insets.top}>
         <Box mt={16} mb={10} px={24} flex={1} backgroundColor={colors.surface}>
           <Box height={40}>
@@ -173,7 +134,7 @@ export default function RegisterScreen() {
           backgroundColor={colors.background}
           flex={1}
         >
-          <Box justifyContent='space-between' flex={1}>
+          <Box>
             <Input
               as={TextField}
               control={control}
@@ -190,66 +151,28 @@ export default function RegisterScreen() {
               onFocus={() => handleInputFocus('email')}
               editable={!isLoading}
             />
-            <Input
-              as={TextField}
+            <PasswordInput
               control={control}
               name='password'
               label={t('login.signup.password')}
               placeholder={t('login.signup.yourPassword')}
               error={errors.password?.message}
-              innerInputWrapper={{
-                borderRadius: 10,
-                marginTop: 6,
-              }}
-              secureTextEntry={!showPassword}
-              autoComplete='new-password'
-              textContentType='newPassword'
               onFocus={() => handleInputFocus('password')}
               editable={!isLoading}
-              right={
-                <TouchableOpacity
-                  disabled={isLoading}
-                  onPress={() => setShowPassword(v => !v)}
-                >
-                  <Ionicons
-                    name={showPassword ? 'eye-outline' : 'eye-off-outline'}
-                    size={20}
-                    color={isLoading ? colors.textSecondary : colors.text}
-                  />
-                </TouchableOpacity>
-              }
+              autoComplete='new-password'
+              textContentType='newPassword'
             />
 
-            <Input
-              as={TextField}
+            <PasswordInput
               control={control}
               name='confirmPassword'
               label={t('login.signup.confirmPassword')}
               placeholder={t('login.signup.yourPassword')}
               error={errors.confirmPassword?.message}
-              innerInputWrapper={{
-                borderRadius: 10,
-                marginTop: 6,
-              }}
-              secureTextEntry={!showConfirmPassword}
-              autoComplete='new-password'
-              textContentType='newPassword'
               onFocus={() => handleInputFocus('confirmPassword')}
               editable={!isLoading}
-              right={
-                <TouchableOpacity
-                  onPress={() => setShowConfirmPassword(v => !v)}
-                  disabled={isLoading}
-                >
-                  <Ionicons
-                    color={isLoading ? colors.textSecondary : colors.text}
-                    size={20}
-                    name={
-                      showConfirmPassword ? 'eye-outline' : 'eye-off-outline'
-                    }
-                  />
-                </TouchableOpacity>
-              }
+              autoComplete='new-password'
+              textContentType='newPassword'
             />
           </Box>
 

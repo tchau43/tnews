@@ -17,29 +17,37 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useDiscordAuth } from '@/features/auth/hooks/useDiscordAuth';
 import KeyboardView from '@/components/common/KeyboardView';
+import PasswordInput from '@/features/auth/components/PasswordInput';
 
 export default function LoginScreen() {
   const { colors } = useTheme();
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const { t } = useTranslation('auth');
-  const { top, bottom } = useSafeAreaInsets();
+  const { bottom } = useSafeAreaInsets();
 
-  const { 
-    loginMutation, 
-    clearError,
-    isLoginLoading 
-  } = useAuth();
+  const { loginMutation, clearError, isLoginLoading } = useAuth();
 
-  const { 
-    loginWithDiscord, 
+  const {
+    loginWithDiscord,
     isUrlLoading: discordLoading,
-    urlError: discordError 
+    urlError: discordError,
   } = useDiscordAuth();
 
   const authSchema = z.object({
     email: z.email(t('error.emailError')),
-    password: z.string().min(8, t('error.passwordError')),
+    password: z
+      .string()
+      .min(8, t('error.passwordError'))
+      .refine(v => /^(?=.*[A-Z]).+$/g.test(v), {
+        message: t('error.passwordUppercase'),
+      })
+      .refine(v => /^(?=.*[0-9]).+$/g.test(v), {
+        message: t('error.passwordDigit'),
+      })
+      .refine(v => /^(?=.*[^a-zA-Z0-9]).+$/g.test(v), {
+        message: t('error.passwordSymbol'),
+      }),
   });
 
   const {
@@ -56,28 +64,14 @@ export default function LoginScreen() {
 
   const onSubmit = async (data: { email: string; password: string }) => {
     clearErrors();
-    clearError(); 
+    clearError();
 
     try {
       await loginMutation.mutateAsync(data);
     } catch (error: any) {
-      let errorMessage = t('error.loginFailed');
-      
-      if (error.response?.status === 401 || error.response?.status === 400) {
-        errorMessage = t('error.emailorPasswordError');
-      } else if (error.response?.status === 404) {
-        errorMessage = t('error.emailNotFound');
-      } else if (error.response?.status === 429) {
-        errorMessage = t('error.tryAgain');
-      } else if (error.response?.data?.message) {
-        errorMessage = error.response.data.message;
-      } else if (error.message) {
-        errorMessage = error.message;
-      }
-
       setError('password', {
         type: 'manual',
-        message: errorMessage,
+        message: error.message,
       });
     }
   };
@@ -93,15 +87,15 @@ export default function LoginScreen() {
   const handleInputFocus = (fieldName: 'email' | 'password') => {
     clearErrors(fieldName);
     if (fieldName === 'password') {
-      clearError(); 
+      clearError();
     }
   };
 
   const isLoading = isLoginLoading || discordLoading;
 
   return (
-    <KeyboardView style={{ flex: 1 }}>
-      <Box flex={1} bgColor={colors.surface} pt={top}>
+    <KeyboardView style={{ flex: 1 }} contentContainerStyle={{ flex: 1 }}>
+      <Box flex={1} bgColor={colors.surface} pt={bottom}>
         <Box mt={16} mb={32} px={24} backgroundColor={colors.surface}>
           <Box mb={2} height={40}>
             <Text fontSize={24} fontWeight='bold'>
@@ -127,7 +121,7 @@ export default function LoginScreen() {
               as={TextField}
               control={control}
               name='email'
-              label={t('login.enterEmail')}
+              label={t('login.email')}
               placeholder={t('login.enterEmail')}
               error={errors.email?.message}
               keyboardType='email-address'
@@ -140,40 +134,22 @@ export default function LoginScreen() {
                 marginTop: 6,
               }}
               onFocus={() => handleInputFocus('email')}
-              editable={!isLoading} 
+              editable={!isLoading}
             />
           </Box>
 
           {/* Password Input */}
           <Box px={24}>
-            <Input
-              as={TextField}
+            <PasswordInput
               control={control}
               name='password'
               label={t('login.password')}
               placeholder={t('login.password')}
               error={errors.password?.message}
-              innerInputWrapper={{
-                borderRadius: 10,
-                marginTop: 6,
-              }}
-              secureTextEntry={!showPassword}
+              onFocus={() => handleInputFocus('password')}
+              editable={!isLoading}
               autoComplete='current-password'
               textContentType='password'
-              onFocus={() => handleInputFocus('password')}
-              editable={!isLoading} 
-              right={
-                <TouchableOpacity
-                  onPress={() => setShowPassword(v => !v)}
-                  disabled={isLoading} 
-                >
-                  <Ionicons
-                    name={showPassword ? 'eye-outline' : 'eye-off-outline'}
-                    size={20}
-                    color={isLoading ? colors.textSecondary : colors.text}
-                  />
-                </TouchableOpacity>
-              }
             />
           </Box>
 
@@ -186,9 +162,7 @@ export default function LoginScreen() {
               <Text
                 fontSize={14}
                 color={
-                  isLoading
-                    ? colors.textSecondary
-                    : colors.palette.blue[500]
+                  isLoading ? colors.textSecondary : colors.palette.blue[500]
                 }
                 fontWeight='semibold'
               >
@@ -202,9 +176,13 @@ export default function LoginScreen() {
               text={isLoginLoading ? t('logging_in') : t('login.login')}
               variant='primary'
               rounded
-              loading={isLoginLoading} 
-              disabled={isLoading} 
-              textStyle={{ fontSize: 16, fontWeight: '600', paddingVertical: 4 }}
+              loading={isLoginLoading}
+              disabled={isLoading}
+              textStyle={{
+                fontSize: 16,
+                fontWeight: '600',
+                paddingVertical: 4,
+              }}
               onPress={handleSubmit(onSubmit)}
             />
           </Box>
@@ -246,11 +224,11 @@ export default function LoginScreen() {
                   width: '100%',
                   justifyContent: 'center',
                   marginTop: 4,
-                  opacity: isLoading ? 0.6 : 1, 
+                  opacity: isLoading ? 0.6 : 1,
                 }}
                 activeOpacity={0.8}
                 onPress={handleDiscordLogin}
-                disabled={isLoading} 
+                disabled={isLoading}
               >
                 <Box style={{ marginRight: 10 }}>
                   <DiscordIcon />
@@ -285,14 +263,12 @@ export default function LoginScreen() {
             </Text>
             <TouchableOpacity
               onPress={() => router.replace('/register')}
-              disabled={isLoading} 
+              disabled={isLoading}
             >
               <Text
                 fontSize={14}
                 color={
-                  isLoading
-                    ? colors.textSecondary
-                    : colors.palette.blue[500]
+                  isLoading ? colors.textSecondary : colors.palette.blue[500]
                 }
                 fontWeight='semibold'
               >

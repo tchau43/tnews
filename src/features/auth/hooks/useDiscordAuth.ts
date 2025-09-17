@@ -2,38 +2,20 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { Linking } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import apiManager from '@/managers/APIManager';
 import { setAccessToken, setRefreshToken } from '@/storage/authStorage';
+import { authAPI } from '@/features/auth/api/authAPI';
 
-interface DiscordAuthUrlResponse {
-  authUrl: string;
-}
 export const useDiscordAuth = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { t } = useTranslation('auth');
 
   const getDiscordAuthUrlMutation = useMutation({
-    mutationFn: async () => {
-      const response = await apiManager.get<DiscordAuthUrlResponse>(
-        '/api/auth/discord',
-        {
-          params: {
-            platform: 'mobile',
-            redirectUri: 'teasernews://oauth-callback',
-          },
-        },
-      );
-
-      const authUrl = response.response?.data?.authUrl;
-
-      if (!authUrl) {
-        return 'https://strong-finch-curious.ngrok-free.app/api/auth/discord?platform=mobile&redirectUri=teasernews://oauth-callback';
-      }
-
-      return authUrl;
-    },
-    onSuccess: async authUrl => {
+    mutationFn: () => authAPI.getDiscordAuthUrl({
+      platform: 'mobile',
+      redirectUri: 'teasernews://oauth-callback',
+    }),
+    onSuccess: async (authUrl: string) => {
       try {
         const canOpen = await Linking.canOpenURL(authUrl);
 
@@ -47,7 +29,7 @@ export const useDiscordAuth = () => {
         throw linkingError;
       }
     },
-    onError: error => {
+    onError: (error) => {
       console.error(error);
     },
   });
@@ -63,24 +45,19 @@ export const useDiscordAuth = () => {
       await setAccessToken(accessToken);
       await setRefreshToken(refreshToken);
 
-      const userResponse = await apiManager.get('/api/auth/me');
-
-      if (!userResponse.response?.data) {
-        throw new Error('Failed to fetch user info');
-      }
+      const user = await authAPI.getMe();
 
       return {
         accessToken,
         refreshToken,
-        user: userResponse.response.data,
+        user,
       };
     },
-    onSuccess: async authData => {
+    onSuccess: async (authData) => {
       queryClient.setQueryData(['user'], authData.user);
-
       await queryClient.invalidateQueries({ queryKey: ['user'] });
     },
-    onError: error => {
+    onError: (error) => {
       console.error(error);
 
       setTimeout(() => {

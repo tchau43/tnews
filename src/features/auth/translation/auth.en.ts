@@ -7,8 +7,12 @@ export const auth = {
   resetting_password: 'Resetting password...',
 
   error: {
-    passwordError: 'ⓘ Password must be at least 8 characters with a mix of uppercase, lowercase, numbers, and special characters',
-    confirmPasswordError: 'ⓘ Passwords do not match',
+    passwordError: 'ⓘ Password must be at least 8 characters long',
+    passwordUppercase: 'ⓘ Password must contain at least 1 uppercase letter',
+    passwordDigit: 'ⓘ Password must contain at least 1 number',
+    passwordSymbol: 'ⓘ Password must contain at least 1 special character',
+    passwordsNotMatch: 'ⓘ Passwords do not match',
+    confirmPasswordError: 'ⓘ Confirm password must be at least 8 characters long', 
     loginFailed: 'ⓘ Login failed',
     registerFailed: 'ⓘ Registration failed',
     emailInUse: 'ⓘ Email is already in use',
@@ -19,7 +23,7 @@ export const auth = {
     err: 'Error',
     emailNotFound: 'ⓘ Email not found',
     emailError: 'ⓘ Email is not valid',
-    emailorPasswordError: 'ⓘ Email or password is incorrect',
+    emailOrPasswordError: 'ⓘ Email or password is incorrect',
     failedToSendEmail: 'ⓘ Failed to send email',
     resetPasswordFailed: 'ⓘ Failed to reset password',
     cantOpenDiscord: 'ⓘ Unable to open Discord',
