@@ -5,7 +5,7 @@ import { useTheme } from '@react-navigation/native';
 import { useRouter, type Href } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export interface HeaderProps {
@@ -84,7 +84,13 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </Box>
 
-        <Box position='absolute' left={0} right={0} alignItems='center' pointerEvents='none'>
+        <Box
+          position='absolute'
+          left={0}
+          right={0}
+          alignItems='center'
+          pointerEvents='none'
+        >
           <Text
             fontSize={18}
             fontWeight='semibold'

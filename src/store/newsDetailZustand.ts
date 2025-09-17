@@ -12,7 +12,8 @@ interface NewsDetailState {
   setBackgroundColor: (color: ExploreThemeBg) => void;
   colorScheme: ExploreThemeColor;
   setColorScheme: (scheme: ExploreThemeColor) => void;
-
+  overide: boolean;
+  setOveride: (overide: boolean) => void;
   // Reset về mặc định
   reset: () => void;
 }
@@ -26,7 +27,8 @@ export const useNewsDetailZustand = create<NewsDetailState>(set => ({
   setBackgroundColor: backgroundColor => set({ backgroundColor }),
   colorScheme: 'light',
   setColorScheme: colorScheme => set({ colorScheme }),
-
+  overide: false,
+  setOveride: (overide: boolean) => set({ overide }),
   reset: () =>
     set({
       fontScale: 1,

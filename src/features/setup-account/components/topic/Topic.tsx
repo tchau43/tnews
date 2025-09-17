@@ -9,10 +9,10 @@ import type { TopicKey } from '../../types/setup-account';
 import TopicItem from './TopicItem';
 import { setupAccount } from '../../translations/setup-account.en';
 import { router } from 'expo-router';
+import { ScrollView } from 'react-native-gesture-handler';
 
 const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
   const insets = useSafeAreaInsets();
-  const { colors: themeColors } = useTheme();
   const { t } = useTranslation('setupAccount');
 
   const [selectedTopics, setSelectedTopics] = useState<TopicKey[]>([]);
@@ -28,14 +28,16 @@ const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
   };
 
   return (
-    <Box height={'100%'} flex={1} mt={24}>
-      <Box flex={1}>
+    <Box height={'100%'} flex={1} mt={0}>
+      <ScrollView>
         <Box
           flexDirection='row'
           flexWrap='wrap'
           mt={24}
+          paddingBottom={6}
           rowGap={16}
           columnGap={12}
+          flex={1}
         >
           {(Object.keys(setupAccount.topics.topicList) as TopicKey[]).map(
             key => {
@@ -51,13 +53,17 @@ const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
             },
           )}
         </Box>
-      </Box>
+      </ScrollView>
 
       <Box paddingBottom={insets.bottom + 6} gap={4}>
         <Button
           text={t('topics.continue')}
           contentStyle={{ paddingHorizontal: 13.5 }}
-          textStyle={{ fontWeight: 'semibold', fontSize: 16 }}
+          textStyle={{
+            fontWeight: 'semibold',
+            fontSize: 16,
+            lineHeight: 24,
+          }}
           onPress={onNext}
         />
 
@@ -65,8 +71,12 @@ const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
           variant='text'
           text={t('topics.skip')}
           contentStyle={{ paddingHorizontal: 13.5 }}
-          textStyle={{ fontWeight: 'semibold', fontSize: 16 }}
-          onPress={() => router.push('/(tabs)/explore')}
+          textStyle={{
+            fontWeight: 'semibold',
+            fontSize: 16,
+            lineHeight: 24,
+          }}
+          onPress={onNext}
         />
       </Box>
     </Box>

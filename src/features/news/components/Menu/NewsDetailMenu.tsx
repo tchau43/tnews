@@ -1,6 +1,5 @@
 // src/features/news/components/Menu/NewsDetailMenu.tsx
 import Display from '@/assets/svg/newsDetailsSVG/Display';
-import Report from '@/assets/svg/newsDetailsSVG/Report';
 import Share1 from '@/assets/svg/newsDetailsSVG/Share1';
 import { Box } from '@/components/common/Layout/Box';
 import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
@@ -93,9 +92,9 @@ const NewsDetailMenu: React.FC<Props> = ({
           </NewsDetailText>
         </Box>
 
-        <Box h={1} bgColor={colors.separator} my={4} />
+        {/* <Box h={1} bgColor={colors.separator} my={4} /> */}
 
-        <Box
+        {/* <Box
           onPress={() => {
             onShowReport(), onClose();
           }}
@@ -109,7 +108,7 @@ const NewsDetailMenu: React.FC<Props> = ({
           <NewsDetailText fontSize={16} color={colors.text}>
             {t('report')}
           </NewsDetailText>
-        </Box>
+        </Box> */}
       </Box>
     </>
   );

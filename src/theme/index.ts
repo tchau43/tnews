@@ -84,7 +84,7 @@ export const darkColors: ColorType = {
   onError: colors.white,
   placeholder: colors.greyDarker,
 
-  link: colors.greyscale[0], // #FFFFFF
+  link: colors.success[100], // #40C4AA
   overlay: 'rgba(0,0,0,0.8)',
   font: colors.white,
   fontBg: colors.blue[900],
