@@ -7,11 +7,16 @@ import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
-import { PhoneField } from '@/features/account/personal-data/components/PhoneField';
-import { GenderField } from '@/features/account/personal-data/components/GenderField';
 import { DateField } from '@/features/account/personal-data/components/DateField';
-import Button from '@/components/common/Button/Button';
+import { GenderField } from '@/features/account/personal-data/components/GenderField';
+import { PhoneField } from '@/features/account/personal-data/components/PhoneField';
+import { usePatchUserProfile } from '@/features/account/personal-data/hooks/usePatchUserProfile';
+import { GetParamsPatchUser } from '@/features/account/personal-data/types';
+import { Gender } from '@/features/account/personal-data/types/gender';
 import { FontSize } from '@/theme/fonts';
+import { useTheme } from '@react-navigation/native';
+import React from 'react';
+import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Gender } from '@/features/account/personal-data/types/gender';
 import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
@@ -21,7 +26,9 @@ type PersonalDataForm = {
   phoneNumber: string;
   email: string;
   dateOfBirth: string;
+  dateFormat: string;
   gender: Gender;
+  avatar: string;
 };
 
 export default function PersonalDataScreen() {
@@ -30,26 +37,40 @@ export default function PersonalDataScreen() {
   const insets = useSafeAreaInsets();
   const { scrollProps } = useKeyboardAwareScroll();
 
-  const { control, handleSubmit, setValue, watch } = useForm<PersonalDataForm>({
+  const { control, setValue, watch } = useForm<PersonalDataForm>({
     defaultValues: {
       fullName: 'John Doe',
-      phoneNumber: '123 456 789',
+      phoneNumber: '123 456 ',
       email: 'johndoe@example.com',
       dateOfBirth: 'December 22, 1987',
       gender: Gender.MALE,
+      avatar: 'https://via.placeholder.com/160/808080/FFFFFF?text=JD',
+      dateFormat: '1987-12-22',
     },
   });
 
   const genderValue = watch('gender');
   const dateOfBirthValue = watch('dateOfBirth');
 
-  const onSubmit = (data: PersonalDataForm) => {
-    if (__DEV__) {
-      // Avoid logging PII in production
-      // eslint-disable-next-line no-console
-      console.log('submit personal data', data);
-    }
+  const { mutate: changeUserProfle } = usePatchUserProfile();
+
+  const handleSubmit = () => {
+    const patchData = {
+      name: watch('fullName'),
+      phone: watch('phoneNumber'),
+      avatar: watch('avatar'),
+      email: watch('email'),
+      dateOfBirth: watch('dateFormat'),
+      gender: watch('gender').toLowerCase() as GetParamsPatchUser['gender'],
+    };
+    console.log('run');
+    changeUserProfle(patchData, {
+      onSuccess: () => console.log('Success'),
+    });
+    console.log('🚀🚀🚀🚀🚀🚀🚀🚀 ~ onSubmit ~ patchData:', patchData);
   };
+
+  const avatarValue = watch('avatar');
 
   return (
     <KeyboardAwareScrollView
@@ -72,9 +93,7 @@ export default function PersonalDataScreen() {
                 backgroundColor={colors.border}
               >
                 <Image
-                  source={{
-                    uri: 'https://via.placeholder.com/160/808080/FFFFFF?text=JD',
-                  }}
+                  source={{ uri: avatarValue }}
                   style={styles.avatar}
                   resizeMode='cover'
                 />
@@ -113,7 +132,8 @@ export default function PersonalDataScreen() {
             <DateField
               value={dateOfBirthValue}
               label={t('labels.dateOfBirth')}
-              onChange={date => {
+              onChange={(date, date2) => {
+                setValue('dateFormat', date2);
                 setValue('dateOfBirth', date, {
                   shouldDirty: true,
                   shouldTouch: true,
