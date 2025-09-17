@@ -39,7 +39,6 @@ export default function RootLayout() {
     setOveride(false);
   }, [themeMode]);
   const router = useRouter();
-  const { t } = useTranslation('auth');
 
   useEffect(() => {
     const handleDeepLink = (url: string) => {
@@ -86,7 +85,7 @@ export default function RootLayout() {
     });
 
     return () => subscription?.remove();
-  }, [router, t]);
+ }, [router]);
 
   return (
     <>
