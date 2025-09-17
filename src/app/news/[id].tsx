@@ -48,7 +48,10 @@ import {
 import RenderHtml from 'react-native-render-html';
 
 const NewsDetailsScreen = () => {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, bookmarkId } = useLocalSearchParams<{
+    id: string;
+    bookmarkId?: string;
+  }>();
   console.log('🚀🚀🚀🚀🚀 :', id);
 
   const { colorScheme, overide } = useNewsDetailZustand();
