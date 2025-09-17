@@ -9,7 +9,8 @@ type HighlightProps = {
 };
 
 export const HighlightedTitle = ({ title, searchText }: HighlightProps) => {
-  const { colors: themeColors } = useTheme();
+  const { colors } = useTheme();
+  const lineHeight = FontSize.MEDIUM * 1.25;
 
   if (!searchText) {
     return (
@@ -18,7 +19,7 @@ export const HighlightedTitle = ({ title, searchText }: HighlightProps) => {
         fontSize={FontSize.MEDIUM}
         fontWeight='medium'
         style={{ lineHeight: 22 }}
-        color={themeColors.textTertiary}
+        color={colors.text}
       >
         {title}
       </Text>
@@ -34,7 +35,7 @@ export const HighlightedTitle = ({ title, searchText }: HighlightProps) => {
         part.toLowerCase() === searchText.toLowerCase() ? (
           <Text
             key={index}
-            color={themeColors.text}
+            color={colors.text}
             fontSize={FontSize.MEDIUM}
             fontWeight='medium'
             style={{ lineHeight: 22 }}
@@ -44,7 +45,7 @@ export const HighlightedTitle = ({ title, searchText }: HighlightProps) => {
         ) : (
           <Text
             key={index}
-            color={themeColors.textTertiary}
+            color={colors.textTertiary}
             fontSize={FontSize.MEDIUM}
             fontWeight='medium'
             style={{ lineHeight: 22 }}

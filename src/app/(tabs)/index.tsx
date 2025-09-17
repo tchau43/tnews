@@ -43,6 +43,7 @@ const HomeScreen = () => {
   const handleNavigatePostDetail = useCallback(
     (item: INews) => {
       if (!item?.id) return;
+      console.log('🚀 ~ HomeScreen ~ item?.id:', item?.id);
 
       router.push(`/news/${item.id}`);
     },
