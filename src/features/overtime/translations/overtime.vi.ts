@@ -67,4 +67,8 @@ export const overtime = {
   lastMonth: 'Tháng trước',
   lastThreeMonths: '3 tháng trước',
   thisYear: 'Năm nay',
+  
+  // Filter Actions
+  reset: 'Đặt lại',
+  apply: 'Áp dụng',
 };

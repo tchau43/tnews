@@ -2,7 +2,6 @@ import React from 'react';
 import { TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import BottomSheet, { type AppBottomSheetRef } from '@/components/common/BottomSheet/BottomSheet';
 
 import { Box } from '@/components/common/Layout/Box';
@@ -73,7 +72,7 @@ export default function TimeFilter({
         </Box>
       </TouchableOpacity>
 
-      <BottomSheet ref={sheetRef} initialIndex={0} snapPoints={["45%"]}>
+      <BottomSheet ref={sheetRef} initialIndex={0}>
           <Box px={16} pt={8} pb={24}>
             {[
               { key: 'thisMonth', label: t('thisMonth') },

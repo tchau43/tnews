@@ -68,4 +68,8 @@ export const overtime = {
   lastMonth: 'Last month',
   lastThreeMonths: 'Last three months',
   thisYear: 'This year',
+  
+  // Filter Actions
+  reset: 'Reset',
+  apply: 'Apply',
 };
