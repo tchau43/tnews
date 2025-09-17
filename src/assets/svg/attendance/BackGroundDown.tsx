@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { DimensionValue, View, ViewStyle } from 'react-native';
+import type { DimensionValue, ViewStyle } from 'react-native';
+import { Box } from '@/components/common/Layout/Box';
 import Svg, { Mask, Path, Defs, LinearGradient, Stop } from 'react-native-svg';
 import type { SvgProps } from 'react-native-svg';
 
@@ -14,33 +15,31 @@ export const BackGroundDown: React.FC<Props> = ({
   size,
   width,
   height,
-  autoWrap,
+  autoWrap = true,
   ...rest
 }) => {
   const defaultW = 327;
   const defaultH = 283;
+   const maxWidth = 365;
 
-  const w = size ?? width ?? defaultW;
+  const rawWidth = size ?? width ?? defaultW;
+  const w = Math.min(rawWidth as number, maxWidth);
   const isWidthNumber = typeof w === 'number';
+
+  const calculatedHeight = isWidthNumber
+    ? (w as number) * (defaultH / defaultW)
+    : defaultH;
+
+  const h = size ?? height ?? calculatedHeight;
 
   const wrapperStyle: ViewStyle = {
     width: w as DimensionValue,
-    aspectRatio: defaultW / defaultH,
+    height: calculatedHeight, 
+    aspectRatio: defaultW / defaultH, 
   };
 
-  const h =
-    size ??
-    height ??
-    (isWidthNumber ? (w as number) * (defaultH / defaultW) : undefined);
-
-  const svgEl = (
-    <Svg
-      width={isWidthNumber ? (w as number) : w}
-      height={isWidthNumber ? (h as number) : h}
-      viewBox={`0 0 ${defaultW} ${defaultH}`}
-      fill='none'
-      {...rest}
-    >
+  const svgContent = (
+    <>
       <Mask id='path-1-inside-1_32_476' fill='white'>
         <Path d='M327 259C327 272.255 316.255 283 303 283H24C10.7452 283 0 272.255 0 259V24C0 10.7452 10.7452 0 24 0H47.5454C58.4962 0 67.7883 7.57074 72.4459 17.4817C88.418 51.4689 122.961 75 163 75C203.039 75 237.582 51.4689 253.554 17.4817C258.212 7.57075 267.504 0 278.455 0H303C316.255 0 327 10.7452 327 24V259Z' />
       </Mask>
@@ -66,24 +65,21 @@ export const BackGroundDown: React.FC<Props> = ({
           <Stop offset={1} stopColor='#FFE8DA' />
         </LinearGradient>
       </Defs>
-    </Svg>
+    </>
   );
 
-  if (!isWidthNumber && autoWrap) {
-    return (
-      <View style={wrapperStyle}>
-        <Svg
-          width='100%'
-          height='100%'
-          viewBox={`0 0 ${defaultW} ${defaultH}`}
-          fill='none'
-          {...rest}
-        >
-          {svgEl.props.children}
-        </Svg>
-      </View>
-    );
-  }
-
-  return svgEl;
+  return (
+    <Box style={wrapperStyle}>
+      <Svg
+        width='100%'
+        height='100%'
+        viewBox={`0 0 ${defaultW} ${defaultH}`}
+        fill='none'
+        preserveAspectRatio='xMidYMid meet'
+        {...rest}
+      >
+        {svgContent}
+      </Svg>
+    </Box>
+  );
 };

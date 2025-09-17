@@ -24,7 +24,7 @@ const IndexScreen = () => {
   const { colors } = useTheme();
   const { user } = useAuthStore();
   const { t, i18n } = useTranslation('attendance');
-  const { width, height } = useDeviceSize();
+  const { width } = useDeviceSize();
   const [parentH, setParentH] = useState(0);
 
   useEffect(() => {
@@ -35,6 +35,15 @@ const IndexScreen = () => {
   const { data } = useTodayAttendance();
   const checkIn = data?.checkIn ?? null;
   const checkOut = data?.checkOut ?? null;
+
+  const containerWidth = width - 48;
+  const baseWidth = 327; 
+  const baseHeightUp = 235; 
+  const baseHeightDown = 309; 
+  
+  const scale = Math.min(containerWidth / baseWidth, 1.2); 
+  const scaledHeightUp = baseHeightUp * scale;
+  const scaledHeightDown = baseHeightDown * scale;
 
   const getNow = useCallback(() => new Date(), []);
   const { onPress, isSubmitting, showPopup, setShowPopup, forceCheckout } =
@@ -51,8 +60,8 @@ const IndexScreen = () => {
   }, []);
 
   const hour = now.getHours();
-  const isEvening = hour >= 18;
-  const isCheckedIn = !!checkIn;
+  const isCheckedIn = !!checkIn && !checkOut; 
+  const hasCheckedOut = !!checkOut; 
 
   const workedMsNow = useMemo(
     () => (checkIn ? workedDurationExcludingLunch(checkIn, now) : 0),
@@ -75,22 +84,30 @@ const IndexScreen = () => {
     return t('goodEvening');
   }, [hour, t]);
 
-  const centerImageSource = isEvening
-    ? t('goodNight')
-    : isCheckedIn
-      ? t('checkInButton')
-      : t('checkOutButton');
+  const centerImageSource = useMemo(() => {
+    if (!checkIn || hasCheckedOut) {
+      return t('checkInButton'); 
+    }
+    return t('checkOutButton'); 
+  }, [checkIn, hasCheckedOut, t]);
 
   const centerMode: CheckActionMode = useMemo(() => {
-    if (isEvening) {
-      return isCheckedIn ? 'checkout' : 'checkin';
+    if (!checkIn || hasCheckedOut) {
+      return 'checkin';
     }
-    return isCheckedIn ? 'checkout' : 'checkin';
-  }, [isEvening, isCheckedIn]);
+    return 'checkout';
+  }, [checkIn, hasCheckedOut]);
 
   const pressHandler = useCallback(() => {
+    console.log('Button pressed:', {
+      centerMode,
+      checkIn: !!checkIn,
+      checkOut: !!checkOut,
+      hasCheckedOut,
+      isCheckedIn
+    }); 
     onPress(centerMode);
-  }, [onPress, centerMode]);
+  }, [onPress, centerMode, checkIn, checkOut, hasCheckedOut, isCheckedIn]);
 
   return (
     <Box paddingTop={top + 16} paddingX={24}>
@@ -101,20 +118,28 @@ const IndexScreen = () => {
       >
         <Box
           borderRadius={16}
-          height={235}
+          height={scaledHeightUp}
           width={'100%'}
           alignItems='center'
           mt={24}
         >
-          <Box position='absolute' top={0}>
-            <BackGroundUp width={width - 48} height={245} />
+          <Box position='absolute' top={0} width={'100%'} alignItems='center'>
+            <BackGroundUp width={Math.min(containerWidth, 365)} />
           </Box>
 
-          <Box alignItems='center' width={'100%'}>
-            <Text fontWeight='bold' fontSize={40} color={colors.background}>
+          <Box alignItems='center' width={'100%'} paddingTop={20 * scale}>
+            <Text 
+              fontWeight='bold' 
+              fontSize={40 * scale} 
+              color={colors.background}
+            >
               {dayjs(now).format('hh:mm A')}
             </Text>
-            <Text fontWeight='bold' fontSize={12} color={colors.background}>
+            <Text 
+              fontWeight='bold' 
+              fontSize={12 * scale} 
+              color={colors.background}
+            >
               {dayjs(now).format('dddd, MMMM-DD, YYYY')}
             </Text>
           </Box>
@@ -122,31 +147,32 @@ const IndexScreen = () => {
 
         <Box
           borderRadius={24}
-          marginTop={25}
           overflow='hidden'
-          height={309}
+          height={scaledHeightDown}
           width={'100%'}
           alignItems='center'
-          paddingTop={58}
-          paddingX={25}
+          paddingTop={58 * scale}
+          paddingX={25 * scale}
         >
-          <Box position='absolute' bottom={0}>
-            <BackGroundDown width={width - 48} />
+          <Box position='absolute' bottom={0} width={'100%'} alignItems='center'>
+            <BackGroundDown width={Math.min(containerWidth, 365)} />
           </Box>
+          
           <Box
             width={'100%'}
             flexDirection='row'
             alignItems='center'
             justifyContent='space-between'
+            zIndex={2}
           >
             <Box alignItems='flex-start'>
               <Box mb={5}>
-                <Text fontSize={12} color={colors.textSecondary}>
+                <Text fontSize={12 * scale} color={colors.textSecondary}>
                   {t('from')}
                 </Text>
               </Box>
               <Text
-                fontSize={16}
+                fontSize={16 * scale}
                 fontWeight='bold'
                 color={fromHasValue ? colors.text : colors.textSecondary}
               >
@@ -156,12 +182,12 @@ const IndexScreen = () => {
 
             <Box alignItems='flex-end'>
               <Box mb={5}>
-                <Text fontSize={12} color={colors.textSecondary}>
+                <Text fontSize={12 * scale} color={colors.textSecondary}>
                   {t('to')}
                 </Text>
               </Box>
               <Text
-                fontSize={16}
+                fontSize={16 * scale}
                 fontWeight='bold'
                 color={toHasValue ? colors.text : colors.textSecondary}
               >
@@ -169,6 +195,7 @@ const IndexScreen = () => {
               </Text>
             </Box>
           </Box>
+          
           <Image
             source={require('@/assets/images/fox.png')}
             resizeMode='cover'
@@ -176,7 +203,7 @@ const IndexScreen = () => {
               borderRadius: 24,
               position: 'absolute',
               bottom: 0,
-              right: 0,
+              right: 0
             }}
           />
         </Box>
@@ -192,14 +219,14 @@ const IndexScreen = () => {
                 source={require('@/assets/images/Touch.png')}
                 resizeMode='cover'
                 style={{
-                  width: 200,
-                  height: 200,
+                  width: 200 * scale,
+                  height: 200 * scale,
                   justifyContent: 'flex-end',
                   alignItems: 'center',
-                  paddingBottom: 50,
+                  paddingBottom: 50 * scale,
                 }}
               >
-                <Text fontWeight='bold' fontSize={14}>
+                <Text fontWeight='bold' fontSize={14 * scale} color={colors.text}>
                   {centerImageSource}
                 </Text>
               </ImageBackground>
