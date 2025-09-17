@@ -95,6 +95,10 @@ export const colors = {
   },
   neutral: {
     1: '#120F0D',
+    3: '#999999',
+    7: '#E6E6E6',
     8: '#EFEFEF',
+    9: '#F6F6F6',
+    10: '#FFFFFF',
   },
 };

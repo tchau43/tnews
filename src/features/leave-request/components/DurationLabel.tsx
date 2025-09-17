@@ -1,3 +1,4 @@
+import React, { useMemo } from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { BorderRadius } from '@/theme/borderRadius';
@@ -8,24 +9,27 @@ import type { Duration } from '../types/types';
 
 const DurationLabel = ({ duration }: { duration: Duration }) => {
   const { colors } = useTheme();
-  const { t } = useTranslation('leaveRequest');
+  const { t } = useTranslation('leaveRequest', { keyPrefix: 'historyScreen' });
 
-  const colorMap: Record<Duration, { bg: string; text: string }> = {
-    morning: {
-      bg: colors.palette.sky[0],
-      text: colors.palette.sky[100],
-    },
-    afternoon: {
-      bg: colors.palette.warning[0],
-      text: colors.palette.warning[100],
-    },
-    allDay: {
-      bg: colors.palette.error[0],
-      text: colors.palette.error[100],
-    },
-  };
+  const colorMap = useMemo<Record<Duration, { bg: string; text: string }>>(
+    () => ({
+      morning: {
+        bg: colors.palette.sky[0],
+        text: colors.palette.sky[100],
+      },
+      afternoon: {
+        bg: colors.palette.warning[0],
+        text: colors.palette.warning[100],
+      },
+      allDay: {
+        bg: colors.palette.error[0],
+        text: colors.palette.error[100],
+      },
+    }),
+    [colors.palette],
+  );
 
-  const { bg, text } = colorMap[duration] ?? colorMap.allDay;
+  const { bg, text } = colorMap[duration];
 
   return (
     <Box
@@ -36,7 +40,7 @@ const DurationLabel = ({ duration }: { duration: Duration }) => {
       alignSelf='flex-start'
     >
       <Text color={text} fontSize={FontSize.SMALL}>
-        {t(`historyScreen.${duration}`)}
+        {t(`${duration}`)}
       </Text>
     </Box>
   );

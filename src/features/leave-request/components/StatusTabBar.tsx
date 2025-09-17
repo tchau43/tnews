@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dimensions } from 'react-native';
+import { Dimensions, useWindowDimensions } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import Animated, {
   useSharedValue,
@@ -13,9 +13,8 @@ import { Box } from '@/components/common/Layout/Box';
 import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
 import { STATUS, type Status } from '../types/types';
-import { colors } from '@/theme/colors';
 
-const { width: screenWidth } = Dimensions.get('window');
+const { width: screenWidth } = useWindowDimensions();
 
 const StatusTabBar = ({
   scrollX,
@@ -44,7 +43,7 @@ const StatusTabBar = ({
   return (
     <Box
       flexDirection='row'
-      bgColor={'#F6F6F6'}
+      bgColor={colors.palette.neutral[9]}
       borderRadius={BorderRadius.FULL}
       overflow='hidden'
       position='relative'
@@ -72,9 +71,9 @@ const StatusTabBar = ({
           ];
           return {
             color: interpolateColor(scrollX.value, inputRange, [
-              '#999999',
-              '#ffffff',
-              '#999999',
+              colors.palette.neutral[3],
+              colors.palette.neutral[10],
+              colors.palette.neutral[3],
             ]),
           };
         });
