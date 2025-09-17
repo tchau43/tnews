@@ -75,4 +75,11 @@ export const overtime = {
   // Filter Actions
   reset: 'Đặt lại',
   apply: 'Áp dụng',
+
+  // Success Modal
+  submitSuccessHeader: 'Form đã được gửi thành công',
+  submitSuccessContent: 'Thông tin của bạn đã được nhận.',
+  viewSubmissionHistory: 'Xem lịch sử gửi yêu cầu',
+  backToHome: 'Quay về trang chủ',
+  cancelRequest: 'Hủy yêu cầu',
 };

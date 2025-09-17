@@ -76,4 +76,11 @@ export const overtime = {
   // Filter Actions
   reset: 'Reset',
   apply: 'Apply',
+
+  // Success Modal
+  submitSuccessHeader: 'Form Submitted Successfully',
+  submitSuccessContent: 'Your information has been received.',
+  viewSubmissionHistory: 'View Submission History',
+  backToHome: 'Back to Home',
+  cancelRequest: 'Cancel Request',
 };

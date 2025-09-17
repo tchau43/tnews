@@ -309,7 +309,7 @@ export default function OTRequestScreen() {
           router.replace('/internal/overtime/otRequestHistory');
         }}
         buttonText={t('viewSubmissionHistory', { defaultValue: 'View Submission History' })}
-        secondaryButtonText={t('cancelRequest', { defaultValue: 'Cancel Request' })}
+        secondaryButtonText={t('backToHome', { defaultValue: 'Back to Home' })}
         onPressSecondaryButton={() => setShowSuccessModal(false)}
         contentText={t('submitSuccessContent', { defaultValue: 'Your information has been received.' })}
         primaryButtonProps={{}}
