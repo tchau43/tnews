@@ -53,7 +53,7 @@ export default function OTRequestScreen() {
       const et = new Date(prefill.endDateTime);
       if (!isNaN(et.getTime())) setToDateTime(et);
     }
-    if (typeof prefill?.reason === 'string') setReason(prefill.reason as string);
+    if (typeof prefill?.reason === 'string') setReason(prefill.reason);
     clearPrefill();
   }, []);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -61,16 +61,18 @@ export default function OTRequestScreen() {
   const [showFromPicker, setShowFromPicker] = useState(false);
   const [showToPicker, setShowToPicker] = useState(false);
 
-  const formatDateTime = (dt?: Date) => (dt ? dayjs(dt).format('DD/MM/YYYY  hh:mm A') : '');
+  const formatDateTime = (dt?: Date) => (dt ? dayjs(dt).format('L LT') : '');
 
   const handleFromDateTimeConfirm = (date: Date) => {
     setFromDateTime(date);
     setShowFromPicker(false);
+    setBackendError(null);
   };
 
   const handleToDateTimeConfirm = (date: Date) => {
     setToDateTime(date);
     setShowToPicker(false);
+    setBackendError(null);
   };
 
   const openFromPicker = () => {
@@ -107,12 +109,11 @@ export default function OTRequestScreen() {
         reason,
       };
 
-      let response;
       if (isEditMode && editingId) {
-        response = await updateOvertimeRequest({ id: editingId, data: payload });
+        await updateOvertimeRequest({ id: editingId, data: payload });
         setShowSuccessModal(true);
       } else {
-        response = await createOvertimeRequest(payload);
+        await createOvertimeRequest(payload);
         setShowSuccessModal(true);
       }
     } catch (error: any) {
