@@ -46,6 +46,9 @@ export const overtime = {
   // History Item Fields
   time: 'Thời gian',
   reason: 'Lý do',
+  noStartTime: 'Không có giờ bắt đầu',
+  noEndTime: 'Không có giờ kết thúc',
+  noReasonProvided: 'Không có lý do',
 
   // Character Counter
   characterCount: '0/200',

@@ -140,7 +140,7 @@ export default function OTRequestItem({
                 fontWeight='medium'
                 color={colors.textSecondary}
               >
-                {formatDateTime(item.startDateTime) || 'No start time'}
+                {formatDateTime(item.startDateTime) || t('noStartTime', { defaultValue: 'No start time' })}
               </Text>
             </Box>
 
@@ -157,7 +157,7 @@ export default function OTRequestItem({
                 fontWeight='medium'
                 color={colors.textSecondary}
               >
-                {formatDateTime(item.endDateTime) || 'No end time'}
+                {formatDateTime(item.endDateTime) || t('noEndTime', { defaultValue: 'No end time' })}
               </Text>
             </Box>
           </Box>
@@ -254,7 +254,7 @@ export default function OTRequestItem({
               color={colors.text}
               style={{ lineHeight: 20 }}
             >
-              {item.reason || 'No reason provided'}
+              {item.reason || t('noReasonProvided', { defaultValue: 'No reason provided' })}
             </Text>
           </Box>
         </Box>

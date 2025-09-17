@@ -47,6 +47,9 @@ export const overtime = {
   // History Item Fields
   time: 'Time',
   reason: 'Reason',
+  noStartTime: 'No start time',
+  noEndTime: 'No end time',
+  noReasonProvided: 'No reason provided',
 
   // Character Counter
   characterCount: '0/200',

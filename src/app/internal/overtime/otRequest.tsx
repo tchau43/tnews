@@ -193,7 +193,7 @@ export default function OTRequestScreen() {
                     fontSize={16}
                     color={fromDateTime ? colors.text : colors.placeholder}
                   >
-                    {fromDateTime ? formatDateTime(fromDateTime) : 'DD/MM/YYYY  --:--'}
+                    {fromDateTime ? formatDateTime(fromDateTime) : `${t('datePlaceholder')}  ${t('timePlaceholder')}`}
                   </Text>
                   <ChevronDown size={20} color={colors.text} />
                 </Box>
@@ -227,7 +227,7 @@ export default function OTRequestScreen() {
                     fontSize={16}
                     color={toDateTime ? colors.text : colors.placeholder}
                   >
-                    {toDateTime ? formatDateTime(toDateTime) : 'DD/MM/YYYY  --:--'}
+                    {toDateTime ? formatDateTime(toDateTime) : `${t('datePlaceholder')}  ${t('timePlaceholder')}`}
                   </Text>
                   <ChevronDown size={20} color={colors.text} />
                 </Box>
