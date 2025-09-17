@@ -7,6 +7,14 @@ export const personalData = {
     gender: 'Giới tính',
     selectGender: 'Chọn giới tính',
     selectDateOfBirth: 'Chọn ngày sinh',
+    displayName: 'Tên hiển thị',
+    discordId: 'Mã Discord',
+    hometown: 'Quê quán',
+    nationalIDNumber: 'Số CMND/CCCD',
+    jobTitle: 'Chức danh công việc',
+    dateOfJoining: 'Ngày vào làm',
+    employmentStatus: 'Tình trạng làm việc',
+    userName: 'Tên đăng nhập',
   },
   placeholders: {
     fullName: 'Nhập họ và tên của bạn',
@@ -29,4 +37,5 @@ export const personalData = {
     searchPlaceholder: 'Tìm kiếm',
     noResultsFound: 'Xin lỗi, chúng tôi không thể tìm thấy quốc gia của bạn :(',
   },
+  title: 'Thông tin cá nhân',
 } as const;

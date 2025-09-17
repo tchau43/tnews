@@ -6,7 +6,15 @@ export const personalData = {
     dateOfBirth: 'Date of Birth',
     gender: 'Gender',
     selectGender: 'Select gender',
+    userName: 'User Name',
     selectDateOfBirth: 'Select Date of Birth',
+    displayName: 'Display Name',
+    discordId: 'Discord ID',
+    hometown: 'Home Town',
+    nationalIDNumber: 'National ID Number',
+    jobTitle: 'Job Title',
+    dateOfJoining: 'Date Of Joining',
+    employmentStatus: 'Employment Status',
   },
   placeholders: {
     fullName: 'Enter your full name',
@@ -27,6 +35,7 @@ export const personalData = {
   },
   countryPicker: {
     searchPlaceholder: 'Search',
-    noResultsFound: "Sorry we can't find your country :(",
+    noResultsFound: 'Sorry we can\'t find your country :(',
   },
+  title: 'Personal Data',
 } as const;

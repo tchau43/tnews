@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { StyleSheet, ScrollView, useWindowDimensions } from 'react-native';
+import { StyleSheet, ScrollView } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { Text } from '@/components/common/Text/Text';

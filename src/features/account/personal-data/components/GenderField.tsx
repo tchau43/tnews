@@ -6,7 +6,7 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import { useTranslation } from 'react-i18next';
-import { Gender } from '../types/gender';
+import { Gender } from '../types';
 import BottomSheet, {
   type AppBottomSheetRef,
 } from '@/components/common/BottomSheet/BottomSheet';
