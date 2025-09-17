@@ -16,7 +16,7 @@ export function GoBackButton({ size = 17, onBack }: GoBackButtonProps) {
   return (
     <TouchableOpacity
       style={[styles.container, { backgroundColor: colors.card }]}
-      onPress={onBack ?? router.back} 
+      onPress={onBack ?? router.back}
       activeOpacity={0.7}
     >
       <IconGoBack size={size} color={colors.text} />

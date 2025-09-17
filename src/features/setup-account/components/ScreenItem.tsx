@@ -16,13 +16,17 @@ export function ScreenItem({ item }: { item: Step }) {
       <Box my={24}>{Number(item.key) !== 1 && <GoBackButton />}</Box>
 
       {item?.title && (
-        <Text fontWeight='semibold' fontSize={24}>
+        <Text fontWeight='semibold' fontSize={24} style={{ lineHeight: 32 }}>
           {item.title}
         </Text>
       )}
       {item?.subTitle && (
         <Text
-          style={{ marginTop: 4 }}
+          style={{
+            marginTop: 4,
+            lineHeight: 24,
+            letterSpacing: -0.3,
+          }}
           fontSize={FontSize.MEDIUM}
           color={themeColors.textSecondary}
         >

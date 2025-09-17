@@ -30,27 +30,27 @@ const Country = ({ onNext }: { onNext: () => void }) => {
   return (
     <Box height={'100%'} flex={1} mt={16}>
       <Box flex={1}>
-        <Text fontSize={32} fontWeight='semibold'>
+        <Text fontSize={32} fontWeight='semibold' style={{ lineHeight: 44 }}>
           {t('country.welcome')}
         </Text>
         <Text
           fontSize={FontSize.EXTRA_EXTRA_LARGE}
           fontWeight='semibold'
-          style={{ marginTop: 12 }}
+          style={{ marginTop: 12, lineHeight: 28 }}
         >
           {t('country.title')}
         </Text>
         <Text
           fontSize={FontSize.MEDIUM}
           color={themeColors.textSecondary}
-          style={{ marginTop: 4 }}
+          style={{ marginTop: 4, lineHeight: 22, letterSpacing: -0.3 }}
         >
           {t('country.subTitle')}
         </Text>
         <Text
           fontSize={FontSize.MEDIUM}
           fontWeight='medium'
-          style={{ marginTop: 28 }}
+          style={{ marginTop: 28, lineHeight: 22, letterSpacing: -0.3 }}
         >
           {t('country.country')}
         </Text>
@@ -75,7 +75,10 @@ const Country = ({ onNext }: { onNext: () => void }) => {
               </Text>
             </Box>
           ) : (
-            <Text color={themeColors.textSecondary}>
+            <Text
+              color={themeColors.textSecondary}
+              style={{ lineHeight: 26, letterSpacing: -0.3 }}
+            >
               {t('country.selectCountry')}
             </Text>
           )}
@@ -96,7 +99,12 @@ const Country = ({ onNext }: { onNext: () => void }) => {
         <Button
           text={t('topics.continue')}
           contentStyle={{ paddingHorizontal: 13.5 }}
-          textStyle={{ fontWeight: 'semibold', fontSize: 16 }}
+          textStyle={{
+            fontWeight: 'semibold',
+            fontSize: 16,
+            lineHeight: 24,
+            letterSpacing: -0.3,
+          }}
           onPress={onNext}
         />
       </Box>

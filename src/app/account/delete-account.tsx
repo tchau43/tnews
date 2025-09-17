@@ -45,7 +45,11 @@ const DeleteAccountScreen = () => {
       }}
     >
       <Box mt={16} px={24} flex={1}>
-        <Text color={themeColors.textSecondary} fontSize={14}>
+        <Text
+          color={themeColors.textSecondary}
+          fontSize={14}
+          style={{ lineHeight: 22 }}
+        >
           {t('deleteAccount.subTitle')}
         </Text>
 
