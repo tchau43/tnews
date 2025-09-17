@@ -2,7 +2,7 @@ export const leaveRequest = {
   title: 'Request',
   leaveRequest: 'Leave Request',
   otRequest: 'OT Request',
-  createLeaveRequestScreen: {
+  createScreen: {
     title: 'Create leave request',
     warning:
       'This form goes to Teaser Fox. Don’t share passwords or sensitive info',
@@ -10,7 +10,7 @@ export const leaveRequest = {
     toDate: 'To date',
     reason: 'Reason for leave request',
     placeholderLeaveType: 'All day/Morning/Afternoon',
-    placeholderReason: 'What is your reason for this request?',
+    placeholderReason: 'Reason for leave request',
     submit: 'Submit',
     allDay: 'All day',
     morning: 'Morning',

@@ -8,6 +8,7 @@ import { post } from '@/features/author/translation/post.en';
 import { publisherDetail } from '@/features/author/translation/publisherDetail.en';
 import { explore } from '@/features/explore/translations/explore.en';
 import { home } from '@/features/home/translation/home.en';
+import { leaveRequest } from '@/features/leave-request/translations/leave-request.en';
 import { newsdetails } from '@/features/news/translations/newsdetails.en';
 import { publishers } from '@/features/publishers/translation/publishers.en';
 import { saved } from '@/features/saved/translations/saved.en';

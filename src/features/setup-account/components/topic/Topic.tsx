@@ -10,6 +10,7 @@ import TopicItem from './TopicItem';
 import { setupAccount } from '../../translations/setup-account.en';
 import { router } from 'expo-router';
 import { ScrollView } from 'react-native-gesture-handler';
+import { FontSize } from '@/theme/fonts';
 
 const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
   const insets = useSafeAreaInsets();
@@ -61,7 +62,7 @@ const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
           contentStyle={{ paddingHorizontal: 13.5 }}
           textStyle={{
             fontWeight: 'semibold',
-            fontSize: 16,
+            fontSize: FontSize.LARGE,
             lineHeight: 24,
           }}
           onPress={onNext}
@@ -73,7 +74,7 @@ const TopicsScreen = ({ onNext }: { onNext: () => void }) => {
           contentStyle={{ paddingHorizontal: 13.5 }}
           textStyle={{
             fontWeight: 'semibold',
-            fontSize: 16,
+            fontSize: FontSize.LARGE,
             lineHeight: 24,
           }}
           onPress={onNext}

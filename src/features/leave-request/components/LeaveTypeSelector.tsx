@@ -1,5 +1,5 @@
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
-import { BottomSheet } from '@/components/common/BottomSheet/BottomSheet';
+import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
 import Button from '@/components/common/Button';
 import RadioButton from '@/components/common/Button/RadioButton';
 import { Box } from '@/components/common/Layout/Box';
@@ -24,9 +24,9 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
   const [tempValue, setTempValue] = useState<string>(leaveTypeValue);
 
   const LEAVE_TYPE_OPTIONS = [
-    t('createLeaveRequestScreen.allDay'),
-    t('createLeaveRequestScreen.morning'),
-    t('createLeaveRequestScreen.afternoon'),
+    t('createScreen.allDay'),
+    t('createScreen.morning'),
+    t('createScreen.afternoon'),
   ];
 
   const openSheet = useCallback(() => bottomSheetRef.current?.present(), []);
@@ -46,8 +46,7 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
         color={colors.text}
         style={{ marginBottom: 6 }}
       >
-        {t('createLeaveRequestScreen.leaveType')}{' '}
-        <Text color={colors.palette.red}>*</Text>
+        {t('createScreen.leaveType')} <Text color={colors.palette.red}>*</Text>
       </Text>
 
       <Controller
@@ -75,7 +74,7 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
                 color={value ? colors.text : colors.placeholder}
                 style={{ flex: 1 }}
               >
-                {value || t('createLeaveRequestScreen.placeholderLeaveType')}
+                {value || t('createScreen.placeholderLeaveType')}
               </Text>
               <ChevronDown size={20} color={colors.text} />
             </TouchableOpacity>
@@ -141,17 +140,18 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
                     }}
                   />
                   <Button
-                    variant='text'
+                    variant='primary'
                     text={t('apply')}
+                    rounded
                     style={{ flex: 1 }}
                     contentStyle={{
-                      backgroundColor: colors.palette.orange[1],
+                      backgroundColor: colors.primary,
                       paddingVertical: 11,
                     }}
                     textStyle={{
                       fontSize: FontSize.LARGE,
-                      fontWeight: '600',
-                      color: colors.background,
+                      fontWeight: 'semibold',
+                      // color: colors.background,
                     }}
                     onPress={() => {
                       onChange(tempValue);

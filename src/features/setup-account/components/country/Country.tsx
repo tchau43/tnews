@@ -101,7 +101,7 @@ const Country = ({ onNext }: { onNext: () => void }) => {
           contentStyle={{ paddingHorizontal: 13.5 }}
           textStyle={{
             fontWeight: 'semibold',
-            fontSize: 16,
+            fontSize: FontSize.LARGE,
             lineHeight: 24,
             letterSpacing: -0.3,
           }}
