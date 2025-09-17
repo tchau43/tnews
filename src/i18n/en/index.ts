@@ -5,7 +5,6 @@ import { supportCenter } from '@/features/account/support-center/translation/sup
 import { termAndConditions } from '@/features/account/termAndConditions/translation/termAndConditions.en';
 import { auth } from '@/features/auth/translation/auth.en';
 import { post } from '@/features/author/translation/post.en';
-import { publisherDetail } from '@/features/author/translation/publisherDetail.en';
 import { explore } from '@/features/explore/translations/explore.en';
 import { home } from '@/features/home/translation/home.en';
 import { newsdetails } from '@/features/news/translations/newsdetails.en';
