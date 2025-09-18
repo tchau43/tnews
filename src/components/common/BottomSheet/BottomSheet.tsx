@@ -108,18 +108,18 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
     }: BottomSheetBackdropProps) => {
       const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
 
-      // const animatedProps = useAnimatedProps(() => {
-      //   const intensity = interpolate(
-      //     animatedIndex.value,
-      //     [-1, 0],
-      //     [0, 10], // Maximum blur intensity to make text completely unreadable
-      //     Extrapolation.CLAMP,
-      //   );
+      const animatedProps = useAnimatedProps(() => {
+        const intensity = interpolate(
+          animatedIndex.value,
+          [-1, 0],
+          [0, 5], 
+          Extrapolation.CLAMP,
+        );
 
-      //   return {
-      //     intensity: Math.max(intensity, 0), 
-      //   };
-      // }, []);
+        return {
+          intensity: Math.max(intensity, 0), 
+        };
+      }, []);
 
       const animatedOverlayStyle = useAnimatedStyle(() => {
         const opacity = interpolate(
@@ -137,18 +137,18 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       return (
         <>
           <AnimatedBlurView
-            // animatedProps={animatedProps}
+            animatedProps={animatedProps}
             tint={dark ? 'dark' : 'light'}
             style={[StyleSheet.absoluteFillObject, style]}
             experimentalBlurMethod='dimezisBlurView'
-            intensity={0.5} 
+            // intensity={0.1} 
           />
           <Animated.View
             style={[
               StyleSheet.absoluteFillObject,
               {
                 backgroundColor: dark
-                  ? 'rgba(0, 0, 0, 0.5)'
+                  ? 'rgba(0, 0, 0, 0.1)'
                   : 'rgba(0, 0, 0, 0.3)',
               },
               animatedOverlayStyle, 
