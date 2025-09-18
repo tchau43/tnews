@@ -83,7 +83,7 @@ export default function SupportCenterScreen() {
         keyboardShouldPersistTaps='handled'
         contentContainerStyle={{ paddingBottom: bottom + 16 }}
       >
-        <Box pt={4} px={20}>
+        <Box pt={4}>
           <SearchBar
             value={searchText}
             onChangeText={setSearchText}

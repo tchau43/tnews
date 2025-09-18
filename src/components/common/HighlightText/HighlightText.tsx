@@ -1,6 +1,6 @@
 import React from 'react';
-import { Text } from 'react-native';
 import type { TextStyle } from 'react-native';
+import { Text, type TextProps } from '@/components/common/Text/Text';
 
 interface HighlightTextProps {
   text: string;
@@ -8,6 +8,9 @@ interface HighlightTextProps {
   highlightStyle?: TextStyle;
   normalStyle?: TextStyle;
   caseSensitive?: boolean;
+  fontSize?: number;
+  fontWeight?: TextProps['fontWeight'];
+  color?: TextProps['color'];
 }
 
 export const HighlightText: React.FC<HighlightTextProps> = ({
@@ -16,9 +19,21 @@ export const HighlightText: React.FC<HighlightTextProps> = ({
   highlightStyle,
   normalStyle,
   caseSensitive = false,
+  fontSize,
+  fontWeight,
+  color,
 }) => {
   if (!searchText.trim()) {
-    return <Text style={normalStyle}>{text}</Text>;
+    return (
+      <Text 
+        style={normalStyle}
+        fontSize={fontSize}
+        fontWeight={fontWeight}
+        color={color}
+      >
+        {text}
+      </Text>
+    );
   }
 
   const normalizeText = (str: string) => {
@@ -38,14 +53,25 @@ export const HighlightText: React.FC<HighlightTextProps> = ({
   while (index !== -1) {
     if (index > lastIndex) {
       parts.push(
-        <Text key={`normal-${lastIndex}`} style={normalStyle}>
+        <Text 
+          key={`normal-${lastIndex}`} 
+          style={normalStyle}
+          fontSize={fontSize}
+          fontWeight={fontWeight}
+          color={color}
+        >
           {text.substring(lastIndex, index)}
         </Text>
       );
     }
 
     parts.push(
-      <Text key={`highlight-${index}`} style={highlightStyle}>
+      <Text 
+        key={`highlight-${index}`} 
+        style={highlightStyle}
+        fontSize={fontSize}
+        fontWeight={fontWeight}
+      >
         {text.substring(index, index + searchText.length)}
       </Text>
     );
@@ -56,11 +82,25 @@ export const HighlightText: React.FC<HighlightTextProps> = ({
 
   if (lastIndex < text.length) {
     parts.push(
-      <Text key={`normal-${lastIndex}`} style={normalStyle}>
+      <Text 
+        key={`normal-${lastIndex}`} 
+        style={normalStyle}
+        fontSize={fontSize}
+        fontWeight={fontWeight}
+        color={color}
+      >
         {text.substring(lastIndex)}
       </Text>
     );
   }
 
-  return <Text>{parts}</Text>;
+  return (
+    <Text 
+      fontSize={fontSize}
+      fontWeight={fontWeight}
+      color={color}
+    >
+      {parts}
+    </Text>
+  );
 };

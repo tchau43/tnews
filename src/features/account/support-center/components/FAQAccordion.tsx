@@ -70,23 +70,21 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
           justifyContent: 'space-between',
           alignItems: 'center',
           paddingVertical: 16,
-          paddingHorizontal: 16,
+          paddingHorizontal: 24,
         }}
         activeOpacity={0.7}
       >
         <HighlightText
           text={item.question}
           searchText={searchText}
+          fontSize={FontSize.LARGE}
+          fontWeight="semibold"
+          color={colors.text}
           normalStyle={{
-            fontSize: FontSize.LARGE,
-            fontWeight: 'semibold',
-            color: colors.text,
             flex: 1,
             marginRight: 12,
           }}
           highlightStyle={{
-            fontSize: FontSize.LARGE,
-            fontWeight: 'semibold',
             color: colors.primary,
             backgroundColor: colors.primary + '20',
           }}
@@ -113,13 +111,12 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
           <HighlightText
             text={item.answer}
             searchText={searchText}
+            fontSize={FontSize.MEDIUM}
+            color={colors.textSecondary}
             normalStyle={{
-              fontSize: FontSize.MEDIUM,
-              color: colors.textSecondary,
               lineHeight: 20,
             }}
             highlightStyle={{
-              fontSize: FontSize.MEDIUM,
               color: colors.primary,
               backgroundColor: colors.primary + '20',
               lineHeight: 20,
