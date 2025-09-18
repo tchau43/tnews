@@ -31,9 +31,6 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       backgroundColor={colors.background}
       borderRadius={40}
       px={16}
-      // py={16}
-      // borderWidth={1}
-      // borderColor={colors.border}
       style={containerStyle}
       h={52}
     >

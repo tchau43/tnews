@@ -1,11 +1,12 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react';
+import type { TextInput } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import TextField from './TextField';
 import type { TextAreaWithCounterProps } from './types';
 
-const TextAreaWithCounter = forwardRef<any, TextAreaWithCounterProps>(
+const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
   (
     {
       label,
@@ -25,10 +26,10 @@ const TextAreaWithCounter = forwardRef<any, TextAreaWithCounterProps>(
     ref,
   ) => {
     const { colors } = useTheme();
-    const innerInputRef = useRef<any>(null);
+    const innerInputRef = useRef<TextInput | null>(null);
 
     // Expose the inner input ref to parent
-    useImperativeHandle(ref, () => innerInputRef.current);
+    useImperativeHandle(ref, () => innerInputRef.current as TextInput);
 
     const characterCount = value?.length || 0;
 
@@ -53,7 +54,7 @@ const TextAreaWithCounter = forwardRef<any, TextAreaWithCounterProps>(
 
     return (
       <Box
-        style={[containerStyle]}
+        style={containerStyle}
         onPress={() => {
           innerInputRef.current?.focus?.();
         }}
@@ -74,7 +75,7 @@ const TextAreaWithCounter = forwardRef<any, TextAreaWithCounterProps>(
             innerInputWrapper={{
               backgroundColor: backgroundColor || colors.card,
               borderRadius: 12,
-              height: 132,
+              height: 132, // consider minHeight if supporting Dynamic Type
               paddingTop: 8,
               alignItems: 'flex-start',
               paddingBottom: showCounter ? 28 : 18, // Tạo space cho counter

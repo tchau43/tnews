@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, ScrollView, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { KeyboardAvoidingView, KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
@@ -52,18 +52,16 @@ export default function PersonalDataScreen() {
   };
 
   return (
-    <KeyboardAwareScrollView {...scrollProps} style={{ flex: 1, backgroundColor: colors.surface }}>
-    <Box flex={1} bgColor={colors.surface} pb={insets.bottom}>
+    <KeyboardAwareScrollView
+      {...scrollProps}
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+      style={{ flex: 1, backgroundColor: colors.surface }}
+      contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: insets.bottom > 24 ? insets.bottom : 24, flexGrow: 1 }}
+    >
+      <Box bgColor={colors.surface} flex={1}>
         <Box backgroundColor={colors.surface} flex={1}>
-          <ScrollView
-            keyboardDismissMode='on-drag'
-            keyboardShouldPersistTaps='handled'
-            contentContainerStyle={{
-              paddingHorizontal: 20,
-              paddingBottom: 12,
-            }}
-            showsVerticalScrollIndicator={false}
-          >
             <Box alignItems='center' mb={8}>
               <Box
                 w={80}
@@ -134,25 +132,24 @@ export default function PersonalDataScreen() {
                 })
               }
             />
-          </ScrollView>
-          <Box mt={24} mx={24}>
-            <Button
-              text={t('actions.saveChanges')}
-              onPress={handleSubmit(onSubmit)}
-              style={{
-                backgroundColor: colors.primary,
-                borderRadius: 40,
-                paddingVertical: 4,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              textStyle={{
-                color: colors.onPrimary,
-                fontSize: FontSize.LARGE,
-                fontWeight: 'bold',
-              }}
-            />
-          </Box>
+        </Box>
+        <Box mt={24}>
+          <Button
+            text={t('actions.saveChanges')}
+            onPress={handleSubmit(onSubmit)}
+            style={{
+              backgroundColor: colors.primary,
+              borderRadius: 40,
+              paddingVertical: 4,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            textStyle={{
+              color: colors.onPrimary,
+              fontSize: FontSize.LARGE,
+              fontWeight: 'bold',
+            }}
+          />
         </Box>
       </Box>
     </KeyboardAwareScrollView>

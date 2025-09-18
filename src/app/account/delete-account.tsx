@@ -11,6 +11,7 @@ import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
 import { BorderRadius } from '@/theme/borderRadius';
 import { useTheme } from '@react-navigation/native';
 import React, { useCallback, useRef, useState } from 'react';
+import type { ScrollView } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
@@ -19,7 +20,7 @@ const DeleteAccountScreen = () => {
   const { scrollProps } = useKeyboardAwareScroll({
     bottomOffset: 100,
   });
-  const scrollRef = useRef<any>(null);
+  const scrollRef = useRef<ScrollView | null>(null);
   const [containerY, setContainerY] = useState(0);
   const [selectedReason, setSelectedReason] = useState<DeleteReason>(
     DELETE_REASONS['noLongerUsing'],
@@ -44,7 +45,13 @@ const DeleteAccountScreen = () => {
   };
 
   return (
-    <KeyboardAwareScrollView ref={scrollRef} {...scrollProps} style={{ flex: 1, backgroundColor: themeColors.surface }}>
+    <KeyboardAwareScrollView
+      ref={scrollRef}
+      {...scrollProps}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
+      style={{ flex: 1, backgroundColor: themeColors.surface }}
+    >
       <Box mt={16} px={24} flex={1}>
         <Text
           color={themeColors.textSecondary}

@@ -44,7 +44,12 @@ export default function ProfileScreen() {
   // Không cần thiết nữa!
 
   return (
-    <KeyboardAwareScrollView {...scrollProps} style={{ flex: 1, backgroundColor: colors.surface }}>
+    <KeyboardAwareScrollView
+      {...scrollProps}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
+      style={{ flex: 1, backgroundColor: colors.surface }}
+    >
       <Box flex={1} bgColor={colors.surface} pb={Math.max(bottom, 16)}>
         <Box backgroundColor={colors.surface} flex={1}
           style={{
@@ -75,24 +80,6 @@ export default function ProfileScreen() {
               height: 52,
             }}
           />
-
-          {/* <Input
-            as={TextField}
-            control={control}
-            name='username'
-            label={t('profile.labels.username')}
-            placeholder={t('profile.placeholders.username')}
-            autoCapitalize='none'
-            autoCorrect={false}
-            autoComplete='username'
-            maxLength={30}
-            innerInputWrapper={{
-              backgroundColor: colors.background,
-              borderRadius: 12,
-              height: 52,
-            }}
-          /> */}
-
           <Input
             as={TextAreaWithCounter}
             control={control}

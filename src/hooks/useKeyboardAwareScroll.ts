@@ -1,5 +1,6 @@
 // src/hooks/useKeyboardAwareScroll.ts
-import { KeyboardAwareScrollViewProps } from 'react-native-keyboard-controller';
+import type { KeyboardAwareScrollViewProps } from 'react-native-keyboard-controller';
+import { useMemo } from 'react';
 
 type Options = Partial<Pick<
   KeyboardAwareScrollViewProps,
@@ -7,11 +8,14 @@ type Options = Partial<Pick<
 >>;
 
 export function useKeyboardAwareScroll(options?: Options) {
-  return {
-    scrollProps: {
-      bottomOffset: 20,
-      extraKeyboardSpace: 0,
-      ...options,
-    } satisfies KeyboardAwareScrollViewProps,
-  };
+  const scrollProps = useMemo(
+    () =>
+      ({
+        bottomOffset: 20,
+        extraKeyboardSpace: 0,
+        ...options,
+      } satisfies KeyboardAwareScrollViewProps),
+    [options],
+  );
+  return { scrollProps };
 }
