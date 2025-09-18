@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, ScrollView, Image } from 'react-native';
+import { StyleSheet, ScrollView, Image, TouchableOpacity, Alert } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useForm } from 'react-hook-form';
@@ -14,6 +14,7 @@ import Button from '@/components/common/Button/Button';
 import { FontSize } from '@/theme/fonts';
 import { useTranslation } from 'react-i18next';
 import { Gender } from '@/features/account/personal-data/types/gender';
+import ImagePicker from 'react-native-image-crop-picker';
 
 type PersonalDataForm = {
   fullName: string;
@@ -27,6 +28,7 @@ export default function PersonalDataScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
   const insets = useSafeAreaInsets();
+  const [avatarUri, setAvatarUri] = React.useState<string | null>(null);
 
   const { control, handleSubmit, setValue, watch } = useForm<PersonalDataForm>({
     defaultValues: {
@@ -49,6 +51,41 @@ export default function PersonalDataScreen() {
     }
   };
 
+  const handlePickAvatar = async () => {
+    try {
+      // Guard: if the native module isn't available (e.g., running in Expo Go)
+      if (!(ImagePicker as any)?.openPicker) {
+        if (__DEV__) {
+          // eslint-disable-next-line no-console
+          console.warn('react-native-image-crop-picker is not linked. Run a dev build: npx expo run:ios or npx expo run:android');
+        }
+        Alert.alert(
+          'Feature unavailable',
+          'Please run a dev build to use the image cropper (npx expo run:ios or npx expo run:android).',
+        );
+        return;
+      }
+      const image = await ImagePicker.openPicker({
+        width: 300,
+        height: 300,
+        cropping: true,
+        cropperCircleOverlay: true,
+        cropperToolbarTitle: 'Edit Avatar',
+        compressImageQuality: 0.8,
+        forceJpg: true,
+      });
+      
+      if (image.path) {
+        setAvatarUri(image.path);
+      }
+    } catch (error) {
+      if (__DEV__) {
+        // eslint-disable-next-line no-console
+        console.log('Avatar picker cancelled or error:', error);
+      }
+    }
+  };
+
   return (
     <Box flex={1} bgColor={colors.surface} pb={insets.bottom}>
       <Box backgroundColor={colors.surface} flex={1}>
@@ -66,22 +103,27 @@ export default function PersonalDataScreen() {
             showsVerticalScrollIndicator={false}
           >
             <Box alignItems='center' mb={8}>
-              <Box
-                w={80}
-                h={80}
-                borderRadius={50}
-                alignItems='center'
-                justifyContent='center'
-                backgroundColor={colors.border}
+              <TouchableOpacity
+                onPress={handlePickAvatar}
+                accessibilityRole='button'
+                accessibilityLabel='Edit avatar'
+                activeOpacity={0.8}
               >
-                <Image
-                  source={{
-                    uri: 'https://via.placeholder.com/160/808080/FFFFFF?text=JD',
-                  }}
-                  style={styles.avatar}
-                  resizeMode='cover'
-                />
-              </Box>
+                <Box
+                  w={80}
+                  h={80}
+                  borderRadius={50}
+                  alignItems='center'
+                  justifyContent='center'
+                  backgroundColor={colors.border}
+                >
+                  <Image
+                    source={avatarUri ? { uri: avatarUri } : { uri: 'https://via.placeholder.com/160/808080/FFFFFF?text=JD' }}
+                    style={styles.avatar}
+                    resizeMode='cover'
+                  />
+                </Box>
+              </TouchableOpacity>
             </Box>
 
             <Input
