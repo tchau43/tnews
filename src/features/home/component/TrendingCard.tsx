@@ -6,6 +6,7 @@ import { useTheme } from '@react-navigation/native';
 import { withOpacity } from '@/utils/colors';
 import { timeAgo } from '@/utils/date';
 import type { INews } from '@/features/news/types/type';
+import { FontSize } from '@/theme/fonts';
 
 type Props = {
   item: INews;
@@ -53,7 +54,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
             alignItems='center'
             justifyContent='flex-start'
           >
-            <Text fontSize={20} fontWeight='bold' color={textColor}>
+            <Text fontSize={FontSize.TITLE} fontWeight='bold' color={textColor}>
               {(index + 1).toString().padStart(2, '0')}
             </Text>
           </Box>

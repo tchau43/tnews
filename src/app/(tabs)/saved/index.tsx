@@ -127,6 +127,6 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   input: {
-    fontSize: 14,
+    fontSize: FontSize.MEDIUM,
   },
 });
