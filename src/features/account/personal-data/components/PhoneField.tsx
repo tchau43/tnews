@@ -24,12 +24,16 @@ export interface PhoneFieldProps<FV extends FieldValues> {
   control: Control<FV>;
   name: Path<FV>;
   onCountryChange?: (dialCode: string) => void;
+  error?: string;
+  hint?: string;
 }
 
 export function PhoneField<FV extends FieldValues>({
   control,
   name,
   onCountryChange,
+  error,
+  hint,
 }: PhoneFieldProps<FV>) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
@@ -79,10 +83,10 @@ export function PhoneField<FV extends FieldValues>({
       <Box
         flexDirection='row'
         alignItems='center'
-        borderWidth={1}
+        borderWidth={0.9}
         borderRadius={12}
         height={52}
-        borderColor={isFocused ? colors.primary : colors.border}
+        borderColor={error ? colors.error : isFocused ? colors.primary : colors.border}
         backgroundColor={colors.background}
       >
         <TouchableOpacity
@@ -142,6 +146,12 @@ export function PhoneField<FV extends FieldValues>({
           />
         </Box>
       </Box>
+
+      {(error || hint) && (
+        <Text color={colors.error} style={{ marginTop: 8 }}>
+          {error || hint}
+        </Text>
+      )}
 
       <CountryPickerSheet
         ref={pickerRef}
