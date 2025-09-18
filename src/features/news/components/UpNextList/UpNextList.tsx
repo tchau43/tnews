@@ -7,7 +7,6 @@ export type UpNextItemType = {
   title: string;
   image: any;
   timeAgo: number;
-  category: string;
   timeRead: number;
   onPress?: () => void;
 };
