@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, ScrollView, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { KeyboardAvoidingView, Platform } from 'react-native';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
@@ -53,7 +53,7 @@ export default function PersonalDataScreen() {
     <Box flex={1} bgColor={colors.surface} pb={insets.bottom}>
       <Box backgroundColor={colors.surface} flex={1}>
         <KeyboardAvoidingView
-          behavior={Platform.select({ ios: 'padding', android: 'height' })}
+          behavior="padding"
           style={{ flex: 1 }}
         >
           <ScrollView
