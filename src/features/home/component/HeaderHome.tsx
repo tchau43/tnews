@@ -3,6 +3,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import NotificationIcon from '@/assets/icons/NotificationIcon';
+import { FontSize } from '@/theme/fonts';
 
 type HeaderProps = {
   greeting?: string;
@@ -27,10 +28,14 @@ export const HeaderHome: React.FC<HeaderProps> = ({
       mb={5}
     >
       <Box>
-        <Text fontSize={20} fontWeight='semibold' color={colors.text}>
+        <Text
+          fontSize={FontSize.EXTRA_LARGE}
+          fontWeight='semibold'
+          color={colors.text}
+        >
           {greeting}
         </Text>
-        <Text fontSize={14} fontWeight='normal'>
+        <Text fontSize={FontSize.MEDIUM} fontWeight='normal'>
           {name}
         </Text>
       </Box>
