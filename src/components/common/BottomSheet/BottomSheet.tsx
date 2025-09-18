@@ -32,7 +32,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { BlurView } from 'expo-blur';
-import Animated from 'react-native-reanimated';
+import Reanimated from 'react-native-reanimated';
 
 export interface AppBottomSheetRef {
   present: () => void;
@@ -106,18 +106,18 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       animatedIndex,
       style,
     }: BottomSheetBackdropProps) => {
-      const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
+      const AnimatedBlurView = Reanimated.createAnimatedComponent(BlurView);
 
       const animatedProps = useAnimatedProps(() => {
         const intensity = interpolate(
           animatedIndex.value,
           [-1, 0],
-          [0, 5], 
+          [0, 2],
           Extrapolation.CLAMP,
         );
 
         return {
-          intensity: Math.max(intensity, 0), 
+          intensity: Math.max(intensity, 0),
         };
       }, []);
 
@@ -143,16 +143,26 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
             experimentalBlurMethod='dimezisBlurView'
             // intensity={0.1} 
           />
-          <Animated.View
+          <Reanimated.View
             style={[
               StyleSheet.absoluteFillObject,
-              {
-                backgroundColor: dark
-                  ? 'rgba(0, 0, 0, 0.1)'
-                  : 'rgba(0, 0, 0, 0.3)',
-              },
+              {},
               animatedOverlayStyle, 
             ]}
+          >
+            <Pressable style={[StyleSheet.absoluteFillObject]}>
+                
+            </Pressable>
+          </Reanimated.View>
+          <Pressable
+            style={[
+              StyleSheet.absoluteFillObject,
+              { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
+              animatedOverlayStyle, 
+            ]}
+            onPress={() =>
+              enableBackdropClose && bottomSheetModalRef.current?.close()
+            }
           />
           <Pressable
             style={[StyleSheet.absoluteFillObject]}
