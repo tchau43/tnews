@@ -6,12 +6,13 @@ import { useTranslation } from 'react-i18next';
 import type { PublisherDetail } from '../types/publisher';
 import { useRouter } from 'expo-router';
 import { useTheme } from '@react-navigation/native';
+import { FontSize } from '@/theme/fonts';
 
 export default function PublisherItem(props: PublisherDetail) {
   const { t } = useTranslation('publisherDetail');
   const router = useRouter();
   const { colors } = useTheme();
-  
+
   return (
     <Box mx={8} mb={12}>
       <Box
@@ -55,47 +56,19 @@ export default function PublisherItem(props: PublisherDetail) {
               </Box>
             )}
             <Box ml={10}>
-              <Text fontWeight='bold'>{props.name}</Text>
+              <Text fontWeight='semibold' fontSize={FontSize.EXTRA_LARGE}>
+                {props.name}
+              </Text>
+              <Box flexDirection='row' alignItems='center' gap={2}>
+                <Text fontWeight='bold' fontSize={FontSize.MEDIUM}>
+                  {props.storiesCount.toLocaleString()}
+                </Text>
+                <Text color={colors.textSecondary} fontSize={FontSize.SMALL}>
+                  {t('stories', { count: props.storiesCount })}
+                </Text>
+              </Box>
             </Box>
           </Box>
-        </Box>
-      </Box>
-      <Box
-        flexDirection='row'
-        justifyContent='space-around'
-        alignItems='center'
-        mt={8}
-        mb={12}
-        borderColor={colors.border}
-        gap={12}
-      >
-        <Box
-          flex={1}
-          alignItems='center'
-          bgColor={colors.card}
-          borderRadius={12}
-          p={16}
-        >
-          <Text fontWeight='bold' fontSize={18}>
-            {props.storiesCount.toLocaleString()}
-          </Text>
-          <Text color={colors.textSecondary}>
-            {t('stories', { count: props.storiesCount })}
-          </Text>
-        </Box>
-        <Box
-          flex={1}
-          alignItems='center'
-          p={16}
-          bgColor={colors.card}
-          borderRadius={12}
-        >
-          <Text fontWeight='bold' fontSize={18}>
-            {props.followersCount.toLocaleString()}
-          </Text>
-          <Text color={colors.textSecondary}>
-            {t('followers', { count: props.followersCount })}
-          </Text>
         </Box>
       </Box>
     </Box>

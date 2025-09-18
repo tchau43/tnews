@@ -6,6 +6,7 @@ import { Image } from 'react-native';
 import PostMeta from './PostMeta';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@react-navigation/native';
+import { FontSize } from '@/theme/fonts';
 
 export default function PostItem(props: Post) {
   const { t } = useTranslation('post');
@@ -25,13 +26,16 @@ export default function PostItem(props: Post) {
             ellipsizeMode='tail'
             style={{ flexShrink: 1 }}
             color={colors.text}
+            fontSize={FontSize.MEDIUM}
           >
             {props.title}
           </Text>
           <Box flexDirection={'row'} mt={8} gap={6}>
             <PostMeta createdAt={props.createdAt} />
-            <Text color={colors.timeText}>•</Text>
-            <Text color={colors.timeText}>
+            <Text color={colors.timeText} fontSize={FontSize.SMALL}>
+              •
+            </Text>
+            <Text color={colors.timeText} fontSize={FontSize.SMALL}>
               {t('readMins', { count: props.readMins })}
             </Text>
           </Box>
