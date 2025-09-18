@@ -21,8 +21,8 @@ export const NotificationSection = memo(function NotificationSection({
 }: Props) {
   const { colors } = useTheme();
   return (
-    <Box marginBottom={28}>
-      <Box marginBottom={16}>
+    <Box >
+      <Box >
         <Text fontSize={FontSize.MEDIUM} fontWeight='medium' color={colors.textSecondary}>
           {title}
         </Text>
