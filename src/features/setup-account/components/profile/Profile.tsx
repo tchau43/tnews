@@ -19,7 +19,7 @@ type ProfileForm = {
   bio: string;
 };
 
-export default function ProfileScreen() {
+export default function Profile() {
   const { scrollProps } = useKeyboardAwareScroll();
   const { colors } = useTheme();
   const { bottom } = useSafeAreaInsets();
@@ -49,13 +49,14 @@ export default function ProfileScreen() {
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
       style={{ flex: 1, backgroundColor: colors.surface }}
+      contentContainerStyle={{ flexGrow: 1, paddingBottom: Math.max(bottom, 16) }}
     >
-      <Box flex={1} bgColor={colors.surface} pb={Math.max(bottom, 16)}>
+      <Box flex={1} bgColor={colors.surface}>
         <Box backgroundColor={colors.surface} flex={1}
           style={{
             // paddingHorizontal: 20,
             paddingTop: 40,
-            paddingBottom: 24 + bottom,
+            // paddingBottom: 24 + bottom,
           }}
         >
           <Box alignItems='center' mb={32}>
@@ -95,10 +96,13 @@ export default function ProfileScreen() {
               alignItems: 'flex-start',
             }}
           />
+        </Box>
+        <Box>
           <Button
             text={t('profile.actions.continue')}
             onPress={handleSubmit(onSubmit)}
-            style={{
+            variant='primary'
+            contentStyle={{
               backgroundColor: colors.primary,
               borderRadius: 40,
               justifyContent: 'center',
