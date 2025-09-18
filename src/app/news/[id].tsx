@@ -322,17 +322,7 @@ const NewsDetailsContent = ({ id }: Props) => {
   const scrollRef = useRef(0);
 
   // const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-  //   const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
-
-  //   // scrollY thực tế
-  //   let scrollY = contentOffset.y;
-
-  //   // Tính giới hạn
-  //   const maxScroll = contentSize.height - layoutMeasurement.height;
-
-  //   // Clamp scrollY trong [0, maxScroll]
-  //   if (scrollY < 0) scrollY = 0;
-  //   if (scrollY > maxScroll) scrollY = maxScroll;
+  //   const scrollY = e.nativeEvent.contentOffset.y;
 
   //   if (scrollY < 50) {
   //     setShowSocial(true);
@@ -347,20 +337,26 @@ const NewsDetailsContent = ({ id }: Props) => {
   //   scrollRef.current = scrollY;
   // };
 
+  const lastScrollY = useRef(0);
+
   const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollY = e.nativeEvent.contentOffset.y;
+    scrollRef.current = scrollY; // vị trí hiện tại
+  };
 
-    if (scrollY < 50) {
+  const handleMomentumEnd = () => {
+    if (scrollRef.current < 50) {
       setShowSocial(true);
     } else {
-      if (scrollY > scrollRef.current) {
+      if (scrollRef.current > lastScrollY.current) {
+        // user kéo xuống
         setShowSocial(false);
       } else {
+        // user kéo lên
         setShowSocial(true);
       }
     }
-
-    scrollRef.current = scrollY;
+    lastScrollY.current = scrollRef.current;
   };
 
   const router = useRouter();
@@ -422,6 +418,7 @@ const NewsDetailsContent = ({ id }: Props) => {
         contentInsetAdjustmentBehavior='never'
         onScroll={handleScroll}
         scrollEventThrottle={16}
+        onMomentumScrollEnd={handleMomentumEnd}
       >
         <Box
           bgColor={colors.backgroundNews}
