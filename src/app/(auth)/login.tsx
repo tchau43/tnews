@@ -176,7 +176,6 @@ export default function LoginScreen() {
               rounded
               loading={isLoginLoading}
               textStyle={{
-                height: 52,
                 fontSize: 16,
                 fontWeight: '600',
                 paddingVertical: 4,
