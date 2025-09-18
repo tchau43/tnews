@@ -27,7 +27,8 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
     if (visible) {
       bottomSheetRef.current?.present();
     } else {
-      bottomSheetRef.current?.dismiss();
+      // Prefer close() for consistency with other components using BottomSheet
+      bottomSheetRef.current?.close();
     }
   }, [visible]);
 
@@ -37,9 +38,7 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
       snapPoints={['40%']}
       enableBackdropClose
       onDismiss={onClose}
-      onChange={index => {
-        if (index === -1) onClose();
-      }}
+      // onChange not needed; onDismiss will propagate close
     >
       <Box p={24} w='100%' justifyContent='flex-end' flex={1}>
         {/* Warning Icon */}

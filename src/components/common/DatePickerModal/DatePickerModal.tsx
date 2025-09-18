@@ -105,19 +105,10 @@ export function DatePickerModal({
       }
     }
     
-    // console.log('[DatePicker] new year:', newYear, 'new month:', newMonth);
-    
-    // Tạo ngày đầu tháng mới để tránh lỗi khi tháng cũ có nhiều ngày hơn tháng mới
-    const newDate = new Date(newYear, newMonth, 1);
-    // const newDateString = newDate.toISOString().split('T')[0];
-    
-    // console.log('[DatePicker] newDate object:', newDate);
-    // console.log('[DatePicker] newDate.toISOString():', newDate.toISOString());
-    // console.log('[DatePicker] setting new currentDate to:', newDateString);
+    // const newDate = new Date(newYear, newMonth, 1);
     
     // Đảm bảo format đúng YYYY-MM-DD
     const formattedDate = `${newYear}-${String(newMonth + 1).padStart(2, '0')}-01`;
-    // console.log('[DatePicker] formatted date:', formattedDate);
     
     setCurrentDate(formattedDate);
     setForceRender(prev => prev + 1); // Force re-render
@@ -209,7 +200,6 @@ export function DatePickerModal({
             <TouchableOpacity 
               onPress={() => {
                 setShowYearPicker(true);
-                // Scroll to current year after modal opens
                 setTimeout(() => {
                   scrollToCurrentYear(scrollViewRef.current);
                 }, 300);
@@ -268,7 +258,7 @@ export function DatePickerModal({
                 key={index}
                 style={{
                   fontSize: 13,
-                  color: colors.palette.greyscale[200],
+                  color: (colors as any)?.palette?.greyscale?.[200] ?? colors.textSecondary,
                   fontWeight: '500',
                   textAlign: 'center',
                   flex: 1,
@@ -281,12 +271,10 @@ export function DatePickerModal({
           </Box>
           
           <Calendar
-            key={`${currentDate}-${forceRender}`} // Force re-render khi currentDate thay đổi
+            key={`${currentDate}-${forceRender}`} 
             current={currentDate}
             onDayPress={handleDayPress}
             onMonthChange={(month: any) => {
-              // console.log('[DatePicker] Month changed to:', month.dateString);
-              // Chỉ cập nhật nếu tháng thực sự thay đổi
               if (month.dateString !== currentDate) {
                 setCurrentDate(month.dateString);
               }
@@ -380,7 +368,6 @@ export function DatePickerModal({
                 style={{ maxHeight: 300 }}
                 showsVerticalScrollIndicator={true}
                 onLayout={() => {
-                  // Scroll to current year when ScrollView is ready
                   setTimeout(() => {
                     scrollToCurrentYear(scrollViewRef.current);
                   }, 100);
