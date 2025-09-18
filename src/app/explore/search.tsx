@@ -27,20 +27,20 @@ const SearchNewsScreen = () => {
   const { mutate, data: searchedNews, isPending } = useSearchNewsMutation();
 
   const handleSearch = useCallback(() => {
-    const q = inputSearchText?.trim();
-    if (!q || q === searchText) return;
-    setSearchText(q.toLowerCase());
+    const q = inputSearchText?.toLocaleLowerCase().trim();
+    setSearchText(q);
+    mutate({ q: q });
   }, [inputSearchText, searchText]);
 
   useEffect(() => {
-    if (searchText?.trim()) {
-      mutate({ q: searchText.toLowerCase() });
+    if (initSearchText?.trim()) {
+      mutate({ q: inputSearchText.toLowerCase() });
     }
-  }, [searchText, mutate]);
+  }, [initSearchText, mutate]);
 
   return (
     <Box flex={1} bgColor={colors.surface} pt={insets.top}>
-      <Box px={24} paddingTop={10}>
+      <Box flex={1} px={24} paddingTop={10}>
         <Box
           flexDirection='row'
           alignItems='center'
@@ -78,17 +78,20 @@ const SearchNewsScreen = () => {
           />
         </Box>
 
-        <FlatList
-          data={searchedNews ?? []}
-          keyExtractor={item => item.id.toString()}
-          renderItem={({ item }) => (
-            <NewsCard news={item} searchText={searchText} />
-          )}
-          ItemSeparatorComponent={() => <Box h={16} />}
-          ListEmptyComponent={
-            isPending ? <ActivityIndicator color={colors.primary} /> : null
-          }
-        />
+        {isPending ? (
+          <Box flex={1} alignItems='center' justifyContent='center'>
+            <ActivityIndicator size={'large'} color={colors.primary} />
+          </Box>
+        ) : (
+          <FlatList
+            data={searchedNews ?? []}
+            keyExtractor={item => item.id.toString()}
+            renderItem={({ item }) => (
+              <NewsCard news={item} searchText={searchText} />
+            )}
+            ItemSeparatorComponent={() => <Box h={16} />}
+          />
+        )}
       </Box>
     </Box>
   );
