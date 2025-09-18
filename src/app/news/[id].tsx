@@ -5,7 +5,6 @@ import NewsDetailMenu from '@/features/news/components/Menu/NewsDetailMenu';
 import ModalAuthentication from '@/features/news/components/Modal/ModalAuthentication';
 import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
 import type { UpNextItemType } from '@/features/news/components/UpNextList/UpNextList';
-import UpNextList from '@/features/news/components/UpNextList/UpNextList';
 import type { ExploreThemeBg, INews } from '@/features/news/types/type';
 import { useNewsDetailZustand } from '@/store/newsDetailZustand';
 import { darkTheme, lightTheme } from '@/theme';
@@ -22,11 +21,12 @@ import React, {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import Animated, { FadeInUp, FadeOutDown } from 'react-native-reanimated';
+import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 
 import { Header } from '@/components/common/Header/Header';
 import { MoreButton } from '@/components/common/Header/HeaderMoreButton';
 import { useRecentNews } from '@/features/home/hooks/useRecentNews';
+import UpNextList from '@/features/news/components/UpNextList/UpNextList';
 import { useDeleteBookmarks } from '@/features/news/hooks/useDeleteBookmarks';
 import { useDeleteReactions } from '@/features/news/hooks/useDeleteReactions';
 import { useGetNewsDetails } from '@/features/news/hooks/useGetNewsDetails';
@@ -321,6 +321,32 @@ const NewsDetailsContent = ({ id }: Props) => {
   const [showSocial, setShowSocial] = useState(true);
   const scrollRef = useRef(0);
 
+  // const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+  //   const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+
+  //   // scrollY thực tế
+  //   let scrollY = contentOffset.y;
+
+  //   // Tính giới hạn
+  //   const maxScroll = contentSize.height - layoutMeasurement.height;
+
+  //   // Clamp scrollY trong [0, maxScroll]
+  //   if (scrollY < 0) scrollY = 0;
+  //   if (scrollY > maxScroll) scrollY = maxScroll;
+
+  //   if (scrollY < 50) {
+  //     setShowSocial(true);
+  //   } else {
+  //     if (scrollY > scrollRef.current) {
+  //       setShowSocial(false);
+  //     } else {
+  //       setShowSocial(true);
+  //     }
+  //   }
+
+  //   scrollRef.current = scrollY;
+  // };
+
   const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollY = e.nativeEvent.contentOffset.y;
 
@@ -338,15 +364,6 @@ const NewsDetailsContent = ({ id }: Props) => {
   };
 
   const router = useRouter();
-  const handleNavigatePostDetail = useCallback(
-    (item: INews) => {
-      if (!item?.id) return;
-      console.log('🚀 ~ HomeScreen ~ item?.id:', item?.id);
-
-      router.push(`/news/${item.id}`);
-    },
-    [router],
-  );
 
   const convertApiToUiNews = (apiData: INews[]): UiNews[] => {
     const data = apiData.map(item => ({
@@ -458,8 +475,7 @@ const NewsDetailsContent = ({ id }: Props) => {
                     fontWeight='bold'
                     color={colors.text}
                   >
-                    Lewis Hamilton feels &apos;invigorated&apos; ahead of new F1
-                    season
+                    Missing title
                   </NewsDetailText>
                 </Box>
               </Box>
@@ -541,7 +557,7 @@ const NewsDetailsContent = ({ id }: Props) => {
 
       {/* Floating Action Bar */}
       {showSocial && (
-        <Animated.View entering={FadeInUp} exiting={FadeOutDown}>
+        <Animated.View entering={FadeInDown} exiting={FadeOutDown}>
           <FloatingActionBar
             onHeartPress={() => handleToggleReactions()}
             onBookmarkPress={() => handleToggleBookMark()}
