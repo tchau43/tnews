@@ -98,6 +98,7 @@ export default function SupportCenterScreen() {
                 isExpanded={expandedItems.has(item.id)}
                 onToggle={handleToggle}
                 isLast={index === filteredFAQs.length - 1}
+                searchText={searchText}
               />
             ))}
             {filteredFAQs.length === 0 && (
