@@ -1,13 +1,12 @@
+import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
-import { LeaveRequest } from '../types/types';
+import type { LeaveRequest } from '../types/types';
 import { TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { BorderRadius } from '@/theme/borderRadius';
 import PenLinearIcon from '@/assets/icons/PenLinearIcon';
 import DeleteButton from './DeleteButton';
 import StatusLabel from './StatusLabel';
-import { useDeleteLeaveRequestsMutation } from '../hooks/useDeleteLeaveRequest';
-import { useCallback } from 'react';
 
 const ActionBar = ({ item }: { item: LeaveRequest }) => {
   const { colors } = useTheme();

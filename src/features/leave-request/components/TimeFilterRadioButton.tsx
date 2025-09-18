@@ -21,7 +21,7 @@ const TimeFilterRadioButton = ({
   const { t } = useTranslation('leaveRequest');
   const { colors } = useTheme();
 
-  const isLast = time === 'this_year';
+  const isLast = time === 'thisYear';
 
   const handleSelect = () => {
     onSelect(time);

@@ -22,7 +22,7 @@ export const getLeaveRequests = async ({
   if (filter) params.append('filter', filter);
   if (status) params.append('status', status);
 
-  const { response, error } = await apiManager.get<any[]>(
+  const { response, error } = await apiManager.get<LeaveRequest[]>(
     '/api/leave-request',
     { params },
   );

@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useRef } from 'react';
 import { FlatList, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@react-navigation/native';
@@ -26,7 +26,7 @@ const LeaveRequestHistory = () => {
   const { t } = useTranslation('leaveRequest');
 
   const [selectedTimeFilter, setSelectedTimeFilter] =
-    React.useState<TimeFilter>('this_month');
+    React.useState<TimeFilter>('thisMonth');
 
   const flatListRef = useRef<FlatList>(null);
 

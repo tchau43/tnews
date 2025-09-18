@@ -16,10 +16,10 @@ export const leaveRequest = {
     apply: 'Apply',
     loading: 'Loading',
     timeFilters: {
-      this_month: 'This month',
-      last_month: 'Last month',
-      last_three_months: 'Last three months',
-      this_year: 'This year',
+      thisMonth: 'This month',
+      lastMonth: 'Last month',
+      lastThreeMonths: 'Last three months',
+      thisYear: 'This year',
     },
     types: {
       all_day: 'All day',

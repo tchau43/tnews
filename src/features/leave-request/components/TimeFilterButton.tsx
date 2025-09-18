@@ -4,7 +4,8 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { TIME_FILTERS, TimeFilter } from '../types/types';
+import { TIME_FILTERS } from '../types/types';
+import type { TimeFilter } from '../types/types';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Button from '@/components/common/Button';
 import { FontSize } from '@/theme/fonts';
@@ -24,7 +25,7 @@ const TimeFilterButton = ({
   const insets = useSafeAreaInsets();
   const bottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const [tempValue, setTempValue] = useState<TimeFilter>('this_month');
+  const [tempValue, setTempValue] = useState<TimeFilter>('thisMonth');
 
   const openSheet = useCallback(() => bottomSheetRef.current?.present(), []);
 
@@ -33,12 +34,12 @@ const TimeFilterButton = ({
   }, []);
 
   const handleReset = () => {
-    onChange('this_month');
-    bottomSheetRef.current?.close();
+    onChange('thisMonth');
+    closeSheet();
   };
   const handleApply = () => {
     onChange(tempValue);
-    bottomSheetRef.current?.close();
+    closeSheet();
   };
 
   useEffect(() => {

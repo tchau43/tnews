@@ -1,5 +1,5 @@
 export function formatISOToLocalDate(isoString: string): string {
-  console.log('iosString: ', isoString);
+  if (!isoString) return '';
   const date = new Date(isoString);
 
   const day = date.getDate().toString().padStart(2, '0');

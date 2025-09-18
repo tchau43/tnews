@@ -1,4 +1,4 @@
-import { SearchParams } from '@/types/api';
+import type { SearchParams } from '@/types/api';
 
 export type LeaveType = 'morning' | 'afternoon' | 'all_day';
 
@@ -17,13 +17,13 @@ export const STATUS = {
   rejected: 'rejected',
 } as const;
 
-export type Status = (typeof STATUS)[keyof typeof STATUS];
+export type Status = keyof typeof STATUS;
 
 export const TIME_FILTERS = {
-  this_month: 'this_month',
-  last_month: 'last_month',
-  last_three_months: 'last_three_months',
-  this_year: 'this_year',
+  thisMonth: 'this_month',
+  lastMonth: 'last_month',
+  lastThreeMonths: 'last_three_months',
+  thisYear: 'this_year',
 } as const;
 export type TimeFilter = keyof typeof TIME_FILTERS;
 
@@ -36,6 +36,6 @@ export interface LeaveRequest {
   status: Status;
 }
 export interface SearchLeaveRequestParams extends SearchParams {
-  filter?: TimeFilter;
-  status?: Status;
+  filter?: string;
+  status?: string;
 }

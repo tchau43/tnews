@@ -6,7 +6,7 @@ import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import type { LeaveRequest } from '../types/types';
 import ActionBar from './ActionBar';
-import TypeLabel from './DurationLabel';
+import TypeLabel from './TypeLabel';
 import { formatISOToLocalDate } from '../utils/date';
 
 const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
