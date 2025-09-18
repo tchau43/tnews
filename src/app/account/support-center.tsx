@@ -83,7 +83,7 @@ export default function SupportCenterScreen() {
         keyboardShouldPersistTaps='handled'
         contentContainerStyle={{ paddingBottom: bottom + 16 }}
       >
-        <Box pt={4} px={20}>
+        <Box pt={4}>
           <SearchBar
             value={searchText}
             onChangeText={setSearchText}
@@ -98,6 +98,7 @@ export default function SupportCenterScreen() {
                 isExpanded={expandedItems.has(item.id)}
                 onToggle={handleToggle}
                 isLast={index === filteredFAQs.length - 1}
+                searchText={searchText}
               />
             ))}
             {filteredFAQs.length === 0 && (
