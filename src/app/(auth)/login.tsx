@@ -12,7 +12,6 @@ import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
 import DiscordIcon from '@/assets/icons/DiscordIcon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useDiscordAuth } from '@/features/auth/hooks/useDiscordAuth';
@@ -22,7 +21,6 @@ import PasswordInput from '@/features/auth/components/PasswordInput';
 export default function LoginScreen() {
   const { colors } = useTheme();
   const router = useRouter();
-  const [showPassword, setShowPassword] = useState(false);
   const { t } = useTranslation('auth');
   const { bottom } = useSafeAreaInsets();
 
