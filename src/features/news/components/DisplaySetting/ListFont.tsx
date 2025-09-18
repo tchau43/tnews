@@ -4,7 +4,7 @@ import { Text } from '@/components/common/Text/Text';
 import { FontKey } from '@/types/fonts';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
-
+import { ScrollView } from 'react-native';
 type Props = {
   value: FontKey;
   onChange: (font: FontKey) => void;
@@ -23,13 +23,10 @@ function ListFont({ value, onChange, fonts = DEFAULT_FONTS }: Props) {
   const { colors } = useTheme();
 
   return (
-    <Box
-      flexDirection='row'
-      flexWrap='wrap'
-      gap={10}
-      mt={12}
-      accessibilityRole='radiogroup'
-      accessibilityLabel='Font'
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={{ paddingVertical: 12, gap: 10 }}
     >
       {fonts.map(f => {
         const selected = value === f;
@@ -56,7 +53,7 @@ function ListFont({ value, onChange, fonts = DEFAULT_FONTS }: Props) {
           </Box>
         );
       })}
-    </Box>
+    </ScrollView>
   );
 }
 

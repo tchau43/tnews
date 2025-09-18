@@ -26,6 +26,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
   return (
     <Box
+      mx={24}
       flexDirection='row'
       alignItems='center'
       backgroundColor={colors.background}

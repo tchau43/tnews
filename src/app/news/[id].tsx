@@ -5,15 +5,14 @@ import NewsDetailMenu from '@/features/news/components/Menu/NewsDetailMenu';
 import ModalAuthentication from '@/features/news/components/Modal/ModalAuthentication';
 import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
 import type { UpNextItemType } from '@/features/news/components/UpNextList/UpNextList';
-import UpNextList from '@/features/news/components/UpNextList/UpNextList';
-import type { ExploreThemeBg } from '@/features/news/types/type';
+import type { ExploreThemeBg, INews } from '@/features/news/types/type';
 import { useNewsDetailZustand } from '@/store/newsDetailZustand';
 import { darkTheme, lightTheme } from '@/theme';
 import type { FontKey } from '@/types/fonts';
 import type { BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
 import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
 import { ThemeProvider, useTheme } from '@react-navigation/native';
-import { router } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, {
   useCallback,
   useEffect,
@@ -22,16 +21,19 @@ import React, {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import Animated, { FadeInUp, FadeOutDown } from 'react-native-reanimated';
+import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 
 import { Header } from '@/components/common/Header/Header';
 import { MoreButton } from '@/components/common/Header/HeaderMoreButton';
+import { useRecentNews } from '@/features/home/hooks/useRecentNews';
+import UpNextList from '@/features/news/components/UpNextList/UpNextList';
 import { useDeleteBookmarks } from '@/features/news/hooks/useDeleteBookmarks';
 import { useDeleteReactions } from '@/features/news/hooks/useDeleteReactions';
 import { useGetNewsDetails } from '@/features/news/hooks/useGetNewsDetails';
 import { useGetReactions } from '@/features/news/hooks/useGetReactions';
 import { usePostBookmark } from '@/features/news/hooks/usePostBookmarks';
 import { usePostReactions } from '@/features/news/hooks/usePostReactions';
+import { UiNews } from '@/features/news/types/api';
 import { useBookmarks } from '@/features/saved/hooks/useBookmarks';
 import {
   Alert,
@@ -46,22 +48,32 @@ import {
 import RenderHtml from 'react-native-render-html';
 
 const NewsDetailsScreen = () => {
+  const { id, bookmarkId } = useLocalSearchParams<{
+    id: string;
+    bookmarkId?: string;
+  }>();
+  console.log('🚀🚀🚀🚀🚀 :', id);
+
   const { colorScheme, overide } = useNewsDetailZustand();
   const localTheme = useMemo(
     () => (colorScheme === 'dark' ? darkTheme : lightTheme),
     [colorScheme],
   );
   if (overide == false) {
-    return <NewsDetailsContent />;
+    return <NewsDetailsContent id={id} />;
   }
   return (
     <ThemeProvider value={localTheme}>
-      <NewsDetailsContent />
+      <NewsDetailsContent id={id} />
     </ThemeProvider>
   );
 };
 
-const NewsDetailsContent = () => {
+type Props = {
+  id: string;
+};
+
+const NewsDetailsContent = ({ id }: Props) => {
   const {
     fontScale,
     setFontScale,
@@ -107,7 +119,6 @@ const NewsDetailsContent = () => {
       title: 'Elon Musk may be on the brink of achieving the impossible: S...',
       image: require('@/assets/images/upNext1.png'),
       timeAgo: 1,
-      category: 'World',
       timeRead: 6,
     },
     {
@@ -115,7 +126,6 @@ const NewsDetailsContent = () => {
       title: 'The US now considers these cartels and gangs terrorist gro...',
       image: require('@/assets/images/upNext2.png'),
       timeAgo: 11,
-      category: 'World',
       timeRead: 6,
     },
     {
@@ -123,10 +133,10 @@ const NewsDetailsContent = () => {
       title: 'Barcelona player Mapi León denies ‘touching the private pa...',
       image: require('@/assets/images/upNext3.png'),
       timeAgo: 23,
-      category: 'World',
       timeRead: 6,
     },
   ];
+
   const displaySheetRef = useRef<BottomSheetModal>(null);
 
   const [social, setSocial] = useState({
@@ -135,7 +145,7 @@ const NewsDetailsContent = () => {
     reactCount: 0,
   });
   // const id = '172220fd-a913-4940-9180-046cec43dc29';
-  const id = '414e40a2-6154-481a-8ccf-d87ed8a7dfd3';
+  // const id = '414e40a2-6154-481a-8ccf-d87ed8a7dfd3';
   const userId = '047eb7b9-e2a7-41b9-9126-5c077665eafc';
   const bookmarkId = 'fd5e47ef-9d39-4b85-a6ba-4a5c4b8215bf';
 
@@ -148,6 +158,9 @@ const NewsDetailsContent = () => {
   const { mutate: deleteBookmark } = useDeleteBookmarks();
   const { mutate: addReaction } = usePostReactions();
   const { mutate: deleteReaction } = useDeleteReactions();
+  const { data: recentNews } = useRecentNews();
+  console.log('🚀 ~ NewsDetailsContent ~ recentNews:', recentNews);
+
   const {
     data: reactionsData,
     isLoading,
@@ -158,34 +171,30 @@ const NewsDetailsContent = () => {
 
   const { data: bookmarksData } = useBookmarks({ limit: 10 });
   const isBookmarked = useMemo(
-    () => !!bookmarksData?.data?.some(b => b.post.id === String(id)),
+    () => !!bookmarksData?.data?.some(b => String(b.post.id) === String(id)),
     [bookmarksData, id],
   );
   const { data: newsDetailsData } = useGetNewsDetails({
     postId: id,
     userId: userId,
   });
-  console.log('🚀 ~ NewsDetailsContent ~ newsDetailsData:', newsDetailsData);
 
-  useEffect(() => {
-    if (newsDetailsData?.data) {
-      setSocial({
-        react: newsDetailsData.data.isReacted || false,
-        bookmark: newsDetailsData.data.isBookmarked || false, // mình đoán đúng tên field
-        reactCount: newsDetailsData.data.reactionCount || 0,
-      });
-    }
-  }, [newsDetailsData]);
+  // useEffect(() => {
+  //   if (newsDetailsData?.data) {
+  //     setSocial({
+  //       react: newsDetailsData.data.isReacted || false,
+  //       bookmark: newsDetailsData.data.isBookmarked || false,
+  //       reactCount: newsDetailsData.data.reactionCount || 0,
+  //     });
+  //   }
+  // }, [newsDetailsData]);
 
   useEffect(() => {
     setSocial(prev => ({ ...prev, bookmark: isBookmarked }));
   }, [isBookmarked]);
 
   const handleToggleBookMark = () => {
-    console.log('0');
     if (!social.bookmark) {
-      console.log(social.bookmark);
-      console.log('2');
       addBookmark(String(id), {
         onSuccess: () => setSocial(prev => ({ ...prev, bookmark: true })),
       });
@@ -198,8 +207,6 @@ const NewsDetailsContent = () => {
 
   const handleToggleReactions = () => {
     if (!social.react) {
-      console.log('🚀 ~ handleToggleReactions ~ social.react:', social.react);
-      console.log('---------------------------------------------------------');
       addReaction(dataAddReaction, {
         onSuccess: () => setSocial(prev => ({ ...prev, react: true })),
       });
@@ -314,17 +321,59 @@ const NewsDetailsContent = () => {
   const [showSocial, setShowSocial] = useState(true);
   const scrollRef = useRef(0);
 
+  // const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+  //   const scrollY = e.nativeEvent.contentOffset.y;
+
+  //   if (scrollY < 50) {
+  //     setShowSocial(true);
+  //   } else {
+  //     if (scrollY > scrollRef.current) {
+  //       setShowSocial(false);
+  //     } else {
+  //       setShowSocial(true);
+  //     }
+  //   }
+
+  //   scrollRef.current = scrollY;
+  // };
+
+  const lastScrollY = useRef(0);
+
   const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollY = e.nativeEvent.contentOffset.y;
-
-    if (scrollY > scrollRef.current) {
-      setShowSocial(false);
-    } else {
-      setShowSocial(true);
-    }
-
-    scrollRef.current = scrollY;
+    scrollRef.current = scrollY; // vị trí hiện tại
   };
+
+  const handleMomentumEnd = () => {
+    if (scrollRef.current < 50) {
+      setShowSocial(true);
+    } else {
+      if (scrollRef.current > lastScrollY.current) {
+        // user kéo xuống
+        setShowSocial(false);
+      } else {
+        // user kéo lên
+        setShowSocial(true);
+      }
+    }
+    lastScrollY.current = scrollRef.current;
+  };
+
+  const router = useRouter();
+
+  const convertApiToUiNews = (apiData: INews[]): UiNews[] => {
+    const data = apiData.map(item => ({
+      id: item.id,
+      title: item.content,
+      image: item.imageUrl,
+      timeAgo: 1, // fix cứng
+      timeRead: 6, // fix cứng
+    }));
+
+    return data.slice(0, 3);
+  };
+
+  const upNextData = convertApiToUiNews(recentNews || []);
 
   return (
     <Box flex={1}>
@@ -369,6 +418,7 @@ const NewsDetailsContent = () => {
         contentInsetAdjustmentBehavior='never'
         onScroll={handleScroll}
         scrollEventThrottle={16}
+        onMomentumScrollEnd={handleMomentumEnd}
       >
         <Box
           bgColor={colors.backgroundNews}
@@ -390,7 +440,7 @@ const NewsDetailsContent = () => {
 
             <Box mb={16}>
               <Box mb={8}>
-                <Box flexDirection='row' alignItems='center'>
+                <Box flexDirection='row' alignItems='center' mb={10}>
                   <Image
                     source={require('@/assets/images/iconNews.png')}
                     // source={
@@ -422,7 +472,7 @@ const NewsDetailsContent = () => {
                     fontWeight='bold'
                     color={colors.text}
                   >
-                    Dưỡng feels &apos;invigorated&apos; ahead of new F1 season
+                    Missing title
                   </NewsDetailText>
                 </Box>
               </Box>
@@ -463,7 +513,7 @@ const NewsDetailsContent = () => {
               {t('upNext')}
             </NewsDetailText>
             <Box w='100%' mt={16}>
-              <UpNextList items={upNextMock} />
+              <UpNextList items={upNextData} />
             </Box>
           </Box>
         </Box>
@@ -504,7 +554,7 @@ const NewsDetailsContent = () => {
 
       {/* Floating Action Bar */}
       {showSocial && (
-        <Animated.View entering={FadeInUp} exiting={FadeOutDown}>
+        <Animated.View entering={FadeInDown} exiting={FadeOutDown}>
           <FloatingActionBar
             onHeartPress={() => handleToggleReactions()}
             onBookmarkPress={() => handleToggleBookMark()}

@@ -9,16 +9,18 @@ type HighlightProps = {
 };
 
 export const HighlightedTitle = ({ title, searchText }: HighlightProps) => {
-  const { colors: themeColors } = useTheme();
+  const { colors } = useTheme();
+  const lineHeight = FontSize.MEDIUM * 1.25;
 
   if (!searchText) {
     return (
       <Text
         numberOfLines={2}
+        ellipsizeMode='tail'
         fontSize={FontSize.MEDIUM}
         fontWeight='medium'
-        style={{ lineHeight: 22 }}
-        color={themeColors.textTertiary}
+        style={{ lineHeight }}
+        color={colors.text}
       >
         {title}
       </Text>
@@ -29,30 +31,25 @@ export const HighlightedTitle = ({ title, searchText }: HighlightProps) => {
   const parts = title.split(regex);
 
   return (
-    <Text numberOfLines={2} style={{ lineHeight: 22 }}>
-      {parts.map((part, index) =>
-        part.toLowerCase() === searchText.toLowerCase() ? (
+    <Text
+      numberOfLines={2}
+      ellipsizeMode='tail'
+      fontSize={FontSize.MEDIUM}
+      fontWeight='medium'
+      style={{ lineHeight }}
+    >
+      {parts.map((part, index) => {
+        const isMatch = part.toLowerCase() === searchText.toLowerCase();
+        return (
           <Text
             key={index}
-            color={themeColors.text}
-            fontSize={FontSize.MEDIUM}
-            fontWeight='medium'
-            style={{ lineHeight: 22 }}
+            style={{ lineHeight }}
+            color={isMatch ? colors.text : colors.textTertiary}
           >
             {part}
           </Text>
-        ) : (
-          <Text
-            key={index}
-            color={themeColors.textTertiary}
-            fontSize={FontSize.MEDIUM}
-            fontWeight='medium'
-            style={{ lineHeight: 22 }}
-          >
-            {part}
-          </Text>
-        ),
-      )}
+        );
+      })}
     </Text>
   );
 };

@@ -16,13 +16,14 @@ const UpNextItem = (item: UpNextItemType) => {
         gap={12}
         p={12}
         rounded={12}
-        backgroundColor={colors.surface}
+        backgroundColor={colors.background}
         alignItems='center'
       >
         <Image
-          source={image}
+          source={typeof image === 'string' ? { uri: image } : image}
           style={{ width: 80, height: 80, borderRadius: 8 }}
         />
+
         <Box flex={1}>
           <Box mb={8}>
             <NewsDetailText

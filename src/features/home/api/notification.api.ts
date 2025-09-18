@@ -27,6 +27,7 @@ const MOCK_NOTIFICATIONS: NotificationItem[] = [
       'Lorem Ipsum has been the industry’s standard dummy text ever since the...',
     time: '4.02 PM',
     createdAt: iso(now),
+    read: false,
   },
   {
     id: '4',
@@ -45,6 +46,7 @@ const MOCK_NOTIFICATIONS: NotificationItem[] = [
     createdAt: iso(
       new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1),
     ),
+    read: false,
   },
   {
     id: '6',
