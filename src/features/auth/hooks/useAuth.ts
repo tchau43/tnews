@@ -71,6 +71,7 @@ export const useAuth = () => {
 
         queryClient.setQueryData(['user'], authData.user);
         setLocalError(null);
+        router.dismissAll();
         router.replace('/(tabs)');
       } catch (error: any) {
         console.error('Login success handler error:', error);
