@@ -64,6 +64,8 @@ export const lightColors = {
     border: colors.greyscale[100],
     bgColor: colors.white,
   },
+  employStatusText: colors.sky[100],
+  employStatusBg: colors.sky[0],
 };
 
 export const darkColors: ColorType = {
@@ -127,6 +129,8 @@ export const darkColors: ColorType = {
     border: colors.greyscale[700],
     bgColor: colors.greyscale[800],
   },
+  employStatusText: colors.sky[100],
+  employStatusBg: colors.sky[0],
 };
 
 export const lightColorsInternal: ColorType = {
@@ -189,6 +193,8 @@ export const lightColorsInternal: ColorType = {
     border: colors.greyscale[100],
     bgColor: colors.greyscale[0],
   },
+  employStatusText: colors.sky[100],
+  employStatusBg: colors.sky[0],
 };
 
 export const darkColorsInternal: ColorType = {
@@ -252,6 +258,8 @@ export const darkColorsInternal: ColorType = {
     border: colors.greyscale[700],
     bgColor: colors.greyscale[800],
   },
+  employStatusText: colors.sky[100],
+  employStatusBg: colors.sky[0],
 };
 
 export const lightTheme = {

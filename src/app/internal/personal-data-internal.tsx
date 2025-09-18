@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { StyleSheet, ScrollView, Image, ActivityIndicator } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
@@ -12,7 +11,6 @@ import { Header } from '@/components/common/Header/Header';
 import { usePersonalData } from '@/features/account/personal-data/hooks/usePersonalData';
 import { AccountInfo } from '@/features/account/personal-data/components/AccountInfo';
 import { EmployeeInfo } from '@/features/account/personal-data/components/EmployeeInfo';
-
 
 const personalDataTabs = [
   { key: 'account', label: 'Account Info' },
@@ -100,23 +98,18 @@ export default function PersonalDataScreen() {
       </Box>
 
       <Box backgroundColor={colors.surface} flex={1}>
-        <KeyboardAvoidingView
-          behavior={Platform.select({ ios: 'padding', android: 'height' })}
-          style={{ flex: 1 }}
+        <ScrollView
+          key={activeTab}
+          keyboardDismissMode='on-drag'
+          keyboardShouldPersistTaps='handled'
+          contentContainerStyle={{
+            paddingHorizontal: 24,
+            paddingBottom: 12,
+          }}
+          showsVerticalScrollIndicator={false}
         >
-          <ScrollView
-            key={activeTab}
-            keyboardDismissMode='on-drag'
-            keyboardShouldPersistTaps='handled'
-            contentContainerStyle={{
-              paddingHorizontal: 24,
-              paddingBottom: 12,
-            }}
-            showsVerticalScrollIndicator={false}
-          >
-            {renderTabContent()}
-          </ScrollView>
-        </KeyboardAvoidingView>
+          {renderTabContent()}
+        </ScrollView>
       </Box>
     </Box>
   );

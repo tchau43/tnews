@@ -1,6 +1,7 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { TouchableOpacity, Animated } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { TouchableOpacity } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
+import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
@@ -34,26 +35,26 @@ export default function TopTabBar({
 }: TopTabBarProps) {
   const [containerW, setContainerW] = useState(0);
   const selectedIndex = tabs.findIndex(t => t.key === selectedKey);
-  const currentIndex = selectedIndex < 0 ? 0 : selectedIndex;
-  const animValue = useRef(new Animated.Value(currentIndex)).current;
+  const translateX = useSharedValue(0);
 
   useEffect(() => {
-    Animated.spring(animValue, {
-      toValue: selectedIndex,
-      useNativeDriver: false,
-      bounciness: 8,
-    }).start();
-  }, [selectedIndex]);
+    if (containerW > 0) {
+      const tabWidth = (containerW - padding * 2) / tabs.length;
+      translateX.value = withSpring(selectedIndex * tabWidth);
+    }
+  }, [selectedIndex, containerW]);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: translateX.value }],
+  }));
 
   const onLayout = (e: LayoutChangeEvent) => {
     setContainerW(e.nativeEvent.layout.width);
   };
 
-  if (tabs.length === 0) {
-    return null;
-  }
-  const tabWidth =
-    containerW > 0 ? (containerW - padding * 2) / Math.max(1, tabs.length) : 0;
+  if (tabs.length === 0) return null;
+
+  const tabWidth = containerW > 0 ? (containerW - padding * 2) / tabs.length : 0;
 
   return (
     <Box
@@ -67,27 +68,22 @@ export default function TopTabBar({
     >
       {containerW > 0 && (
         <Animated.View
-          style={{
-            position: 'absolute',
-            top: padding,
-            left: padding,
-            width: tabWidth,
-            height: height,
-            borderRadius: radius,
-            backgroundColor: activeBg,
-            transform: [
-              {
-                translateX: animValue.interpolate({
-                  inputRange: tabs.map((_, i) => i),
-                  outputRange: tabs.map((_, i) => i * tabWidth),
-                }),
-              },
-            ],
-          }}
+          style={[
+            {
+              position: 'absolute',
+              top: padding,
+              left: padding,
+              width: tabWidth,
+              height: height,
+              borderRadius: radius,
+              backgroundColor: activeBg,
+            },
+            animatedStyle,
+          ]}
         />
       )}
 
-      {tabs.map((tab, i) => {
+      {tabs.map((tab) => {
         const isActive = tab.key === selectedKey;
         return (
           <TouchableOpacity
@@ -99,7 +95,6 @@ export default function TopTabBar({
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            activeOpacity={0.7}
           >
             <Text
               fontSize={FontSize.MEDIUM}

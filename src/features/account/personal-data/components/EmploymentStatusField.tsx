@@ -28,13 +28,19 @@ export const EmploymentStatusField: React.FC<EmploymentStatusFieldProps> = ({
             borderRadius={16}
             backgroundColor={
               status === EmploymentStatus.FULL_TIME
-                ? '#ff6b35'
-                : status === EmploymentStatus.PROBATIONARY
-                  ? '#4dabf7'
-                  : '#6c757d'
+                ? colors.primaryVariant2
+                : colors.employStatusBg
             }
           >
-            <Text fontSize={12} fontWeight='medium' color='#ffffff'>
+            <Text
+              fontSize={12}
+              fontWeight='medium'
+              color={
+                status === EmploymentStatus.FULL_TIME
+                  ? colors.primary
+                  : colors.employStatusText
+              }
+            >
               {status}
             </Text>
           </Box>
