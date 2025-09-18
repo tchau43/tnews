@@ -35,6 +35,7 @@ export const lightColors = {
   iconHeart: colors.error[100],
   iconBookMark: colors.warning[100],
   borderBackground: colors.blue[500],
+  borderCard: colors.whiteTransparent,
   palette: colors,
   topicHashTagBg: colors.greyscale[50],
 
@@ -44,6 +45,12 @@ export const lightColors = {
   timeText: colors.greyscale[400],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+  unreadNotification: {
+    bgColor: colors.orange[3],
+    border: colors.orange[2],
+    dot: colors.orange[1],
+  },
+  transparent: colors.whiteTransparent,
 
   toggleInactive: colors.greyscale[50],
 
@@ -91,6 +98,7 @@ export const darkColors: ColorType = {
   iconHeart: colors.error[100],
   iconBookMark: colors.warning[100],
   borderBackground: colors.blue[500],
+  borderCard: colors.greyBorder,
   palette: colors,
   topicHashTagBg: colors.greyscale[800],
 
@@ -100,6 +108,12 @@ export const darkColors: ColorType = {
   rank1Bg: colors.blue[600],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+  unreadNotification: {
+    bgColor: colors.orange[3],
+    border: colors.orange[2],
+    dot: colors.orange[1],
+  },
+  transparent: colors.whiteTransparent,
 
   toggleInactive: colors.greyscale[200],
 
@@ -147,6 +161,7 @@ export const lightColorsInternal: ColorType = {
   iconHeart: colors.error[100],
   iconBookMark: colors.warning[100],
   borderBackground: colors.blue[500],
+  borderCard: colors.greyBorder,
   palette: colors,
   topicHashTagBg: colors.greyscale[50],
 
@@ -156,7 +171,12 @@ export const lightColorsInternal: ColorType = {
   timeText: colors.greyscale[400],
   rank1: colors.error[50],
   rank2: colors.warning[100],
-
+  unreadNotification: {
+    bgColor: colors.orange[3],
+    border: colors.orange[2],
+    dot: colors.orange[1],
+  },
+  transparent: colors.whiteTransparent,
   toggleInactive: colors.greyscale[50],
 
   follow: {
@@ -203,6 +223,7 @@ export const darkColorsInternal: ColorType = {
   iconHeart: colors.error[100],
   iconBookMark: colors.warning[100],
   borderBackground: colors.blue[500],
+  borderCard: colors.greyBorder,
   palette: colors,
   topicHashTagBg: colors.greyscale[800],
 
@@ -212,6 +233,12 @@ export const darkColorsInternal: ColorType = {
   rank1Bg: colors.orange[6],
   rank1: colors.error[50],
   rank2: colors.warning[100],
+  unreadNotification: {
+    bgColor: colors.orange[3],
+    border: colors.orange[2],
+    dot: colors.orange[1],
+  },
+  transparent: colors.whiteTransparent,
 
   toggleInactive: colors.greyscale[200],
 
