@@ -35,7 +35,6 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
   return (
     <BottomSheet
       ref={bottomSheetRef}
-      snapPoints={['40%']}
       enableBackdropClose
       onDismiss={onClose}
       // onChange not needed; onDismiss will propagate close

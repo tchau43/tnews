@@ -61,7 +61,6 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
 
       <BottomSheet
         ref={sheetRef}
-        // snapPoints={['35%']}
         // initialIndex={-1}
         enableBackdropClose={true}
         onChange={index => {
