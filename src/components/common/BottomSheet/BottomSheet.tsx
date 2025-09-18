@@ -22,7 +22,13 @@ import {
   type FlatListProps,
 } from 'react-native';
 import { useKeyboardHandler } from 'react-native-keyboard-controller';
-import { runOnJS, useAnimatedProps, interpolate, Extrapolation } from 'react-native-reanimated';
+import {
+  runOnJS,
+  useAnimatedProps,
+  useAnimatedStyle,
+  interpolate,
+  Extrapolation,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { BlurView } from 'expo-blur';
@@ -37,10 +43,7 @@ export interface AppBottomSheetRef {
 type ContentMode = 'view' | 'scroll' | 'flatlist' | 'auto';
 
 export interface AppBottomSheetProps
-  extends Omit<
-    BottomSheetModalProps,
-    'children' | 'ref' | 'index'
-  > {
+  extends Omit<BottomSheetModalProps, 'children' | 'ref' | 'index'> {
   children?: React.ReactNode;
   initialIndex?: number;
   enableBackdropClose?: boolean;
@@ -99,28 +102,57 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       },
     });
 
-    const CustomBackdrop = ({ animatedIndex, style }: BottomSheetBackdropProps) => {
+    const CustomBackdrop = ({
+      animatedIndex,
+      style,
+    }: BottomSheetBackdropProps) => {
       const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
-      
-      const animatedProps = useAnimatedProps(() => {
-        const intensity = interpolate(
+
+      // const animatedProps = useAnimatedProps(() => {
+      //   const intensity = interpolate(
+      //     animatedIndex.value,
+      //     [-1, 0],
+      //     [0, 10], // Maximum blur intensity to make text completely unreadable
+      //     Extrapolation.CLAMP,
+      //   );
+
+      //   return {
+      //     intensity: Math.max(intensity, 0), 
+      //   };
+      // }, []);
+
+      const animatedOverlayStyle = useAnimatedStyle(() => {
+        const opacity = interpolate(
           animatedIndex.value,
           [-1, 0],
-          [0, 20],
-          Extrapolation.CLAMP
+          [0, 1], 
+          Extrapolation.CLAMP,
         );
-        
+
         return {
-          intensity,
+          opacity,
         };
       });
 
       return (
         <>
           <AnimatedBlurView
-            animatedProps={animatedProps}
+            // animatedProps={animatedProps}
             tint={dark ? 'dark' : 'light'}
             style={[StyleSheet.absoluteFillObject, style]}
+            experimentalBlurMethod='dimezisBlurView'
+            intensity={0.5} 
+          />
+          <Animated.View
+            style={[
+              StyleSheet.absoluteFillObject,
+              {
+                backgroundColor: dark
+                  ? 'rgba(0, 0, 0, 0.5)'
+                  : 'rgba(0, 0, 0, 0.3)',
+              },
+              animatedOverlayStyle, 
+            ]}
           />
           <Pressable
             style={[StyleSheet.absoluteFillObject]}
@@ -216,6 +248,10 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
         keyboardBehavior='interactive'
         keyboardBlurBehavior='restore'
         android_keyboardInputMode='adjustResize'
+        animationConfigs={{
+          duration: 300,
+        }}
+        // animateOnMount={true}
         {...rest}
       >
         {renderContent}
