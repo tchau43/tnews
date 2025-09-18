@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, ScrollView, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import { KeyboardAvoidingView, KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
@@ -14,6 +14,7 @@ import Button from '@/components/common/Button/Button';
 import { FontSize } from '@/theme/fonts';
 import { useTranslation } from 'react-i18next';
 import { Gender } from '@/features/account/personal-data/types/gender';
+import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
 
 type PersonalDataForm = {
   fullName: string;
@@ -27,6 +28,7 @@ export default function PersonalDataScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
   const insets = useSafeAreaInsets();
+  const { scrollProps } = useKeyboardAwareScroll();
 
   const { control, handleSubmit, setValue, watch } = useForm<PersonalDataForm>({
     defaultValues: {
@@ -50,12 +52,9 @@ export default function PersonalDataScreen() {
   };
 
   return (
+    <KeyboardAwareScrollView {...scrollProps} style={{ flex: 1, backgroundColor: colors.surface }}>
     <Box flex={1} bgColor={colors.surface} pb={insets.bottom}>
-      <Box backgroundColor={colors.surface} flex={1}>
-        <KeyboardAvoidingView
-          behavior="padding"
-          style={{ flex: 1 }}
-        >
+        <Box backgroundColor={colors.surface} flex={1}>
           <ScrollView
             keyboardDismissMode='on-drag'
             keyboardShouldPersistTaps='handled'
@@ -154,9 +153,9 @@ export default function PersonalDataScreen() {
               }}
             />
           </Box>
-        </KeyboardAvoidingView>
+        </Box>
       </Box>
-    </Box>
+    </KeyboardAwareScrollView>
   );
 }
 
