@@ -17,6 +17,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import KeyboardView from '@/components/common/KeyboardView';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { useDiscordAuth } from '@/features/auth/hooks/useDiscordAuth';
+import PasswordInput from '@/features/auth/components/PasswordInput';
 
 export default function RegisterScreen() {
   const insets = useSafeAreaInsets();
@@ -25,30 +28,93 @@ export default function RegisterScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { t } = useTranslation('auth');
+  const { registerMutation, clearError, isRegisterLoading } = useAuth();
+
+  const {
+    loginWithDiscord,
+    isUrlLoading: discordLoading,
+    urlError: discordError,
+  } = useDiscordAuth();
+
   const authSchema = z
     .object({
       email: z.email(t('error.emailError')),
-      password: z.string().min(6, t('error.passwordError')),
-      confirmPassword: z.string().min(6, t('error.passwordError')),
+      password: z
+        .string()
+        .min(8, t('error.passwordError'))
+        .refine(v => /^(?=.*[A-Z]).+$/g.test(v), {
+          message: t('error.passwordUppercase'),
+        })
+        .refine(v => /^(?=.*[0-9]).+$/g.test(v), {
+          message: t('error.passwordDigit'),
+        })
+        .refine(v => /^(?=.*[^a-zA-Z0-9]).+$/g.test(v), {
+          message: t('error.passwordSymbol'),
+        }),
+      confirmPassword: z.string().min(8, t('error.confirmPasswordError')),
     })
     .refine(data => data.password === data.confirmPassword, {
-      message: t('error.confirmPasswordError'),
+      message: t('error.passwordsNotMatch'),
       path: ['confirmPassword'],
     });
+
   const {
     control,
     handleSubmit,
     formState: { errors },
+    setError,
+    clearErrors,
   } = useForm({
     resolver: zodResolver(authSchema),
     defaultValues: { email: '', password: '', confirmPassword: '' },
     mode: 'onBlur',
   });
 
+  const onSubmit = async (data: {
+  email: string;
+  password: string;
+  confirmPassword: string;
+}) => {
+  clearErrors();
+  clearError();
+
+  const { confirmPassword, ...payload } = data;
+
+  try {
+    await registerMutation.mutateAsync(payload);
+  } catch (error: any) {
+    const errorField: 'email' | 'password' = error.message.toLowerCase().includes('email') ? 'email' : 'password';
+    
+    setError(errorField, {
+      type: 'manual',
+      message: error.message,
+    });
+  }
+};
+
+  const handleDiscordRegister = async () => {
+    try {
+      await loginWithDiscord();
+    } catch (error: any) {
+      console.error(error);
+    }
+  };
+
+  const handleInputFocus = (
+    fieldName: 'email' | 'password' | 'confirmPassword',
+  ) => {
+    clearErrors(fieldName);
+    if (fieldName === 'email' || fieldName === 'password') {
+      clearError();
+    }
+  };
+
+  const isLoading = isRegisterLoading || discordLoading;
+
   return (
     <KeyboardView style={{ flex: 1 }}>
       <Box flex={1} bgColor={colors.surface} pt={insets.top}>
-        <Box mt={16} mb={10} px={24} backgroundColor={colors.surface}>
+        <Box mt={32} mb={10} px={24} flex={1} backgroundColor={colors.surface}>
           <Box height={40}>
             <Text fontSize={24} fontWeight='bold'>
               {t('login.signup.title')}
@@ -68,7 +134,7 @@ export default function RegisterScreen() {
           backgroundColor={colors.background}
           flex={1}
         >
-          <Box justifyContent='space-between'>
+          <Box>
             <Input
               as={TextField}
               control={control}
@@ -82,68 +148,51 @@ export default function RegisterScreen() {
               textContentType='emailAddress'
               error={errors.email?.message}
               innerInputWrapper={{ borderRadius: 10, marginTop: 6 }}
+              onFocus={() => handleInputFocus('email')}
+              editable={!isLoading}
             />
-            <Input
-              as={TextField}
+            <PasswordInput
               control={control}
               name='password'
               label={t('login.signup.password')}
               placeholder={t('login.signup.yourPassword')}
               error={errors.password?.message}
-              innerInputWrapper={{
-                borderRadius: 10,
-                marginTop: 6,
-              }}
-              secureTextEntry={!showPassword}
-              right={
-                <TouchableOpacity onPress={() => setShowPassword(v => !v)}>
-                  <Ionicons
-                    name={showPassword ? 'eye-outline' : 'eye-off-outline'}
-                    size={20}
-                    color={colors.text}
-                  />
-                </TouchableOpacity>
-              }
+              onFocus={() => handleInputFocus('password')}
+              editable={!isLoading}
+              autoComplete='new-password'
+              textContentType='newPassword'
             />
 
-            <Input
-              as={TextField}
+            <PasswordInput
               control={control}
               name='confirmPassword'
               label={t('login.signup.confirmPassword')}
               placeholder={t('login.signup.yourPassword')}
               error={errors.confirmPassword?.message}
-              innerInputWrapper={{
-                borderRadius: 10,
-                marginTop: 6,
-              }}
-              secureTextEntry={!showConfirmPassword}
-              right={
-                <TouchableOpacity
-                  onPress={() => setShowConfirmPassword(v => !v)}
-                >
-                  <Ionicons
-                    name={
-                      showConfirmPassword ? 'eye-outline' : 'eye-off-outline'
-                    }
-                    size={20}
-                    color={colors.text}
-                  />
-                </TouchableOpacity>
-              }
+              onFocus={() => handleInputFocus('confirmPassword')}
+              editable={!isLoading}
+              autoComplete='new-password'
+              textContentType='newPassword'
             />
           </Box>
 
           <Box mt={40}>
             <Button
-              text={t('login.signup.register')}
+              text={
+                isRegisterLoading
+                  ? t('creating_account')
+                  : t('login.signup.register')
+              }
               variant='primary'
               rounded
+              loading={isRegisterLoading}
+              disabled={isLoading}
               textStyle={{
                 fontSize: 16,
                 fontWeight: '600',
-                paddingVertical: 3,
+                paddingVertical: 4,
               }}
+              onPress={handleSubmit(onSubmit)}
             />
           </Box>
 
@@ -157,13 +206,13 @@ export default function RegisterScreen() {
               justifyContent='center'
             >
               <TouchableOpacity onPress={() => {}}>
-                <Text color={colors.palette.blue[500]} fontWeight='semibold'>
+                <Text color={colors.primary} fontWeight='semibold'>
                   {t('login.signup.termsAndConditions')}{' '}
                 </Text>
               </TouchableOpacity>
               <Text fontSize={FontSize.MEDIUM}>{t('login.signup.and')}</Text>
               <TouchableOpacity onPress={() => {}}>
-                <Text color={colors.palette.blue[500]} fontWeight='semibold'>
+                <Text color={colors.primary} fontWeight='semibold'>
                   {' '}
                   {t('login.signup.privacyPolicy')}
                 </Text>
@@ -205,34 +254,52 @@ export default function RegisterScreen() {
                   width: '100%',
                   justifyContent: 'center',
                   marginTop: 4,
+                  opacity: isLoading ? 0.6 : 1,
                 }}
                 activeOpacity={0.8}
-                onPress={() => {
-                  router.push('/');
-                }}
+                onPress={handleDiscordRegister}
               >
                 <Box style={{ marginRight: 10 }}>
                   <DiscordIcon />
                 </Box>
                 <Text fontSize={16} fontWeight='semibold'>
-                  {t('login.continueWithDiscord')}
+                  {discordLoading
+                    ? t('connecting')
+                    : t('login.continueWithDiscord')}
                 </Text>
               </TouchableOpacity>
             </Box>
+
+            {/* Discord Error Display */}
+            {discordError && (
+              <Box mt={12} px={16}>
+                <Text fontSize={12} color={colors.palette.red[500]}>
+                  {discordError.message || t('error.discordLoginFailed')}
+                </Text>
+              </Box>
+            )}
           </Box>
 
+          {/* Login Link */}
           <Box
             alignItems='center'
             mb={6}
             flexDirection='row'
             justifyContent='center'
             gap={4}
+            flex={1}
           >
             <Text fontSize={14} color={colors.textSecondary}>
               {t('login.signup.alreadyHaveAccount')}{' '}
             </Text>
-            <TouchableOpacity onPress={() => router.replace('/login')}>
-              <Text fontSize={14} color={colors.primary} fontWeight='semibold'>
+            <TouchableOpacity
+              onPress={() => router.replace('/(auth)/login')}
+            >
+              <Text
+                fontSize={14}
+                color={isLoading ? colors.textSecondary : colors.primary}
+                fontWeight='semibold'
+              >
                 {t('login.signup.login')}
               </Text>
             </TouchableOpacity>
