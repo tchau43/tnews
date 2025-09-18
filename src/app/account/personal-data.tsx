@@ -11,66 +11,32 @@ import { DateField } from '@/features/account/personal-data/components/DateField
 import { GenderField } from '@/features/account/personal-data/components/GenderField';
 import { PhoneField } from '@/features/account/personal-data/components/PhoneField';
 import { usePatchUserProfile } from '@/features/account/personal-data/hooks/usePatchUserProfile';
-import { GetParamsPatchUser } from '@/features/account/personal-data/types';
-import { Gender } from '@/features/account/personal-data/types/gender';
-import { FontSize } from '@/theme/fonts';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
-import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Gender } from '@/features/account/personal-data/types/gender';
 import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
-
-type PersonalDataForm = {
-  fullName: string;
-  phoneNumber: string;
-  email: string;
-  dateOfBirth: string;
-  dateFormat: string;
-  gender: Gender;
-  avatar: string;
-};
 
 export default function PersonalDataScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
   const insets = useSafeAreaInsets();
   const { scrollProps } = useKeyboardAwareScroll();
+  const { user } = useAuth();
 
-  const { control, setValue, watch } = useForm<PersonalDataForm>({
-    defaultValues: {
-      fullName: 'John Doe',
-      phoneNumber: '123 456 ',
-      email: 'johndoe@example.com',
-      dateOfBirth: 'December 22, 1987',
-      gender: Gender.MALE,
-      avatar: 'https://via.placeholder.com/160/808080/FFFFFF?text=JD',
-      dateFormat: '1987-12-22',
-    },
-  });
-
-  const genderValue = watch('gender');
-  const dateOfBirthValue = watch('dateOfBirth');
-
-  const { mutate: changeUserProfle } = usePatchUserProfile();
-
-  const handleSubmit = () => {
-    const patchData = {
-      name: watch('fullName'),
-      phone: watch('phoneNumber'),
-      avatar: watch('avatar'),
-      email: watch('email'),
-      dateOfBirth: watch('dateFormat'),
-      gender: watch('gender').toLowerCase() as GetParamsPatchUser['gender'],
-    };
-    console.log('run');
-    changeUserProfle(patchData, {
-      onSuccess: () => console.log('Success'),
-    });
-    console.log('🚀🚀🚀🚀🚀🚀🚀🚀 ~ onSubmit ~ patchData:', patchData);
-  };
-
-  const avatarValue = watch('avatar');
+  const {
+    control,
+    genderValue,
+    dateOfBirthValue,
+    avatarValue,
+    handleDateChange,
+    handleGenderChange,
+    handleSubmit,
+    isButtonDisabled,
+    isButtonLoading,
+    fieldErrors,
+  } = usePatchUserProfile(user!);
 
   return (
     <KeyboardAwareScrollView
@@ -103,28 +69,28 @@ export default function PersonalDataScreen() {
             <Input
               as={TextField}
               control={control}
-              name='fullName'
+              error={fieldErrors.name}
+              name='name'
               label={t('labels.fullName')}
               placeholder={t('placeholders.fullName')}
               innerInputWrapper={{
                 backgroundColor: colors.background,
-                // marginTop: -16,
                 borderRadius: 12,
               }}
             />
 
-            <PhoneField control={control} name='phoneNumber'/>
+            <PhoneField control={control} name='phone' />
 
             <Input
               as={TextField}
               control={control}
               name='email'
+              error={fieldErrors.email}
               label={t('labels.email')}
               placeholder={t('placeholders.email')}
               keyboardType='email-address'
               innerInputWrapper={{
                 backgroundColor: colors.background,
-                // marginTop: -16,
                 borderRadius: 12,
               }}
             />
@@ -132,14 +98,7 @@ export default function PersonalDataScreen() {
             <DateField
               value={dateOfBirthValue}
               label={t('labels.dateOfBirth')}
-              onChange={(date, date2) => {
-                setValue('dateFormat', date2);
-                setValue('dateOfBirth', date, {
-                  shouldDirty: true,
-                  shouldTouch: true,
-                  shouldValidate: true,
-                });
-              }}
+              onChange={handleDateChange}
             />
 
             <GenderField

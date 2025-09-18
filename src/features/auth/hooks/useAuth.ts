@@ -7,9 +7,9 @@ import {
   getAccessToken,
   clearAllAuth,
 } from '@/storage/authStorage';
-import type { User } from '@/types/api';
 import { useTranslation } from 'react-i18next';
 import { authAPI, type LoginRequest, type RegisterRequest, type AuthData } from '@/features/auth/api/authAPI';
+import type { User } from '@/types/user';
 
 const useUserQuery = () => {
   return useQuery({

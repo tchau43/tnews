@@ -6,10 +6,10 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import { useTranslation } from 'react-i18next';
-import { Gender } from '../types/gender';
 import BottomSheet, {
   type AppBottomSheetRef,
 } from '@/components/common/BottomSheet/BottomSheet';
+import { Gender } from '@/types/user';
 
 export interface GenderFieldProps {
   value?: Gender;
@@ -32,8 +32,10 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
         accessibilityHint={t('labels.gender')}
         onPress={() => {
           if (__DEV__) {
-            // eslint-disable-next-line no-console
-            console.log('[GenderField] open pressed. hasRef =', !!sheetRef.current);
+            console.log(
+              '[GenderField] open pressed. hasRef =',
+              !!sheetRef.current,
+            );
           }
           sheetRef.current?.present();
         }}
