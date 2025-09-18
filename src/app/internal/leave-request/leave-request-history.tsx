@@ -14,10 +14,10 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { TIME_FILTERS } from '@/features/leave-request/types/types';
 import type { Status, TimeFilter } from '@/features/leave-request/types/types';
-import { useLeaveRequestsQuery } from '@/features/leave-request/hooks/useLeaveRequests';
 import StatusTabBar from '@/features/leave-request/components/StatusTabBar';
 import TimeFilterButton from '@/features/leave-request/components/TimeFilterButton';
 import LeaveRequestItem from '@/features/leave-request/components/LeaveRequestItem';
+import { useLeaveRequestsQuery } from '@/features/leave-request/hooks/useLeaveRequests';
 
 const LeaveRequestHistory = () => {
   const { width } = useWindowDimensions();
@@ -26,13 +26,15 @@ const LeaveRequestHistory = () => {
   const { t } = useTranslation('leaveRequest');
 
   const [selectedTimeFilter, setSelectedTimeFilter] =
-    React.useState<TimeFilter>(TIME_FILTERS['thisMonth']);
+    React.useState<TimeFilter>('this_month');
 
   const flatListRef = useRef<FlatList>(null);
 
   const scrollX = useSharedValue(0);
 
-  const { data = [] } = useLeaveRequestsQuery({ time: selectedTimeFilter });
+  const { data, isPending } = useLeaveRequestsQuery({
+    filter: TIME_FILTERS[selectedTimeFilter],
+  });
 
   const groupedData: Record<Status, typeof data> = {
     approved: data.filter(item => item.status === 'approved'),

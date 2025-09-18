@@ -7,22 +7,21 @@ import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity } from 'react-native';
 import { TIME_FILTERS } from '../types/types';
-import type { TimeFilterKey } from '../types/types';
+import type { TimeFilter } from '../types/types';
 
 const TimeFilterRadioButton = ({
   time,
   isSelected,
   onSelect,
 }: {
-  time: TimeFilterKey;
+  time: TimeFilter;
   isSelected: boolean;
-  onSelect: (time: TimeFilterKey) => void;
+  onSelect: (time: TimeFilter) => void;
 }) => {
   const { t } = useTranslation('leaveRequest');
   const { colors } = useTheme();
 
-  const times = Object.values(TIME_FILTERS);
-  const isLast = time === 'thisYear';
+  const isLast = time === 'this_year';
 
   const handleSelect = () => {
     onSelect(time);

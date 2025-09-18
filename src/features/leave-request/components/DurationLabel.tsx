@@ -5,13 +5,13 @@ import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import type { Duration } from '../types/types';
+import { LeaveType } from '../types/types';
 
-const DurationLabel = ({ duration }: { duration: Duration }) => {
+const TypeLabel = ({ type }: { type: LeaveType }) => {
   const { colors } = useTheme();
   const { t } = useTranslation('leaveRequest', { keyPrefix: 'historyScreen' });
 
-  const colorMap = useMemo<Record<Duration, { bg: string; text: string }>>(
+  const colorMap = useMemo<Record<LeaveType, { bg: string; text: string }>>(
     () => ({
       morning: {
         bg: colors.palette.sky[0],
@@ -21,7 +21,7 @@ const DurationLabel = ({ duration }: { duration: Duration }) => {
         bg: colors.palette.warning[0],
         text: colors.palette.warning[100],
       },
-      allDay: {
+      all_day: {
         bg: colors.palette.error[0],
         text: colors.palette.error[100],
       },
@@ -29,7 +29,7 @@ const DurationLabel = ({ duration }: { duration: Duration }) => {
     [colors.palette],
   );
 
-  const { bg, text } = colorMap[duration];
+  const { bg, text } = colorMap[type];
 
   return (
     <Box
@@ -40,10 +40,10 @@ const DurationLabel = ({ duration }: { duration: Duration }) => {
       alignSelf='flex-start'
     >
       <Text color={text} fontSize={FontSize.SMALL}>
-        {t(`${duration}`)}
+        {t(`types.${type}`)}
       </Text>
     </Box>
   );
 };
 
-export default DurationLabel;
+export default TypeLabel;

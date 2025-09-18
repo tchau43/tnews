@@ -9,12 +9,26 @@ import { useTheme } from '@react-navigation/native';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
+import { useDeleteLeaveRequestsMutation } from '../hooks/useDeleteLeaveRequest';
 
-const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
-  const { t } = useTranslation('leaveRequest');
+const DeleteButton = ({ leaveRequestId }: { leaveRequestId: string }) => {
+  const { t } = useTranslation('leaveRequest', { keyPrefix: 'historyScreen' });
   const { colors } = useTheme();
 
   const [confirmModalVisible, setConfirmModalVisible] = useState(false);
+
+  const { mutate: deleteRequest, isPending } = useDeleteLeaveRequestsMutation();
+
+  const handleDelete = useCallback(() => {
+    deleteRequest(leaveRequestId, {
+      onSuccess: () => {
+        setConfirmModalVisible(false);
+      },
+      onError: err => {
+        console.log('Xóa thất bại', err.message);
+      },
+    });
+  }, [leaveRequestId]);
 
   const handleKeep = useCallback(() => {
     setConfirmModalVisible(false);
@@ -24,14 +38,9 @@ const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
     setConfirmModalVisible(false);
   }, []);
 
-  const handleDelete = useCallback(() => {
-    onDelete();
-    setConfirmModalVisible(false);
-  }, [onDelete]);
-
   return (
     <Box>
-      <Box width={'100%'}>
+      <Box>
         <TouchableOpacity onPress={() => setConfirmModalVisible(true)}>
           <Box
             border={1}
@@ -75,7 +84,7 @@ const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
               fontSize={FontSize.EXTRA_LARGE}
               style={{ marginTop: 24 }}
             >
-              {t('historyScreen.cancelThisRequest')}
+              {t('cancelThisRequest')}
             </Text>
 
             <Text
@@ -84,12 +93,12 @@ const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
               color={colors.textSecondary}
               align='center'
             >
-              {t('historyScreen.warning')}
+              {t('warning')}
             </Text>
 
             <Box width={'100%'} mt={24}>
               <Button
-                text={t('historyScreen.keep')}
+                text={t('keep')}
                 variant={'primary'}
                 textStyle={{
                   fontWeight: 'semibold',
@@ -114,7 +123,7 @@ const DeleteButton = ({ onDelete }: { onDelete: () => void }) => {
                   fontWeight: 'semibold',
                   fontSize: FontSize.MEDIUM,
                 }}
-                text={t('historyScreen.cancelRequest')}
+                text={isPending ? `${t('loading')}...` : t('cancelRequest')}
                 onPress={handleDelete}
               />
             </Box>

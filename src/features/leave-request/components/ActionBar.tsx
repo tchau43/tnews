@@ -6,6 +6,8 @@ import { BorderRadius } from '@/theme/borderRadius';
 import PenLinearIcon from '@/assets/icons/PenLinearIcon';
 import DeleteButton from './DeleteButton';
 import StatusLabel from './StatusLabel';
+import { useDeleteLeaveRequestsMutation } from '../hooks/useDeleteLeaveRequest';
+import { useCallback } from 'react';
 
 const ActionBar = ({ item }: { item: LeaveRequest }) => {
   const { colors } = useTheme();
@@ -27,7 +29,7 @@ const ActionBar = ({ item }: { item: LeaveRequest }) => {
           </Box>
         </TouchableOpacity>
 
-        <DeleteButton onDelete={() => {}} />
+        <DeleteButton leaveRequestId={item.id} />
       </Box>
     );
   }

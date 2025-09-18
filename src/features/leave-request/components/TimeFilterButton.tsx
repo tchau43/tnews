@@ -4,7 +4,7 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { TIME_FILTERS, TimeFilterKey } from '../types/types';
+import { TIME_FILTERS, TimeFilter } from '../types/types';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Button from '@/components/common/Button';
 import { FontSize } from '@/theme/fonts';
@@ -16,15 +16,15 @@ const TimeFilterButton = ({
   value,
   onChange,
 }: {
-  value: TimeFilterKey;
-  onChange: (timeFilter: TimeFilterKey) => void;
+  value: TimeFilter;
+  onChange: (TimeFilter: TimeFilter) => void;
 }) => {
-  const { t } = useTranslation('leaveRequest');
+  const { t } = useTranslation('leaveRequest', { keyPrefix: 'historyScreen' });
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const bottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const [tempValue, setTempValue] = useState<TimeFilterKey>('thisMonth');
+  const [tempValue, setTempValue] = useState<TimeFilter>('this_month');
 
   const openSheet = useCallback(() => bottomSheetRef.current?.present(), []);
 
@@ -33,7 +33,7 @@ const TimeFilterButton = ({
   }, []);
 
   const handleReset = () => {
-    onChange('thisMonth');
+    onChange('this_month');
     bottomSheetRef.current?.close();
   };
   const handleApply = () => {
@@ -50,7 +50,7 @@ const TimeFilterButton = ({
       <Button
         variant='text'
         icon={<FilterLeftIcon />}
-        text={t(`historyScreen.timeFilters.${value}`)}
+        text={t(`timeFilters.${value}`)}
         contentStyle={{
           backgroundColor: colors.background,
           borderWidth: 1,
@@ -78,7 +78,7 @@ const TimeFilterButton = ({
       >
         <Box px={24} pt={11} pb={insets.bottom}>
           <Box py={16}>
-            {(Object.keys(TIME_FILTERS) as TimeFilterKey[]).map(time => (
+            {(Object.keys(TIME_FILTERS) as TimeFilter[]).map(time => (
               <TimeFilterRadioButton
                 key={time}
                 time={time}
@@ -91,7 +91,7 @@ const TimeFilterButton = ({
           <Box flexDirection='row' gap={16} mt={24}>
             <Button
               variant='text'
-              text={t('historyScreen.reset')}
+              text={t('reset')}
               style={{ flex: 1 }}
               contentStyle={{
                 borderWidth: 1,
@@ -102,7 +102,7 @@ const TimeFilterButton = ({
             />
             <Button
               variant={'primary'}
-              text={t('historyScreen.apply')}
+              text={t('apply')}
               style={{ flex: 1 }}
               contentStyle={{
                 backgroundColor: colors.primary,

@@ -5,8 +5,9 @@ import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import type { LeaveRequest } from '../types/types';
-import DurationLabel from './DurationLabel';
 import ActionBar from './ActionBar';
+import TypeLabel from './DurationLabel';
+import { formatISOToLocalDate } from '../utils/date';
 
 const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
   const { colors } = useTheme();
@@ -29,7 +30,7 @@ const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
       <Box p={12}>
         <Box flexDirection='row' justifyContent='space-between'>
           <Box>
-            <DurationLabel duration={item.duration} />
+            <TypeLabel type={item.type} />
 
             <Text
               fontSize={FontSize.MEDIUM}
@@ -37,7 +38,7 @@ const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
               color={'#6B6B6B'}
               style={{ marginTop: 6 }}
             >
-              {`${item.startTime} - ${item.endTime}`}
+              {`${formatISOToLocalDate(item.validFrom)} - ${formatISOToLocalDate(item.validTo)}`}
             </Text>
           </Box>
 
