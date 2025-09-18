@@ -11,10 +11,17 @@ import { useCallback, useRef, useState } from 'react';
 import { Control, Controller, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity } from 'react-native';
+import { LeaveRequest, LeaveType } from '../types/types';
 
 interface LeaveTypeSelectorProps {
   control: Control<any>;
 }
+
+const LEAVE_TYPE_LABELS: Record<LeaveType, string> = {
+  morning: 'types.morning',
+  afternoon: 'types.afternoon',
+  all_day: 'types.all_day',
+};
 
 const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
   const { colors } = useTheme();
@@ -23,11 +30,7 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
   const leaveTypeValue = useWatch({ control, name: 'leaveType' });
   const [tempValue, setTempValue] = useState<string>(leaveTypeValue);
 
-  const LEAVE_TYPE_OPTIONS = [
-    t('createScreen.allDay'),
-    t('createScreen.morning'),
-    t('createScreen.afternoon'),
-  ];
+  const LEAVE_TYPE_OPTIONS: LeaveType[] = ['all_day', 'morning', 'afternoon'];
 
   const openSheet = useCallback(() => bottomSheetRef.current?.present(), []);
   const closeSheet = useCallback(() => {
@@ -51,7 +54,7 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
 
       <Controller
         control={control}
-        name='leaveType'
+        name='type'
         render={({ field: { value, onChange } }) => (
           <>
             <TouchableOpacity
@@ -74,7 +77,9 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
                 color={value ? colors.text : colors.placeholder}
                 style={{ flex: 1 }}
               >
-                {value || t('createScreen.placeholderLeaveType')}
+                {value
+                  ? t(`types.${value as LeaveType}`)
+                  : t('createScreen.placeholderLeaveType')}
               </Text>
               <ChevronDown size={20} color={colors.text} />
             </TouchableOpacity>
@@ -105,7 +110,7 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
                   <TouchableOpacity key={option} activeOpacity={0.7}>
                     <RadioButton
                       isSelected={option === tempValue}
-                      label={option}
+                      label={t(`types.${option}`)}
                       onPress={() => {
                         handleChangeTempValue(option);
                       }}

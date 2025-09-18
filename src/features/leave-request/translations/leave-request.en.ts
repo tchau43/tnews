@@ -6,17 +6,21 @@ export const leaveRequest = {
     title: 'Create leave request',
     warning:
       'This form goes to Teaser Fox. Don’t share passwords or sensitive info',
-    fromDate: 'From date',
-    toDate: 'To date',
+
     reason: 'Reason for leave request',
     placeholderLeaveType: 'All day/Morning/Afternoon',
     placeholderReason: 'Reason for leave request',
-    submit: 'Submit',
-    allDay: 'All day',
+    leaveType: 'Leave Type',
+  },
+  types: {
+    all_day: 'All day',
     morning: 'Morning',
     afternoon: 'Afternoon',
-    leaveType: 'Leave Type',
   },
   reset: 'Rest',
   apply: 'Apply',
+  loading: 'Loading',
+  submit: 'Submit',
+  fromDate: 'From date',
+  toDate: 'To date',
 };

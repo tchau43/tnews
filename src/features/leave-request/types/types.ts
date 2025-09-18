@@ -32,4 +32,4 @@ export const STATUS = {
 
 export type Status = keyof typeof STATUS;
 
-export type LeaveType = 'morning' | 'afternoon' | 'allDay';
+export type LeaveType = 'morning' | 'afternoon' | 'all_day';

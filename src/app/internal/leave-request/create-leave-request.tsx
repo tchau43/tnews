@@ -9,8 +9,7 @@ import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 import { useTranslation } from 'react-i18next';
 import TextAreaWithCounter from '@/components/common/TextField/TextAreaWithCounter';
 import { Ionicons } from '@expo/vector-icons';
-import KeyboardView from '@/components/common/KeyboardView/KeyboardView';
-import z from 'zod';
+import KeyboardView from '@/components/common/KeyboardView';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import LeaveTypeSelector from '@/features/leave-request/components/LeaveTypeSelector';
@@ -18,7 +17,11 @@ import { DatePicker } from '@/features/leave-request/components/DatePicker';
 import { FontSize } from '@/theme/fonts';
 
 import { useCreateLeaveRequestMutation } from '@/features/leave-request/hooks/useCreateLeaveRequest';
-import { CreateLeaveRequestForm, createLeaveRequestSchema } from '@/features/leave-request/types/schema';
+import {
+  CreateLeaveRequestForm,
+  createLeaveRequestSchema,
+} from '@/features/leave-request/types/schema';
+import { ActivityIndicator } from 'react-native';
 
 const CreateLeaveRequestScreen = () => {
   const router = useRouter();
@@ -45,6 +48,7 @@ const CreateLeaveRequestScreen = () => {
     useCreateLeaveRequestMutation();
 
   const onSubmit = (data: CreateLeaveRequestForm) => {
+    console.log('data: ', data);
     mutate(data, {
       onSuccess: result => {
         console.log('Request created:', result);
@@ -93,13 +97,13 @@ const CreateLeaveRequestScreen = () => {
             >
               <DatePicker
                 control={control}
-                label={t('createScreen.fromDate')}
+                label={t('fromDate')}
                 name='validFrom'
               />
 
               <DatePicker
                 control={control}
-                label={t('createScreen.toDate')}
+                label={t('toDate')}
                 name='validTo'
               />
 
@@ -135,14 +139,22 @@ const CreateLeaveRequestScreen = () => {
           </Box>
 
           <Button
-            text={t('createScreen.submit')}
+            text={isPending ? t('loading') : t('submit')}
+            icon={
+              isPending ? (
+                <ActivityIndicator
+                  size='small'
+                  color={colors.palette.white}
+                  style={{ marginRight: 8 }}
+                />
+              ) : undefined
+            }
             variant='primary'
             rounded
-            disabled={!isValid}
+            disabled={!isValid || isPending}
             contentStyle={{
-              backgroundColor: !isValid
-                ? colors.primaryVariant
-                : colors.primary,
+              backgroundColor:
+                !isValid || isPending ? colors.primaryVariant : colors.primary,
             }}
             textStyle={{
               fontSize: FontSize.LARGE,
