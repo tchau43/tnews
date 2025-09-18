@@ -77,7 +77,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
                 />
               </Box>
               <Text
-                fontSize={13}
+                fontSize={FontSize.SMALL}
                 fontWeight='semibold'
                 color={colors.textSecondary}
               >
@@ -86,13 +86,13 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
             </Box>
 
             <Box marginBottom={8}>
-              <Text numberOfLines={2} fontSize={16} fontWeight='bold'>
+              <Text numberOfLines={2} fontSize={FontSize.LARGE} fontWeight='bold'>
                 {item.content.trim()}
               </Text>
             </Box>
 
             <Box flexDirection='row' alignItems='center'>
-              <Text fontSize={12} color={colors.textSecondary}>
+              <Text fontSize={FontSize.SMALL} color={colors.textSecondary}>
                 {timeAgo(item.updatedAt)}
               </Text>
               <Box
@@ -102,7 +102,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
                 backgroundColor={colors.textSecondary}
                 marginX={6}
               />
-              <Text fontSize={12} color={colors.textSecondary}>
+              <Text fontSize={FontSize.SMALL} color={colors.textSecondary}>
                 {item.source}
               </Text>
             </Box>

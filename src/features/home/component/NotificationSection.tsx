@@ -4,6 +4,7 @@ import { Text } from '@/components/common/Text/Text';
 import type { NotificationItem as ApiNotificationItem } from '@/features/home/types';
 import { NotificationItemCard } from './NotificationCard';
 import { useTheme } from '@react-navigation/native';
+import { FontSize } from '@/theme/fonts';
 
 type Props = {
   title: string;
@@ -22,7 +23,7 @@ export const NotificationSection = memo(function NotificationSection({
   return (
     <Box marginBottom={28}>
       <Box marginBottom={16}>
-        <Text fontSize={14} fontWeight='medium' color={colors.timeText}>
+        <Text fontSize={FontSize.MEDIUM} fontWeight='medium' color={colors.textSecondary}>
           {title}
         </Text>
       </Box>
