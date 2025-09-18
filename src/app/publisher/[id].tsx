@@ -10,7 +10,6 @@ import { useGetPublisherDetail } from '@/features/author/hooks/useGetPublisherDe
 import PublisherItem from '@/features/author/components/PublisherItem';
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function PublisherDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -24,11 +23,10 @@ export default function PublisherDetail() {
     refetch: refetchPosts,
   } = useGetPosts(publisherData?.id);
   const { colors } = useTheme();
-  const { top } = useSafeAreaInsets();
   const { t } = useTranslation(['publisherDetail', 'post']);
 
   return (
-    <Box paddingTop={top} backgroundColor={colors.surface} flex={1}>
+    <Box backgroundColor={colors.surface} flex={1}>
       <Header title={publisherData ? publisherData?.name : ''} />
       <Box px={16} flex={1}>
         {isLoadingPublisher ? (
@@ -36,29 +34,29 @@ export default function PublisherDetail() {
             <ActivityIndicator size={'large'} color={colors.primary} />
           </Box>
         ) : publisherData ? (
-          <>
-            <PublisherItem {...publisherData} clickable={false} />
-            <FlatList
-              data={postsData ?? []}
-              keyExtractor={item => item.id}
-              renderItem={({ item }) => <PostItem {...item} />}
-              ListEmptyComponent={
-                isFetchingPosts || isPlaceholderData ? (
-                  <ActivityIndicator color={colors.primary} />
-                ) : (
-                  <Text color={colors.textSecondary}>
-                    {t('post:no_posts_yet')}
-                  </Text>
-                )
-              }
-              refreshControl={
-                <RefreshControl
-                  refreshing={isRefetchingPosts}
-                  onRefresh={refetchPosts}
-                />
-              }
-            />
-          </>
+          <FlatList
+            data={postsData ?? []}
+            keyExtractor={item => item.id}
+            renderItem={({ item }) => <PostItem {...item} />}
+            ListHeaderComponent={
+              <PublisherItem {...publisherData} clickable={false} />
+            }
+            ListEmptyComponent={
+              isFetchingPosts || isPlaceholderData ? (
+                <ActivityIndicator color={colors.primary} />
+              ) : (
+                <Text color={colors.textSecondary}>
+                  {t('post:no_posts_yet')}
+                </Text>
+              )
+            }
+            refreshControl={
+              <RefreshControl
+                refreshing={isRefetchingPosts}
+                onRefresh={refetchPosts}
+              />
+            }
+          />
         ) : (
           <Text color={colors.textSecondary}>
             {t('publisherDetail:no_publisher_found')}

@@ -32,7 +32,7 @@ export const MOCK_POSTS = [
     publisherId: MOCK_PUBLISHER_DETAIL.id,
     postImageUrl: 'https://i.im.ge/2025/09/06/nqMtK8.post3.jpeg',
     title: 'The Evolution of Sport: How Technology is Shaping the Future',
-    createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 7 * 30).toISOString(),
     readMins: 10,
   },
   {
@@ -50,5 +50,29 @@ export const MOCK_POSTS = [
     title: 'The Evolution of Sport: How Technology is Shaping the Future',
     createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
     readMins: 2,
+  },
+  {
+    id: 'p6',
+    publisherId: MOCK_PUBLISHER_DETAIL.id,
+    postImageUrl: 'https://i.im.ge/2025/09/06/nqM0cS.post2.jpeg',
+    title: 'The Evolution of Sport: How Technology is Shaping the Future',
+    createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
+    readMins: 8,
+  },
+  {
+    id: 'p7',
+    publisherId: MOCK_PUBLISHER_DETAIL.id,
+    postImageUrl: 'https://i.im.ge/2025/09/06/nqM0cS.post2.jpeg',
+    title: 'The Evolution of Sport: How Technology is Shaping the Future',
+    createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
+    readMins: 20,
+  },
+  {
+    id: 'p8',
+    publisherId: MOCK_PUBLISHER_DETAIL.id,
+    postImageUrl: 'https://i.im.ge/2025/09/06/nqM0cS.post2.jpeg',
+    title: 'The Evolution of Sport: How Technology is Shaping the Future',
+    createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
+    readMins: 5,
   },
 ] as const satisfies readonly Post[];
