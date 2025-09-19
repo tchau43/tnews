@@ -7,19 +7,19 @@ import { useAuth } from '@/features/auth/hooks/useAuth';
 import { getGreetingByTime } from '@/utils/date';
 import { useTranslation } from 'react-i18next';
 import { FontSize } from '@/theme/fonts';
+import { useRouter } from 'expo-router';
 
 type HeaderProps = {
   onPressNotification?: () => void;
   hasNotification?: boolean;
 };
 
-export const HeaderHome: React.FC<HeaderProps> = ({
-  onPressNotification,
-}) => {
+export const HeaderHome: React.FC<HeaderProps> = () => {
   const { colors } = useTheme();
   const { user } = useAuth();
   const { t } = useTranslation('home');
-  
+  const router = useRouter();
+
   return (
     <Box
       flexDirection='row'
@@ -29,18 +29,26 @@ export const HeaderHome: React.FC<HeaderProps> = ({
       mb={5}
     >
       <Box>
-        <Text fontSize={20} fontWeight='semibold' color={colors.text}>
+        <Text
+          fontSize={FontSize.EXTRA_EXTRA_LARGE}
+          fontWeight='semibold'
+          color={colors.text}
+        >
           {t(getGreetingByTime())}
         </Text>
         {user?.name && (
-          <Text fontSize={14} fontWeight='normal'>
+          <Text
+            fontSize={FontSize.MEDIUM}
+            fontWeight='normal'
+            color={colors.textSecondary}
+          >
             {user.name}
           </Text>
         )}
       </Box>
       {user && (
         <Box
-          onPress={onPressNotification}
+          onPress={() => router.push('/notification')}
           accessibilityRole='button'
           accessibilityLabel='Notifications'
           accessibilityHint='Opens notifications'
