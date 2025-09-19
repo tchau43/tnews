@@ -3,14 +3,14 @@ import type { FC } from 'react';
 import VerifiedBadgeIcon from '@/assets/icons/svg/VerifiedBadgeIcon';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import { Image, StyleSheet } from 'react-native';
+import { Image, ImageSourcePropType, StyleSheet } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 
 type SuggestedCreatorItemProps = {
   id: string;
   name: string;
-  avatar: string;
+  avatar: ImageSourcePropType;
   username: string;
 };
 
@@ -36,7 +36,7 @@ const SuggestedCreatorItem: FC<SuggestedCreatorItemProps> = ({
       accessibilityLabel={`Open ${name}'s author page`}
       hitSlop={8}
     >
-      <Image source={{ uri: avatar }} style={styles.creatorAvatar} />
+      <Image source={avatar} style={styles.creatorAvatar} />
 
       <Box flexDirection='row' gap={2} alignItems='center' mt={8}>
         <Text fontSize={14} fontWeight='medium'>
