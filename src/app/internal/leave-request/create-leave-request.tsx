@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useTheme } from '@react-navigation/native';
@@ -21,12 +21,15 @@ import {
   createLeaveRequestSchema,
 } from '@/features/leave-request/types/schema';
 import { ActivityIndicator, StyleSheet } from 'react-native';
+import SimpleModal from '@/components/modal/SimpleModal';
+import CheckCircle from '@/assets/icons/svg/CheckCircle';
 
 const CreateLeaveRequestScreen = () => {
   const router = useRouter();
   const { colors } = useTheme();
   const { t } = useTranslation('leaveRequest');
   const insets = useSafeAreaInsets();
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
 
   const {
     control,
@@ -47,10 +50,10 @@ const CreateLeaveRequestScreen = () => {
     useCreateLeaveRequestMutation();
 
   const onSubmit = (data: CreateLeaveRequestForm) => {
-    console.log('data: ', data);
     mutate(data, {
       onSuccess: result => {
         console.log('Request created:', result);
+        setShowSuccessModal(true);
       },
       onError: err => {
         console.error('Error creating leave request:', err.message);
@@ -149,6 +152,7 @@ const CreateLeaveRequestScreen = () => {
               ) : undefined
             }
             variant='primary'
+            loading={isPending}
             rounded
             disabled={!isValid || isPending}
             contentStyle={{
@@ -163,6 +167,38 @@ const CreateLeaveRequestScreen = () => {
             onPress={handleSubmit(onSubmit)}
           />
         </Box>
+
+        <SimpleModal
+          header={t('submitSuccessHeader', {
+            defaultValue: 'Form Submitted Successfully',
+          })}
+          visible={showSuccessModal}
+          handleClose={() => setShowSuccessModal(false)}
+          handlePressButton={() => {
+            setShowSuccessModal(false);
+            router.replace('/internal/(tabs)/requests');
+          }}
+          buttonText={t('createScreen.viewSubmissionHistory')}
+          secondaryButtonText={t('createScreen.backtoHome')}
+          onPressSecondaryButton={() => setShowSuccessModal(false)}
+          contentText={t('createScreen.successSubmitSubtitle')}
+          primaryButtonProps={{}}
+          headerIcon={
+            <Box
+              width={80}
+              height={80}
+              borderRadius={80}
+              alignItems='center'
+              justifyContent='center'
+              borderColor={colors.palette.success[100]}
+              bgColor={colors.palette.success[0]}
+              borderWidth={2}
+            >
+              {/* <GreenSuccess size={33.33} color={colors.palette.success[100]} /> */}
+              <CheckCircle />
+            </Box>
+          }
+        />
       </Box>
     </KeyboardView>
   );
