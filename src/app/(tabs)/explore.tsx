@@ -19,6 +19,7 @@ const ExploreScreen = () => {
   const [searchText, setSearchText] = useState('');
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  
 
   const inputRef = useRef<TextInput>(null);
   const router = useRouter();

@@ -2,27 +2,42 @@ import SearchIcon from '@/assets/icons/svg/SearchIcon';
 import { Header } from '@/components/common/Header/Header';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import UnlockFeaturesModal from '@/components/modal/UnlockFeaturesModal';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import NewsCard from '@/features/saved/components/NewsCard';
 import { useBookmarks } from '@/features/saved/hooks/useBookmarks';
 import { useSearchNewsMutation } from '@/features/saved/hooks/useSearchNewsMutation';
 import { BookmarkCardItem, toBookmarkCardItem } from '@/features/saved/types';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
-import { useLocalSearchParams } from 'expo-router';
-import React, { useCallback, useRef, useState } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet, TextInput } from 'react-native';
+import {
+  ActivityIndicator,
+  ImageBackground,
+  StyleSheet,
+  TextInput,
+} from 'react-native';
 import { FlatList } from 'react-native-gesture-handler';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const SearchNewsScreen = () => {
   const { t } = useTranslation('saved');
-
+  const [showUnlockModal, setShowUnlockModal] = useState(false);
+  const { user } = useAuth();
   const { searchText: initSearchText } = useLocalSearchParams<{
     searchText?: string;
   }>();
   const [searchText, setSearchText] = useState(initSearchText);
   const [inputSearchText, setInputSearchText] = useState('');
   const { colors } = useTheme();
+
+  useEffect(() => {
+    if (!user) {
+      setShowUnlockModal(true);
+    }
+  }, [user]);
 
   const {
     data: bookmarkData,
@@ -34,6 +49,10 @@ const SearchNewsScreen = () => {
     limit: 10,
   });
 
+  const handleCloseModal = () => {
+    setShowUnlockModal(false);
+  };
+  const { top } = useSafeAreaInsets();
   const itemNewsCard: BookmarkCardItem[] =
     bookmarkData?.data.map((item, index) => toBookmarkCardItem(item)) || [];
 
@@ -41,6 +60,7 @@ const SearchNewsScreen = () => {
   const { mutate, data: searchedNews, isPending } = useSearchNewsMutation();
   const [query, setQuery] = useState('');
   const [dataInput, setDataInput] = useState('');
+  const router = useRouter();
 
   const handleSearch = useCallback(() => {
     const q = query.trim();
@@ -49,6 +69,24 @@ const SearchNewsScreen = () => {
   }, []);
 
   // }, [searchText, mutate]);
+
+  if (!user) {
+    return (
+      <Box flex={1} paddingTop={top}>
+        <Header showBackButton={false} title={t('saved')} showMore={false} />
+        <ImageBackground
+          source={require('@/assets/images/NoAuth.png')}
+          style={{ width: '100%', height: 308 }}
+        />
+        <UnlockFeaturesModal
+          visible={showUnlockModal}
+          onClose={handleCloseModal}
+          onSignIn={() => router.push('/(auth)/login')}
+          onMaybeLater={() => router.push('/')}
+        />
+      </Box>
+    );
+  }
 
   if (isLoading) {
     return (

@@ -10,4 +10,8 @@ export const home = {
   noData: 'No Data',
   loading: 'Loading',
   error: 'Error',
+  unlock: 'Unlock more features',
+  unlockSubTitle: 'To access this feature, please sign in to your account',
+  signIn: 'Sign In',
+  later: 'Maybe later',
 };

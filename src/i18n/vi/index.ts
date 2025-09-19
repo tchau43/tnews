@@ -6,6 +6,7 @@ import { termAndConditions } from '@/features/account/termAndConditions/translat
 import { post } from '@/features/author/translation/post.vi';
 import { publisherDetail } from '@/features/author/translation/publisherDetail.vi';
 import { explore } from '@/features/explore/translations/explore.vi';
+import { home } from '@/features/home/translation/home.vi';
 import { newsdetails } from '@/features/news/translations/newsdetails.vi';
 import { publishers } from '@/features/publishers/translation/publishers.vi';
 import { saved } from '@/features/saved/translations/saved.vi';
@@ -72,4 +73,5 @@ export const vi = {
   post,
   newsdetails,
   saved,
+  home
 };

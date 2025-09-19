@@ -72,54 +72,55 @@ export default function PersonalDataScreen() {
                 backgroundColor={colors.border}
               >
                 <Image
-                  source={{ uri: avatarValue }}
+                  source={{
+                    uri: 'https://via.placeholder.com/160/808080/FFFFFF?text=JD',
+                  }}
                   style={styles.avatar}
                   resizeMode='cover'
                 />
               </Box>
             </Box>
-          </Box>
 
-          <Input
-            as={TextField}
-            control={control}
-            name='fullName'
-            label={t('labels.fullName')}
-            placeholder={t('placeholders.fullName')}
-            innerInputWrapper={{
-              backgroundColor: colors.background,
-              // marginTop: -16,
-              borderRadius: 12,
-            }}
-          />
+            <Input
+              as={TextField}
+              control={control}
+              name='fullName'
+              label={t('labels.fullName')}
+              placeholder={t('placeholders.fullName')}
+              innerInputWrapper={{
+                backgroundColor: colors.background,
+                // marginTop: -16,
+                borderRadius: 12,
+              }}
+            />
 
-          <PhoneField control={control} name='phoneNumber' />
+            <PhoneField control={control} name='phoneNumber' />
 
-          <Input
-            as={TextField}
-            control={control}
-            name='email'
-            label={t('labels.email')}
-            placeholder={t('placeholders.email')}
-            keyboardType='email-address'
-            innerInputWrapper={{
-              backgroundColor: colors.background,
-              // marginTop: -16,
-              borderRadius: 12,
-            }}
-          />
+            <Input
+              as={TextField}
+              control={control}
+              name='email'
+              label={t('labels.email')}
+              placeholder={t('placeholders.email')}
+              keyboardType='email-address'
+              innerInputWrapper={{
+                backgroundColor: colors.background,
+                // marginTop: -16,
+                borderRadius: 12,
+              }}
+            />
 
-          <DateField
-            value={dateOfBirthValue}
-            label={t('labels.dateOfBirth')}
-            onChange={date => {
-              setValue('dateOfBirth', date, {
-                shouldDirty: true,
-                shouldTouch: true,
-                shouldValidate: true,
-              });
-            }}
-          />
+            <DateField
+              value={dateOfBirthValue}
+              label={t('labels.dateOfBirth')}
+              onChange={date => {
+                setValue('dateOfBirth', date, {
+                  shouldDirty: true,
+                  shouldTouch: true,
+                  shouldValidate: true,
+                });
+              }}
+            />
 
             <GenderField
               value={genderValue}

@@ -8,4 +8,8 @@ export const home = {
   noData: 'Không có dữ liệu',
   loading: 'Đang tải dữ liệu',
   error: 'Có lỗi xảy ra',
+  unlock: 'Mở khóa',
+  unlockSubTitle: 'Để sử dụng tính năng này, vui lòng đăng nhập vào tài khoản của bạn',
+  signIn: 'Đăng nhập',
+  later: 'Để sau',
 };
