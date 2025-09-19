@@ -39,6 +39,7 @@ export default function PublisherItem(props: PublisherDetail) {
             <Image
               source={props.avatar}
               style={{ width: 56, height: 56, borderRadius: 28 }}
+              accessibilityRole='image'
               accessibilityLabel={`${props.name} avatar`}
             />
 

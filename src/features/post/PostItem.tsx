@@ -20,13 +20,14 @@ export default function PostItem(props: Post) {
           style={{ width: 80, height: 80, borderRadius: 8 }}
           accessibilityLabel={`${props.title} post`}
         />
-        <Box flex={1} ml={12}>
+        <Box flex={1} ml={14}>
           <Text
             numberOfLines={2}
             ellipsizeMode='tail'
-            style={{ flexShrink: 1, fontWeight: 500 }}
+            style={{ flexShrink: 1 }}
             color={colors.text}
             fontSize={FontSize.MEDIUM}
+            fontWeight='medium'
           >
             {props.title}
           </Text>

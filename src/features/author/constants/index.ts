@@ -24,7 +24,7 @@ export const MOCK_POSTS = [
     id: 'p2',
     publisherId: MOCK_PUBLISHER_DETAIL.id,
     postImage: require('@/assets/images/post2.jpg'),
-    title: 'Why Sport Psychology is Crucial for Elite Athletes \' Success',
+    title: "Why Sport Psychology is Crucial for Elite Athletes ' Success",
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 7 * 3).toISOString(),
     readMins: 3,
   },
@@ -41,7 +41,8 @@ export const MOCK_POSTS = [
     id: 'p4',
     publisherId: MOCK_PUBLISHER_DETAIL.id,
     postImage: require('@/assets/images/post3.jpg'),
-    title: 'The Evolution of Sport: How Technology is Shaping the Future',
+    title:
+      'Sport and Society: How Major Events Impact Global Culture and Shape Identities, Economies, and International Relations Across Diverse Communities',
     createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
     readMins: 15,
   },
