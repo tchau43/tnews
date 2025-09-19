@@ -150,8 +150,8 @@ const IndexScreen = () => {
           overflow='hidden'
           height={scaledHeightDown}
           alignItems='center'
-          paddingTop={58 * scale}
-          paddingX={25 * scale}
+          paddingTop={90}
+          paddingX={16}
           width={Math.min(containerWidth, 365)}
         >
           <Box position='absolute' bottom={0} width={'100%'} alignItems='center'>
