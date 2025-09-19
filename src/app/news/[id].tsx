@@ -282,22 +282,26 @@ const NewsDetailsContent = ({ id }: Props) => {
   };
 
   const onShare = async () => {
-    try {
-      const result = await Share.share({
-        message: `Check out this news: ${newsData?.title || 'News Article'}`,
-        url: newsData?.url || 'https://example.com',
-        title: newsData?.title || 'News Article',
-      });
+    if (user?.id !== undefined) {
+      try {
+        const result = await Share.share({
+          message: `Check out this news: ${newsData?.title || 'News Article'}`,
+          url: newsData?.url || 'https://example.com',
+          title: newsData?.title || 'News Article',
+        });
 
-      if (result.action === Share.sharedAction) {
-        if (result.activityType) {
-        } else {
+        if (result.action === Share.sharedAction) {
+          if (result.activityType) {
+          } else {
+          }
+        } else if (result.action === Share.dismissedAction) {
         }
-      } else if (result.action === Share.dismissedAction) {
+        setShowMenu(false);
+      } catch (error: any) {
+        Alert.alert('Error', error.message);
       }
-      setShowMenu(false);
-    } catch (error: any) {
-      Alert.alert('Error', error.message);
+    } else {
+      setShowModalLogin(true);
     }
   };
 
