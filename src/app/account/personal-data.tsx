@@ -25,6 +25,7 @@ export default function PersonalDataScreen() {
   const insets = useSafeAreaInsets();
   const { scrollProps } = useKeyboardAwareScroll();
   const { user } = useAuth();
+  console.log(user);
 
   const {
     control,
