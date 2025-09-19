@@ -11,6 +11,10 @@ export const leaveRequest = {
     placeholderLeaveType: 'All day/Morning/Afternoon',
     placeholderReason: 'Reason for leave request',
     leaveType: 'Leave Type',
+    successSubmit: 'Form Submitted Successfully',
+    successSubmitSubtitle: 'Your information has been received.',
+    viewSubmissionHistory: 'View Submission History',
+    cancelRequest: 'Cancel Request',
   },
   types: {
     all_day: 'All day',

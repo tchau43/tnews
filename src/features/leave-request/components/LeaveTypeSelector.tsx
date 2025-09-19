@@ -11,23 +11,17 @@ import { useCallback, useRef, useState } from 'react';
 import { Control, Controller, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity } from 'react-native';
-import { LeaveRequest, LeaveType } from '../types/types';
+import { LeaveType } from '../types/types';
 
 interface LeaveTypeSelectorProps {
   control: Control<any>;
 }
 
-const LEAVE_TYPE_LABELS: Record<LeaveType, string> = {
-  morning: 'types.morning',
-  afternoon: 'types.afternoon',
-  all_day: 'types.all_day',
-};
-
 const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
   const { colors } = useTheme();
   const { t } = useTranslation('leaveRequest');
   const bottomSheetRef = useRef<BottomSheetModal>(null);
-  const leaveTypeValue = useWatch({ control, name: 'leaveType' });
+  const leaveTypeValue = useWatch({ control, name: 'type' });
   const [tempValue, setTempValue] = useState<string>(leaveTypeValue);
 
   const LEAVE_TYPE_OPTIONS: LeaveType[] = ['all_day', 'morning', 'afternoon'];
