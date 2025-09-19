@@ -1,3 +1,5 @@
+import type { ImageSourcePropType } from 'react-native';
+
 export type ExploreThemeBg = '#FFFFFF' | '#0D0D12';
 export type ExploreThemeColor = 'light' | 'dark';
 export type ExploreThemeSocial = 'light' | 'dark';
@@ -16,3 +18,10 @@ export interface INews {
   comments: any[];
   reactions: any[];
 }
+
+export type SuggestedPublisher = {
+  id: string;
+  avatar: ImageSourcePropType;
+  name: string;
+  tag: string;
+};
