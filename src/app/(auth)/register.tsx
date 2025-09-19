@@ -122,12 +122,12 @@ export default function RegisterScreen() {
           backgroundColor={colors.surface}
         >
           <Box height={40}>
-            <Text fontSize={24} fontWeight='bold'>
+            <Text fontSize={FontSize.TITLE} fontWeight='bold'>
               {t('login.signup.title')}
             </Text>
           </Box>
           <Box height={48}>
-            <Text fontSize={14}>{t('login.signup.description')}</Text>
+            <Text fontSize={FontSize.MEDIUM}>{t('login.signup.description')}</Text>
           </Box>
         </Box>
 
@@ -302,7 +302,7 @@ export default function RegisterScreen() {
             backgroundColor={colors.background}
             pb={insets.bottom + 6}
           >
-            <Text fontSize={14} color={colors.textSecondary}>
+            <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
               {t('login.signup.alreadyHaveAccount')}{' '}
             </Text>
             <TouchableOpacity onPress={() => router.replace('/(auth)/login')}>

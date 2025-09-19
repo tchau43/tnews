@@ -65,6 +65,7 @@ export const colors = {
     50: '#EDEFF0',
     20: '#F8F9F9',
   },
+  greyBorder: '#EFEFEF',
   white: '#FFFFFF',
   whiteTransparent: 'rgba(255, 255, 255, 0)',
   yellow: {

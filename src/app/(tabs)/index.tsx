@@ -9,6 +9,7 @@ import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSecti
 import { useRecentNews } from '@/features/home/hooks/useRecentNews';
 import { useTrendingNews } from '@/features/home/hooks/useTrendingNews';
 import type { INews } from '@/features/news/types/type';
+import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
@@ -43,6 +44,7 @@ const HomeScreen = () => {
   const handleNavigatePostDetail = useCallback(
     (item: INews) => {
       if (!item?.id) return;
+      console.log('🚀 ~ HomeScreen ~ item?.id:', item?.id);
 
       router.push(`/news/${item.id}`);
     },
@@ -76,8 +78,9 @@ const HomeScreen = () => {
             value={query}
             onChangeText={setQuery}
             placeholder={t('search')}
-            placeholderTextColor={colors.textSecondary}
+            placeholderTextColor={colors.text}
             style={[styles.searchInput, { height: 52, color: colors.text }]}
+            selectionColor={colors.text}
             onSubmitEditing={handleSearch}
           />
         </Box>
@@ -117,7 +120,7 @@ const HomeScreen = () => {
 const styles = StyleSheet.create({
   searchInput: {
     flex: 1,
-    fontSize: 16,
+    fontSize: FontSize.LARGE,
     paddingVertical: 0,
     marginLeft: 8,
   },

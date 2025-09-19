@@ -26,15 +26,14 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
   return (
     <Box
+      mx={24}
       flexDirection='row'
       alignItems='center'
       backgroundColor={colors.background}
       borderRadius={40}
       px={16}
-      py={16}
-      // borderWidth={1}
-      // borderColor={colors.border}
       style={containerStyle}
+      h={52}
     >
       <Search01
         size={28}

@@ -1,4 +1,5 @@
-// src/theme/fonts.ts
+import { normalize } from '@/utils/responsiveFontSize';
+
 export const fonts = {
   Inter: {
     Light: 'Inter-Light',
@@ -62,12 +63,14 @@ export const fonts = {
   },
 } as const;
 
-export enum FontSize {
-  EXTRA_SMALL = 10,
-  SMALL = 12,
-  MEDIUM = 14,
-  LARGE = 16,
-  EXTRA_LARGE = 18,
-  EXTRA_EXTRA_LARGE = 20,
-  HUGE = 24,
-}
+export const FontSize = {
+  EXTRA_SMALL: normalize(10),
+  SMALL: normalize(12),
+  MEDIUM: normalize(14),
+  LARGE: normalize(16),
+  EXTRA_LARGE: normalize(18),
+  EXTRA_EXTRA_LARGE: normalize(20),
+  TITLE: normalize(24),
+  HEADING: normalize(28),
+  DISPLAY: normalize(32),
+} as const;

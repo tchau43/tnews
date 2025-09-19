@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   View,
   ScrollView,
+  StyleSheet,
 } from 'react-native';
 import { Calendar } from 'react-native-calendars';
 import { useTheme } from '@react-navigation/native';
@@ -14,6 +15,8 @@ import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft } from '@/assets/icons/ChevronLeft';
+import { BlurView } from 'expo-blur';
+import Reanimated, { useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
 
 export interface DatePickerModalProps {
   visible: boolean;
@@ -33,13 +36,14 @@ export function DatePickerModal({
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
   const { width } = Dimensions.get('window');
-  // Initialize với selectedDate nếu có, không thì dùng ngày hiện tại
   const [currentDate, setCurrentDate] = useState(() => {
     if (selectedDate) {
       return selectedDate;
     }
     return new Date().toISOString().split('T')[0];
   });
+
+  const AnimatedBlurView = Reanimated.createAnimatedComponent(BlurView);
   
   // Force re-render state
   const [forceRender, setForceRender] = useState(0);
@@ -50,7 +54,6 @@ export function DatePickerModal({
 
   const today = new Date().toISOString().split('T')[0];
 
-  // Update currentDate khi selectedDate thay đổi (khi modal mở)
   useEffect(() => {
     console.log(
       '[DatePickerModal] Effect triggered - visible:',
@@ -107,22 +110,11 @@ export function DatePickerModal({
       }
     }
     
-    console.log('[DatePicker] new year:', newYear, 'new month:', newMonth);
-    
-    // Tạo ngày đầu tháng mới để tránh lỗi khi tháng cũ có nhiều ngày hơn tháng mới
     const newDate = new Date(newYear, newMonth, 1);
-    const newDateString = newDate.toISOString().split('T')[0];
-    
-    console.log('[DatePicker] newDate object:', newDate);
-    console.log('[DatePicker] newDate.toISOString():', newDate.toISOString());
-    console.log('[DatePicker] setting new currentDate to:', newDateString);
-    
-    // Đảm bảo format đúng YYYY-MM-DD
     const formattedDate = `${newYear}-${String(newMonth + 1).padStart(2, '0')}-01`;
-    console.log('[DatePicker] formatted date:', formattedDate);
     
     setCurrentDate(formattedDate);
-    setForceRender(prev => prev + 1); // Force re-render
+    setForceRender(prev => prev + 1); 
   };
 
   const getCurrentMonthYear = () => {
@@ -145,7 +137,6 @@ export function DatePickerModal({
   const generateYears = () => {
     const currentYear = new Date().getFullYear();
     const years = [];
-    // Chỉ từ năm hiện tại trở về trước
     for (let year = currentYear; year >= currentYear - 100; year--) {
       years.push(year);
     }
@@ -153,16 +144,23 @@ export function DatePickerModal({
   };
 
   const scrollToCurrentYear = (scrollViewRef: any) => {
-    // Vì năm hiện tại luôn ở đầu danh sách, scroll về top
     if (scrollViewRef) {
       setTimeout(() => {
         scrollViewRef.scrollTo({
-          y: 0, // Năm hiện tại ở đầu danh sách
+          y: 0, 
           animated: true,
         });
       }, 100);
     }
   };
+
+  const blur = useSharedValue(0);
+
+  useEffect(() => {
+    blur.value = withTiming(visible ? 2 : 0, { duration: 200 });
+  }, [visible]);
+
+  const animatedProps = useAnimatedProps(() => ({ intensity: blur.value }));
 
   return (
     <Modal
@@ -174,13 +172,25 @@ export function DatePickerModal({
       <Pressable 
         style={{
           flex: 1,
-          backgroundColor: colors.overlay,
+          backgroundColor: 'transparent',
           justifyContent: 'center',
           alignItems: 'center',
-          paddingHorizontal: 20,
+          paddingHorizontal: 0,
         }} 
         onPress={onClose}
       >
+        {/* Blur overlay that fills the screen */}
+        <AnimatedBlurView
+          animatedProps={animatedProps}
+          tint='dark'
+          style={StyleSheet.absoluteFillObject}
+          pointerEvents='none'
+        />
+        {/* Dim background at 50% black on top of blur */}
+        <Box
+          pointerEvents='none'
+          style={[StyleSheet.absoluteFillObject, { backgroundColor: 'rgba(0,0,0,0.5)' }]}
+        />
         <Pressable
           style={{
             backgroundColor: colors.card,
@@ -191,8 +201,8 @@ export function DatePickerModal({
             shadowRadius: 10,
             elevation: 8,
             overflow: 'hidden',
-            width: width * 0.9, 
-            maxWidth: 360,
+            width: width < 500 ? width - 32 : 500,
+            paddingHorizontal: 8,
           }}
           onPress={e => e.stopPropagation()}
         >
@@ -205,7 +215,7 @@ export function DatePickerModal({
             borderRadius={8}
             paddingTop={16}
             paddingY={12}
-            marginX={16}
+            marginX={10}
             marginBottom={8}  
             zIndex={1}            
           >
@@ -240,14 +250,14 @@ export function DatePickerModal({
                 onPress={() => navigateMonth('prev')}
                 style={{ padding: 4 }}
               >
-                <ChevronLeft size={20} color={colors.text} />
+                <ChevronLeft size={24} color={colors.text} />
               </TouchableOpacity>
               <TouchableOpacity 
                 onPress={() => navigateMonth('next')}
                 style={{ padding: 4 }}
               >
                 <ChevronLeft 
-                  size={20} 
+                  size={24} 
                   color={colors.text} 
                   style={{ transform: [{ rotate: '180deg' }] }} 
                 />
@@ -264,13 +274,14 @@ export function DatePickerModal({
               // paddingX={16}
               backgroundColor={colors.background}
               zIndex={1}
+              marginTop={-12}
           >
             {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((day, index) => (
               <Text 
                 key={index}
                 style={{
                   fontSize: 13,
-                  color: colors.textSecondary,
+                  color: colors.palette.greyscale[200],
                   fontWeight: '500',
                   textAlign: 'center',
                   flex: 1,
@@ -287,7 +298,7 @@ export function DatePickerModal({
             current={currentDate}
             onDayPress={handleDayPress}
             onMonthChange={(month: any) => {
-              console.log('[DatePicker] Month changed to:', month.dateString);
+              // console.log('[DatePicker] Month changed to:', month.dateString);
               // Chỉ cập nhật nếu tháng thực sự thay đổi
               if (month.dateString !== currentDate) {
                 setCurrentDate(month.dateString);
@@ -304,17 +315,15 @@ export function DatePickerModal({
                   }
                 : {}
             }
-            maxDate={maxDate || today}
-            firstDay={0} // 0 = Sunday, đúng với ảnh
-            enableSwipeMonths={false} // Tắt swipe để dùng custom navigation
-            disableMonthChange={false} // Cho phép month change để có thể nhảy đến tháng đúng
+            maxDate={maxDate}
+            firstDay={0} 
+            enableSwipeMonths={false} 
+            disableMonthChange={false}
             style={{
               borderRadius: 16,
-              // paddingTop: -32,
               height: 310,
               marginTop: -24,
             }}
-            // Theme inline
             theme={{
               backgroundColor: colors.background,
               calendarBackground: colors.background,
@@ -330,9 +339,9 @@ export function DatePickerModal({
               disabledArrowColor: 'transparent',
               monthTextColor: 'transparent',
               indicatorColor: colors.primary,
-              textDayFontSize: 17,
+              textDayFontSize: FontSize.EXTRA_LARGE,
               textMonthFontSize: 1,
-              textDayHeaderFontSize: 13,
+              textDayHeaderFontSize: FontSize.MEDIUM,
             }}
             hideArrows={true}
             hideExtraDays={true}
@@ -341,8 +350,7 @@ export function DatePickerModal({
           />
         </Pressable>
       </Pressable>
-      
-      {/* Year Picker Modal */}
+
       {showYearPicker && (
         <Modal
           visible={showYearPicker}
@@ -371,7 +379,7 @@ export function DatePickerModal({
             >
               <Text 
                 style={{
-                  fontSize: 18,
+                  fontSize: FontSize.EXTRA_LARGE,
                   fontWeight: 'bold',
                   color: colors.text,
                   textAlign: 'center',
@@ -405,7 +413,7 @@ export function DatePickerModal({
                   >
                     <Text
                       style={{
-                        fontSize: 16,
+                        fontSize: FontSize.LARGE,
                         color: year === getCurrentYear() ? colors.onPrimary : colors.text,
                         textAlign: 'center',
                         fontWeight: year === getCurrentYear() ? 'bold' : 'normal',

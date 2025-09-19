@@ -86,7 +86,7 @@ export default function Onboarding() {
       })}
 
       <Text
-        fontSize={FontSize.HUGE}
+        fontSize={FontSize.TITLE}
         fontWeight='bold'
         align='center'
         style={{ marginTop: 47 , paddingHorizontal: 24 }}
@@ -95,7 +95,6 @@ export default function Onboarding() {
       </Text>
 
       <Text
-        color={colors.textSecondary}
         fontSize={FontSize.MEDIUM}
         align='center'
         style={{ marginTop: 16, paddingHorizontal: 24 }}
@@ -153,7 +152,7 @@ export default function Onboarding() {
 
       <Box flexDirection='row' mt={24} px={24} justifyContent='flex-end'>
         <TouchableOpacity onPress={handleSkip}>
-          <Text fontSize={14} fontWeight='bold' color={colors.primary}>
+          <Text fontSize={FontSize.MEDIUM} fontWeight='bold' color={colors.primary}>
             {t('skip')}
           </Text>
         </TouchableOpacity>
@@ -185,7 +184,7 @@ export default function Onboarding() {
           textStyle={{
             color: colors.palette.greyscale[0],
             paddingVertical: 4,
-            fontSize: 16,
+            fontSize: FontSize.LARGE,
           }}
         />
       </Box>

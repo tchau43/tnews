@@ -46,7 +46,7 @@ export default function GetStarted() {
       >
         <Box>
           <Text
-            fontSize={FontSize.HUGE}
+            fontSize={FontSize.TITLE}
             align='center'
             fontWeight='bold'
             style={{
@@ -56,7 +56,7 @@ export default function GetStarted() {
             {tStarted('title')}
           </Text>
 
-          <Text fontSize={FontSize.MEDIUM} align='center' color={colors.textSecondary}>
+          <Text fontSize={FontSize.MEDIUM} align='center'  color={colors.textSecondary}>
             {tStarted('description')}
           </Text>
         </Box>
@@ -71,7 +71,7 @@ export default function GetStarted() {
             rounded
             textStyle={{
               paddingVertical: 4,
-              fontSize: 16,
+              fontSize: FontSize.LARGE,
             }}
           />
 
@@ -86,7 +86,7 @@ export default function GetStarted() {
               textStyle={{
                 color: colors.primary,
                 paddingVertical: 4,
-                fontSize: 16,
+                fontSize: FontSize.LARGE,
               }}
             />
           </Box>
@@ -102,7 +102,7 @@ export default function GetStarted() {
               textStyle={{
                 color: colors.primary,
                 paddingVertical: 4,
-                fontSize: 16,
+                fontSize: FontSize.LARGE,
               }}
             />
           </Box>
