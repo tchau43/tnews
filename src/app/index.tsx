@@ -1,29 +1,58 @@
-import React, { useEffect } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'expo-router';
 import { useDeviceStore } from '@/store/deviceStore';
-import { Box } from '@/components/common/Layout/Box';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { getAccessToken } from '@/storage/authStorage';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 
 export default function Index() {
   const router = useRouter();
   const { hasSeenOnboarding } = useDeviceStore();
-  const { bottom } = useSafeAreaInsets();
+  const [isChecking, setIsChecking] = useState(true);
+  const { user, isLoading: userLoading } = useAuth();
+  const hasNavigated = useRef(false);
+
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (hasSeenOnboarding) {
-        router.replace('/get-started');
-      } else {
-        router.replace('/onboarding');
+    const checkAuthAndNavigate = async () => {
+      try {
+        if (userLoading) {
+          return;
+        }
+
+        if (hasNavigated.current) {
+          return;
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 300));
+
+        const accessToken = await getAccessToken();
+
+        hasNavigated.current = true;
+
+        if (!hasSeenOnboarding) {
+          router.replace('/onboarding');
+        } else if (accessToken && user) {
+          router.replace('/(tabs)');
+        } else {
+          router.replace('/get-started');
+        }
+      } catch (error) {
+        hasNavigated.current = true;
+        router.replace(hasSeenOnboarding ? '/get-started' : '/onboarding');
+      } finally {
+        setIsChecking(false);
       }
-    }, 100);
+    };
 
-    return () => clearTimeout(timer);
-  }, [hasSeenOnboarding, router]);
+    checkAuthAndNavigate();
+  }, [hasSeenOnboarding, router, user, userLoading]);
 
-  // Loading screen
-  return (
-    <Box flex={1} pb={bottom}>
-      <Box flex={1} justifyContent='center' alignItems='center'></Box>
-    </Box>
-  );
+  useEffect(() => {
+    hasNavigated.current = false;
+  }, [user]);
+
+  if (isChecking || userLoading) {
+    return null;
+  }
+
+  return null;
 }

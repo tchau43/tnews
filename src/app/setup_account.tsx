@@ -34,6 +34,15 @@ export default function OnboardingPager() {
     },
   ).current;
 
+  const goBack = useCallback(() => {
+    if (activeIndex > 0) {
+      listRef.current?.scrollToIndex({
+        index: activeIndex - 1,
+        animated: true,
+      });
+    }
+  }, [activeIndex]);
+
   const goNext = useCallback(() => {
     if (activeIndex < total - 1) {
       listRef.current?.scrollToIndex({
@@ -109,7 +118,7 @@ export default function OnboardingPager() {
         pagingEnabled
         bounces={false}
         showsHorizontalScrollIndicator={false}
-        renderItem={({ item }) => <ScreenItem item={item} />}
+        renderItem={({ item }) => <ScreenItem item={item} goBack={goBack} />}
         getItemLayout={(_, index) => ({
           length: width,
           offset: width * index,

@@ -33,7 +33,7 @@ export const setupAccount = {
   },
   country: {
     welcome: 'Welcome',
-    title: 'Tell us about yourself',
+    title: 'Tell us a bit about yourself',
     subTitle:
       'Choose your country to help us show news and content relevant to your region.',
     country: 'Country',

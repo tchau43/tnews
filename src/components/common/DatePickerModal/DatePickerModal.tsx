@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   View,
   ScrollView,
+  StyleSheet,
 } from 'react-native';
 import { Calendar } from 'react-native-calendars';
 import { useTheme } from '@react-navigation/native';
@@ -14,6 +15,8 @@ import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft } from '@/assets/icons/ChevronLeft';
+import { BlurView } from 'expo-blur';
+import Reanimated, { useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
 
 export interface DatePickerModalProps {
   visible: boolean;
@@ -39,6 +42,8 @@ export function DatePickerModal({
     }
     return new Date().toISOString().split('T')[0];
   });
+
+  const AnimatedBlurView = Reanimated.createAnimatedComponent(BlurView);
   
   // Force re-render state
   const [forceRender, setForceRender] = useState(0);
@@ -105,13 +110,11 @@ export function DatePickerModal({
       }
     }
     
-    // const newDate = new Date(newYear, newMonth, 1);
-    
-    // Đảm bảo format đúng YYYY-MM-DD
+    const newDate = new Date(newYear, newMonth, 1);
     const formattedDate = `${newYear}-${String(newMonth + 1).padStart(2, '0')}-01`;
     
     setCurrentDate(formattedDate);
-    setForceRender(prev => prev + 1); // Force re-render
+    setForceRender(prev => prev + 1); 
   };
 
   const getCurrentMonthYear = () => {
@@ -151,6 +154,14 @@ export function DatePickerModal({
     }
   };
 
+  const blur = useSharedValue(0);
+
+  useEffect(() => {
+    blur.value = withTiming(visible ? 2 : 0, { duration: 200 });
+  }, [visible]);
+
+  const animatedProps = useAnimatedProps(() => ({ intensity: blur.value }));
+
   return (
     <Modal
       visible={visible}
@@ -161,13 +172,25 @@ export function DatePickerModal({
       <Pressable 
         style={{
           flex: 1,
-          backgroundColor: colors.overlay,
+          backgroundColor: 'transparent',
           justifyContent: 'center',
           alignItems: 'center',
-          paddingHorizontal: 20,
+          paddingHorizontal: 0,
         }} 
         onPress={onClose}
       >
+        {/* Blur overlay that fills the screen */}
+        <AnimatedBlurView
+          animatedProps={animatedProps}
+          tint='dark'
+          style={StyleSheet.absoluteFillObject}
+          pointerEvents='none'
+        />
+        {/* Dim background at 50% black on top of blur */}
+        <Box
+          pointerEvents='none'
+          style={[StyleSheet.absoluteFillObject, { backgroundColor: 'rgba(0,0,0,0.5)' }]}
+        />
         <Pressable
           style={{
             backgroundColor: colors.card,
@@ -178,8 +201,7 @@ export function DatePickerModal({
             shadowRadius: 10,
             elevation: 8,
             overflow: 'hidden',
-            width: width * 0.9, 
-            maxWidth: 360,
+            width: width < 500 ? width - 32 : 500,
             paddingHorizontal: 8,
           }}
           onPress={e => e.stopPropagation()}
@@ -325,7 +347,7 @@ export function DatePickerModal({
           />
         </Pressable>
       </Pressable>
-      
+
       {showYearPicker && (
         <Modal
           visible={showYearPicker}

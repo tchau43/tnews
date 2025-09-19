@@ -6,17 +6,11 @@ import NewsCard from '@/features/saved/components/NewsCard';
 import { useBookmarks } from '@/features/saved/hooks/useBookmarks';
 import { useSearchNewsMutation } from '@/features/saved/hooks/useSearchNewsMutation';
 import { BookmarkCardItem, toBookmarkCardItem } from '@/features/saved/types';
-import { BorderRadius } from '@/theme/borderRadius';
 import { useTheme } from '@react-navigation/native';
 import { useLocalSearchParams } from 'expo-router';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  ActivityIndicator,
-  Platform,
-  StyleSheet,
-  TextInput,
-} from 'react-native';
+import { ActivityIndicator, StyleSheet, TextInput } from 'react-native';
 import { FlatList } from 'react-native-gesture-handler';
 
 const SearchNewsScreen = () => {
@@ -26,7 +20,7 @@ const SearchNewsScreen = () => {
     searchText?: string;
   }>();
   const [searchText, setSearchText] = useState(initSearchText);
-  const [inputSearchText, setInputSearchText] = useState(initSearchText);
+  const [inputSearchText, setInputSearchText] = useState('');
   const { colors } = useTheme();
 
   const {
@@ -38,28 +32,22 @@ const SearchNewsScreen = () => {
   } = useBookmarks({
     limit: 10,
   });
-  // console.log('🚀 ~ SearchNewsScreen ~ bookmarkData:', bookmarkData);
-
-  const allNews = bookmarkData || [];
-  // console.log(allNews);
 
   const itemNewsCard: BookmarkCardItem[] =
     bookmarkData?.data.map((item, index) => toBookmarkCardItem(item)) || [];
 
   const inputRef = useRef<TextInput>(null);
   const { mutate, data: searchedNews, isPending } = useSearchNewsMutation();
+  const [query, setQuery] = useState('');
+  const [dataInput, setDataInput] = useState('');
 
   const handleSearch = useCallback(() => {
-    const q = inputSearchText?.trim();
-    if (!q || q === searchText) return;
-    setSearchText(q.toLowerCase());
-  }, [inputSearchText, searchText]);
+    const q = query.trim();
 
-  useEffect(() => {
-    if (searchText?.trim()) {
-      mutate({ searchText: searchText.toLowerCase() });
-    }
-  }, [searchText, mutate]);
+    if (!q) return;
+  }, []);
+
+  // }, [searchText, mutate]);
 
   if (isLoading) {
     return (
@@ -77,7 +65,7 @@ const SearchNewsScreen = () => {
     return (
       <Box style={{ flex: 1, backgroundColor: colors.surface }}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />
-        <Box flex={1} justifyContent='center' alignItems='center' px={24}>
+        <Box flex={1} justifyContent='center' alignItems='center' px={40}>
           <Text>Error loading bookmarks: {error.message}</Text>
         </Box>
       </Box>
@@ -93,29 +81,19 @@ const SearchNewsScreen = () => {
         <Box
           flexDirection='row'
           alignItems='center'
-          px={16}
-          py={8}
+          backgroundColor={colors.card}
+          borderRadius={24}
+          paddingX={16}
           marginY={10}
-          backgroundColor={colors.background}
-          borderRadius={BorderRadius.FULL}
-          onPress={() => inputRef.current?.focus()}
         >
-          <Box onPress={() => inputRef.current?.focus()}>
-            <SearchIcon />
-          </Box>
+          <SearchIcon color={colors.textSecondary} size={18} />
           <TextInput
-            ref={inputRef}
-            style={[
-              { paddingHorizontal: 8 },
-              Platform.OS === 'ios' && {
-                paddingVertical: 16,
-              },
-              styles.input,
-            ]}
+            value={query}
+            onChangeText={setQuery}
             placeholder={t('search')}
             placeholderTextColor={colors.text}
-            value={inputSearchText}
-            onChangeText={setInputSearchText}
+            style={[styles.searchInput, { height: 52, color: colors.text }]}
+            selectionColor={colors.text}
             onSubmitEditing={handleSearch}
           />
         </Box>
@@ -139,6 +117,15 @@ const SearchNewsScreen = () => {
 export default SearchNewsScreen;
 
 const styles = StyleSheet.create({
+  searchInput: {
+    flex: 1,
+    fontSize: 16,
+    paddingVertical: 0,
+    marginLeft: 8,
+  },
+  scrollContainer: {
+    gap: 12,
+  },
   input: {
     fontSize: 14,
   },
