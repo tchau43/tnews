@@ -46,6 +46,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import RenderHtml from 'react-native-render-html';
+import { FontSize } from '@/theme/fonts';
 
 const NewsDetailsScreen = () => {
   const { id, bookmarkId } = useLocalSearchParams<{
@@ -458,7 +459,7 @@ const NewsDetailsContent = ({ id }: Props) => {
                   />
                   <Box mr={8}>
                     <NewsDetailText
-                      fontSize={16}
+                      fontSize={FontSize.LARGE}
                       fontWeight='bold'
                       color={colors.text}
                     >
@@ -468,7 +469,7 @@ const NewsDetailsContent = ({ id }: Props) => {
                 </Box>
                 <Box>
                   <NewsDetailText
-                    fontSize={27}
+                    fontSize={FontSize.HEADING}
                     fontWeight='bold'
                     color={colors.text}
                   >

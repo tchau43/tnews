@@ -3,7 +3,8 @@ import { Box } from '@/components/common/Layout/Box';
 import TrendingCard from '@/features/home/component/TrendingCard';
 import { useTrendingNews } from '@/features/home/hooks/useTrendingNews';
 import { useTheme } from '@react-navigation/native';
-import React from 'react';
+import { useRouter } from 'expo-router';
+import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,8 +13,18 @@ const TrendingScreen = () => {
   const { t } = useTranslation('home');
   const { top } = useSafeAreaInsets();
   const { colors } = useTheme();
+  const router = useRouter();
 
   const { data: trendingNews } = useTrendingNews();
+
+  const handleNavigatePostDetail = useCallback(
+    (id: string) => {
+      if (!id) return;
+
+      router.push(`/news/${encodeURIComponent(id)}`);
+    },
+    [router],
+  );
 
   return (
     <Box flex={1} backgroundColor={colors.surface}>
@@ -22,7 +33,12 @@ const TrendingScreen = () => {
         data={trendingNews ?? []}
         keyExtractor={item => item.id.toString()}
         renderItem={({ item, index }) => (
-          <TrendingCard item={item} rank index={index} />
+          <TrendingCard
+            item={item}
+            rank
+            index={index}
+            onPress={item => handleNavigatePostDetail(item.id)}
+          />
         )}
         contentContainerStyle={styles.content}
       />
