@@ -1,5 +1,7 @@
 export const home = {
-  greetings: 'Chào buổi sáng',
+  goodMorning: 'Chào buổi sáng!',
+  goodAfternoon: 'Chào buổi chiều!',
+  goodEvening: 'Chào buổi tối!',
   notification: 'Thông báo',
   recentNews: 'Tin mới',
   trendingNews: 'Tin nổi bật',
@@ -9,7 +11,17 @@ export const home = {
   loading: 'Đang tải dữ liệu',
   error: 'Có lỗi xảy ra',
   unlock: 'Mở khóa',
-  unlockSubTitle: 'Để sử dụng tính năng này, vui lòng đăng nhập vào tài khoản của bạn',
+  unlockSubTitle:
+    'Để sử dụng tính năng này, vui lòng đăng nhập vào tài khoản của bạn',
   signIn: 'Đăng nhập',
   later: 'Để sau',
+  daysAgo: 'ngày trước',
+  dayAgo: 'ngày trước',
+  weeksAgo: 'tuần trước',
+  weekAgo: 'tuần trước',
+  monthsAgo: 'tháng trước',
+  monthAgo: 'tháng trước',
+  yearsAgo: 'năm trước',
+  yearAgo: 'năm trước',
+  justNow: 'vừa xong',
 };

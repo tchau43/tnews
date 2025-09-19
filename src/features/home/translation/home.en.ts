@@ -14,4 +14,13 @@ export const home = {
   unlockSubTitle: 'To access this feature, please sign in to your account',
   signIn: 'Sign In',
   later: 'Maybe later',
+  daysAgo: 'days ago',
+  dayAgo: 'day ago',
+  weeksAgo: 'weeks ago',
+  weekAgo: 'week ago',
+  monthsAgo: 'months ago',
+  monthAgo: 'month ago',
+  yearsAgo: 'years ago',
+  yearAgo: 'year ago',
+  justNow: 'Just now',
 };

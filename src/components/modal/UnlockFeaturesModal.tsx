@@ -18,7 +18,6 @@ export default function UnlockFeaturesModal({
   onMaybeLater,
 }: UnlockFeaturesModalProps) {
   const { t } = useTranslation('home');
-  console.log(t('unlockSubTitle'));
   const ContentComponent = () => (
     <Box alignItems='center' gap={16} paddingY={8}>
       <Text fontSize={16} color='#666666' align='center'>

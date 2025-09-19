@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import React from 'react';
 import { ImageBackground, StyleSheet, TouchableOpacity } from 'react-native';
 import type { Post } from '../types';
-import { timeAgo } from '@/utils/date';
+import { useTimeAgo } from '../hooks/useTimeAgo';
 
 type Props = Post & {
   onPress?: (id: string) => void;
@@ -19,7 +19,7 @@ export const EventCard: React.FC<Props> = ({
 }) => {
   console.log('🚀 ~ EventCard ~ imageUrl:', imageUrl);
   const { colors } = useTheme();
-
+  const timeAgo = useTimeAgo();
   const onPressCard = (id: string) => {
     router.push(`/news/${id}`);
   };
