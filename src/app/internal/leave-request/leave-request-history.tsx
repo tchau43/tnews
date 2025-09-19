@@ -37,9 +37,9 @@ const LeaveRequestHistory = () => {
   });
 
   const groupedData: Record<Status, typeof data> = {
-    approved: data.filter(item => item.status === 'approved'),
-    pending: data.filter(item => item.status === 'pending'),
-    rejected: data.filter(item => item.status === 'rejected'),
+    approved: data?.filter(item => item.status === 'approved') || [],
+    pending: data?.filter(item => item.status === 'pending') || [],
+    rejected: data?.filter(item => item.status === 'rejected') || [],
   };
 
   const pages = (['pending', 'approved', 'rejected'] as Status[]).map(key => ({

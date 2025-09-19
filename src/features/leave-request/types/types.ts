@@ -2,15 +2,6 @@ import type { SearchParams } from '@/types/api';
 
 export type LeaveType = 'morning' | 'afternoon' | 'all_day';
 
-export const TIME_FILTERS = {
-  thisMonth: 'thisMonth',
-  lastMonth: 'lastMonth',
-  lastThreeMonths: 'lastThreeMonths',
-  thisYear: 'thisYear',
-} as const;
-
-export type TimeFilter = keyof typeof TIME_FILTERS;
-
 export const STATUS = {
   pending: 'pending',
   approved: 'approved',

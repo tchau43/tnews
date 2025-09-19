@@ -131,6 +131,7 @@ export const en = {
     day_other: '{{count}} days ago',
   },
   post,
+  leaveRequest,
 };
 
 export default en;
