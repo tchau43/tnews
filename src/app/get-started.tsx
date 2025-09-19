@@ -78,7 +78,7 @@ export default function GetStarted() {
           <Box mt={16}>
             <Button
               text={t('createAccount')}
-              variant={'secondary'}
+              variant={'text'}
               onPress={() => {
                 router.push('/(auth)/register');
               }}
@@ -94,7 +94,7 @@ export default function GetStarted() {
           <Box mt={8}>
             <Button
               text={t('maybeLater')}
-              variant={'secondary'}
+              variant={'text'}
               onPress={() => {
                 router.replace('/(tabs)');
               }}
