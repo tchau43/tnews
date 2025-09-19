@@ -16,6 +16,11 @@ export interface ForgotPasswordRequest {
   email: string;
 }
 
+export interface VerifyOTPRequest {
+  email: string;
+  otp: string;
+}
+
 export interface ResetPasswordRequest {
   email: string;
   otp: string;
@@ -181,15 +186,18 @@ export const authAPI = {
     try {
       const response = await apiManager.post<APIResponse>(
         '/api/auth/forgot-password',
-        data,
+        {
+          email: data.email,
+        },
       );
-
-      if (!response?.response?.data) {
+      if (!response?.response) {
         throw new Error(getTranslatedError('error.failedToSendEmail'));
       }
 
-      return response.response.data; // Changed from response.response to response.response.data
+      return response.response;
     } catch (error: any) {
+      console.error('API forgotPassword error:', error);
+      console.error('API forgotPassword error response:', error.response?.data);
       const message =
         error.response?.data?.message ||
         getTranslatedError('error.failedToSendEmail');
@@ -197,7 +205,41 @@ export const authAPI = {
     }
   },
 
+  verifyOTP: async (data: VerifyOTPRequest): Promise<APIResponse> => {
+    console.log('API verifyOTP request:', data);
+
+    try {
+      const response = await apiManager.post<APIResponse>(
+        '/api/auth/verify-otp',
+        {
+          email: data.email,
+          otp: data.otp,
+        },
+      );
+
+      console.log('API verifyOTP response:', response);
+      console.log('API verifyOTP response data:', response.response);
+
+      if (!response?.response) {
+        throw new Error(
+          getTranslatedError('error.otpInvalid', 'Invalid OTP code'),
+        );
+      }
+
+      return response.response;
+    } catch (error: any) {
+      console.error('API verifyOTP error:', error);
+      console.error('API verifyOTP error response:', error.response?.data);
+      const message =
+        error.response?.data?.message ||
+        getTranslatedError('error.otpInvalid', 'Invalid OTP code');
+      throw new Error(message);
+    }
+  },
+
   resetPassword: async (data: ResetPasswordRequest): Promise<APIResponse> => {
+    console.log('API resetPassword request:', data);
+
     try {
       const response = await apiManager.post<APIResponse>(
         '/api/auth/reset-password',
@@ -208,15 +250,28 @@ export const authAPI = {
         },
       );
 
-      if (!response?.response?.data) {
-        throw new Error(getTranslatedError('error.resetPasswordFailed'));
+      console.log('API resetPassword response:', response);
+      console.log('API resetPassword response data:', response.response);
+
+      if (!response?.response) {
+        throw new Error(
+          getTranslatedError(
+            'error.resetPasswordFailed',
+            'Failed to reset password',
+          ),
+        );
       }
 
-      return response.response.data; // Changed from response.response to response.response.data
+      return response.response;
     } catch (error: any) {
+      console.error('API resetPassword error:', error);
+      console.error('API resetPassword error response:', error.response?.data);
       const message =
         error.response?.data?.message ||
-        getTranslatedError('error.resetPasswordFailed');
+        getTranslatedError(
+          'error.resetPasswordFailed',
+          'Failed to reset password',
+        );
       throw new Error(message);
     }
   },
@@ -227,24 +282,14 @@ export const authAPI = {
     redirectUri?: string;
   }): Promise<string> => {
     try {
-      const response = await apiManager.get<DiscordAuthUrlResponse>(
-        '/api/auth/discord',
-        {
-          params: {
-            platform: params?.platform || 'mobile',
-            redirectUri: params?.redirectUri || 'teasernews://oauth-callback',
-          },
-        },
-      );
+      const platform = params?.platform || 'mobile';
+      const redirectUri = params?.redirectUri || 'teasernews://oauth-callback';
 
-      const authUrl = response.response?.data?.authUrl;
+      const discordAuthUrl = `https://strong-finch-curious.ngrok-free.app/api/auth/discord?platform=${platform}&redirectUri=${encodeURIComponent(redirectUri)}`;
 
-      if (!authUrl) {
-        throw new Error(getTranslatedError('error.discordLoginFailed'));
-      }
-
-      return authUrl;
+      return discordAuthUrl;
     } catch (error: any) {
+      console.error('API getDiscordAuthUrl error:', error);
       throw new Error(getTranslatedError('error.discordLoginFailed'));
     }
   },

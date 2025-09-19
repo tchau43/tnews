@@ -14,6 +14,7 @@ import onboardingIcon1 from '@/assets/svg/onboardingIcon1';
 import onboardingIcon2 from '@/assets/svg/onboardingIcon2';
 import onboardingIcon3 from '@/assets/svg/onboardingIcon3';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FontSize } from '@/theme/fonts';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -22,19 +23,6 @@ export default function Onboarding() {
   const { colors } = useTheme();
   const { t } = useTranslation('onboarding');
   const { bottom } = useSafeAreaInsets();
-  // If you have a custom type for translation keys, add "getStarted" to it.
-  // Example: If you use a type/interface for keys, update it like below:
-
-  // type OnboardingTranslationKeys =
-  //   | "skip"
-  //   | "continue"
-  //   | "getStarted" // <-- Add this line
-  //   | "page1.title"
-  //   | "page1.description"
-  //   | "page2.title"
-  //   | "page2.description"
-  //   | "page3.title"
-  //   | "page3.description";
   const { setHasSeenOnboarding } = useDeviceStore();
   const [currentPage, setCurrentPage] = useState(0);
   const flatListRef = useRef<FlatList>(null);
@@ -98,16 +86,17 @@ export default function Onboarding() {
       })}
 
       <Text
-        fontSize={24}
+        fontSize={FontSize.HUGE}
         fontWeight='bold'
         align='center'
-        style={{ marginTop: 47 }}
+        style={{ marginTop: 47 , paddingHorizontal: 24 }}
       >
         {item.title}
       </Text>
 
       <Text
-        fontSize={14}
+        color={colors.textSecondary}
+        fontSize={FontSize.MEDIUM}
         align='center'
         style={{ marginTop: 16, paddingHorizontal: 24 }}
       >
@@ -119,7 +108,7 @@ export default function Onboarding() {
   // Progress bar component với animation
   const ProgressBar = () => {
     return (
-      <Box flex={1} flexDirection='row' mt={60} px={24}>
+      <Box flex={1} flexDirection='row' gap={7} mt={60} px={24}>
         {[0, 1, 2].map(index => {
           const inputRange = [
             (index - 1) * screenWidth,
@@ -155,7 +144,7 @@ export default function Onboarding() {
   };
 
   return (
-    <Box flex={1} style={style.container} pb={bottom}>
+    <Box flex={1} style={style.container} pb={bottom + 6}>
       <Box flexDirection='row' alignItems='center'>
         <Box flex={1}>
           <ProgressBar />
@@ -164,7 +153,7 @@ export default function Onboarding() {
 
       <Box flexDirection='row' mt={24} px={24} justifyContent='flex-end'>
         <TouchableOpacity onPress={handleSkip}>
-          <Text fontSize={14} color={colors.primary}>
+          <Text fontSize={14} fontWeight='bold' color={colors.primary}>
             {t('skip')}
           </Text>
         </TouchableOpacity>
@@ -187,7 +176,7 @@ export default function Onboarding() {
         scrollEventThrottle={16}
       />
 
-      <Box mt={76} px={20}>
+      <Box px={20}>
         <Button
           text={t('continue')}
           variant='primary'

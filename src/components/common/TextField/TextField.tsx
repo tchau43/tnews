@@ -8,6 +8,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { getFontFamily, Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import type { TextFieldProps } from '@/components/common/TextField/types';
+import { ErrorText } from '@/features/auth/components/ErrorText';
 
 const TextField = forwardRef<any, TextFieldProps>(
   (
@@ -195,7 +196,8 @@ const TextField = forwardRef<any, TextFieldProps>(
           )}
         </Box>
         {(!isEmpty(hint) || !isEmpty(error)) && (
-          <Text color={colors.error}>{error || hint}</Text>
+          // <Text color={colors.error}>{error || hint}</Text>
+          <ErrorText>{error || hint}</ErrorText>
         )}
       </Box>
     );

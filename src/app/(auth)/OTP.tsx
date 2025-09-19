@@ -1,16 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { TextInput, TouchableOpacity } from 'react-native';
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  TextInput,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+} from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { useTheme } from '@react-navigation/native';
 import { router, useLocalSearchParams } from 'expo-router';
 import Letter from '@/assets/icons/Letter';
-import { Header } from '@/components/common/Header/Header';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
-import KeyboardView from '@/components/common/KeyboardView';
+import { ErrorText } from '@/features/auth/components/ErrorText';
+import { Header } from '@/components/common/Header/HeaderBar';
 
 export default function OTPScreen() {
   const otpLength = 5;
@@ -26,6 +33,13 @@ export default function OTPScreen() {
     return () => clearInterval(id);
   }, [countdown]);
 
+  useEffect(() => {
+    const isComplete = otp.every(d => d.length === 1);
+    if (isComplete) {
+      Keyboard.dismiss();
+    }
+  }, [otp]);
+
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
   const inputRefs = useRef<Array<TextInput | null>>([]);
@@ -36,7 +50,9 @@ export default function OTPScreen() {
 
   const {
     sendForgotPasswordEmail,
+    verifyOTP,
     isSendingEmail,
+    isVerifyingOTP,
     clearError,
   } = useForgotPassword();
 
@@ -91,7 +107,7 @@ export default function OTPScreen() {
 
     try {
       const result = await sendForgotPasswordEmail({ email: emailFromParams });
-      
+
       if (result.success) {
         setOtp(Array(otpLength).fill(''));
         setCountdown(60);
@@ -110,183 +126,220 @@ export default function OTPScreen() {
     const otpString = otp.join('');
 
     setOtpError(null);
+    clearError();
 
     if (!/^\d{5}$/.test(otpString)) {
       setOtpError(t('error.otpInvalid'));
       return;
     }
 
+    if (!emailFromParams) {
+      setOtpError(t('error.emailNotFound'));
+      return;
+    }
+
     try {
-      router.push({
-        pathname: '/(auth)/new-password',
-        params: {
-          otp: otpString,
-          email: emailFromParams,
-        },
+      console.log('Verifying OTP before navigation...');
+
+      const result = await verifyOTP({
+        email: emailFromParams,
+        otp: otpString,
       });
+
+      if (result.success) {
+        console.log('OTP verified successfully, navigating to new password');
+
+        router.push({
+          pathname: '/(auth)/new-password',
+          params: {
+            otp: otpString,
+            email: emailFromParams,
+          },
+        });
+      } else {
+        console.log('OTP verification failed:', result.error);
+        setOtpError(result.error || t('error.otpInvalid'));
+      }
     } catch (error: any) {
-      console.error('Navigation error:', error);
-      setOtpError(t('error.err') || 'Có lỗi xảy ra');
+      console.error('OTP verification error:', error);
+      setOtpError(error.message || t('error.otpInvalid'));
     }
   };
 
-  const isLoading = isSendingEmail;
+  const isLoading = isSendingEmail || isVerifyingOTP;
 
   return (
-    <KeyboardView contentContainerStyle={{ flex: 1 }}>
-      <Box flex={1} bgColor={colors.surface}>
-        <Box px={24} pt={16}>
-          <Header title={t('login.forgotPasswordScreen.title')} />
-        </Box>
-
-        <Box
-          mt={28}
-          flex={1}
-          backgroundColor={colors.background}
-          px={24}
-          borderTopLeftRadius={24}
-          borderTopRightRadius={24}
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <Box flex={1}>
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          keyboardVerticalOffset={0}
         >
-          <Box alignItems='center' flex={1}>
-            <Box
-              backgroundColor={colors.palette.blue[50]}
-              borderRadius={40}
-              width={80}
-              height={80}
-              justifyContent='center'
-              alignItems='center'
-              mb={16}
-              mt={32}
-            >
-              <Box
-                backgroundColor={colors.primary}
-                borderRadius={32}
-                width={55}
-                height={55}
-                justifyContent='center'
-                alignItems='center'
-              >
-                <Letter />
-              </Box>
+          <Box flex={1} bgColor={colors.surface}>
+            <Box pt={insets.top + 16}>
+              <Header title={t('login.forgotPasswordScreen.title')} />
             </Box>
 
-            <Text fontSize={20} fontWeight='bold' style={{ marginBottom: 8 }}>
-              {t('login.forgotPasswordScreen.otp')}
-            </Text>
-
-            <Text
-              fontSize={14}
-              color={colors.textSecondary}
-              align='center'
-              style={{ marginBottom: 32, lineHeight: 20 }}
-            >
-              {t('login.forgotPasswordScreen.enterOtp')}
-            </Text>
-
-            <Box flexDirection='row' justifyContent='center' mb={16}>
-              {otp.map((digit, idx) => (
-                <TextInput
-                  key={idx}
-                  ref={el => {
-                    inputRefs.current[idx] = el;
-                  }}
-                  value={digit}
-                  onChangeText={text => handleChange(text, idx)}
-                  keyboardType='number-pad'
-                  textContentType='oneTimeCode'
-                  autoComplete='sms-otp'
-                  onKeyPress={({ nativeEvent: { key } }) => {
-                    handleKeyPress(key, idx);
-                  }}
-                  maxLength={1}
-                  editable={!isLoading}
-                  style={{
-                    width: 52,
-                    height: 48,
-                    borderRadius: 10,
-                    borderWidth: 1,
-                    borderColor: otpError
-                      ? colors.palette.red[400]
-                      : digit
-                        ? colors.primary
-                        : colors.border,
-                    backgroundColor: digit
-                      ? colors.background
-                      : colors.palette.blue[50],
-                    textAlign: 'center',
-                    fontSize: 20,
-                    marginHorizontal: 6,
-                    color: isLoading ? colors.textSecondary : colors.text,
-                  }}
-                  autoFocus={idx === 0}
-                />
-              ))}
-            </Box>
-
-            {otpError && (
-              <Box mb={16} px={16}>
-                <Text fontSize={12} color={colors.palette.red[500]}>
-                  {otpError}
-                </Text>
-              </Box>
-            )}
-
             <Box
-              flexDirection='row'
-              justifyContent='center'
-              alignItems='center'
-              gap={4}
-              mb={8}
+              mt={28}
+              flex={1}
+              backgroundColor={colors.background}
+              px={24}
+              borderTopLeftRadius={24}
+              borderTopRightRadius={24}
+              pb={insets.bottom + 6}
             >
-              <Text fontSize={14} color={colors.textSecondary} align='center'>
-                {t('login.forgotPasswordScreen.zeroCode')}{' '}
-              </Text>
-
-              <TouchableOpacity
-                onPress={handleResend}
-                disabled={countdown > 0 || isLoading}
-              >
-                <Text
-                  color={
-                    countdown > 0 || isLoading
-                      ? colors.textSecondary
-                      : colors.primary
-                  }
-                  fontWeight='semibold'
+              <Box alignItems='center' flex={1}>
+                <Box
+                  backgroundColor={colors.palette.blue[50]}
+                  borderRadius={40}
+                  width={80}
+                  height={80}
+                  justifyContent='center'
+                  alignItems='center'
+                  mb={16}
+                  mt={32}
                 >
-                  {countdown > 0
-                    ? `${t('login.forgotPasswordScreen.resend')} (${countdown}s)`
-                    : isLoading
-                      ? t('sending') || 'Đang gửi...'
-                      : t('login.forgotPasswordScreen.resend')}
-                </Text>
-              </TouchableOpacity>
-            </Box>
+                  <Box
+                    backgroundColor={colors.primary}
+                    borderRadius={32}
+                    width={55}
+                    height={55}
+                    justifyContent='center'
+                    alignItems='center'
+                  >
+                    <Letter />
+                  </Box>
+                </Box>
 
-            {isLoading && (
-              <Box mb={16}>
-                <Text fontSize={12} color={colors.primary}>
-                  {t('sending')}
+                <Text
+                  fontSize={20}
+                  fontWeight='bold'
+                  style={{ marginBottom: 8 }}
+                >
+                  {t('login.forgotPasswordScreen.otp')}
                 </Text>
+
+                <Text
+                  fontSize={14}
+                  color={colors.textSecondary}
+                  align='center'
+                  style={{ marginBottom: 32, lineHeight: 20 }}
+                >
+                  {t('login.forgotPasswordScreen.enterOtp')}
+                </Text>
+
+                <Box flexDirection='row' justifyContent='center' mb={16}>
+                  {otp.map((digit, idx) => (
+                    <TextInput
+                      key={idx}
+                      ref={el => {
+                        inputRefs.current[idx] = el;
+                      }}
+                      value={digit}
+                      onChangeText={text => handleChange(text, idx)}
+                      keyboardType='number-pad'
+                      textContentType='oneTimeCode'
+                      autoComplete='sms-otp'
+                      onKeyPress={({ nativeEvent: { key } }) => {
+                        handleKeyPress(key, idx);
+                      }}
+                      maxLength={1}
+                      editable={!isLoading}
+                      style={{
+                        width: 52,
+                        height: 48,
+                        borderRadius: 10,
+                        borderWidth: 1,
+                        borderColor: otpError
+                          ? colors.palette.red[400]
+                          : digit
+                            ? colors.primary
+                            : colors.border,
+                        backgroundColor: digit
+                          ? colors.background
+                          : colors.palette.blue[50],
+                        textAlign: 'center',
+                        fontSize: 20,
+                        marginHorizontal: 6,
+                        color: isLoading ? colors.textSecondary : colors.text,
+                      }}
+                      autoFocus={idx === 0}
+                    />
+                  ))}
+                </Box>
+
+                {otpError && (
+                  <Box mb={16} px={16}>
+                    <ErrorText fontSize={12}>
+                      {otpError}
+                    </ErrorText>
+                  </Box>
+                )}
+
+                <Box
+                  flexDirection='row'
+                  justifyContent='center'
+                  alignItems='center'
+                  gap={4}
+                  mb={8}
+                >
+                  <Text
+                    fontSize={14}
+                    color={colors.textSecondary}
+                    align='center'
+                  >
+                    {t('login.forgotPasswordScreen.zeroCode')}{' '}
+                  </Text>
+
+                  <TouchableOpacity
+                    onPress={handleResend}
+                    disabled={countdown > 0 || isLoading}
+                  >
+                    <Text
+                      color={
+                        countdown > 0 || isLoading
+                          ? colors.textSecondary
+                          : colors.primary
+                      }
+                      fontWeight='semibold'
+                    >
+                      {countdown > 0
+                        ? `${t('login.forgotPasswordScreen.resend')} (${countdown}s)`
+                        : isLoading
+                          ? t('sending') || 'Đang gửi...'
+                          : t('login.forgotPasswordScreen.resend')}
+                    </Text>
+                  </TouchableOpacity>
+                </Box>
+
+                {isLoading && (
+                  <Box mb={16}>
+                    <Text fontSize={12} color={colors.primary}>
+                      {t('sending')}
+                    </Text>
+                  </Box>
+                )}
               </Box>
-            )}
-          </Box>
 
-          <Box mb={6} flex={1} justifyContent='flex-end'>
-            <Button
-              text={t('login.forgotPasswordScreen.verify')}
-              variant='primary'
-              rounded
-              onPress={handleVerify}
-              disabled={!isComplete}
-              textStyle={{
-                paddingVertical: 4,
-                fontSize: 16,
-              }}
-            />
+              <Box mb={6} flex={1} justifyContent='flex-end'>
+                <Button
+                  text={t('login.forgotPasswordScreen.verify')}
+                  variant='primary'
+                  rounded
+                  onPress={handleVerify}
+                  disabled={!isComplete}
+                  textStyle={{
+                    paddingVertical: 4,
+                    fontSize: 16,
+                  }}
+                />
+              </Box>
+            </Box>
           </Box>
-        </Box>
+        </KeyboardAvoidingView>
       </Box>
-    </KeyboardView>
+    </TouchableWithoutFeedback>
   );
 }

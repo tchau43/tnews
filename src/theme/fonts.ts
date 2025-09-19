@@ -69,4 +69,5 @@ export enum FontSize {
   LARGE = 16,
   EXTRA_LARGE = 18,
   EXTRA_EXTRA_LARGE = 20,
+  HUGE = 24,
 }

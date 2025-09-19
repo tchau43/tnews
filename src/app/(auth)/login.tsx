@@ -17,12 +17,13 @@ import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useDiscordAuth } from '@/features/auth/hooks/useDiscordAuth';
 import KeyboardView from '@/components/common/KeyboardView';
 import PasswordInput from '@/features/auth/components/PasswordInput';
+import { ErrorText } from '@/features/auth/components/ErrorText';
 
 export default function LoginScreen() {
   const { colors } = useTheme();
   const router = useRouter();
   const { t } = useTranslation('auth');
-  const { bottom } = useSafeAreaInsets();
+  const { bottom, top } = useSafeAreaInsets();
 
   const { loginMutation, clearError, isLoginLoading } = useAuth();
 
@@ -93,15 +94,15 @@ export default function LoginScreen() {
 
   return (
     <KeyboardView style={{ flex: 1 }} contentContainerStyle={{ flex: 1 }}>
-      <Box flex={1} bgColor={colors.surface} pt={bottom}>
-        <Box mt={32} mb={32} px={24} backgroundColor={colors.surface}>
+      <Box flex={1} bgColor={colors.surface} >
+        <Box pt={top + 16} pb={32} px={24} backgroundColor={colors.surface}>
           <Box mb={2} height={40}>
             <Text fontSize={24} fontWeight='bold'>
               {t('login.title')}
             </Text>
           </Box>
           <Box mt={2} height={48}>
-            <Text fontSize={14}>{t('login.description')}</Text>
+            <Text color={colors.textSecondary} fontSize={14}>{t('login.description')}</Text>
           </Box>
         </Box>
 
@@ -174,11 +175,11 @@ export default function LoginScreen() {
               text={isLoginLoading ? t('logging_in') : t('login.login')}
               variant='primary'
               rounded
-              loading={isLoginLoading}
+              // loading={isLoginLoading}
               textStyle={{
                 fontSize: 16,
                 fontWeight: '600',
-                paddingVertical: 4,
+                paddingVertical: 3,
               }}
               onPress={handleSubmit(onSubmit)}
             />
@@ -239,10 +240,10 @@ export default function LoginScreen() {
             </Box>
 
             {discordError && (
-              <Box mt={12} px={16}>
-                <Text fontSize={12} color={colors.palette.red[500]}>
+              <Box mt={12} px={16} alignItems='center'>
+                <ErrorText fontSize={12}>
                   {discordError.message || t('error.discordLoginFailed')}
-                </Text>
+                </ErrorText>
               </Box>
             )}
           </Box>
@@ -250,7 +251,6 @@ export default function LoginScreen() {
           {/* Register Link */}
           <Box
             alignItems='center'
-            mb={6}
             flexDirection='row'
             justifyContent='center'
             gap={4}

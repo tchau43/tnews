@@ -7,6 +7,7 @@ import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FontSize } from '@/theme/fonts';
 
 export default function GetStarted() {
   const router = useRouter();
@@ -23,7 +24,7 @@ export default function GetStarted() {
       flex={1}
       bgColor={colors.background}
       pt={insets.top}
-      pb={insets.bottom}
+      pb={insets.bottom + 6}
     >
       <ImageBackground
         accessible={false}
@@ -45,9 +46,9 @@ export default function GetStarted() {
       >
         <Box>
           <Text
-            fontSize={24}
+            fontSize={FontSize.HUGE}
             align='center'
-            fontWeight='semibold'
+            fontWeight='bold'
             style={{
               marginBottom: 16,
             }}
@@ -55,7 +56,7 @@ export default function GetStarted() {
             {tStarted('title')}
           </Text>
 
-          <Text fontSize={14} align='center'>
+          <Text fontSize={FontSize.MEDIUM} align='center' color={colors.textSecondary}>
             {tStarted('description')}
           </Text>
         </Box>
@@ -77,7 +78,7 @@ export default function GetStarted() {
           <Box mt={16}>
             <Button
               text={t('createAccount')}
-              variant={'text'}
+              variant={'secondary'}
               onPress={() => {
                 router.push('/(auth)/register');
               }}
@@ -93,7 +94,7 @@ export default function GetStarted() {
           <Box mt={8}>
             <Button
               text={t('maybeLater')}
-              variant={'text'}
+              variant={'secondary'}
               onPress={() => {
                 router.replace('/(tabs)');
               }}

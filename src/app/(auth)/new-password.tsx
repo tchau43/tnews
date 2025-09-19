@@ -1,26 +1,24 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-import { Alert, Keyboard, TouchableOpacity } from 'react-native';
+  Alert,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  TouchableWithoutFeedback,
+} from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { useTheme } from '@react-navigation/native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import { Header } from '@/components/common/Header/Header';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import Input from '@/components/common/TextField/Input';
-import TextField from '@/components/common/TextField/TextField';
 import { useTranslation } from 'react-i18next';
 import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
 import PasswordInput from '@/features/auth/components/PasswordInput';
-import KeyboardView from '@/components/common/KeyboardView';
-
+import { Header } from '@/components/common/Header/HeaderBar';
 interface NewPasswordFormData {
   password: string;
   confirmPassword: string;
@@ -35,11 +33,8 @@ export default function NewPasswordScreen() {
   const otpFromParams = params.otp as string;
   const emailFromParams = params.email as string;
 
-  const {
-    resetUserPassword,
-    isResettingPassword,
-    clearError,
-  } = useForgotPassword();
+  const { resetUserPassword, isResettingPassword, clearError } =
+    useForgotPassword();
 
   const authSchema = z
     .object({
@@ -55,7 +50,7 @@ export default function NewPasswordScreen() {
         .refine(v => /^(?=.*[^a-zA-Z0-9]).+$/g.test(v), {
           message: t('error.passwordSymbol'),
         }),
-      confirmPassword: z.string().min(8, t('error.confirmPasswordError')),
+      confirmPassword: z.string().min(8, t('error.passwordsNotMatch')),
     })
     .refine(data => data.password === data.confirmPassword, {
       message: t('error.passwordsNotMatch'),
@@ -108,9 +103,12 @@ export default function NewPasswordScreen() {
         }
 
         // Set error to appropriate field
-        const errorField: 'password' | 'confirmPassword' = 
-          result.error?.toLowerCase().includes('password') ? 'password' : 'confirmPassword';
-        
+        const errorField: 'password' | 'confirmPassword' = result.error
+          ?.toLowerCase()
+          .includes('password')
+          ? 'password'
+          : 'confirmPassword';
+
         setError(errorField, {
           type: 'manual',
           message: result.error || t('error.resetPasswordFailed'),
@@ -130,80 +128,91 @@ export default function NewPasswordScreen() {
   };
 
   return (
-    <KeyboardView style={{ flex: 1 }} contentContainerStyle={{ flex: 1 }}>
-      <Box flex={1} bgColor={colors.surface} pb={insets.bottom + 6}>
-        <Box px={24} pt={16}>
-          <Header title={t('login.forgotPasswordScreen.title')} />
-        </Box>
-
-        <Box
-          mt={28}
-          flex={1}
-          px={24}
-          backgroundColor={colors.background}
-          borderTopLeftRadius={24}
-          borderTopRightRadius={24}
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <Box flex={1}>
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          keyboardVerticalOffset={0}
         >
-          <Box pt={32} p={4}>
-            <Text fontSize={20} fontWeight='bold'>
-              {t('login.forgotPasswordScreen.createPassword')}
-            </Text>
-            <Text
-              fontSize={14}
-              color={colors.textSecondary}
-              style={{ marginTop: 8, lineHeight: 20 }}
-            >
-              {t('login.forgotPasswordScreen.descriptionNewPassword')}
-            </Text>
-          </Box>
-          <Box mt={32} flex={1}>
-            <Box position='relative'>
-              <PasswordInput
-                control={control}
-                name='password'
-                label={t('login.forgotPasswordScreen.password')}
-                placeholder={t('login.forgotPasswordScreen.enterPassword')}
-                error={errors.password?.message}
-                onFocus={() => handleInputFocus('password')}
-                editable={!isResettingPassword}
-                autoComplete='new-password'
-                textContentType='newPassword'
-              />
+          <Box flex={1} bgColor={colors.surface} >
+            <Box pt={insets.top + 16}>
+              <Header title={t('login.forgotPasswordScreen.title')} />
+            </Box>
 
-              <PasswordInput
-                control={control}
-                name='confirmPassword'
-                label={t('login.forgotPasswordScreen.confirmPassword')}
-                placeholder={t('login.forgotPasswordScreen.yourPassword')}
-                error={errors.confirmPassword?.message}
-                onFocus={() => handleInputFocus('confirmPassword')}
-                editable={!isResettingPassword}
-                autoComplete='new-password'
-                textContentType='newPassword'
-              />
+            <Box
+              mt={28}
+              flex={1}
+              px={24}
+              backgroundColor={colors.background}
+              borderTopLeftRadius={24}
+              borderTopRightRadius={24}
+              pb={insets.bottom + 6}
+            >
+              <Box pt={32} p={4}>
+                <Text fontSize={20} fontWeight='bold'>
+                  {t('login.forgotPasswordScreen.createPassword')}
+                </Text>
+                <Text
+                  fontSize={14}
+                  color={colors.textSecondary}
+                  style={{ marginTop: 8, lineHeight: 20 }}
+                >
+                  {t('login.forgotPasswordScreen.descriptionNewPassword')}
+                </Text>
+              </Box>
+              <Box mt={32} flex={1}>
+                <Box position='relative'>
+                  <PasswordInput
+                    control={control}
+                    name='password'
+                    label={t('login.forgotPasswordScreen.password')}
+                    placeholder={t('login.forgotPasswordScreen.enterPassword')}
+                    error={errors.password?.message}
+                    onFocus={() => handleInputFocus('password')}
+                    editable={!isResettingPassword}
+                    autoComplete='new-password'
+                    textContentType='newPassword'
+                  />
+
+                  <PasswordInput
+                    control={control}
+                    name='confirmPassword'
+                    label={t('login.forgotPasswordScreen.confirmPassword')}
+                    placeholder={t('login.forgotPasswordScreen.yourPassword')}
+                    error={errors.confirmPassword?.message}
+                    onFocus={() => handleInputFocus('confirmPassword')}
+                    editable={!isResettingPassword}
+                    autoComplete='new-password'
+                    textContentType='newPassword'
+                  />
+                </Box>
+              </Box>
+
+              <Box mb={6}>
+                <Button
+                  text={
+                    isResettingPassword
+                      ? t('resetting_password')
+                      : t('login.forgotPasswordScreen.submit')
+                  }
+                  variant='primary'
+                  rounded
+                  loading={isResettingPassword}
+                  disabled={
+                    isResettingPassword || !otpFromParams || !emailFromParams
+                  }
+                  onPress={handleSubmit(handleContinue)}
+                  textStyle={{
+                    paddingVertical: 4,
+                    fontSize: 16,
+                  }}
+                />
+              </Box>
             </Box>
           </Box>
-
-          <Box mb={6}>
-            <Button
-              text={
-                isResettingPassword
-                  ? t('resetting_password')
-                  : t('login.forgotPasswordScreen.submit')
-              }
-              variant='primary'
-              rounded
-              loading={isResettingPassword}
-              disabled={isResettingPassword || !otpFromParams || !emailFromParams}
-              onPress={handleSubmit(handleContinue)}
-              textStyle={{
-                paddingVertical: 4,
-                fontSize: 16,
-              }}
-            />
-          </Box>
-        </Box>
+        </KeyboardAvoidingView>
       </Box>
-    </KeyboardView>
+    </TouchableWithoutFeedback>
   );
 }
