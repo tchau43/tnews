@@ -130,7 +130,6 @@ export default function ForgotPasswordScreen() {
                 </Box>
               </Box>
 
-              {/* Button Section - luôn ở dưới với insets */}
               <Box pb={bottom + 6}>
                 <Button
                   text={t('login.forgotPasswordScreen.continue')}

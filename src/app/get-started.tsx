@@ -56,7 +56,7 @@ export default function GetStarted() {
             {tStarted('title')}
           </Text>
 
-          <Text fontSize={FontSize.MEDIUM} align='center'  color={colors.textSecondary}>
+          <Text fontSize={FontSize.MEDIUM} align='center' color={colors.textSecondary}>
             {tStarted('description')}
           </Text>
         </Box>

@@ -140,7 +140,6 @@ export default function OTPScreen() {
     }
 
     try {
-      console.log('Verifying OTP before navigation...');
 
       const result = await verifyOTP({
         email: emailFromParams,
@@ -148,7 +147,6 @@ export default function OTPScreen() {
       });
 
       if (result.success) {
-        console.log('OTP verified successfully, navigating to new password');
 
         router.push({
           pathname: '/(auth)/new-password',
@@ -158,11 +156,9 @@ export default function OTPScreen() {
           },
         });
       } else {
-        console.log('OTP verification failed:', result.error);
         setOtpError(result.error || t('error.otpInvalid'));
       }
     } catch (error: any) {
-      console.error('OTP verification error:', error);
       setOtpError(error.message || t('error.otpInvalid'));
     }
   };

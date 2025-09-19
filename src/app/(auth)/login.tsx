@@ -95,7 +95,7 @@ export default function LoginScreen() {
 
   return (
     <KeyboardView style={{ flex: 1 }} contentContainerStyle={{ flex: 1 }}>
-      <Box flex={1} bgColor={colors.surface} >
+      <Box flex={1} bgColor={colors.surface}>
         <Box pt={top + 16} pb={32} px={24} backgroundColor={colors.surface}>
           <Box mb={2} height={40}>
             <Text fontSize={FontSize.TITLE} fontWeight='bold'>
