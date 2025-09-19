@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import {
   authAPI,
   type AuthData,
@@ -15,6 +16,20 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+=======
+import { useState, useCallback } from 'react';
+import { useRouter } from 'expo-router';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  setAccessToken,
+  setRefreshToken,
+  getAccessToken,
+  clearAllAuth,
+} from '@/storage/authStorage';
+import type { User } from '@/types/api';
+import { useTranslation } from 'react-i18next';
+import { authAPI, type LoginRequest, type RegisterRequest, type AuthData } from '@/features/auth/api/authAPI';
+>>>>>>> main
 
 const useUserQuery = () => {
   return useQuery({
@@ -67,10 +82,14 @@ export const useAuth = () => {
           throw new Error('Invalid access token received from server');
         }
 
+<<<<<<< HEAD
         if (
           !authData.refreshToken ||
           typeof authData.refreshToken !== 'string'
         ) {
+=======
+        if (!authData.refreshToken || typeof authData.refreshToken !== 'string') {
+>>>>>>> main
           throw new Error('Invalid refresh token received from server');
         }
 
@@ -100,11 +119,16 @@ export const useAuth = () => {
     },
     onSuccess: async ({ userData, credentials }) => {
       try {
+<<<<<<< HEAD
         console.log(
           'Registration successful, attempting auto-login:',
           userData,
         );
 
+=======
+        console.log('Registration successful, attempting auto-login:', userData);
+        
+>>>>>>> main
         // Auto-login sau khi register thành công
         const authData = await authAPI.signIn(credentials);
 
@@ -113,10 +137,14 @@ export const useAuth = () => {
           throw new Error('Invalid access token from auto-login');
         }
 
+<<<<<<< HEAD
         if (
           !authData.refreshToken ||
           typeof authData.refreshToken !== 'string'
         ) {
+=======
+        if (!authData.refreshToken || typeof authData.refreshToken !== 'string') {
+>>>>>>> main
           throw new Error('Invalid refresh token from auto-login');
         }
 
@@ -126,9 +154,16 @@ export const useAuth = () => {
         queryClient.setQueryData(['user'], authData.user);
         setLocalError(null);
         router.replace('/setup_account');
+<<<<<<< HEAD
       } catch (error: any) {
         console.error('Auto-login after registration failed:', error);
 
+=======
+
+      } catch (error: any) {
+        console.error('Auto-login after registration failed:', error);
+        
+>>>>>>> main
         // Nếu auto-login fail, chuyển đến login manual
         setLocalError('Registration successful. Please login to continue.');
         router.replace('/(auth)/login');
@@ -194,8 +229,12 @@ export const useAuth = () => {
 
   return {
     user,
+<<<<<<< HEAD
     isLoading:
       isLoading || loginMutation.isPending || registerMutation.isPending,
+=======
+    isLoading: isLoading || loginMutation.isPending || registerMutation.isPending,
+>>>>>>> main
     error,
     isAuthenticated,
 
@@ -213,4 +252,8 @@ export const useAuth = () => {
     registerMutation,
     logoutMutation,
   };
+<<<<<<< HEAD
 };
+=======
+};
+>>>>>>> main
