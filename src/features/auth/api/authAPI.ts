@@ -68,7 +68,7 @@ export const authAPI = {
         '/api/auth/sign-in',
         credentials,
       );
-
+      console.log('res', process.env.EXPO_PUBLIC_BASE_URL);
       if (!response.response?.data) {
         throw new Error(getTranslatedError('error.loginFailed'));
       }

@@ -12,6 +12,7 @@ import { GenderField } from '@/features/account/personal-data/components/GenderF
 import { PhoneField } from '@/features/account/personal-data/components/PhoneField';
 import { usePatchUserProfile } from '@/features/account/personal-data/hooks/usePatchUserProfile';
 import { useAuth } from '@/features/auth/hooks/useAuth';
+import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -41,65 +42,69 @@ export default function PersonalDataScreen() {
   return (
     <KeyboardAwareScrollView
       {...scrollProps}
-      keyboardDismissMode="on-drag"
-      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode='on-drag'
+      keyboardShouldPersistTaps='handled'
       showsVerticalScrollIndicator={false}
       style={{ flex: 1, backgroundColor: colors.surface }}
-      contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: insets.bottom > 24 ? insets.bottom : 24, flexGrow: 1 }}
+      contentContainerStyle={{
+        paddingHorizontal: 24,
+        paddingBottom: insets.bottom > 24 ? insets.bottom : 24,
+        flexGrow: 1,
+      }}
     >
       <Box bgColor={colors.surface} flex={1}>
         <Box backgroundColor={colors.surface} flex={1}>
-            <Box alignItems='center' mb={8}>
-              <Box
-                w={80}
-                h={80}
-                borderRadius={50}
-                alignItems='center'
-                justifyContent='center'
-                backgroundColor={colors.border}
-              >
-                <Image
-                  source={{ uri: avatarValue }}
-                  style={styles.avatar}
-                  resizeMode='cover'
-                />
-              </Box>
+          <Box alignItems='center' mb={8}>
+            <Box
+              w={80}
+              h={80}
+              borderRadius={50}
+              alignItems='center'
+              justifyContent='center'
+              backgroundColor={colors.border}
+            >
+              <Image
+                source={{ uri: avatarValue }}
+                style={styles.avatar}
+                resizeMode='cover'
+              />
             </Box>
+          </Box>
 
-            <Input
-              as={TextField}
-              control={control}
-              error={fieldErrors.name}
-              name='name'
-              label={t('labels.fullName')}
-              placeholder={t('placeholders.fullName')}
-              innerInputWrapper={{
-                backgroundColor: colors.background,
-                borderRadius: 12,
-              }}
-            />
+          <Input
+            as={TextField}
+            control={control}
+            error={fieldErrors.name}
+            name='name'
+            label={t('labels.fullName')}
+            placeholder={t('placeholders.fullName')}
+            innerInputWrapper={{
+              backgroundColor: colors.background,
+              borderRadius: 12,
+            }}
+          />
 
-            <PhoneField control={control} name='phone' />
+          <PhoneField control={control} name='phone' />
 
-            <Input
-              as={TextField}
-              control={control}
-              name='email'
-              error={fieldErrors.email}
-              label={t('labels.email')}
-              placeholder={t('placeholders.email')}
-              keyboardType='email-address'
-              innerInputWrapper={{
-                backgroundColor: colors.background,
-                borderRadius: 12,
-              }}
-            />
+          <Input
+            as={TextField}
+            control={control}
+            name='email'
+            error={fieldErrors.email}
+            label={t('labels.email')}
+            placeholder={t('placeholders.email')}
+            keyboardType='email-address'
+            innerInputWrapper={{
+              backgroundColor: colors.background,
+              borderRadius: 12,
+            }}
+          />
 
-            <DateField
-              value={dateOfBirthValue}
-              label={t('labels.dateOfBirth')}
-              onChange={handleDateChange}
-            />
+          <DateField
+            value={dateOfBirthValue}
+            label={t('labels.dateOfBirth')}
+            onChange={handleDateChange}
+          />
 
             <GenderField
               value={genderValue}
