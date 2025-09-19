@@ -11,7 +11,7 @@ import type { Step } from '@/features/setup-account/types/setup-account';
 import Country from '@/features/setup-account/components/country/Country';
 import EnableNotifications from '@/features/setup-account/components/enableNotifications/EnableNotifications';
 import PublisherScreen from '@/features/setup-account/components/publisher/Publisher';
-import ProfileScreen from '@/features/setup-account/components/profile/Profile';
+import Profile from '@/features/setup-account/components/profile/Profile';
 
 export default function OnboardingPager() {
   const { colors } = useTheme();
@@ -80,7 +80,7 @@ export default function OnboardingPager() {
         key: '5',
         title: t('profile.title'),
         subTitle: t('profile.subTitle'),
-        render: () => <ProfileScreen />,
+        render: () => <Profile />,
       },
     ],
     [goNext, t],

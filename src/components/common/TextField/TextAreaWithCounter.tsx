@@ -1,11 +1,12 @@
-import React, { forwardRef, memo } from 'react';
+import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react';
+import type { TextInput } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import TextField from './TextField';
 import type { TextAreaWithCounterProps } from './types';
 
-const TextAreaWithCounter = forwardRef<any, TextAreaWithCounterProps>(
+const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
   (
     {
       label,
@@ -25,6 +26,10 @@ const TextAreaWithCounter = forwardRef<any, TextAreaWithCounterProps>(
     ref,
   ) => {
     const { colors } = useTheme();
+    const innerInputRef = useRef<TextInput | null>(null);
+
+    // Expose the inner input ref to parent
+    useImperativeHandle(ref, () => innerInputRef.current as TextInput);
 
     const characterCount = value?.length || 0;
 
@@ -48,11 +53,17 @@ const TextAreaWithCounter = forwardRef<any, TextAreaWithCounterProps>(
     };
 
     return (
-      <Box style={[containerStyle]}>
+      <Box
+        style={containerStyle}
+        onPress={() => {
+          innerInputRef.current?.focus?.();
+        }}
+        h={132}
+      >
         <Box position='relative'>
           <TextField
             {...props}
-            ref={ref}
+            ref={innerInputRef}
             label={label}
             placeholder={placeholder}
             value={value}
@@ -64,15 +75,16 @@ const TextAreaWithCounter = forwardRef<any, TextAreaWithCounterProps>(
             innerInputWrapper={{
               backgroundColor: backgroundColor || colors.card,
               borderRadius: 12,
-              height: 120,
+              height: 132, // consider minHeight if supporting Dynamic Type
+              paddingTop: 8,
               alignItems: 'flex-start',
-              paddingBottom: showCounter ? 20 : 12, // Tạo space cho counter
+              paddingBottom: showCounter ? 28 : 18, // Tạo space cho counter
               ...textAreaStyle,
             }}
           />
 
           {showCounter && (
-            <Box style={getCounterPositionStyle()}>
+            <Box pointerEvents='none' style={getCounterPositionStyle()}>
               <Text
                 fontSize={12}
                 color={counterColor || colors.textSecondary}
