@@ -266,7 +266,7 @@ export function DatePickerModal({
               <Text 
                 key={index}
                 style={{
-                  fontSize: 13,
+                  fontSize: FontSize.MEDIUM,
                   color: (colors as any)?.palette?.greyscale?.[200] ?? colors.textSecondary,
                   fontWeight: '500',
                   textAlign: 'center',
