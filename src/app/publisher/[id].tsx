@@ -28,7 +28,7 @@ export default function PublisherDetail() {
   return (
     <Box backgroundColor={colors.surface} flex={1}>
       <Header title={publisherData ? publisherData?.name : ''} />
-      <Box px={16} flex={1}>
+      <Box mx={24} flex={1}>
         {isLoadingPublisher ? (
           <Box flex={1} justifyContent='center' alignItems='center'>
             <ActivityIndicator size={'large'} color={colors.primary} />
@@ -38,6 +38,7 @@ export default function PublisherDetail() {
             data={postsData ?? []}
             keyExtractor={item => item.id}
             renderItem={({ item }) => <PostItem {...item} />}
+            showsVerticalScrollIndicator={false}
             ListHeaderComponent={
               <PublisherItem {...publisherData} clickable={false} />
             }

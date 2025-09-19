@@ -3,7 +3,7 @@ import type { PublisherDetail } from '../types/publisher';
 
 export const MOCK_PUBLISHER_DETAIL: PublisherDetail = {
   id: 'pu1',
-  avatarUrl: 'https://i.im.ge/2025/09/10/naWHrF.pu1.jpeg',
+  avatar: require('@/assets/images/bbc-news.png'),
   name: 'BBC News',
   storiesCount: 3,
   isFollowed: false,
@@ -14,31 +14,33 @@ export const MOCK_POSTS = [
   {
     id: 'p1',
     publisherId: MOCK_PUBLISHER_DETAIL.id,
-    postImageUrl: 'https://i.im.ge/2025/09/06/nqMSG0.post1.jpeg',
-    title: 'Sport and Society: How Major Events Impact Global Culture',
+    postImage: require('@/assets/images/post1.jpg'),
+    title:
+      'Sport and Society: How Major Events Impact Global Culture and Shape Identities, Economies, and International Relations Across Diverse Communities',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
     readMins: 1,
   },
   {
     id: 'p2',
     publisherId: MOCK_PUBLISHER_DETAIL.id,
-    postImageUrl: 'https://i.im.ge/2025/09/06/nqM0cS.post2.jpeg',
-    title: "Why Sport Psychology is Crucial for Elite Athletes ' Success",
+    postImage: require('@/assets/images/post2.jpg'),
+    title: 'Why Sport Psychology is Crucial for Elite Athletes \' Success',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 7 * 3).toISOString(),
     readMins: 3,
   },
   {
     id: 'p3',
     publisherId: MOCK_PUBLISHER_DETAIL.id,
-    postImageUrl: 'https://i.im.ge/2025/09/06/nqMtK8.post3.jpeg',
-    title: 'The Evolution of Sport: How Technology is Shaping the Future',
+    postImage: require('@/assets/images/post3.jpg'),
+    title:
+      'The Evolution of Sport: How Technology is Shaping the Future of Performance, Fan Engagement, and the Global Sporting Experience',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 7 * 30).toISOString(),
     readMins: 10,
   },
   {
     id: 'p4',
     publisherId: MOCK_PUBLISHER_DETAIL.id,
-    postImageUrl: 'https://i.im.ge/2025/09/06/nqMtK8.post3.jpeg',
+    postImage: require('@/assets/images/post3.jpg'),
     title: 'The Evolution of Sport: How Technology is Shaping the Future',
     createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
     readMins: 15,
@@ -46,7 +48,7 @@ export const MOCK_POSTS = [
   {
     id: 'p5',
     publisherId: MOCK_PUBLISHER_DETAIL.id,
-    postImageUrl: 'https://i.im.ge/2025/09/06/nqM0cS.post2.jpeg',
+    postImage: require('@/assets/images/post2.jpg'),
     title: 'The Evolution of Sport: How Technology is Shaping the Future',
     createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
     readMins: 2,
@@ -54,7 +56,7 @@ export const MOCK_POSTS = [
   {
     id: 'p6',
     publisherId: MOCK_PUBLISHER_DETAIL.id,
-    postImageUrl: 'https://i.im.ge/2025/09/06/nqM0cS.post2.jpeg',
+    postImage: require('@/assets/images/post1.jpg'),
     title: 'The Evolution of Sport: How Technology is Shaping the Future',
     createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
     readMins: 8,
@@ -62,7 +64,7 @@ export const MOCK_POSTS = [
   {
     id: 'p7',
     publisherId: MOCK_PUBLISHER_DETAIL.id,
-    postImageUrl: 'https://i.im.ge/2025/09/06/nqM0cS.post2.jpeg',
+    postImage: require('@/assets/images/post3.jpg'),
     title: 'The Evolution of Sport: How Technology is Shaping the Future',
     createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
     readMins: 20,
@@ -70,7 +72,7 @@ export const MOCK_POSTS = [
   {
     id: 'p8',
     publisherId: MOCK_PUBLISHER_DETAIL.id,
-    postImageUrl: 'https://i.im.ge/2025/09/06/nqM0cS.post2.jpeg',
+    postImage: require('@/assets/images/post2.jpg'),
     title: 'The Evolution of Sport: How Technology is Shaping the Future',
     createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
     readMins: 5,

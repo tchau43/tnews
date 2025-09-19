@@ -13,18 +13,18 @@ export default function PostItem(props: Post) {
 
   const { colors } = useTheme();
   return (
-    <Box backgroundColor={colors.card} m={8} mt={4} borderRadius={12} p={12}>
+    <Box backgroundColor={colors.card} mb={16} borderRadius={12} p={12}>
       <Box alignItems='center' flexDirection='row'>
         <Image
+          source={props.postImage}
           style={{ width: 80, height: 80, borderRadius: 8 }}
-          source={{ uri: props.postImageUrl }}
-          accessibilityLabel='Post image'
+          accessibilityLabel={`${props.title} post`}
         />
         <Box flex={1} ml={12}>
           <Text
             numberOfLines={2}
             ellipsizeMode='tail'
-            style={{ flexShrink: 1 }}
+            style={{ flexShrink: 1, fontWeight: 500 }}
             color={colors.text}
             fontSize={FontSize.MEDIUM}
           >
