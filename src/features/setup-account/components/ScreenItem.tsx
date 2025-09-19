@@ -7,13 +7,21 @@ import { useTheme } from '@react-navigation/native';
 import type { Step } from '../types/setup-account';
 import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 
-export function ScreenItem({ item }: { item: Step }) {
+export function ScreenItem({
+  item,
+  goBack,
+}: {
+  item: Step;
+  goBack: () => void;
+}) {
   const { colors: themeColors } = useTheme();
   const { width } = useWindowDimensions();
 
   return (
     <Box width={width} paddingX={24}>
-      <Box my={24}>{Number(item.key) !== 1 && <GoBackButton />}</Box>
+      <Box my={24}>
+        {Number(item.key) !== 1 && <GoBackButton onBack={goBack} />}
+      </Box>
 
       {item?.title && (
         <Text fontWeight='semibold' fontSize={24} style={{ lineHeight: 32 }}>

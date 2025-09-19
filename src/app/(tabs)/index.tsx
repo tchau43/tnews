@@ -43,6 +43,7 @@ const HomeScreen = () => {
   const handleNavigatePostDetail = useCallback(
     (item: INews) => {
       if (!item?.id) return;
+      console.log('🚀 ~ HomeScreen ~ item?.id:', item?.id);
 
       router.push(`/news/${item.id}`);
     },
@@ -76,8 +77,9 @@ const HomeScreen = () => {
             value={query}
             onChangeText={setQuery}
             placeholder={t('search')}
-            placeholderTextColor={colors.textSecondary}
+            placeholderTextColor={colors.text}
             style={[styles.searchInput, { height: 52, color: colors.text }]}
+            selectionColor={colors.text}
             onSubmitEditing={handleSearch}
           />
         </Box>

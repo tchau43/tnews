@@ -35,4 +35,20 @@ export const MOCK_POSTS = [
     createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
     readMins: 10,
   },
+  {
+    id: 'p4',
+    publisherId: MOCK_PUBLISHER_DETAIL.id,
+    postImageUrl: 'https://i.im.ge/2025/09/06/nqMtK8.post3.jpeg',
+    title: 'The Evolution of Sport: How Technology is Shaping the Future',
+    createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
+    readMins: 15,
+  },
+  {
+    id: 'p5',
+    publisherId: MOCK_PUBLISHER_DETAIL.id,
+    postImageUrl: 'https://i.im.ge/2025/09/06/nqM0cS.post2.jpeg',
+    title: 'The Evolution of Sport: How Technology is Shaping the Future',
+    createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
+    readMins: 2,
+  },
 ] as const satisfies readonly Post[];

@@ -57,7 +57,7 @@ export const Item: React.FC<ItemProps> = ({
   size,
 }) => {
   const { colors } = useTheme();
-  const navigable = Boolean(href); // Only show chevron when navigating to new screen
+  const navigable = Boolean(href); 
 
   const content = (
     <TouchableOpacity

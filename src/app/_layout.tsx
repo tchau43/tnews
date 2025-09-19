@@ -7,17 +7,17 @@ import { darkTheme, lightTheme } from '@/theme';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { ThemeProvider } from '@react-navigation/native';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import React, { Suspense, useEffect } from 'react';
-import { useColorScheme } from 'react-native';
 import 'react-native-gesture-handler';
+import { Linking, Platform, useColorScheme } from 'react-native';
+import React, { Suspense, useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { KeyboardProvider } from 'react-native-keyboard-controller';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-
+import { KeyboardProvider } from 'react-native-keyboard-controller';
+import { useTranslation } from 'react-i18next';
 initI18n();
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -38,6 +38,55 @@ export default function RootLayout() {
   useEffect(() => {
     setOveride(false);
   }, [themeMode]);
+  const router = useRouter();
+
+  useEffect(() => {
+    const handleDeepLink = (url: string) => {
+      if (url.startsWith('teasernews://')) {
+        let urlObj;
+        try {
+          const normalized = url.replace('teasernews://', 'https://dummy.com/');
+          urlObj = new URL(normalized);
+
+          const accessToken = urlObj.searchParams.get('accessToken');
+          const refreshToken = urlObj.searchParams.get('refreshToken');
+          const error = urlObj.searchParams.get('error');
+          const errorDescription = urlObj.searchParams.get('error_description');
+
+          const params: Record<string, string> = {
+            error: error || '',
+            error_description: errorDescription || '',
+          };
+          // Avoid leaking tokens into URL on web
+          if (Platform.OS !== 'web') {
+            params.accessToken = accessToken || '';
+            params.refreshToken = refreshToken || '';
+          }
+          router.replace({ pathname: '/oauth-callback', params });
+        } catch {
+          router.replace({
+            pathname: '/oauth-callback',
+            params: {
+              error: 'parse_error',
+            },
+          });
+        }
+      }
+    };
+
+    const subscription = Linking.addEventListener('url', ({ url }) => {
+      handleDeepLink(url);
+    });
+
+    Linking.getInitialURL().then(url => {
+      if (url) {
+        handleDeepLink(url);
+      }
+    });
+
+    return () => subscription?.remove();
+ }, [router]);
+
   return (
     <>
       <Suspense fallback={<SplashFallback />}>
@@ -66,11 +115,11 @@ export default function RootLayout() {
                       <Stack.Screen name='index' />
                       <Stack.Screen name='onboarding' />
                       <Stack.Screen name='get-started' />
-                      {/* <Stack.Screen name='setup_account' /> */}
+                      <Stack.Screen name='internal' />
                       <Stack.Screen name='(auth)' />
                       <Stack.Screen name='(tabs)' />
                       <Stack.Screen name='+not-found' />
-                      <Stack.Screen name='account' />
+                      <Stack.Screen name='oauth-callback' />
                     </Stack>
                   </BottomSheetModalProvider>
                 </ThemeProvider>
