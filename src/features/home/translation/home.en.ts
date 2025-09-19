@@ -1,5 +1,7 @@
 export const home = {
-  greetings: 'Good Morning',
+  goodMorning: 'Good Morning!',
+  goodAfternoon: 'Good Afternoon!',
+  goodEvening: 'Good Evening!',
   notification: 'Notifications',
   recentNews: 'Recent News',
   trendingNews: 'Trending News',

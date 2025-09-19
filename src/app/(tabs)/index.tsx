@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+
 const HomeScreen = () => {
   const { user } = useAuth();
   const router = useRouter();
@@ -62,12 +63,7 @@ const HomeScreen = () => {
       backgroundColor={colors.surface}
       flex={1}
     >
-      <HeaderHome
-        name='Polina Shemanova'
-        greeting={t('greetings')}
-        hasNotification
-        onPressNotification={() => router.push('/notification')}
-      />
+      <HeaderHome />
       <Box>
         <Box
           flexDirection='row'
@@ -82,7 +78,7 @@ const HomeScreen = () => {
             value={query}
             onChangeText={setQuery}
             placeholder={t('search')}
-            placeholderTextColor={colors.text}
+            placeholderTextColor={colors.textSecondary}
             style={[styles.searchInput, { height: 52, color: colors.text }]}
             selectionColor={colors.text}
             onSubmitEditing={handleSearch}
