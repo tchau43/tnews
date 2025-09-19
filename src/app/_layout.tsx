@@ -110,7 +110,6 @@ export default function RootLayout() {
                   <BottomSheetModalProvider>
                     <Stack
                       screenOptions={{ headerShown: false }}
-                      // initialRouteName='setup_account'
                     >
                       <Stack.Screen name='index' />
                       <Stack.Screen name='onboarding' />

@@ -339,9 +339,9 @@ export function DatePickerModal({
               disabledArrowColor: 'transparent',
               monthTextColor: 'transparent',
               indicatorColor: colors.primary,
-              textDayFontSize: 17,
+              textDayFontSize: FontSize.EXTRA_LARGE,
               textMonthFontSize: 1,
-              textDayHeaderFontSize: 13,
+              textDayHeaderFontSize: FontSize.MEDIUM,
             }}
             hideArrows={true}
             hideExtraDays={true}
@@ -379,7 +379,7 @@ export function DatePickerModal({
             >
               <Text 
                 style={{
-                  fontSize: 18,
+                  fontSize: FontSize.EXTRA_LARGE,
                   fontWeight: 'bold',
                   color: colors.text,
                   textAlign: 'center',
@@ -413,7 +413,7 @@ export function DatePickerModal({
                   >
                     <Text
                       style={{
-                        fontSize: 16,
+                        fontSize: FontSize.LARGE,
                         color: year === getCurrentYear() ? colors.onPrimary : colors.text,
                         textAlign: 'center',
                         fontWeight: year === getCurrentYear() ? 'bold' : 'normal',

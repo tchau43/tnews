@@ -9,6 +9,7 @@ import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSecti
 import { useRecentNews } from '@/features/home/hooks/useRecentNews';
 import { useTrendingNews } from '@/features/home/hooks/useTrendingNews';
 import type { INews } from '@/features/news/types/type';
+import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
@@ -119,7 +120,7 @@ const HomeScreen = () => {
 const styles = StyleSheet.create({
   searchInput: {
     flex: 1,
-    fontSize: 16,
+    fontSize: FontSize.LARGE,
     paddingVertical: 0,
     marginLeft: 8,
   },

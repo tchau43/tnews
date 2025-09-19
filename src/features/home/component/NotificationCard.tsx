@@ -5,7 +5,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import type { ViewStyle, StyleProp } from 'react-native';
 import type { NotificationItem } from '../types';
-import type { ColorType } from '@/theme';
+import { FontSize } from '@/theme/fonts';
 
 type Props = {
   item: NotificationItem;
@@ -67,15 +67,15 @@ export const NotificationItemCard = memo(function NotificationItemCard({
           alignItems='flex-start'
           gap={8}
         >
-          <Text fontSize={16} fontWeight='bold' numberOfLines={1}>
+          <Text fontSize={FontSize.LARGE} fontWeight='bold' numberOfLines={1}>
             {item.title}
           </Text>
-          <Text color={colors.textSecondary} numberOfLines={1}>
+          <Text fontSize={FontSize.SMALL} color={colors.textSecondary} numberOfLines={1}>
             {item.time}
           </Text>
         </Box>
 
-        <Text fontSize={15} numberOfLines={2} style={styles.text}>
+        <Text fontSize={FontSize.MEDIUM} numberOfLines={2} style={styles.text} color={colors.textSecondary}>
           {item.description}
         </Text>
         {isUnread && (

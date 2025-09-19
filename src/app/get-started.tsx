@@ -7,6 +7,7 @@ import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FontSize } from '@/theme/fonts';
 
 export default function GetStarted() {
   const router = useRouter();
@@ -45,7 +46,7 @@ export default function GetStarted() {
       >
         <Box>
           <Text
-            fontSize={24}
+            fontSize={FontSize.TITLE}
             align='center'
             fontWeight='semibold'
             style={{
@@ -55,7 +56,7 @@ export default function GetStarted() {
             {tStarted('title')}
           </Text>
 
-          <Text fontSize={14} align='center'>
+          <Text fontSize={FontSize.MEDIUM} align='center'>
             {tStarted('description')}
           </Text>
         </Box>
@@ -70,7 +71,7 @@ export default function GetStarted() {
             rounded
             textStyle={{
               paddingVertical: 4,
-              fontSize: 16,
+              fontSize: FontSize.LARGE,
             }}
           />
 
@@ -85,7 +86,7 @@ export default function GetStarted() {
               textStyle={{
                 color: colors.primary,
                 paddingVertical: 4,
-                fontSize: 16,
+                fontSize: FontSize.LARGE,
               }}
             />
           </Box>
@@ -101,7 +102,7 @@ export default function GetStarted() {
               textStyle={{
                 color: colors.primary,
                 paddingVertical: 4,
-                fontSize: 16,
+                fontSize: FontSize.LARGE,
               }}
             />
           </Box>
