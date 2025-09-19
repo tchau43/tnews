@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, ScrollView, Image } from 'react-native';
+import { StyleSheet, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useForm } from 'react-hook-form';
@@ -13,8 +13,8 @@ import { DateField } from '@/features/account/personal-data/components/DateField
 import Button from '@/components/common/Button/Button';
 import { FontSize } from '@/theme/fonts';
 import { useTranslation } from 'react-i18next';
-import { Gender } from '@/features/account/personal-data/types/gender';
 import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
+import { Gender } from '@/features/account/personal-data/types';
 
 type PersonalDataForm = {
   fullName: string;
