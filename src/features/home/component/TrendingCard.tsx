@@ -6,6 +6,7 @@ import { useTheme } from '@react-navigation/native';
 import { withOpacity } from '@/utils/colors';
 import { timeAgo } from '@/utils/date';
 import type { INews } from '@/features/news/types/type';
+import { FontSize } from '@/theme/fonts';
 
 type Props = {
   item: INews;
@@ -53,7 +54,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
             alignItems='center'
             justifyContent='flex-start'
           >
-            <Text fontSize={20} fontWeight='bold' color={textColor}>
+            <Text fontSize={FontSize.TITLE} fontWeight='bold' color={textColor}>
               {(index + 1).toString().padStart(2, '0')}
             </Text>
           </Box>
@@ -76,7 +77,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
                 />
               </Box>
               <Text
-                fontSize={13}
+                fontSize={FontSize.SMALL}
                 fontWeight='semibold'
                 color={colors.textSecondary}
               >
@@ -85,13 +86,13 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
             </Box>
 
             <Box marginBottom={8}>
-              <Text numberOfLines={2} fontSize={16} fontWeight='bold'>
+              <Text numberOfLines={2} fontSize={FontSize.LARGE} fontWeight='bold'>
                 {item.content.trim()}
               </Text>
             </Box>
 
             <Box flexDirection='row' alignItems='center'>
-              <Text fontSize={12} color={colors.textSecondary}>
+              <Text fontSize={FontSize.SMALL} color={colors.textSecondary}>
                 {timeAgo(item.updatedAt)}
               </Text>
               <Box
@@ -101,7 +102,7 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
                 backgroundColor={colors.textSecondary}
                 marginX={6}
               />
-              <Text fontSize={12} color={colors.textSecondary}>
+              <Text fontSize={FontSize.SMALL} color={colors.textSecondary}>
                 {item.source}
               </Text>
             </Box>

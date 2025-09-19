@@ -14,6 +14,7 @@ import onboardingIcon1 from '@/assets/svg/onboardingIcon1';
 import onboardingIcon2 from '@/assets/svg/onboardingIcon2';
 import onboardingIcon3 from '@/assets/svg/onboardingIcon3';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FontSize } from '@/theme/fonts';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -98,7 +99,7 @@ export default function Onboarding() {
       })}
 
       <Text
-        fontSize={24}
+        fontSize={FontSize.TITLE}
         fontWeight='bold'
         align='center'
         style={{ marginTop: 47 }}
@@ -107,7 +108,7 @@ export default function Onboarding() {
       </Text>
 
       <Text
-        fontSize={14}
+        fontSize={FontSize.MEDIUM}
         align='center'
         style={{ marginTop: 16, paddingHorizontal: 24 }}
       >
@@ -164,7 +165,7 @@ export default function Onboarding() {
 
       <Box flexDirection='row' mt={24} px={24} justifyContent='flex-end'>
         <TouchableOpacity onPress={handleSkip}>
-          <Text fontSize={14} color={colors.primary}>
+          <Text fontSize={FontSize.MEDIUM} color={colors.primary}>
             {t('skip')}
           </Text>
         </TouchableOpacity>
@@ -196,7 +197,7 @@ export default function Onboarding() {
           textStyle={{
             color: colors.palette.greyscale[0],
             paddingVertical: 4,
-            fontSize: 16,
+            fontSize: FontSize.LARGE,
           }}
         />
       </Box>

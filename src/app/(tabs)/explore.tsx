@@ -79,7 +79,7 @@ const ExploreScreen = () => {
             alignItems='center'
             justifyContent='space-between'
           >
-            <Text fontWeight='semibold' fontSize={16}>
+            <Text fontWeight='semibold' fontSize={FontSize.LARGE}>
               {t('trendingTopics')}
             </Text>
           </Box>
@@ -97,7 +97,7 @@ const ExploreScreen = () => {
             alignItems='center'
             justifyContent='space-between'
           >
-            <Text fontWeight='semibold' fontSize={16}>
+            <Text fontWeight='semibold' fontSize={FontSize.LARGE}>
               {t('suggestedCreator')}
             </Text>
           </Box>

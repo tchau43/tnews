@@ -41,7 +41,11 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
+<<<<<<< HEAD
     <Box backgroundColor={colors.surface} pt={top + 16} px={20} pb={28}>
+=======
+    <Box backgroundColor={colors.backgroundNews} pt={top > 16 ? top : 16} px={24} pb={28}>
+>>>>>>> 30efa9bf3911dbc9b947b09c7bed4c1f00d9aa08
       <Box
         flexDirection='row'
         alignItems='center'
@@ -67,7 +71,7 @@ export const Header: React.FC<HeaderProps> = ({
                 alignItems='center'
                 justifyContent='center'
               >
-                <ChevronLeft size={20} color={colors.text} />
+                <ChevronLeft size={24} color={colors.text} />
               </Box>
             </TouchableOpacity>
           )}
