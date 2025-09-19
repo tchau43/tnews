@@ -48,7 +48,10 @@ const NewsCard = ({
         />
 
         <Box flex={1}>
-          <HighlightedTitle title={news.content} searchText={searchText} />
+          <HighlightedTitle
+            title={news.content.trim()}
+            searchText={searchText}
+          />
           <Box flexDirection='row' alignItems='center' marginTop={6}>
             <Text
               fontSize={FontSize.SMALL}
@@ -57,11 +60,11 @@ const NewsCard = ({
               ellipsizeMode='tail'
               style={{ flexShrink: 1, marginRight: 4 }}
             >
-              {`${t('by')} ${news.author} • `}
+              {`${t('by')} ${news.author}`}
             </Text>
 
             <Text fontSize={FontSize.SMALL} color={themeColors.textSecondary}>
-              {/* {news.content} mins read */}
+              {`• ${news.source}`}
             </Text>
           </Box>
         </Box>
