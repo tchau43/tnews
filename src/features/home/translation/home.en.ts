@@ -23,4 +23,6 @@ export const home = {
   yearsAgo: 'years ago',
   yearAgo: 'year ago',
   justNow: 'Just now',
+  serverError: 'Server Error',
+  retry: 'Retry',
 };

@@ -51,7 +51,7 @@ export type NotificationSection = {
 };
 
 export type Post = {
-  id?: string;
+  id: string;
   createdAt?: string;
   updatedAt?: string;
   content?: string;

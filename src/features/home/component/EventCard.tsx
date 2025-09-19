@@ -7,15 +7,13 @@ import { ImageBackground, StyleSheet, TouchableOpacity } from 'react-native';
 import type { Post } from '../types';
 import { useTimeAgo } from '../hooks/useTimeAgo';
 
-type Props = Post & {
-  onPress?: (id: string) => void;
-};
 
-export const EventCard: React.FC<Props> = ({
+export const EventCard: React.FC<Post> = ({
   content,
   imageUrl = '',
   updatedAt,
   source,
+  id,
 }) => {
   console.log('🚀 ~ EventCard ~ imageUrl:', imageUrl);
   const { colors } = useTheme();
@@ -30,7 +28,7 @@ export const EventCard: React.FC<Props> = ({
         activeOpacity={0.85}
         accessibilityRole='button'
         accessibilityLabel={content}
-        onPress={() => onPressCard('0b2bc0e3-957b-44fd-9822-94f2813c8297')}
+        onPress={() => onPressCard(id)}
       >
         <Box borderRadius={16} overflow='hidden'>
           <ImageBackground

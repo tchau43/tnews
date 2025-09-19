@@ -18,9 +18,10 @@ import {
   StyleSheet,
   TextInput,
   ActivityIndicator,
-  View,
+  RefreshControl,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Text } from '@/components/common/Text/Text';
 
 const HomeScreen = () => {
   const { user } = useAuth();
@@ -29,18 +30,26 @@ const HomeScreen = () => {
   const { colors } = useTheme();
   const { t } = useTranslation('home');
   const [query, setQuery] = useState('');
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
-  const { data: recentNews, isLoading: isLoadingRecentNews } = useRecentNews();
-  const { data: trendingNews, isLoading: isLoadingTrendingNews } =
-    useTrendingNews();
+  const { 
+    data: recentNews, 
+    isLoading: isLoadingRecentNews, 
+    refetch: refetchRecentNews 
+  } = useRecentNews();
+  
+  const { 
+    data: trendingNews, 
+    isLoading: isLoadingTrendingNews, 
+    refetch: refetchTrendingNews 
+  } = useTrendingNews();
+  
   const {
     data: firstPost,
     isLoading: isLoadingFirstPost,
-    error,
-    refetch,
+    refetch: refetchFirstPost,
   } = useFirstPost();
 
-  // Kiểm tra tất cả API đã load xong chưa
   const isLoading =
     isLoadingRecentNews || isLoadingTrendingNews || isLoadingFirstPost;
 
@@ -66,6 +75,109 @@ const HomeScreen = () => {
     },
     [router, user?.id],
   );
+
+  const handleRetryAll = useCallback(async () => {
+    try {
+      await Promise.all([
+        refetchFirstPost(),
+        refetchRecentNews(),
+        refetchTrendingNews(),
+      ]);
+    } catch (error) {
+      console.error('Error retrying:', error);
+    }
+  }, [refetchFirstPost, refetchRecentNews, refetchTrendingNews]);
+
+  const onRefresh = useCallback(async () => {
+    setIsRefreshing(true);
+    try {
+      await Promise.all([
+        refetchFirstPost(),
+        refetchRecentNews(),
+        refetchTrendingNews(),
+      ]);
+    } catch (error) {
+      console.error('Error refreshing:', error);
+    } finally {
+      setIsRefreshing(false);
+    }
+  }, [refetchFirstPost, refetchRecentNews, refetchTrendingNews]);
+
+  const renderContent = () => {
+    if (isLoading && !isRefreshing) {
+      return (
+        <Box flex={1} justifyContent='center'>
+          <ActivityIndicator size='large' color={colors.primary} />
+        </Box>
+      );
+    }
+
+    if (!firstPost || !trendingNews || !recentNews) {
+      return (
+        <ScrollView
+          contentContainerStyle={styles.errorContainer}
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefreshing}
+              onRefresh={onRefresh}
+              tintColor={colors.primary}
+              colors={[colors.primary]}
+            />
+          }
+        >
+          <Box justifyContent='center' alignItems='center' flex={1}>
+            <Text fontSize={FontSize.EXTRA_LARGE}>{t('serverError')}</Text>
+            <Box
+              onPress={handleRetryAll}
+              paddingX={24}
+              paddingY={8}
+              backgroundColor={colors.primary}
+              borderRadius={24}
+              mt={10}
+            >
+              <Text>{t('retry')}</Text>
+            </Box>
+          </Box>
+        </ScrollView>
+      );
+    }
+
+    return (
+      <ScrollView
+        contentContainerStyle={styles.scrollContainer}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.primary}
+            colors={[colors.primary]}
+          />
+        }
+      >
+        <EventCard
+          id={firstPost.id}
+          imageUrl={firstPost?.imageUrl ?? ''}
+          updatedAt={firstPost?.updatedAt}
+          source={firstPost?.source}
+          content={firstPost?.content}
+        />
+        <RecentNewsSection
+          data={recentNews?.slice(0, 3) || []}
+          title={t('recentNews')}
+          onPressItem={handleNavigatePostDetail}
+          onPressSeeAll={() => router.push('/news/recent_news')}
+          scrollEnable={false}
+        />
+        <TrendingNewsSection
+          data={trendingNews?.slice(0, 3) || []}
+          title={t('trendingNews')}
+          onPressItem={handleNavigatePostDetail}
+          onPressSeeAll={() => router.push('/news/trending')}
+        />
+      </ScrollView>
+    );
+  };
 
   return (
     <Box
@@ -97,36 +209,7 @@ const HomeScreen = () => {
         </Box>
       </Box>
 
-      {isLoading ? (
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size='large' color={colors.primary} />
-        </View>
-      ) : (
-        <ScrollView
-          contentContainerStyle={styles.scrollContainer}
-          showsVerticalScrollIndicator={false}
-        >
-          <EventCard
-            imageUrl={firstPost?.imageUrl ?? ''}
-            updatedAt={firstPost?.updatedAt}
-            source={firstPost?.source}
-            content={firstPost?.content}
-          />
-          <RecentNewsSection
-            data={recentNews?.slice(0, 3) || []}
-            title={t('recentNews')}
-            onPressItem={handleNavigatePostDetail}
-            onPressSeeAll={() => router.push('/news/recent_news')}
-            scrollEnable={false}
-          />
-          <TrendingNewsSection
-            data={trendingNews?.slice(0, 3) || []}
-            title={t('trendingNews')}
-            onPressItem={handleNavigatePostDetail}
-            onPressSeeAll={() => router.push('/news/trending')}
-          />
-        </ScrollView>
-      )}
+      {renderContent()}
     </Box>
   );
 };
@@ -141,7 +224,7 @@ const styles = StyleSheet.create({
   scrollContainer: {
     gap: 12,
   },
-  loadingContainer: {
+  errorContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',

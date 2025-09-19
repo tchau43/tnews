@@ -59,11 +59,11 @@ export default function CustomModal({
   primaryButtonProps,
   secondaryButtonProps,
 }: SimpleButtonModalProps) {
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
 
   const isWideScreen = width > BREAKPOINTS.MD;
   const modalWidth = isWideScreen ? Math.min(500, width - 48) : width - 48;
-  const modalMaxHeight = isWideScreen ? '80%' : undefined;
+  const modalMaxHeight = isWideScreen ? height * 0.8 : undefined;
 
   return (
     <Modal
@@ -85,7 +85,7 @@ export default function CustomModal({
           backgroundColor={'#F7F7F7'}
           borderRadius={12}
           p={16}
-          style={[{ maxHeight: modalMaxHeight }, cardStyle]}
+          style={[modalMaxHeight ? { maxHeight: modalMaxHeight } : null, cardStyle]}
         >
           {showCloseButton && (
             <TouchableOpacity

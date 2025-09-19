@@ -24,4 +24,6 @@ export const home = {
   yearsAgo: 'năm trước',
   yearAgo: 'năm trước',
   justNow: 'vừa xong',
+  serverError: 'Hệ thống đang lỗi',
+  retry: 'Thử lại',
 };
