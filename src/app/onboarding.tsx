@@ -8,7 +8,13 @@ import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Dimensions, FlatList, TouchableOpacity } from 'react-native';
+import {
+  Animated,
+  Dimensions,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
+import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 
 import onboardingIcon1 from '@/assets/svg/onboardingIcon1';
 import onboardingIcon2 from '@/assets/svg/onboardingIcon2';
@@ -25,8 +31,9 @@ export default function Onboarding() {
   const { bottom } = useSafeAreaInsets();
   const { setHasSeenOnboarding } = useDeviceStore();
   const [currentPage, setCurrentPage] = useState(0);
-  const flatListRef = useRef<FlatList>(null);
+  const scrollViewRef = useRef<ScrollView>(null);
   const scrollX = useRef(new Animated.Value(0)).current;
+  const isScrollingProgrammatically = useRef(false); 
 
   const pages = [
     {
@@ -49,31 +56,46 @@ export default function Onboarding() {
   const handleContinue = () => {
     if (currentPage < pages.length - 1) {
       const nextPage = currentPage + 1;
-      flatListRef.current?.scrollToIndex({ index: nextPage, animated: true });
+
+      isScrollingProgrammatically.current = true;
+
+      scrollViewRef.current?.scrollTo({
+        x: nextPage * screenWidth,
+        animated: true,
+      });
+
       setCurrentPage(nextPage);
+
+      setTimeout(() => {
+        isScrollingProgrammatically.current = false;
+      }, 400);
     } else {
-      router.replace('/get-started');
       setHasSeenOnboarding(true);
+      router.replace('/get-started');
     }
   };
 
   const handleSkip = () => {
-    router.replace('/get-started');
     setHasSeenOnboarding(true);
+    router.replace('/get-started');
   };
 
-  const onViewableItemsChanged = useRef(({ viewableItems }: any) => {
-    if (viewableItems.length > 0) {
-      setCurrentPage(viewableItems[0].index);
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (isScrollingProgrammatically.current) {
+      return;
     }
-  }).current;
 
-  const viewabilityConfig = useRef({
-    itemVisiblePercentThreshold: 50,
-  }).current;
+    const offsetX = event.nativeEvent.contentOffset.x;
+    const page = Math.round(offsetX / screenWidth);
 
-  const renderItem = ({ item, index }: { item: any; index: number }) => (
+    if (page !== currentPage && page >= 0 && page < pages.length) {
+      setCurrentPage(page);
+    }
+  };
+
+  const renderPage = (item: any, index: number) => (
     <Box
+      key={index}
       width={screenWidth}
       flex={1}
       justifyContent='center'
@@ -89,7 +111,7 @@ export default function Onboarding() {
         fontSize={FontSize.TITLE}
         fontWeight='bold'
         align='center'
-        style={{ marginTop: 47 , paddingHorizontal: 24 }}
+        style={{ marginTop: 47, paddingHorizontal: 24 }}
       >
         {item.title}
       </Text>
@@ -104,7 +126,6 @@ export default function Onboarding() {
     </Box>
   );
 
-  // Progress bar component với animation
   const ProgressBar = () => {
     return (
       <Box flex={1} flexDirection='row' gap={7} mt={60} px={24}>
@@ -132,7 +153,7 @@ export default function Onboarding() {
                 flex: 1,
                 height: 4,
                 borderRadius: 16,
-                backgroundColor, // Sử dụng animated backgroundColor
+                backgroundColor,
                 marginHorizontal: 2,
               }}
             />
@@ -152,28 +173,41 @@ export default function Onboarding() {
 
       <Box flexDirection='row' mt={24} px={24} justifyContent='flex-end'>
         <TouchableOpacity onPress={handleSkip}>
-          <Text fontSize={FontSize.MEDIUM} fontWeight='bold' color={colors.primary}>
+          <Text
+            fontSize={FontSize.MEDIUM}
+            fontWeight='bold'
+            color={colors.primary}
+          >
             {t('skip')}
           </Text>
         </TouchableOpacity>
       </Box>
 
-      <FlatList
-        ref={flatListRef}
-        data={pages}
-        renderItem={renderItem}
+      <ScrollView
+        ref={scrollViewRef}
         horizontal
         pagingEnabled
+        bounces={false}
+        bouncesZoom={false}
+        scrollEventThrottle={16}
+        decelerationRate='fast'
+        snapToAlignment='center'
+        snapToInterval={screenWidth}
+        disableIntervalMomentum={true}
         showsHorizontalScrollIndicator={false}
-        keyExtractor={(_, index) => index.toString()}
+        contentContainerStyle={{ flexGrow: 1 }}
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { x: scrollX } } }],
-          { useNativeDriver: false },
+          {
+            useNativeDriver: false,
+            listener: handleScroll,
+          },
         )}
-        onViewableItemsChanged={onViewableItemsChanged}
-        viewabilityConfig={viewabilityConfig}
-        scrollEventThrottle={16}
-      />
+      >
+        <Box flexDirection='row' flex={1}>
+          {pages.map((item, index) => renderPage(item, index))}
+        </Box>
+      </ScrollView>
 
       <Box px={20}>
         <Button
