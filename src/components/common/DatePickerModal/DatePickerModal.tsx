@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { ChevronLeft } from '@/assets/icons/ChevronLeft';
 import { BlurView } from 'expo-blur';
 import Reanimated, { useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
+import dayjs from '@/lib/dayjs';
 
 export interface DatePickerModalProps {
   visible: boolean;
@@ -55,24 +56,14 @@ export function DatePickerModal({
   const today = new Date().toISOString().split('T')[0];
 
   useEffect(() => {
-    console.log(
-      '[DatePickerModal] Effect triggered - visible:',
-      visible,
-      'selectedDate:',
-      selectedDate,
-    );
+    
     if (visible) {
       if (selectedDate) {
         // Nếu có selectedDate, nhảy đến tháng/năm của ngày đó
-        console.log(
-          '[DatePickerModal] Setting currentDate to selectedDate:',
-          selectedDate,
-        );
         setCurrentDate(selectedDate);
       } else {
         // Nếu không có selectedDate, dùng ngày hiện tại
         const today = new Date().toISOString().split('T')[0];
-        console.log('[DatePickerModal] Setting currentDate to today:', today);
         setCurrentDate(today);
       }
     }
@@ -84,14 +75,11 @@ export function DatePickerModal({
   };
 
   const navigateMonth = (direction: 'prev' | 'next') => {
-    console.log('[DatePicker] navigateMonth called with direction:', direction);
-    console.log('[DatePicker] current currentDate:', currentDate);
     
     const current = new Date(currentDate + 'T00:00:00'); // Thêm time để tránh timezone issues
     const year = current.getFullYear();
     const month = current.getMonth();
     
-    console.log('[DatePicker] current year:', year, 'month:', month);
     
     let newYear = year;
     let newMonth = month;
@@ -118,8 +106,7 @@ export function DatePickerModal({
   };
 
   const getCurrentMonthYear = () => {
-    const date = new Date(currentDate);
-    return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    return dayjs(currentDate).format('MMMM YYYY');
   };
 
   const handleYearSelect = (year: number) => {
@@ -239,7 +226,7 @@ export function DatePickerModal({
                 {getCurrentMonthYear()}
               </Text>
               <ChevronLeft 
-                size={16} 
+                size={20} 
                 color={colors.text} 
                 style={{ transform: [{ rotate: '180deg' }] }} 
               />
@@ -249,14 +236,14 @@ export function DatePickerModal({
                 onPress={() => navigateMonth('prev')}
                 style={{ padding: 4 }}
               >
-                <ChevronLeft size={24} color={colors.text} />
+                <ChevronLeft size={28} color={colors.text} />
               </TouchableOpacity>
               <TouchableOpacity 
                 onPress={() => navigateMonth('next')}
                 style={{ padding: 4 }}
               >
                 <ChevronLeft 
-                  size={24} 
+                  size={28} 
                   color={colors.text} 
                   style={{ transform: [{ rotate: '180deg' }] }} 
                 />
