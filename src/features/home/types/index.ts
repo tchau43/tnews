@@ -50,21 +50,19 @@ export type NotificationSection = {
   data: NotificationItem[];
 };
 
-// Một item trong mảng "data"
 export type Post = {
-  id: string;
-  createdAt: string; // ISO date string
-  updatedAt: string; // ISO date string
-  content: string;
-  imageUrl: string;
-  source: string;
-  sourceUrl: string;
-  sourceId: string;
-  author: string;
-  authorUrl: string | null; // có thể null
+  id?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  content?: string;
+  imageUrl?: string;
+  source?: string;
+  sourceUrl?: string;
+  sourceId?: string;
+  author?: string;
+  authorUrl?: string;
 };
 
-// Response tổng thể
 export type ApiResponse<T = any> = {
   data: T;
   statusCode: number;

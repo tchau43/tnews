@@ -3,10 +3,10 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import type { Post } from '@/features/author/types/post';
 import { Image } from 'react-native';
-import PostMeta from './PostMeta';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@react-navigation/native';
 import { FontSize } from '@/theme/fonts';
+import PostMeta from './PostMeta';
 
 export default function PostItem(props: Post) {
   const { t } = useTranslation('post');

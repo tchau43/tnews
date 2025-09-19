@@ -49,7 +49,6 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
   return (
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ backgroundColor: colors.surface }}>
       <Box flex={1}>
-        {/* Use real user data if available */}
         <UserProfile 
           name={user?.name || 'John Doe'} 
           email={user?.email || 'johndoe@example.com'} 

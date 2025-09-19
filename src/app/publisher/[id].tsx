@@ -2,7 +2,7 @@ import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useGetPosts } from '@/features/author/hooks/useGetPosts';
-import PostItem from '@/features/post/PostItem';
+import PostItem from '@/features/post/components/PostItem';
 import { useTheme } from '@react-navigation/native';
 import { ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { Header } from '@/components/common/Header/Header';
