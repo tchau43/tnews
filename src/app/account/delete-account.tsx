@@ -14,6 +14,7 @@ import React, { useCallback, useRef, useState } from 'react';
 import type { ScrollView } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { FontSize } from '@/theme/fonts';
 
 const DeleteAccountScreen = () => {
   const { t } = useTranslation('account');
