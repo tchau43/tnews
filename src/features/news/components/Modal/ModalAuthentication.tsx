@@ -2,9 +2,10 @@ import Button from '@/components/common/Button/Button';
 import { Box } from '@/components/common/Layout/Box';
 import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
 import { useTheme } from '@react-navigation/native';
+import { router } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Pressable, View } from 'react-native';
+import { Modal, Pressable } from 'react-native';
 
 type Props = {
   visible: boolean;
@@ -37,15 +38,7 @@ const ModalAuthentication: React.FC<Props> = ({ visible, onClose }) => {
       />
 
       {/* Content */}
-      <View
-        style={{
-          flex: 1,
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: 24,
-        }}
-        pointerEvents='box-none'
-      >
+      <Box flex={1} alignItems='center' justifyContent='center' p={24}>
         <Box
           padding={24}
           borderRadius={16}
@@ -74,7 +67,13 @@ const ModalAuthentication: React.FC<Props> = ({ visible, onClose }) => {
           </NewsDetailText>
 
           <Box w='100%' mt={8} gap={12}>
-            <Button text={t('signIn')} />
+            <Button
+              onPress={() => {
+                onClose();
+                router.push('/(auth)/login');
+              }}
+              text={t('signIn')}
+            />
             <Button
               variant='secondary'
               text={t('mayBeLater')}
@@ -82,7 +81,7 @@ const ModalAuthentication: React.FC<Props> = ({ visible, onClose }) => {
             />
           </Box>
         </Box>
-      </View>
+      </Box>
     </Modal>
   );
 };

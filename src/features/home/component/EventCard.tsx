@@ -17,6 +17,7 @@ export const EventCard: React.FC<Props> = ({
   timeText,
   readTimeText,
 }) => {
+  console.log('🚀 ~ EventCard ~ imageUrl:', imageUrl);
   const { colors } = useTheme();
 
   const onPressCard = (id: string) => {

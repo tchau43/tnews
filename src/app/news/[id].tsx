@@ -173,26 +173,34 @@ const NewsDetailsContent = ({ id }: Props) => {
   }, [newsDetailsData]);
 
   const handleToggleBookMark = () => {
-    if (!social.bookmark) {
-      addBookmark(String(id), {
-        onSuccess: () => setSocial(prev => ({ ...prev, bookmark: true })),
-      });
+    if (user?.id !== undefined) {
+      if (!social.bookmark) {
+        addBookmark(String(id), {
+          onSuccess: () => setSocial(prev => ({ ...prev, bookmark: true })),
+        });
+      } else {
+        deleteBookmark(String(bookmarkId), {
+          onSuccess: () => setSocial(prev => ({ ...prev, bookmark: false })),
+        });
+      }
     } else {
-      deleteBookmark(String(bookmarkId), {
-        onSuccess: () => setSocial(prev => ({ ...prev, bookmark: false })),
-      });
+      setShowModalLogin(true);
     }
   };
 
   const handleToggleReactions = () => {
-    if (!social.react) {
-      addReaction(dataAddReaction, {
-        onSuccess: () => setSocial(prev => ({ ...prev, react: true })),
-      });
+    if (user?.id !== undefined) {
+      if (!social.react) {
+        addReaction(dataAddReaction, {
+          onSuccess: () => setSocial(prev => ({ ...prev, react: true })),
+        });
+      } else {
+        deleteReaction(dataAddReaction, {
+          onSuccess: () => setSocial(prev => ({ ...prev, react: false })),
+        });
+      }
     } else {
-      deleteReaction(dataAddReaction, {
-        onSuccess: () => setSocial(prev => ({ ...prev, react: false })),
-      });
+      setShowModalLogin(true);
     }
   };
 
@@ -447,9 +455,9 @@ const NewsDetailsContent = ({ id }: Props) => {
               tagsStyles={{
                 p: {
                   color: colors.textSecondary,
-                  fontSize: 16 * fontScale,
+                  fontSize: FontSize.LARGE * fontScale,
                   fontFamily: font,
-                  lineHeight: 16 * fontScale * 1.5,
+                  lineHeight: FontSize.LARGE * fontScale * 1.5,
                   marginBottom: 16,
                   marginTop: 0,
                   padding: 0,
@@ -460,7 +468,7 @@ const NewsDetailsContent = ({ id }: Props) => {
                 },
               }}
               baseStyle={{
-                fontSize: 16 * fontScale,
+                fontSize: FontSize.LARGE * fontScale,
                 lineHeight: 16 * fontScale * 1.5,
                 color: colors.textSecondary,
               }}
@@ -469,7 +477,11 @@ const NewsDetailsContent = ({ id }: Props) => {
 
           {/* List Post */}
           <Box>
-            <NewsDetailText fontSize={16} fontWeight='bold' color={colors.text}>
+            <NewsDetailText
+              fontSize={FontSize.LARGE}
+              fontWeight='bold'
+              color={colors.text}
+            >
               {t('upNext')}
             </NewsDetailText>
             <Box w='100%' mt={16}>

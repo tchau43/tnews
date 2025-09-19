@@ -29,7 +29,9 @@ const HomeScreen = () => {
 
   const { data: recentNews } = useRecentNews();
   const { data: trendingNews } = useTrendingNews();
-
+  const dataEventNewsCart = trendingNews?.slice(0, 1)[0];
+  console.log('🚀 ~ HomeScreen ~ dataEventNewsCart:', dataEventNewsCart);
+  // console.log('🚀 ~ HomeScreen ~ recentNews:', recentNews);
   const handleSearch = useCallback(() => {
     const q = query.trim();
 
@@ -96,9 +98,9 @@ const HomeScreen = () => {
 
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <EventCard
-          imageUrl={featuredEvent.imageUrl}
+          imageUrl={dataEventNewsCart?.imageUrl || ''}
           category={featuredEvent.category}
-          title={featuredEvent.title}
+          title={dataEventNewsCart?.content || ''}
           timeText={featuredEvent.timeText}
           readTimeText={featuredEvent.readTimeText}
         />
