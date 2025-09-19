@@ -67,7 +67,7 @@ export const Header: React.FC<HeaderProps> = ({
                 alignItems='center'
                 justifyContent='center'
               >
-                <ChevronLeft size={20} color={colors.text} />
+                <ChevronLeft size={24} color={colors.text} />
               </Box>
             </TouchableOpacity>
           )}

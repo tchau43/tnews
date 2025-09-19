@@ -34,6 +34,7 @@ import { useGetNewsDetails } from '@/features/news/hooks/useGetNewsDetails';
 import { usePostBookmark } from '@/features/news/hooks/usePostBookmarks';
 import { usePostReactions } from '@/features/news/hooks/usePostReactions';
 import { UiNews } from '@/features/news/types/api';
+import { FontSize } from '@/theme/fonts';
 import {
   Alert,
   Image,
@@ -45,6 +46,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import RenderHtml from 'react-native-render-html';
+
 const NewsDetailsScreen = () => {
   const { id } = useLocalSearchParams<{
     id: string;
@@ -416,8 +418,8 @@ const NewsDetailsContent = ({ id }: Props) => {
                   />
                   <Box mr={8}>
                     <NewsDetailText
-                      fontSize={14}
-                      fontWeight='medium'
+                      fontSize={FontSize.LARGE}
+                      fontWeight='bold'
                       color={colors.text}
                     >
                       {newsDetailsData?.data?.source || ''}
@@ -426,7 +428,7 @@ const NewsDetailsContent = ({ id }: Props) => {
                 </Box>
                 <Box>
                   <NewsDetailText
-                    fontSize={24}
+                    fontSize={FontSize.HEADING}
                     fontWeight='bold'
                     color={colors.text}
                   >

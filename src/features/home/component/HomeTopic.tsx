@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Text } from '@/components/common/Text/Text';
+import { FontSize } from '@/theme/fonts';
 
 export type Topic = { id: string; label: string };
 
@@ -34,7 +35,7 @@ export const HomeTopic: FC<Props> = ({ data, selectedId, onChange }) => {
             { backgroundColor: active ? colors.primary : colors.card },
           ]}
         >
-          <Text fontSize={14} color={active ? colors.onPrimary : undefined}>
+          <Text fontSize={FontSize.MEDIUM} color={active ? colors.onPrimary : undefined}>
             {item.label}
           </Text>
         </TouchableOpacity>

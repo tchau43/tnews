@@ -65,7 +65,7 @@ export const EventCard: React.FC<Props> = ({
                 </Text>
               </Box>
               <Box flexDirection='row' alignItems='center' gap={8}>
-                <Text fontSize={12} color={colors.timeText}>
+                <Text fontSize={12} color={colors.onPrimary}>
                   {timeText}
                 </Text>
                 <Box
@@ -74,7 +74,7 @@ export const EventCard: React.FC<Props> = ({
                   borderRadius={2}
                   backgroundColor={colors.timeText}
                 />
-                <Text fontSize={12} color={colors.timeText}>
+                <Text fontSize={12} color={colors.onPrimary}>
                   {readTimeText}
                 </Text>
               </Box>
