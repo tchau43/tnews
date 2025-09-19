@@ -2,7 +2,6 @@ import { Header } from '@/components/common/Header/Header';
 import { Box } from '@/components/common/Layout/Box';
 import TrendingCard from '@/features/home/component/TrendingCard';
 import { useTrendingNews } from '@/features/home/hooks/useTrendingNews';
-import { INews } from '@/features/news/types/type';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import React, { useCallback } from 'react';
@@ -22,7 +21,7 @@ const TrendingScreen = () => {
     (id: string) => {
       if (!id) return;
 
-      router.push(`/news/${id}`);
+      router.push(`/news/${encodeURIComponent(id)}`);
     },
     [router],
   );

@@ -29,12 +29,14 @@ const SearchNewsScreen = () => {
   const handleSearch = useCallback(() => {
     const q = inputSearchText?.toLocaleLowerCase().trim();
     setSearchText(q);
-    mutate({ q: q });
+    mutate({ q });
   }, [inputSearchText, searchText]);
 
   useEffect(() => {
-    if (initSearchText?.trim()) {
-      mutate({ q: inputSearchText.toLowerCase() });
+    const q = initSearchText?.toLocaleLowerCase().trim();
+    if (q) {
+      setSearchText(q);
+      mutate({ q });
     }
   }, [initSearchText, mutate]);
 
