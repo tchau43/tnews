@@ -153,7 +153,7 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
                   <Item 
                     icon='Globe' 
                     label='Go to Internal' 
-                    // href='/internal' 
+                    href='/internal' 
                   />
                 )}
               </Section>
