@@ -102,7 +102,7 @@ export default function ForgotPasswordScreen() {
                     {t('login.forgotPasswordScreen.enterEmail')}
                   </Text>
                   <Text
-                    fontSize={14}
+                    fontSize={FontSize.MEDIUM}
                     color={colors.textSecondary}
                     style={{ lineHeight: 22 }}
                   >
@@ -140,7 +140,7 @@ export default function ForgotPasswordScreen() {
                   rounded
                   textStyle={{
                     paddingVertical: 4,
-                    fontSize: 16,
+                    fontSize: FontSize.LARGE,
                   }}
                 />
               </Box>

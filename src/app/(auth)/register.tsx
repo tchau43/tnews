@@ -192,7 +192,7 @@ export default function RegisterScreen() {
                 variant='primary'
                 rounded
                 textStyle={{
-                  fontSize: 16,
+                  fontSize: FontSize.LARGE,
                   fontWeight: '600',
                   paddingVertical: 4,
                 }}
@@ -243,7 +243,7 @@ export default function RegisterScreen() {
                     backgroundColor={colors.rankPrimary}
                   />
                   <Text
-                    fontSize={14}
+                    fontSize={FontSize.MEDIUM}
                     color={colors.textSecondary}
                     style={{ marginHorizontal: 16 }}
                   >
@@ -277,7 +277,7 @@ export default function RegisterScreen() {
                     <Box style={{ marginRight: 10 }}>
                       <DiscordIcon />
                     </Box>
-                    <Text fontSize={16} fontWeight='semibold'>
+                    <Text fontSize={FontSize.LARGE} fontWeight='semibold'>
                       {discordLoading
                         ? t('connecting')
                         : t('login.continueWithDiscord')}
@@ -307,7 +307,7 @@ export default function RegisterScreen() {
             </Text>
             <TouchableOpacity onPress={() => router.replace('/(auth)/login')}>
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 color={isLoading ? colors.textSecondary : colors.primary}
                 fontWeight='semibold'
               >

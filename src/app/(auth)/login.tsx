@@ -18,6 +18,7 @@ import { useDiscordAuth } from '@/features/auth/hooks/useDiscordAuth';
 import KeyboardView from '@/components/common/KeyboardView';
 import PasswordInput from '@/features/auth/components/PasswordInput';
 import { ErrorText } from '@/features/auth/components/ErrorText';
+import { FontSize } from '@/theme/fonts';
 
 export default function LoginScreen() {
   const { colors } = useTheme();
@@ -97,12 +98,12 @@ export default function LoginScreen() {
       <Box flex={1} bgColor={colors.surface} >
         <Box pt={top + 16} pb={32} px={24} backgroundColor={colors.surface}>
           <Box mb={2} height={40}>
-            <Text fontSize={24} fontWeight='bold'>
+            <Text fontSize={FontSize.TITLE} fontWeight='bold'>
               {t('login.title')}
             </Text>
           </Box>
           <Box mt={2} height={48}>
-            <Text color={colors.textSecondary} fontSize={14}>{t('login.description')}</Text>
+            <Text color={colors.textSecondary} fontSize={FontSize.MEDIUM}>{t('login.description')}</Text>
           </Box>
         </Box>
 
@@ -159,7 +160,7 @@ export default function LoginScreen() {
               
             >
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 color={
                   isLoading ? colors.textSecondary : colors.primary
                 }
@@ -177,7 +178,7 @@ export default function LoginScreen() {
               rounded
               // loading={isLoginLoading}
               textStyle={{
-                fontSize: 16,
+                fontSize: FontSize.LARGE,
                 fontWeight: '600',
                 paddingVertical: 3,
               }}
@@ -195,7 +196,7 @@ export default function LoginScreen() {
                 backgroundColor={colors.palette.greyscale[200]}
               />
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 color={colors.textSecondary}
                 style={{ marginHorizontal: 16 }}
               >
@@ -231,7 +232,7 @@ export default function LoginScreen() {
                 <Box style={{ marginRight: 10 }}>
                   <DiscordIcon />
                 </Box>
-                <Text fontSize={16} fontWeight='semibold'>
+                <Text fontSize={FontSize.LARGE} fontWeight='semibold'>
                   {discordLoading
                     ? t('connecting')
                     : t('login.continueWithDiscord')}
@@ -241,7 +242,7 @@ export default function LoginScreen() {
 
             {discordError && (
               <Box mt={12} px={16} alignItems='center'>
-                <ErrorText fontSize={12}>
+                <ErrorText fontSize={FontSize.SMALL}>
                   {discordError.message || t('error.discordLoginFailed')}
                 </ErrorText>
               </Box>
@@ -255,14 +256,14 @@ export default function LoginScreen() {
             justifyContent='center'
             gap={4}
           >
-            <Text fontSize={14} color={colors.textSecondary}>
+            <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
               {t('login.noAccount')}{' '}
             </Text>
             <TouchableOpacity
               onPress={() => router.replace('/register')}
             >
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 color={
                   isLoading ? colors.textSecondary : colors.primary
                 }

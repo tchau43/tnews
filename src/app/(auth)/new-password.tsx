@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
 import PasswordInput from '@/features/auth/components/PasswordInput';
 import { Header } from '@/components/common/Header/HeaderBar';
+import { FontSize } from '@/theme/fonts';
 interface NewPasswordFormData {
   password: string;
   confirmPassword: string;
@@ -150,11 +151,11 @@ export default function NewPasswordScreen() {
               pb={insets.bottom + 6}
             >
               <Box pt={32} p={4}>
-                <Text fontSize={20} fontWeight='bold'>
+                <Text fontSize={FontSize.EXTRA_EXTRA_LARGE} fontWeight='bold'>
                   {t('login.forgotPasswordScreen.createPassword')}
                 </Text>
                 <Text
-                  fontSize={14}
+                  fontSize={FontSize.MEDIUM}
                   color={colors.textSecondary}
                   style={{ marginTop: 8, lineHeight: 20 }}
                 >
@@ -205,7 +206,7 @@ export default function NewPasswordScreen() {
                   onPress={handleSubmit(handleContinue)}
                   textStyle={{
                     paddingVertical: 4,
-                    fontSize: 16,
+                    fontSize: FontSize.LARGE,
                   }}
                 />
               </Box>

@@ -18,6 +18,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
 import { ErrorText } from '@/features/auth/components/ErrorText';
 import { Header } from '@/components/common/Header/HeaderBar';
+import { FontSize } from '@/theme/fonts';
 
 export default function OTPScreen() {
   const otpLength = 5;
@@ -214,7 +215,7 @@ export default function OTPScreen() {
                 </Box>
 
                 <Text
-                  fontSize={20}
+                  fontSize={FontSize.EXTRA_EXTRA_LARGE}
                   fontWeight='bold'
                   style={{ marginBottom: 8 }}
                 >
@@ -222,7 +223,7 @@ export default function OTPScreen() {
                 </Text>
 
                 <Text
-                  fontSize={14}
+                  fontSize={FontSize.MEDIUM}
                   color={colors.textSecondary}
                   align='center'
                   style={{ marginBottom: 32, lineHeight: 20 }}
@@ -261,7 +262,7 @@ export default function OTPScreen() {
                           ? colors.background
                           : colors.palette.blue[50],
                         textAlign: 'center',
-                        fontSize: 20,
+                        fontSize: FontSize.EXTRA_EXTRA_LARGE,
                         marginHorizontal: 6,
                         color: isLoading ? colors.textSecondary : colors.text,
                       }}
@@ -272,7 +273,7 @@ export default function OTPScreen() {
 
                 {otpError && (
                   <Box mb={16} px={16}>
-                    <ErrorText fontSize={12}>
+                    <ErrorText fontSize={FontSize.SMALL}>
                       {otpError}
                     </ErrorText>
                   </Box>
@@ -286,7 +287,7 @@ export default function OTPScreen() {
                   mb={8}
                 >
                   <Text
-                    fontSize={14}
+                    fontSize={FontSize.MEDIUM}
                     color={colors.textSecondary}
                     align='center'
                   >
@@ -316,7 +317,7 @@ export default function OTPScreen() {
 
                 {isLoading && (
                   <Box mb={16}>
-                    <Text fontSize={12} color={colors.primary}>
+                    <Text fontSize={FontSize.SMALL} color={colors.primary}>
                       {t('sending')}
                     </Text>
                   </Box>
@@ -332,7 +333,7 @@ export default function OTPScreen() {
                   disabled={!isComplete}
                   textStyle={{
                     paddingVertical: 4,
-                    fontSize: 16,
+                    fontSize: FontSize.LARGE,
                   }}
                 />
               </Box>
