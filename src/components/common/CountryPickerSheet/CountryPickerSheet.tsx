@@ -81,7 +81,7 @@ const CountryPickerSheet = forwardRef<
       accessibilityLabel={`Select ${item.name}, ${item.dial_code}`}
     >
       <Box flexDirection='row' alignItems='center' px={20}>
-        <Text fontSize={28} color={colors.text} style={{ marginRight: 12 }}>
+        <Text fontSize={FontSize.HEADING} color={colors.text} style={{ marginRight: 12 }}>
           {item.flag}
         </Text>
         {/* <Box flex={1}> */}

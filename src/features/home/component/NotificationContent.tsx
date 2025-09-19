@@ -38,12 +38,13 @@ export default function NotificationContent({
   }
 
   return (
-    <Box backgroundColor={colors.surface} paddingTop={top} flex={1}>
+    <Box backgroundColor={colors.surface} flex={1}>
       <Header title={t('notification')} />
       <FlatList
         contentContainerStyle={styles.content}
         data={sections}
         keyExtractor={(item, index) => `${item.title}-${index}`}
+        showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
           <NotificationSection
             title={item.title}
@@ -58,6 +59,6 @@ export default function NotificationContent({
 
 const styles = StyleSheet.create({
   content: {
-    padding: 24,
+    paddingHorizontal: 24,
   },
 });

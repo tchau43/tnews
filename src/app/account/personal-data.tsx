@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, ScrollView, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { KeyboardAvoidingView, Platform } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
@@ -14,6 +14,7 @@ import Button from '@/components/common/Button/Button';
 import { FontSize } from '@/theme/fonts';
 import { useTranslation } from 'react-i18next';
 import { Gender } from '@/features/account/personal-data/types/gender';
+import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
 
 type PersonalDataForm = {
   fullName: string;
@@ -27,6 +28,7 @@ export default function PersonalDataScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
   const insets = useSafeAreaInsets();
+  const { scrollProps } = useKeyboardAwareScroll();
 
   const { control, handleSubmit, setValue, watch } = useForm<PersonalDataForm>({
     defaultValues: {
@@ -50,21 +52,16 @@ export default function PersonalDataScreen() {
   };
 
   return (
-    <Box flex={1} bgColor={colors.surface} pb={insets.bottom}>
-      <Box backgroundColor={colors.surface} flex={1}>
-        <KeyboardAvoidingView
-          behavior={Platform.select({ ios: 'padding', android: 'height' })}
-          style={{ flex: 1 }}
-        >
-          <ScrollView
-            keyboardDismissMode='on-drag'
-            keyboardShouldPersistTaps='handled'
-            contentContainerStyle={{
-              paddingHorizontal: 20,
-              paddingBottom: 12,
-            }}
-            showsVerticalScrollIndicator={false}
-          >
+    <KeyboardAwareScrollView
+      {...scrollProps}
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+      style={{ flex: 1, backgroundColor: colors.surface }}
+      contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: insets.bottom > 24 ? insets.bottom : 24, flexGrow: 1 }}
+    >
+      <Box bgColor={colors.surface} flex={1}>
+        <Box backgroundColor={colors.surface} flex={1}>
             <Box alignItems='center' mb={8}>
               <Box
                 w={80}
@@ -135,28 +132,27 @@ export default function PersonalDataScreen() {
                 })
               }
             />
-          </ScrollView>
-          <Box mt={24} mx={24}>
-            <Button
-              text={t('actions.saveChanges')}
-              onPress={handleSubmit(onSubmit)}
-              style={{
-                backgroundColor: colors.primary,
-                borderRadius: 40,
-                paddingVertical: 4,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              textStyle={{
-                color: colors.onPrimary,
-                fontSize: FontSize.LARGE,
-                fontWeight: 'bold',
-              }}
-            />
-          </Box>
-        </KeyboardAvoidingView>
+        </Box>
+        <Box mt={24}>
+          <Button
+            text={t('actions.saveChanges')}
+            onPress={handleSubmit(onSubmit)}
+            style={{
+              backgroundColor: colors.primary,
+              borderRadius: 40,
+              paddingVertical: 4,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            textStyle={{
+              color: colors.onPrimary,
+              fontSize: FontSize.LARGE,
+              fontWeight: 'bold',
+            }}
+          />
+        </Box>
       </Box>
-    </Box>
+    </KeyboardAwareScrollView>
   );
 }
 
