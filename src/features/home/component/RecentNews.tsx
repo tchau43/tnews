@@ -6,6 +6,7 @@ import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { RecentNewsCard } from './RecentNewsCard';
 import type { INews } from '@/features/news/types/type';
+import { FontSize } from '@/theme/fonts';
 
 type SectionProps = {
   data: INews[] | undefined;
@@ -34,11 +35,11 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
           justifyContent='space-between'
           marginY={15}
         >
-          <Text fontSize={18} fontWeight='semibold'>
+          <Text fontSize={FontSize.LARGE} fontWeight='semibold'>
             {title}
           </Text>
           <Box onPress={onPressSeeAll} accessibilityRole='button'>
-            <Text fontSize={16} fontWeight='semibold' color={colors.primary}>
+            <Text fontSize={FontSize.MEDIUM} fontWeight='semibold' color={colors.primary}>
               {t('seeAll')}
             </Text>
           </Box>
@@ -52,7 +53,7 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           <Box alignItems='center' justifyContent='center' paddingY={20}>
-            <Text fontSize={14} color={colors.textSecondary}>
+            <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
               {t('noData')}
             </Text>
           </Box>

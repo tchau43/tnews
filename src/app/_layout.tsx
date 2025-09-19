@@ -17,7 +17,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import { useTranslation } from 'react-i18next';
+
 initI18n();
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -110,7 +110,6 @@ export default function RootLayout() {
                   <BottomSheetModalProvider>
                     <Stack
                       screenOptions={{ headerShown: false }}
-                      // initialRouteName='setup_account'
                     >
                       <Stack.Screen name='index' />
                       <Stack.Screen name='onboarding' />

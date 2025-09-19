@@ -116,12 +116,12 @@ export default function RegisterScreen() {
       <Box flex={1} bgColor={colors.surface} pt={insets.top}>
         <Box mt={32} mb={10} px={24} flex={1} backgroundColor={colors.surface}>
           <Box height={40}>
-            <Text fontSize={24} fontWeight='bold'>
+            <Text fontSize={FontSize.TITLE} fontWeight='bold'>
               {t('login.signup.title')}
             </Text>
           </Box>
           <Box height={48}>
-            <Text fontSize={14}>{t('login.signup.description')}</Text>
+            <Text fontSize={FontSize.MEDIUM}>{t('login.signup.description')}</Text>
           </Box>
         </Box>
 
@@ -188,7 +188,7 @@ export default function RegisterScreen() {
               loading={isRegisterLoading}
               disabled={isLoading}
               textStyle={{
-                fontSize: 16,
+                fontSize: FontSize.LARGE,
                 fontWeight: '600',
                 paddingVertical: 4,
               }}
@@ -228,7 +228,7 @@ export default function RegisterScreen() {
                 backgroundColor={colors.palette.greyscale[200]}
               />
               <Text
-                fontSize={14}
+                fontSize={FontSize.MEDIUM}
                 color={colors.textSecondary}
                 style={{ marginHorizontal: 16 }}
               >
@@ -289,7 +289,7 @@ export default function RegisterScreen() {
             gap={4}
             flex={1}
           >
-            <Text fontSize={14} color={colors.textSecondary}>
+            <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
               {t('login.signup.alreadyHaveAccount')}{' '}
             </Text>
             <TouchableOpacity
