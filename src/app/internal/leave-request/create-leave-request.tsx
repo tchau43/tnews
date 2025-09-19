@@ -15,17 +15,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import LeaveTypeSelector from '@/features/leave-request/components/LeaveTypeSelector';
 import { DatePicker } from '@/features/leave-request/components/DatePicker';
 import { FontSize } from '@/theme/fonts';
-
 import { useCreateLeaveRequestMutation } from '@/features/leave-request/hooks/useCreateLeaveRequest';
 import {
   CreateLeaveRequestForm,
   createLeaveRequestSchema,
 } from '@/features/leave-request/types/schema';
-import { ActivityIndicator, Modal, Pressable, StyleSheet } from 'react-native';
-import WarningIcon from '@/assets/icons/svg/WarningIcon';
-import CheckCircle from '@/assets/icons/svg/CheckCircle';
-import { BorderRadius } from '@/theme/borderRadius';
-import { BlurView } from 'expo-blur';
+import { ActivityIndicator, StyleSheet } from 'react-native';
 
 const CreateLeaveRequestScreen = () => {
   const router = useRouter();
@@ -168,80 +163,6 @@ const CreateLeaveRequestScreen = () => {
             onPress={handleSubmit(onSubmit)}
           />
         </Box>
-
-        <Modal transparent visible={true} animationType='fade'>
-          <Pressable style={StyleSheet.absoluteFill}>
-            <BlurView
-              intensity={100}
-              tint='dark'
-              style={StyleSheet.absoluteFill}
-            />
-          </Pressable>
-
-          <Box flex={1} alignItems='center' justifyContent='center'>
-            <Box
-              width={'84%'}
-              alignItems='center'
-              justifyContent='center'
-              backgroundColor={colors.background}
-              borderRadius={BorderRadius.LARGE}
-              px={20}
-              py={32}
-            >
-              <CheckCircle />
-
-              <Text
-                fontWeight='bold'
-                fontSize={FontSize.EXTRA_LARGE}
-                align='center'
-                style={{ marginTop: 24, lineHeight: 24 }}
-              >
-                {t('createScreen.successSubmit')}
-              </Text>
-
-              <Text
-                fontSize={FontSize.MEDIUM}
-                style={{ marginTop: 12 }}
-                color={colors.textSecondary}
-                align='center'
-              >
-                {t('createScreen.successSubmitSubtitle')}
-              </Text>
-
-              <Box width={'100%'} mt={24}>
-                <Button
-                  text={t('createScreen.viewSubmissionHistory')}
-                  variant={'primary'}
-                  textStyle={{
-                    fontWeight: 'semibold',
-                    fontSize: FontSize.MEDIUM,
-                    lineHeight: 22,
-                  }}
-                  // onPress={onCancel}
-                />
-              </Box>
-
-              <Box width={'100%'} mt={8}>
-                <Button
-                  variant={'tertiary'}
-                  contentStyle={{
-                    paddingHorizontal: 11.5,
-                    backgroundColor: colors.background,
-                    // borderWidth: 1,
-                    // borderColor: colors.error,
-                  }}
-                  textStyle={{
-                    color: colors.textSecondary,
-                    fontWeight: 'semibold',
-                    fontSize: FontSize.MEDIUM,
-                  }}
-                  text={t('createScreen.cancelRequest')}
-                  // onPress={onDelete}
-                />
-              </Box>
-            </Box>
-          </Box>
-        </Modal>
       </Box>
     </KeyboardView>
   );

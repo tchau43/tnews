@@ -15,6 +15,7 @@ export const leaveRequest = {
     successSubmitSubtitle: 'Your information has been received.',
     viewSubmissionHistory: 'View Submission History',
     cancelRequest: 'Cancel Request',
+    backtoHome: 'Back To Home',
   },
   types: {
     all_day: 'All day',
