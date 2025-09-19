@@ -1,5 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Image, ImageBackground, TouchableOpacity } from 'react-native';
+import {
+  Image,
+  ImageBackground,
+  TouchableOpacity,
+  useWindowDimensions,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@react-navigation/native';
 import dayjs from 'dayjs';
@@ -15,16 +20,21 @@ import { useTranslation } from 'react-i18next';
 import { useTodayAttendance } from '@/features/attendance/hooks/useGetTodayAttendance';
 import { BackGroundUp } from '@/assets/svg/attendance/BackGroundUp';
 import { BackGroundDown } from '@/assets/svg/attendance/BackGroundDown';
-import { useDeviceSize } from '@/hooks/useDeviceSize';
 import SimpleModal from '@/components/modal/SimpleModal';
 import { Alert } from '@/assets/svg/attendance/Alert';
+
+const CONTAINER_HORIZONTAL_MARGIN = 48;
+const BASE_WIDTH = 327;
+const BASE_HEIGHT_UP = 235;
+const BASE_HEIGHT_DOWN = 309;
+const MAX_SCALE = 1.2;
 
 const IndexScreen = () => {
   const { top } = useSafeAreaInsets();
   const { colors } = useTheme();
   const { user } = useAuthStore();
   const { t, i18n } = useTranslation('attendance');
-  const { width } = useDeviceSize();
+  const { width } = useWindowDimensions();
   const [parentH, setParentH] = useState(0);
 
   useEffect(() => {
@@ -36,14 +46,11 @@ const IndexScreen = () => {
   const checkIn = data?.checkIn ?? null;
   const checkOut = data?.checkOut ?? null;
 
-  const containerWidth = width - 48;
-  const baseWidth = 327; 
-  const baseHeightUp = 235; 
-  const baseHeightDown = 309; 
+  const containerWidth = width - CONTAINER_HORIZONTAL_MARGIN;
   
-  const scale = Math.min(containerWidth / baseWidth, 1.2); 
-  const scaledHeightUp = baseHeightUp * scale;
-  const scaledHeightDown = baseHeightDown * scale;
+  const scale = Math.min(containerWidth / BASE_WIDTH, MAX_SCALE);
+  const scaledHeightUp = BASE_HEIGHT_UP * scale;
+  const scaledHeightDown = BASE_HEIGHT_DOWN * scale;
 
   const getNow = useCallback(() => new Date(), []);
   const { onPress, isSubmitting, showPopup, setShowPopup, forceCheckout } =
@@ -60,8 +67,8 @@ const IndexScreen = () => {
   }, []);
 
   const hour = now.getHours();
-  const isCheckedIn = !!checkIn && !checkOut; 
-  const hasCheckedOut = !!checkOut; 
+  const isCheckedIn = !!checkIn && !checkOut;
+  const hasCheckedOut = !!checkOut;
 
   const workedMsNow = useMemo(
     () => (checkIn ? workedDurationExcludingLunch(checkIn, now) : 0),
@@ -86,9 +93,9 @@ const IndexScreen = () => {
 
   const centerImageSource = useMemo(() => {
     if (!checkIn || hasCheckedOut) {
-      return t('checkInButton'); 
+      return t('checkInButton');
     }
-    return t('checkOutButton'); 
+    return t('checkOutButton');
   }, [checkIn, hasCheckedOut, t]);
 
   const centerMode: CheckActionMode = useMemo(() => {
@@ -104,8 +111,8 @@ const IndexScreen = () => {
       checkIn: !!checkIn,
       checkOut: !!checkOut,
       hasCheckedOut,
-      isCheckedIn
-    }); 
+      isCheckedIn,
+    });
     onPress(centerMode);
   }, [onPress, centerMode, checkIn, checkOut, hasCheckedOut, isCheckedIn]);
 
@@ -128,16 +135,16 @@ const IndexScreen = () => {
           </Box>
 
           <Box alignItems='center' width={'100%'} paddingTop={20 * scale}>
-            <Text 
-              fontWeight='bold' 
-              fontSize={40 * scale} 
+            <Text
+              fontWeight='bold'
+              fontSize={40 * scale}
               color={colors.background}
             >
               {dayjs(now).format('hh:mm A')}
             </Text>
-            <Text 
-              fontWeight='bold' 
-              fontSize={12 * scale} 
+            <Text
+              fontWeight='bold'
+              fontSize={12 * scale}
               color={colors.background}
             >
               {dayjs(now).format('dddd, MMMM-DD, YYYY')}
@@ -154,10 +161,15 @@ const IndexScreen = () => {
           paddingX={16}
           width={Math.min(containerWidth, 365)}
         >
-          <Box position='absolute' bottom={0} width={'100%'} alignItems='center'>
+          <Box
+            position='absolute'
+            bottom={0}
+            width={'100%'}
+            alignItems='center'
+          >
             <BackGroundDown width={Math.min(containerWidth, 365)} />
           </Box>
-          
+
           <Box
             width={'100%'}
             flexDirection='row'
@@ -195,7 +207,7 @@ const IndexScreen = () => {
               </Text>
             </Box>
           </Box>
-          
+
           <Image
             source={require('@/assets/images/fox.png')}
             resizeMode='cover'
@@ -203,7 +215,7 @@ const IndexScreen = () => {
               borderRadius: 24,
               position: 'absolute',
               bottom: 0,
-              right: 0
+              right: 0,
             }}
           />
         </Box>
@@ -226,7 +238,11 @@ const IndexScreen = () => {
                   paddingBottom: 50 * scale,
                 }}
               >
-                <Text fontWeight='bold' fontSize={14 * scale} color={colors.text}>
+                <Text
+                  fontWeight='bold'
+                  fontSize={14 * scale}
+                  color={colors.text}
+                >
                   {centerImageSource}
                 </Text>
               </ImageBackground>
