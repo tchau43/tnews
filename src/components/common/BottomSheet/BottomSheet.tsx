@@ -5,6 +5,7 @@ import React, {
   useCallback,
   useMemo,
   useState,
+  useEffect,
 } from 'react';
 import {
   BottomSheetModal,
@@ -22,17 +23,11 @@ import {
   type FlatListProps,
 } from 'react-native';
 import { useKeyboardHandler } from 'react-native-keyboard-controller';
-import {
-  runOnJS,
-  useAnimatedProps,
-  useAnimatedStyle,
-  interpolate,
-  Extrapolation,
-} from 'react-native-reanimated';
+import { runOnJS, useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { BlurView } from 'expo-blur';
-import Reanimated from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 export interface AppBottomSheetRef {
   present: () => void;
@@ -43,7 +38,10 @@ export interface AppBottomSheetRef {
 type ContentMode = 'view' | 'scroll' | 'flatlist' | 'auto';
 
 export interface AppBottomSheetProps
-  extends Omit<BottomSheetModalProps, 'children' | 'ref' | 'index'> {
+  extends Omit<
+    BottomSheetModalProps,
+    'children' | 'ref' | 'index'
+  > {
   children?: React.ReactNode;
   initialIndex?: number;
   enableBackdropClose?: boolean;
@@ -78,11 +76,21 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
     const insets = useSafeAreaInsets();
     const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
     const [keyboardHeight, setKeyboardHeight] = useState(0);
+    const [isSheetVisible, setIsSheetVisible] = useState(false);
 
     useImperativeHandle(ref, () => ({
-      present: () => bottomSheetModalRef.current?.present(),
-      dismiss: () => bottomSheetModalRef.current?.dismiss(),
-      close: () => bottomSheetModalRef.current?.close(),
+      present: () => {
+        setIsSheetVisible(true);
+        bottomSheetModalRef.current?.present();
+      },
+      dismiss: () => {
+        setIsSheetVisible(false);
+        bottomSheetModalRef.current?.dismiss();
+      },
+      close: () => {
+        setIsSheetVisible(false);
+        bottomSheetModalRef.current?.close();
+      },
     }));
 
     useKeyboardHandler({
@@ -102,68 +110,35 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       },
     });
 
-    const CustomBackdrop = ({
-      animatedIndex,
-      style,
-    }: BottomSheetBackdropProps) => {
-      const AnimatedBlurView = Reanimated.createAnimatedComponent(BlurView);
+    const CustomBackdrop = ({ animatedIndex, style }: BottomSheetBackdropProps) => {
+      const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
+      const blur = useSharedValue(0);
 
-      const animatedProps = useAnimatedProps(() => {
-        const intensity = interpolate(
-          animatedIndex.value,
-          [-1, 0],
-          [0, 2],
-          Extrapolation.CLAMP,
-        );
-
-        return {
-          intensity: Math.max(intensity, 0),
-        };
-      }, []);
-
-      const animatedOverlayStyle = useAnimatedStyle(() => {
-        const opacity = interpolate(
-          animatedIndex.value,
-          [-1, 0],
-          [0, 1], 
-          Extrapolation.CLAMP,
-        );
-
-        return {
-          opacity,
-        };
-      });
-
-      return (
+      // Animate blur based on bottom sheet visibility
+      useEffect(() => {
+        blur.value = withTiming(isSheetVisible ? 2 : 0, { duration: 200 });
+      }, [isSheetVisible]);
+    
+      const animatedProps = useAnimatedProps(() => ({ intensity: blur.value }));
+          return (
         <>
+          {/* Blur overlay that fills the screen */}
           <AnimatedBlurView
             animatedProps={animatedProps}
             tint={dark ? 'dark' : 'light'}
             style={[StyleSheet.absoluteFillObject, style]}
-            experimentalBlurMethod='dimezisBlurView'
-            // intensity={0.1} 
+            pointerEvents='none'
           />
-          <Reanimated.View
+          {/* Dim background at 50% black on top of blur */}
+          <Animated.View
             style={[
               StyleSheet.absoluteFillObject,
-              {},
-              animatedOverlayStyle, 
+              { backgroundColor: 'rgba(0,0,0,0.5)' },
+              style,
             ]}
-          >
-            <Pressable style={[StyleSheet.absoluteFillObject]}>
-                
-            </Pressable>
-          </Reanimated.View>
-          <Pressable
-            style={[
-              StyleSheet.absoluteFillObject,
-              { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
-              animatedOverlayStyle, 
-            ]}
-            onPress={() =>
-              enableBackdropClose && bottomSheetModalRef.current?.close()
-            }
+            pointerEvents='none'
           />
+          {/* Touchable backdrop */}
           <Pressable
             style={[StyleSheet.absoluteFillObject]}
             onPress={() =>
@@ -258,10 +233,7 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
         keyboardBehavior='interactive'
         keyboardBlurBehavior='restore'
         android_keyboardInputMode='adjustResize'
-        animationConfigs={{
-          duration: 300,
-        }}
-        // animateOnMount={true}
+        onDismiss={() => setIsSheetVisible(false)}
         {...rest}
       >
         {renderContent}

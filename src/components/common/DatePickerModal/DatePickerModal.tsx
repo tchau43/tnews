@@ -13,7 +13,6 @@ import { useTheme } from '@react-navigation/native';
 import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
-import { useTranslation } from 'react-i18next';
 import { ChevronLeft } from '@/assets/icons/ChevronLeft';
 import { BlurView } from 'expo-blur';
 import Reanimated, { useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -35,7 +34,6 @@ export function DatePickerModal({
   maxDate,
 }: DatePickerModalProps) {
   const { colors } = useTheme();
-  const { t } = useTranslation('personalData');
   const { width } = Dimensions.get('window');
   const [currentDate, setCurrentDate] = useState(() => {
     if (selectedDate) {
@@ -46,23 +44,17 @@ export function DatePickerModal({
 
   const AnimatedBlurView = Reanimated.createAnimatedComponent(BlurView);
   
-  // Force re-render state
   const [forceRender, setForceRender] = useState(0);
   
-  // Year picker state
   const [showYearPicker, setShowYearPicker] = useState(false);
   const scrollViewRef = useRef<ScrollView>(null);
-
-  const today = new Date().toISOString().split('T')[0];
 
   useEffect(() => {
     
     if (visible) {
       if (selectedDate) {
-        // Nếu có selectedDate, nhảy đến tháng/năm của ngày đó
         setCurrentDate(selectedDate);
       } else {
-        // Nếu không có selectedDate, dùng ngày hiện tại
         const today = new Date().toISOString().split('T')[0];
         setCurrentDate(today);
       }
@@ -76,7 +68,7 @@ export function DatePickerModal({
 
   const navigateMonth = (direction: 'prev' | 'next') => {
     
-    const current = new Date(currentDate + 'T00:00:00'); // Thêm time để tránh timezone issues
+    const current = new Date(currentDate + 'T00:00:00'); 
     const year = current.getFullYear();
     const month = current.getMonth();
     
@@ -218,7 +210,7 @@ export function DatePickerModal({
               <Text 
                 style={{
                   fontSize: FontSize.EXTRA_LARGE,
-                  fontWeight: 'bold',
+                  fontWeight: 'semibold',
                   color: colors.text,
                   marginRight: 8,
                 }}
@@ -226,7 +218,7 @@ export function DatePickerModal({
                 {getCurrentMonthYear()}
               </Text>
               <ChevronLeft 
-                size={20} 
+                size={FontSize.EXTRA_EXTRA_LARGE} 
                 color={colors.text} 
                 style={{ transform: [{ rotate: '180deg' }] }} 
               />
@@ -236,14 +228,14 @@ export function DatePickerModal({
                 onPress={() => navigateMonth('prev')}
                 style={{ padding: 4 }}
               >
-                <ChevronLeft size={28} color={colors.text} />
+                <ChevronLeft size={FontSize.HEADING} color={colors.text} />
               </TouchableOpacity>
               <TouchableOpacity 
                 onPress={() => navigateMonth('next')}
                 style={{ padding: 4 }}
               >
                 <ChevronLeft 
-                  size={28} 
+                  size={FontSize.HEADING} 
                   color={colors.text} 
                   style={{ transform: [{ rotate: '180deg' }] }} 
                 />
@@ -307,6 +299,7 @@ export function DatePickerModal({
               borderRadius: 16,
               height: 310,
               marginTop: -24,
+              paddingHorizontal: 0,
             }}
             theme={{
               backgroundColor: colors.background,
@@ -326,11 +319,27 @@ export function DatePickerModal({
               textDayFontSize: FontSize.EXTRA_LARGE,
               textMonthFontSize: 1,
               textDayHeaderFontSize: FontSize.MEDIUM,
-            }}
+              'stylesheet.day.basic': {
+                base: {
+                  width: 40,
+                  height: 40,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: 20,
+                },
+                today: {
+                  backgroundColor: colors.primary + '20',
+                  borderRadius: 20,
+                },
+                selected: {
+                  backgroundColor: colors.primary,
+                  borderRadius: 20,
+                },
+              },
+            } as any}
             hideArrows={true}
             hideExtraDays={true}
             hideDayNames={true}
-            
           />
         </Pressable>
       </Pressable>

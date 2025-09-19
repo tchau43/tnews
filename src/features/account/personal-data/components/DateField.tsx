@@ -37,7 +37,7 @@ export function DateField({
   const handleDateSelect = (dateString: string) => {
     const todayISO = getTodayISO();
     const normalizedISO = dateString > todayISO ? todayISO : dateString;
-    const formatted = dayjs(normalizedISO).format('LL');
+    const formatted = dayjs(normalizedISO).format('MMMM DD, YYYY');
     onChange?.(formatted);
   };
 
@@ -91,7 +91,6 @@ export function DateField({
       
       return isoDate;
     } catch (error) {
-      
       return '';
     }
   };
