@@ -8,8 +8,10 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
+import { HighlightText } from '@/components/common/HighlightText/HighlightText';
 import { useTheme } from '@react-navigation/native';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { FontSize } from '@/theme/fonts';
 
 export interface FAQItem {
   id: string;
@@ -22,6 +24,7 @@ interface FAQAccordionProps {
   isExpanded: boolean;
   onToggle: (id: string) => void;
   isLast?: boolean;
+  searchText?: string;
 }
 
 export const FAQAccordion: React.FC<FAQAccordionProps> = ({
@@ -29,6 +32,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
   isExpanded,
   onToggle,
   isLast,
+  searchText = '',
 }) => {
   const { colors } = useTheme();
   const animation = useSharedValue(isExpanded ? 1 : 0);
@@ -66,18 +70,25 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
           justifyContent: 'space-between',
           alignItems: 'center',
           paddingVertical: 16,
-          paddingHorizontal: 16,
+          paddingHorizontal: 24,
         }}
         activeOpacity={0.7}
       >
-        <Text
-          fontSize={16}
-          fontWeight='semibold'
+        <HighlightText
+          text={item.question}
+          searchText={searchText}
+          fontSize={FontSize.LARGE}
+          fontWeight="semibold"
           color={colors.text}
-          style={{ flex: 1, marginRight: 12 }}
-        >
-          {item.question}
-        </Text>
+          normalStyle={{
+            flex: 1,
+            marginRight: 12,
+          }}
+          highlightStyle={{
+            color: colors.primary,
+            backgroundColor: colors.primary + '20',
+          }}
+        />
         <Animated.View style={iconAnimatedStyle}>
           <Ionicons
             name="chevron-down"
@@ -97,13 +108,20 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
           right={0}
           top={0}
         >
-          <Text
-            fontSize={14}
+          <HighlightText
+            text={item.answer}
+            searchText={searchText}
+            fontSize={FontSize.MEDIUM}
             color={colors.textSecondary}
-            style={{ lineHeight: 20 }}
-          >
-            {item.answer}
-          </Text>
+            normalStyle={{
+              lineHeight: 20,
+            }}
+            highlightStyle={{
+              color: colors.primary,
+              backgroundColor: colors.primary + '20',
+              lineHeight: 20,
+            }}
+          />
         </Box>
       </Animated.View>
 

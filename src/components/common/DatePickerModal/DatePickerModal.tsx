@@ -33,7 +33,6 @@ export function DatePickerModal({
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
   const { width } = Dimensions.get('window');
-  // Initialize với selectedDate nếu có, không thì dùng ngày hiện tại
   const [currentDate, setCurrentDate] = useState(() => {
     if (selectedDate) {
       return selectedDate;
@@ -50,7 +49,6 @@ export function DatePickerModal({
 
   const today = new Date().toISOString().split('T')[0];
 
-  // Update currentDate khi selectedDate thay đổi (khi modal mở)
   useEffect(() => {
     console.log(
       '[DatePickerModal] Effect triggered - visible:',
@@ -107,19 +105,19 @@ export function DatePickerModal({
       }
     }
     
-    console.log('[DatePicker] new year:', newYear, 'new month:', newMonth);
+    // console.log('[DatePicker] new year:', newYear, 'new month:', newMonth);
     
     // Tạo ngày đầu tháng mới để tránh lỗi khi tháng cũ có nhiều ngày hơn tháng mới
     const newDate = new Date(newYear, newMonth, 1);
-    const newDateString = newDate.toISOString().split('T')[0];
+    // const newDateString = newDate.toISOString().split('T')[0];
     
-    console.log('[DatePicker] newDate object:', newDate);
-    console.log('[DatePicker] newDate.toISOString():', newDate.toISOString());
-    console.log('[DatePicker] setting new currentDate to:', newDateString);
+    // console.log('[DatePicker] newDate object:', newDate);
+    // console.log('[DatePicker] newDate.toISOString():', newDate.toISOString());
+    // console.log('[DatePicker] setting new currentDate to:', newDateString);
     
     // Đảm bảo format đúng YYYY-MM-DD
     const formattedDate = `${newYear}-${String(newMonth + 1).padStart(2, '0')}-01`;
-    console.log('[DatePicker] formatted date:', formattedDate);
+    // console.log('[DatePicker] formatted date:', formattedDate);
     
     setCurrentDate(formattedDate);
     setForceRender(prev => prev + 1); // Force re-render
@@ -145,7 +143,6 @@ export function DatePickerModal({
   const generateYears = () => {
     const currentYear = new Date().getFullYear();
     const years = [];
-    // Chỉ từ năm hiện tại trở về trước
     for (let year = currentYear; year >= currentYear - 100; year--) {
       years.push(year);
     }
@@ -153,11 +150,10 @@ export function DatePickerModal({
   };
 
   const scrollToCurrentYear = (scrollViewRef: any) => {
-    // Vì năm hiện tại luôn ở đầu danh sách, scroll về top
     if (scrollViewRef) {
       setTimeout(() => {
         scrollViewRef.scrollTo({
-          y: 0, // Năm hiện tại ở đầu danh sách
+          y: 0, 
           animated: true,
         });
       }, 100);
@@ -193,6 +189,7 @@ export function DatePickerModal({
             overflow: 'hidden',
             width: width * 0.9, 
             maxWidth: 360,
+            paddingHorizontal: 8,
           }}
           onPress={e => e.stopPropagation()}
         >
@@ -205,7 +202,7 @@ export function DatePickerModal({
             borderRadius={8}
             paddingTop={16}
             paddingY={12}
-            marginX={16}
+            marginX={10}
             marginBottom={8}  
             zIndex={1}            
           >
@@ -240,14 +237,14 @@ export function DatePickerModal({
                 onPress={() => navigateMonth('prev')}
                 style={{ padding: 4 }}
               >
-                <ChevronLeft size={20} color={colors.text} />
+                <ChevronLeft size={24} color={colors.text} />
               </TouchableOpacity>
               <TouchableOpacity 
                 onPress={() => navigateMonth('next')}
                 style={{ padding: 4 }}
               >
                 <ChevronLeft 
-                  size={20} 
+                  size={24} 
                   color={colors.text} 
                   style={{ transform: [{ rotate: '180deg' }] }} 
                 />
@@ -264,13 +261,14 @@ export function DatePickerModal({
               // paddingX={16}
               backgroundColor={colors.background}
               zIndex={1}
+              marginTop={-12}
           >
             {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((day, index) => (
               <Text 
                 key={index}
                 style={{
                   fontSize: 13,
-                  color: colors.textSecondary,
+                  color: colors.palette.greyscale[200],
                   fontWeight: '500',
                   textAlign: 'center',
                   flex: 1,
@@ -287,7 +285,7 @@ export function DatePickerModal({
             current={currentDate}
             onDayPress={handleDayPress}
             onMonthChange={(month: any) => {
-              console.log('[DatePicker] Month changed to:', month.dateString);
+              // console.log('[DatePicker] Month changed to:', month.dateString);
               // Chỉ cập nhật nếu tháng thực sự thay đổi
               if (month.dateString !== currentDate) {
                 setCurrentDate(month.dateString);
@@ -304,17 +302,15 @@ export function DatePickerModal({
                   }
                 : {}
             }
-            maxDate={maxDate || today}
-            firstDay={0} // 0 = Sunday, đúng với ảnh
-            enableSwipeMonths={false} // Tắt swipe để dùng custom navigation
-            disableMonthChange={false} // Cho phép month change để có thể nhảy đến tháng đúng
+            maxDate={maxDate}
+            firstDay={0} 
+            enableSwipeMonths={false} 
+            disableMonthChange={false}
             style={{
               borderRadius: 16,
-              // paddingTop: -32,
               height: 310,
               marginTop: -24,
             }}
-            // Theme inline
             theme={{
               backgroundColor: colors.background,
               calendarBackground: colors.background,
@@ -342,7 +338,6 @@ export function DatePickerModal({
         </Pressable>
       </Pressable>
       
-      {/* Year Picker Modal */}
       {showYearPicker && (
         <Modal
           visible={showYearPicker}

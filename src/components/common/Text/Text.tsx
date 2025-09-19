@@ -63,7 +63,7 @@ export const Text: React.FC<TextProps> = ({
         fontSize
           ? {
               fontSize,
-              lineHeight: fontSize * 1.25,
+              lineHeight: fontSize * 1.4,
             }
           : undefined,
         style,

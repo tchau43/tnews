@@ -1,7 +1,7 @@
 export const newsdetails = {
   following: 'Following',
   upNext: 'Up Next',
-  newsDetails: 'News Details',
+  newsDetails: 'News Detail',
 
   hoursAgo_one: '{{count}} hour ago',
   hoursAgo_other: '{{count}} hours ago',
