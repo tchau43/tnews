@@ -3,7 +3,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import SuggestedCreatorItem from '@/features/explore/components/SuggestedCreatorItem';
 import TrendingTopicItem from '@/features/explore/components/TrendingTopicItem';
-import { suggestedCreators } from '@/features/explore/constants/suggest-publishers';
+import { SuggestedCreators } from '@/features/explore/constants/suggest-publishers';
 import { useTrendingTopics } from '@/features/explore/hooks/useTrendingTopics';
 import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
@@ -102,7 +102,7 @@ const ExploreScreen = () => {
           </Box>
 
           <FlatList
-            data={suggestedCreators ?? []}
+            data={SuggestedCreators ?? []}
             keyExtractor={item => item.id.toString()}
             horizontal
             showsHorizontalScrollIndicator={false}

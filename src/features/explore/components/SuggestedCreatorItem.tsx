@@ -3,7 +3,8 @@ import type { FC } from 'react';
 import VerifiedBadgeIcon from '@/assets/icons/svg/VerifiedBadgeIcon';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import { Image, ImageSourcePropType, StyleSheet } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
+import type { ImageSourcePropType } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 
