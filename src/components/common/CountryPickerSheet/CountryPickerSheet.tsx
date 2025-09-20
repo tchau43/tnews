@@ -5,97 +5,86 @@ import React, {
   useState,
   useMemo,
 } from 'react';
-import {
-  TextInput as RNTextInput,
-  TouchableOpacity,
-  FlatList,
-} from 'react-native';
+import { TouchableOpacity, FlatList } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import BottomSheet, {
   type AppBottomSheetRef,
 } from '@/components/common/BottomSheet/BottomSheet';
+import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { Search01 } from '@/assets/icons/svg/Search01';
 import { useTranslation } from 'react-i18next';
 import { COUNTRIES, type Country } from '@/constants/countries';
-import TextField from '../TextField/TextField';
 
 export interface CountryPickerSheetRef {
-  open: () => void;
+  open: () => void; 
   close: () => void;
 }
 
 export interface CountryPickerSheetProps {
-  onSelect: (item: { dial_code: string; flag: string; code: string }) => void;
-  onClose?: () => void;
-  title?: string;
+  onSelect: (item: { dial_code: string; flag: string; code: string }) => void; 
+  onClose?: () => void; 
+  title?: string; 
 }
 
 const CountryPickerSheet = forwardRef<
-  CountryPickerSheetRef,
-  CountryPickerSheetProps
+  CountryPickerSheetRef, 
+  CountryPickerSheetProps 
 >(({ onSelect, title, onClose }, ref) => {
+
   const { colors } = useTheme();
   const bottomSheetRef = useRef<AppBottomSheetRef>(null);
   const [searchValue, setSearchValue] = useState('');
   const { t } = useTranslation('personalData');
 
   useImperativeHandle(ref, () => ({
-    open: () => bottomSheetRef.current?.present(),
-    close: () => bottomSheetRef.current?.close(),
+    open: () => bottomSheetRef.current?.present(), 
+    close: () => bottomSheetRef.current?.close(), 
   }));
 
-  // Filter and sort countries based on search
   const filteredCountries = useMemo(() => {
-    let countries = COUNTRIES;
+    let countries = COUNTRIES; 
 
     if (searchValue.trim()) {
-      const searchLower = searchValue.toLowerCase();
+      const searchLower = searchValue.toLowerCase(); 
       countries = COUNTRIES.filter(
         country =>
-          country.name.toLowerCase().includes(searchLower) ||
-          country.dial_code.includes(searchValue) ||
-          country.code.toLowerCase().includes(searchLower),
+          country.name.toLowerCase().includes(searchLower) || 
+          country.dial_code.includes(searchValue) || 
+          country.code.toLowerCase().includes(searchLower), 
       );
     }
 
-    // Sort countries alphabetically by name
     return countries.sort((a, b) => a.name.localeCompare(b.name));
-  }, [searchValue]);
+  }, [searchValue]); 
 
-  // Render item for FlatList
   const renderCountryItem = ({ item }: { item: Country }) => (
     <TouchableOpacity
       onPress={() => {
         onSelect({
-          dial_code: item.dial_code,
-          flag: item.flag,
-          code: item.code,
+          dial_code: item.dial_code, 
+          flag: item.flag, 
+          code: item.code, 
         });
-        bottomSheetRef.current?.close();
+        bottomSheetRef.current?.close(); 
       }}
-      style={{ backgroundColor: colors.background, paddingVertical: 12 }}
-      accessibilityRole='button'
-      accessibilityLabel={`Select ${item.name}, ${item.dial_code}`}
+      style={{ backgroundColor: colors.background, paddingVertical: 12 }} 
+      accessibilityRole='button' 
+      accessibilityLabel={`Select ${item.name}, ${item.dial_code}`} 
     >
       <Box flexDirection='row' alignItems='center' px={20}>
-        <Text fontSize={FontSize.HEADING} color={colors.text} style={{ marginRight: 12 }}>
+        <Text
+          fontSize={FontSize.HEADING}
+          color={colors.text}
+          style={{ marginRight: 12 }}
+        >
           {item.flag}
         </Text>
-        {/* <Box flex={1}> */}
         <Text fontSize={FontSize.LARGE} color={colors.text}>
           {item.name}
         </Text>
-        {/* <Text
-              fontSize={FontSize.SMALL}
-              color={colors.textSecondary}
-              style={{ marginTop: 2 }}
-            >
-              {item.dial_code}
-            </Text> */}
-        {/* </Box> */}
       </Box>
       <Box h={1} backgroundColor={colors.border} mt={8} mx={20} />
     </TouchableOpacity>
@@ -103,56 +92,55 @@ const CountryPickerSheet = forwardRef<
 
   return (
     <BottomSheet
-      ref={bottomSheetRef}
-      contentMode='flatlist'
-      data={filteredCountries}
-      renderItem={renderCountryItem}
-      keyboardBehavior='extend'
-      keyboardBlurBehavior='restore'
-      android_keyboardInputMode='adjustResize'
+      ref={bottomSheetRef} 
       onDismiss={() => {
-        onClose?.();
-        setSearchValue('');
+        onClose?.(); 
+        setSearchValue(''); 
       }}
-      flatListProps={{
-        keyExtractor: (item: Country) => item.code,
-        showsVerticalScrollIndicator: false,
-        stickyHeaderIndices: [0],
-        ListHeaderComponent: (
-          <Box backgroundColor={colors.card}>
-            <Box px={16} pt={12} pb={12}>
-              <TextField
-                value={searchValue}
-                onChangeText={setSearchValue}
-                placeholder={t('countryPicker.searchPlaceholder')}
-                left={
-                  <Search01
-                    size={24}
-                    color={colors.text}
-                    style={{ marginLeft: 4 }}
-                  />
-                }
-                containerStyle={{ marginBottom: 0 }}
-                innerInputWrapper={{
-                  backgroundColor: colors.surface,
-                  borderRadius: 100,
-                  height: 52,
-                  paddingHorizontal: 12,
-                  borderWidth: 0,
-                }}
-              />
-            </Box>
+    >
+      <Box backgroundColor={colors.card}>
+        <Box px={16} pt={12} pb={12}>
+          <Box
+            flexDirection='row'
+            alignItems='center'
+            backgroundColor={colors.surface}
+            borderRadius={100}
+            height={52}
+            px={12} 
+            borderWidth={0}
+          >
+            <Search01 size={24} color={colors.text} style={{ marginLeft: 4 }} />
+            <BottomSheetTextInput
+              value={searchValue}
+              onChangeText={setSearchValue}
+              placeholder={t('countryPicker.searchPlaceholder')}
+              style={{
+                flex: 1,
+                fontSize: 16,
+                color: colors.text,
+                marginLeft: 8,
+              }}
+              placeholderTextColor={colors.textSecondary}
+            />
           </Box>
-        ),
-        ListEmptyComponent: (
+        </Box>
+      </Box>
+
+      <FlatList
+        data={filteredCountries} 
+        renderItem={renderCountryItem} 
+        keyExtractor={(item: Country) => item.code} 
+        showsVerticalScrollIndicator={false} 
+        ListEmptyComponent={
           <Box py={20} alignItems='center'>
             <Text fontSize={FontSize.LARGE} color={colors.textSecondary}>
               {t('countryPicker.noResultsFound')}
             </Text>
           </Box>
-        ),
-      }}
-    />
+        }
+        style={{ flex: 1 }} 
+      />
+    </BottomSheet>
   );
 });
 

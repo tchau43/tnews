@@ -2,15 +2,24 @@ import React, {
   forwardRef,
   useImperativeHandle,
   useRef,
+  useCallback,
+  useEffect,
 } from 'react';
 import {
   BottomSheetModal,
   BottomSheetView,
+  BottomSheetBackdrop,
   type BottomSheetModalProps,
 } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
-import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Reanimated, {
+  useAnimatedProps,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+import { BlurView } from 'expo-blur';
+import { StyleSheet } from 'react-native';
 
 export interface AppBottomSheetRef {
   present: () => void;
@@ -19,13 +28,14 @@ export interface AppBottomSheetRef {
 }
 
 export interface AppBottomSheetProps
-  extends Omit<
-    BottomSheetModalProps,
-    'children' | 'ref' | 'index'
-  > {
+  extends Omit<BottomSheetModalProps, 'children' | 'ref' | 'index'> {
   children?: React.ReactNode;
   initialIndex?: number;
   topInset?: number;
+  backdropOpacity?: number;
+  backdropColor?: string;
+  enableBackdropPress?: boolean;
+  visible?: boolean;
 }
 
 const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
@@ -34,11 +44,18 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       children,
       initialIndex = 0,
       topInset,
+      backdropOpacity,
+      backdropColor,
+      enableBackdropPress = true,
+      visible = false,
       ...rest
     },
     ref,
   ) => {
     const bottomSheetModalRef = useRef<BottomSheetModal>(null);
+
+    const AnimatedBlurView = Reanimated.createAnimatedComponent(BlurView);
+
     const { colors } = useTheme();
     const insets = useSafeAreaInsets();
 
@@ -54,6 +71,41 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       },
     }));
 
+    const blur = useSharedValue(0);
+
+    useEffect(() => {
+      blur.value = withTiming(visible ? 20 : 0, { duration: 200 });
+    }, [visible]);
+
+    const animatedProps = useAnimatedProps(() => ({ intensity: blur.value }));
+
+    const renderBackdrop = useCallback(
+      (props: any) => (
+        <BottomSheetBackdrop
+          {...props}
+          enableTouchThrough={false}
+          pressBehavior={enableBackdropPress ? 'close' : 'none'}
+          appearsOnIndex={0}
+          disappearsOnIndex={-1}
+          style={[{
+            ...props.style,
+              
+              backgroundColor: backdropColor || 'rgba(0, 0, 0, 1)',
+              opacity: backdropOpacity || '0.5',
+            },
+          ]}
+        >
+          <AnimatedBlurView
+            animatedProps={animatedProps}
+            tint='dark'
+            style={StyleSheet.absoluteFillObject}
+            pointerEvents='none'
+          />
+        </BottomSheetBackdrop>
+      ),
+      [enableBackdropPress, animatedProps],
+    );
+
     const calculatedTopInset = topInset !== undefined ? topInset : insets.top;
 
     return (
@@ -62,8 +114,9 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
         index={initialIndex}
         enablePanDownToClose={true}
         enableOverDrag={false}
-        backgroundStyle={{ 
-          backgroundColor: colors.card, 
+        backdropComponent={renderBackdrop}
+        backgroundStyle={{
+          backgroundColor: colors.card,
           borderRadius: 20,
           borderTopWidth: 1,
           borderTopColor: colors.border,
