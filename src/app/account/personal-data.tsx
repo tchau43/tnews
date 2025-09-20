@@ -116,7 +116,7 @@ export default function PersonalDataScreen() {
         <Box mt={24}>
           <Button
             text={t('actions.saveChanges')}
-            onPress={handleSubmit(onSubmit)}
+            onPress={onSubmit}
             contentStyle={{
               backgroundColor: colors.primary,
               borderRadius: 40,

@@ -190,7 +190,7 @@ export default function NewPasswordScreen() {
             </Box>
           </Box>
 
-          <Box mb={6}>
+          <Box>
             <Button
               text={
                 isResettingPassword
