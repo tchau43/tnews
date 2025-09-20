@@ -3,6 +3,8 @@ import { StyleSheet, ScrollView, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import Input from '@/components/common/TextField/Input';
@@ -20,7 +22,7 @@ type PersonalDataForm = {
   fullName: string;
   phoneNumber: string;
   email: string;
-  dateOfBirth: string;
+  dateOfBirth?: string;
   gender: Gender;
 };
 
@@ -30,13 +32,23 @@ export default function PersonalDataScreen() {
   const insets = useSafeAreaInsets();
   const { scrollProps } = useKeyboardAwareScroll();
 
-  const { control, handleSubmit, setValue, watch } = useForm<PersonalDataForm>({
+  const personalDataSchema = z.object({
+    fullName: z.string().min(1, t('validation.fullNameRequired')),
+    phoneNumber: z.string().min(1, t('validation.phoneNumberRequired')),
+    email: z.string().email(t('validation.emailInvalid')).min(1, t('validation.emailRequired')),
+    dateOfBirth: z.string().optional(),
+    gender: z.nativeEnum(Gender),
+  });
+
+  const { control, handleSubmit, setValue, watch, formState: { errors } } = useForm<PersonalDataForm>({
+    resolver: zodResolver(personalDataSchema),
     defaultValues: {
-      fullName: 'John Doe',
-      phoneNumber: '123 456 789',
-      email: 'johndoe@example.com',
-      gender: Gender.MALE,
+      fullName: '',
+      phoneNumber: '',
+      email: '',
+      gender: Gender.OTHER,
     },
+    mode: 'onBlur',
   });
 
   const genderValue = watch('gender');
@@ -48,6 +60,7 @@ export default function PersonalDataScreen() {
       // eslint-disable-next-line no-console
       console.log('submit personal data', data);
     }
+    // TODO: Implement actual submission logic
   };
 
   return (
@@ -86,6 +99,7 @@ export default function PersonalDataScreen() {
               name='fullName'
               label={t('labels.fullName')}
               placeholder={t('placeholders.fullName')}
+              error={errors.fullName?.message}
               innerInputWrapper={{
                 backgroundColor: colors.background,
                 // marginTop: -16,
@@ -93,7 +107,7 @@ export default function PersonalDataScreen() {
               }}
             />
 
-            <PhoneField control={control} name='phoneNumber'/>
+            <PhoneField control={control} name='phoneNumber' error={errors.phoneNumber?.message}/>
 
             <Input
               as={TextField}
@@ -102,6 +116,7 @@ export default function PersonalDataScreen() {
               label={t('labels.email')}
               placeholder={t('placeholders.email')}
               keyboardType='email-address'
+              error={errors.email?.message}
               innerInputWrapper={{
                 backgroundColor: colors.background,
                 // marginTop: -16,

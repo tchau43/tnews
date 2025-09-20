@@ -17,6 +17,15 @@ export const personalData = {
   actions: {
     saveChanges: 'Lưu thay đổi',
   },
+  validation: {
+    fullNameRequired: 'Họ tên không được để trống',
+    phoneNumberRequired: 'Số điện thoại không được để trống',
+    phoneNumberInvalid: 'Số điện thoại không hợp lệ',
+    phoneNumberTooShort: 'Số điện thoại quá ngắn (tối thiểu 8 số)',
+    phoneNumberTooLong: 'Số điện thoại quá dài (tối đa 15 số)',
+    emailRequired: 'Email không được để trống',
+    emailInvalid: 'Email không hợp lệ',
+  },
   options: {
     male: 'Nam',
     female: 'Nữ',
