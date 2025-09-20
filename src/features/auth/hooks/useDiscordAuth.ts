@@ -11,10 +11,11 @@ export const useDiscordAuth = () => {
   const { t } = useTranslation('auth');
 
   const getDiscordAuthUrlMutation = useMutation({
-    mutationFn: () => authAPI.getDiscordAuthUrl({
-      platform: 'mobile',
-      redirectUri: 'teasernews://oauth-callback',
-    }),
+    mutationFn: () =>
+      authAPI.getDiscordAuthUrl({
+        platform: 'mobile',
+        redirectUri: 'teasernews://oauth-callback',
+      }),
     onSuccess: async (authUrl: string) => {
       try {
         const canOpen = await Linking.canOpenURL(authUrl);
@@ -25,12 +26,12 @@ export const useDiscordAuth = () => {
           throw new Error(t('error.cantOpenDiscord'));
         }
       } catch (linkingError) {
-        console.error(t('error.cantOpenDiscord'), linkingError);
+        console.error('Discord URL opening error:', linkingError);
         throw linkingError;
       }
     },
-    onError: (error) => {
-      console.error(error);
+    onError: error => {
+      console.error('Discord auth URL mutation error:', error);
     },
   });
 
@@ -53,12 +54,13 @@ export const useDiscordAuth = () => {
         user,
       };
     },
-    onSuccess: async (authData) => {
+    onSuccess: async authData => {
       queryClient.setQueryData(['user'], authData.user);
       await queryClient.invalidateQueries({ queryKey: ['user'] });
+      router.replace('/(tabs)');
     },
-    onError: (error) => {
-      console.error(error);
+    onError: error => {
+      console.error('Discord callback processing error:', error);
 
       setTimeout(() => {
         router.replace('/(auth)/login');
@@ -70,7 +72,7 @@ export const useDiscordAuth = () => {
     try {
       await getDiscordAuthUrlMutation.mutateAsync();
     } catch (error) {
-      console.error(error);
+      console.error('Discord login error:', error);
       throw error;
     }
   };
@@ -82,7 +84,7 @@ export const useDiscordAuth = () => {
     try {
       await processDiscordCallbackMutation.mutateAsync(tokens);
     } catch (error) {
-      console.error(error);
+      console.error('Discord callback processing failed:', error);
       throw error;
     }
   };

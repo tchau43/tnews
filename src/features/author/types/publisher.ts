@@ -1,6 +1,8 @@
+import { ImageSourcePropType } from 'react-native';
+
 export type PublisherDetail = {
   id: string;
-  avatarUrl?: string;
+  avatar: ImageSourcePropType;
   name: string;
   isFollowed?: boolean;
   storiesCount: number;

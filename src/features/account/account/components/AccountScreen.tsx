@@ -24,7 +24,7 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
   const [showLogoutDialog, setShowLogoutDialog] = React.useState(false);
   const themeMode = useThemeStore(s => s.themeMode);
   const setThemeMode = useThemeStore(s => s.setThemeMode);
-  
+  const { height } = useWindowDimensions();
 
   const { user, logout } = useAuth();
 
@@ -35,7 +35,7 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
   const handleConfirmLogout = useCallback(async () => {
     try {
       setShowLogoutDialog(false);
-      await logout(); // Call logout from useAuth hook
+      await logout(); 
       console.log('User logged out successfully');
     } catch (error) {
       console.error('Logout failed:', error);
@@ -47,11 +47,10 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
   }, []);
 
   return (
-    <ScrollView
-      style={{ flex: 1 }}
-      contentContainerStyle={{ backgroundColor: colors.surface }}
-    >
-      <Box flex={1}>
+    <Box flex={1} backgroundColor={colors.surface}>
+      <Box position='absolute' top={height / 2} left={0} right={0} bottom={0} backgroundColor={colors.background} />
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{}}>
+        <Box flex={1}>
         {/* Use real user data if available */}
         <UserProfile 
           name={user?.name || 'John Doe'} 
@@ -165,13 +164,14 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
             </Box>
           </Box>
         </Box>
-      </Box>
-      <LogoutDialog
-        visible={showLogoutDialog}
-        onClose={handleCancelLogout}
-        onConfirm={handleConfirmLogout}
-      />
-    </ScrollView>
+        </Box>
+        <LogoutDialog
+          visible={showLogoutDialog}
+          onClose={handleCancelLogout}
+          onConfirm={handleConfirmLogout}
+        />
+      </ScrollView>
+    </Box>
   );
 }
 

@@ -46,17 +46,17 @@ export const en = {
     page1: {
       title: 'Welcome aboard, news enthusiast!',
       description:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'Discover the latest stories and trusted updates tailored just for you. Stay informed anytime, anywhere.',
     },
     page2: {
       title: 'Read news with only one app, Morning!',
       description:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'From politics to lifestyle, get access to official sources all in one place. No more switching between apps.',
     },
     page3: {
       title: 'Get ready to explore the world of news!',
       description:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'Dive into reliable headlines and trending topics. With Teaser News, you’ll always stay ahead of the conversation.',
     },
   },
   getStarted: {

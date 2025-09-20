@@ -3,22 +3,23 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import NotificationIcon from '@/assets/icons/NotificationIcon';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { getGreetingByTime } from '@/utils/date';
+import { useTranslation } from 'react-i18next';
 import { FontSize } from '@/theme/fonts';
+import { useRouter } from 'expo-router';
 
 type HeaderProps = {
-  greeting?: string;
-  name: string;
   onPressNotification?: () => void;
   hasNotification?: boolean;
 };
 
-export const HeaderHome: React.FC<HeaderProps> = ({
-  greeting = 'Good Morning!',
-  name,
-  onPressNotification,
-  hasNotification = false,
-}) => {
+export const HeaderHome: React.FC<HeaderProps> = () => {
   const { colors } = useTheme();
+  const { user } = useAuth();
+  const { t } = useTranslation('home');
+  const router = useRouter();
+
   return (
     <Box
       flexDirection='row'
@@ -29,28 +30,34 @@ export const HeaderHome: React.FC<HeaderProps> = ({
     >
       <Box>
         <Text
-          fontSize={FontSize.EXTRA_LARGE}
+          fontSize={FontSize.EXTRA_EXTRA_LARGE}
           fontWeight='semibold'
           color={colors.text}
         >
-          {greeting}
+          {t(getGreetingByTime())}
         </Text>
-        <Text fontSize={FontSize.MEDIUM} fontWeight='normal'>
-          {name}
-        </Text>
+        {user?.name && (
+          <Text
+            fontSize={FontSize.MEDIUM}
+            fontWeight='normal'
+            color={colors.textSecondary}
+          >
+            {user.name}
+          </Text>
+        )}
       </Box>
-      <Box
-        onPress={onPressNotification}
-        accessibilityRole='button'
-        accessibilityLabel='Notifications'
-        accessibilityHint='Opens notifications'
-        position='relative'
-        p={10}
-        backgroundColor={colors.card}
-        borderRadius={50}
-      >
-        <NotificationIcon color={colors.text} size={25} />
-        {hasNotification && (
+      {user && (
+        <Box
+          onPress={() => router.push('/notification')}
+          accessibilityRole='button'
+          accessibilityLabel='Notifications'
+          accessibilityHint='Opens notifications'
+          position='relative'
+          p={10}
+          backgroundColor={colors.card}
+          borderRadius={50}
+        >
+          <NotificationIcon color={colors.text} size={25} />
           <Box
             backgroundColor={colors.error}
             height={10}
@@ -60,8 +67,8 @@ export const HeaderHome: React.FC<HeaderProps> = ({
             right={5}
             borderRadius={10}
           />
-        )}
-      </Box>
+        </Box>
+      )}
     </Box>
   );
 };

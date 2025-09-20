@@ -4,9 +4,9 @@ import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import type { ViewStyle } from 'react-native';
-import { timeAgo } from '@/utils/date';
 import type { INews } from '@/features/news/types/type';
 import { FontSize } from '@/theme/fonts';
+import { useTimeAgo } from '../hooks/useTimeAgo';
 
 type Props = {
   item: INews;
@@ -21,6 +21,7 @@ export const RecentNewsCard = memo(function RecentNewsCard({
 }: Props) {
   const { colors } = useTheme();
   const handlePress = useCallback(() => onPress?.(item), [onPress, item]);
+  const timeAgo = useTimeAgo();
 
   return (
     <Box

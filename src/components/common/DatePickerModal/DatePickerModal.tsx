@@ -13,10 +13,10 @@ import { useTheme } from '@react-navigation/native';
 import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
-import { useTranslation } from 'react-i18next';
 import { ChevronLeft } from '@/assets/icons/ChevronLeft';
 import { BlurView } from 'expo-blur';
 import Reanimated, { useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
+import dayjs from '@/lib/dayjs';
 
 export interface DatePickerModalProps {
   visible: boolean;
@@ -34,7 +34,6 @@ export function DatePickerModal({
   maxDate,
 }: DatePickerModalProps) {
   const { colors } = useTheme();
-  const { t } = useTranslation('personalData');
   const { width } = Dimensions.get('window');
   const [currentDate, setCurrentDate] = useState(() => {
     if (selectedDate) {
@@ -45,34 +44,18 @@ export function DatePickerModal({
 
   const AnimatedBlurView = Reanimated.createAnimatedComponent(BlurView);
   
-  // Force re-render state
   const [forceRender, setForceRender] = useState(0);
   
-  // Year picker state
   const [showYearPicker, setShowYearPicker] = useState(false);
   const scrollViewRef = useRef<ScrollView>(null);
 
-  const today = new Date().toISOString().split('T')[0];
-
   useEffect(() => {
-    console.log(
-      '[DatePickerModal] Effect triggered - visible:',
-      visible,
-      'selectedDate:',
-      selectedDate,
-    );
+    
     if (visible) {
       if (selectedDate) {
-        // Nếu có selectedDate, nhảy đến tháng/năm của ngày đó
-        console.log(
-          '[DatePickerModal] Setting currentDate to selectedDate:',
-          selectedDate,
-        );
         setCurrentDate(selectedDate);
       } else {
-        // Nếu không có selectedDate, dùng ngày hiện tại
         const today = new Date().toISOString().split('T')[0];
-        console.log('[DatePickerModal] Setting currentDate to today:', today);
         setCurrentDate(today);
       }
     }
@@ -84,14 +67,11 @@ export function DatePickerModal({
   };
 
   const navigateMonth = (direction: 'prev' | 'next') => {
-    console.log('[DatePicker] navigateMonth called with direction:', direction);
-    console.log('[DatePicker] current currentDate:', currentDate);
     
-    const current = new Date(currentDate + 'T00:00:00'); // Thêm time để tránh timezone issues
+    const current = new Date(currentDate + 'T00:00:00'); 
     const year = current.getFullYear();
     const month = current.getMonth();
     
-    console.log('[DatePicker] current year:', year, 'month:', month);
     
     let newYear = year;
     let newMonth = month;
@@ -118,8 +98,7 @@ export function DatePickerModal({
   };
 
   const getCurrentMonthYear = () => {
-    const date = new Date(currentDate);
-    return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    return dayjs(currentDate).format('MMMM YYYY');
   };
 
   const handleYearSelect = (year: number) => {
@@ -222,7 +201,6 @@ export function DatePickerModal({
             <TouchableOpacity 
               onPress={() => {
                 setShowYearPicker(true);
-                // Scroll to current year after modal opens
                 setTimeout(() => {
                   scrollToCurrentYear(scrollViewRef.current);
                 }, 300);
@@ -232,7 +210,7 @@ export function DatePickerModal({
               <Text 
                 style={{
                   fontSize: FontSize.EXTRA_LARGE,
-                  fontWeight: 'bold',
+                  fontWeight: 'semibold',
                   color: colors.text,
                   marginRight: 8,
                 }}
@@ -240,7 +218,7 @@ export function DatePickerModal({
                 {getCurrentMonthYear()}
               </Text>
               <ChevronLeft 
-                size={16} 
+                size={FontSize.EXTRA_EXTRA_LARGE} 
                 color={colors.text} 
                 style={{ transform: [{ rotate: '180deg' }] }} 
               />
@@ -250,14 +228,14 @@ export function DatePickerModal({
                 onPress={() => navigateMonth('prev')}
                 style={{ padding: 4 }}
               >
-                <ChevronLeft size={24} color={colors.text} />
+                <ChevronLeft size={FontSize.HEADING} color={colors.text} />
               </TouchableOpacity>
               <TouchableOpacity 
                 onPress={() => navigateMonth('next')}
                 style={{ padding: 4 }}
               >
                 <ChevronLeft 
-                  size={24} 
+                  size={FontSize.HEADING} 
                   color={colors.text} 
                   style={{ transform: [{ rotate: '180deg' }] }} 
                 />
@@ -280,8 +258,8 @@ export function DatePickerModal({
               <Text 
                 key={index}
                 style={{
-                  fontSize: 13,
-                  color: colors.palette.greyscale[200],
+                  fontSize: FontSize.MEDIUM,
+                  color: (colors as any)?.palette?.greyscale?.[200] ?? colors.textSecondary,
                   fontWeight: '500',
                   textAlign: 'center',
                   flex: 1,
@@ -294,12 +272,10 @@ export function DatePickerModal({
           </Box>
           
           <Calendar
-            key={`${currentDate}-${forceRender}`} // Force re-render khi currentDate thay đổi
+            key={`${currentDate}-${forceRender}`} 
             current={currentDate}
             onDayPress={handleDayPress}
             onMonthChange={(month: any) => {
-              // console.log('[DatePicker] Month changed to:', month.dateString);
-              // Chỉ cập nhật nếu tháng thực sự thay đổi
               if (month.dateString !== currentDate) {
                 setCurrentDate(month.dateString);
               }
@@ -323,6 +299,7 @@ export function DatePickerModal({
               borderRadius: 16,
               height: 310,
               marginTop: -24,
+              paddingHorizontal: 0,
             }}
             theme={{
               backgroundColor: colors.background,
@@ -342,11 +319,27 @@ export function DatePickerModal({
               textDayFontSize: FontSize.EXTRA_LARGE,
               textMonthFontSize: 1,
               textDayHeaderFontSize: FontSize.MEDIUM,
-            }}
+              'stylesheet.day.basic': {
+                base: {
+                  width: 40,
+                  height: 40,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: 20,
+                },
+                today: {
+                  backgroundColor: colors.primary + '20',
+                  borderRadius: 20,
+                },
+                selected: {
+                  backgroundColor: colors.primary,
+                  borderRadius: 20,
+                },
+              },
+            } as any}
             hideArrows={true}
             hideExtraDays={true}
             hideDayNames={true}
-            
           />
         </Pressable>
       </Pressable>
@@ -393,7 +386,6 @@ export function DatePickerModal({
                 style={{ maxHeight: 300 }}
                 showsVerticalScrollIndicator={true}
                 onLayout={() => {
-                  // Scroll to current year when ScrollView is ready
                   setTimeout(() => {
                     scrollToCurrentYear(scrollViewRef.current);
                   }, 100);

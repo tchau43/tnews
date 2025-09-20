@@ -105,7 +105,6 @@ const CountryPickerSheet = forwardRef<
     <BottomSheet
       ref={bottomSheetRef}
       contentMode='flatlist'
-      // snapPoints={['50%']}
       data={filteredCountries}
       renderItem={renderCountryItem}
       keyboardBehavior='extend'

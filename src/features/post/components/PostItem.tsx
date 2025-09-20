@@ -3,30 +3,31 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import type { Post } from '@/features/author/types/post';
 import { Image } from 'react-native';
-import PostMeta from './PostMeta';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@react-navigation/native';
 import { FontSize } from '@/theme/fonts';
+import PostMeta from './PostMeta';
 
 export default function PostItem(props: Post) {
   const { t } = useTranslation('post');
 
   const { colors } = useTheme();
   return (
-    <Box backgroundColor={colors.card} m={8} mt={4} borderRadius={12} p={12}>
+    <Box backgroundColor={colors.card} mb={16} borderRadius={12} p={12}>
       <Box alignItems='center' flexDirection='row'>
         <Image
+          source={props.postImage}
           style={{ width: 80, height: 80, borderRadius: 8 }}
-          source={{ uri: props.postImageUrl }}
-          accessibilityLabel='Post image'
+          accessibilityLabel={`${props.title} post`}
         />
-        <Box flex={1} ml={12}>
+        <Box flex={1} ml={14}>
           <Text
             numberOfLines={2}
             ellipsizeMode='tail'
             style={{ flexShrink: 1 }}
             color={colors.text}
             fontSize={FontSize.MEDIUM}
+            fontWeight='medium'
           >
             {props.title}
           </Text>
