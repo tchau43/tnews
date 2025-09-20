@@ -113,7 +113,7 @@ export default function PersonalDataScreen() {
               value={dateOfBirthValue}
               label={t('labels.dateOfBirth')}
               onChange={date => {
-                setValue('dateOfBirth', date, {
+                setValue('dateOfBirth', date.iso, {
                   shouldDirty: true,
                   shouldTouch: true,
                   shouldValidate: true,

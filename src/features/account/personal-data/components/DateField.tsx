@@ -12,9 +12,10 @@ import i18n from '@/i18n/config';
 
 export interface DateFieldProps {
   value?: string;
-  onChange?: (date: string, date2: string) => void;
+  onChange?: (next: { display: string; iso: string }) => void;
   label?: string;
   placeholder?: string;
+  initializeWithToday?: boolean;
 }
 
 export function DateField({
@@ -22,19 +23,20 @@ export function DateField({
   onChange,
   label,
   placeholder,
+  initializeWithToday = false,
 }: DateFieldProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
   const [modalVisible, setModalVisible] = useState(false);
 
   useEffect(() => {
-    if (!value && onChange) {
+    if (!value && onChange && initializeWithToday) {
       const todayISO = getTodayISO();
       const isVietnamese = i18n.language === 'vi';
       const formatted = isVietnamese 
         ? dayjs(todayISO).format('DD [Tháng] MM, YYYY')
         : dayjs(todayISO).format('MMMM DD, YYYY');
-      onChange(formatted, todayISO);
+      onChange({ display: formatted, iso: todayISO });
     }
   }, [value, onChange, i18n.language]);
 
@@ -46,25 +48,26 @@ export function DateField({
     return `${yyyy}-${mm}-${dd}`;
   };
 
+  const formatByLanguage = (iso: string): string => {
+    const isVietnamese = i18n.language.startsWith('vi');
+    return isVietnamese
+      ? dayjs(iso).format('DD [Tháng] MM, YYYY')
+      : dayjs(iso).format('MMMM DD, YYYY');
+  };
+
   const getTodayFormatted = (): string => {
     const todayISO = getTodayISO();
-    const isVietnamese = i18n.language === 'vi';
-    return isVietnamese 
-      ? dayjs(todayISO).format('DD [Tháng] MM, YYYY')
-      : dayjs(todayISO).format('MMMM DD, YYYY');
+    return formatByLanguage(todayISO);
   };
 
   const handleDateSelect = (dateString: string) => {
     const todayISO = getTodayISO();
     const selected = dayjs(dateString);
-    const normalizedISO = selected.isAfter(dayjs(todayISO))
+    const normalizedISO = selected.isAfter(dayjs(todayISO), 'day')
       ? todayISO
       : selected.format('YYYY-MM-DD');
-    const isVietnamese = i18n.language === 'vi';
-    const formatted = isVietnamese 
-      ? dayjs(normalizedISO).format('DD [Tháng] MM, YYYY')
-      : dayjs(normalizedISO).format('MMMM DD, YYYY');
-    onChange?.(formatted, normalizedISO);
+    const formatted = formatByLanguage(normalizedISO);
+    onChange?.({ display: formatted, iso: normalizedISO });
   };
 
   const handlePress = () => {
@@ -74,22 +77,11 @@ export function DateField({
   const getCalendarDate = (formattedDate: string): string => {
     if (!formattedDate) return '';
     try {
-      if (formattedDate.includes('Tháng') && formattedDate.includes(',')) {
-        const parts = formattedDate.split(',');
-        if (parts.length === 2) {
-          const monthDay = parts[0].trim();
-          const year = parts[1].trim();
-
-          const monthDayParts = monthDay.split(' Tháng ');
-          if (monthDayParts.length === 2) {
-            const day = monthDayParts[0];
-            const month = monthDayParts[1];
-            const paddedDay = day.padStart(2, '0');
-            const paddedMonth = month.padStart(2, '0');
-            const isoDate = `${year}-${paddedMonth}-${paddedDay}`;
-            return isoDate;
-          }
-        }
+      const viMatch = formattedDate.match(/^\s*(\d{1,2})\s*tháng\s*(\d{1,2})\s*,\s*(\d{4})\s*$/i);
+      if (viMatch) {
+        const [, d, m, y] = viMatch;
+        const isoDate = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        return isoDate;
       }
 
       if (formattedDate.includes(',')) {
@@ -166,7 +158,7 @@ export function DateField({
               fontSize={FontSize.MEDIUM}
               color={value ? colors.text : colors.textSecondary}
             >
-              {value || getTodayFormatted()}
+              {formatByLanguage(getCalendarDate(value || '') || getTodayISO())}
             </Text>
             <Calendar size={16} color={colors.textSecondary} />
           </Box>
@@ -176,7 +168,7 @@ export function DateField({
       <DatePickerModal
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
-        selectedDate={getCalendarDate(value || getTodayFormatted()) || undefined}
+        selectedDate={getCalendarDate(value || '') || getTodayISO()}
         onDateSelect={handleDateSelect}
         maxDate={getTodayISO()}
       />
