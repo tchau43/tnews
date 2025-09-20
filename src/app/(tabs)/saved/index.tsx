@@ -71,7 +71,6 @@ const SearchNewsScreen = () => {
   }, []);
 
   const onMaybeLater = () => {
-    router.back();
     handleCloseModal();
   };
 
