@@ -1,17 +1,16 @@
-import React, { useState } from 'react';
-import { TouchableOpacity } from 'react-native';
-import { useTheme } from '@react-navigation/native';
+import Calendar from '@/assets/icons/svg/Calendar';
+import { DatePickerModal } from '@/components/common/DatePickerModal';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
-import Calendar from '@/assets/icons/svg/Calendar';
+import { useTheme } from '@react-navigation/native';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DatePickerModal } from '@/components/common/DatePickerModal';
 import dayjs from '@/lib/dayjs';
 
 export interface DateFieldProps {
   value?: string;
-  onChange?: (date: string) => void;
+  onChange?: (date: string, date2: string) => void;
   label?: string;
   placeholder?: string;
 }

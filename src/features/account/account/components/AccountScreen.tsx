@@ -35,7 +35,7 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
   const handleConfirmLogout = useCallback(async () => {
     try {
       setShowLogoutDialog(false);
-      await logout(); // Call logout from useAuth hook
+      await logout(); 
       console.log('User logged out successfully');
     } catch (error) {
       console.error('Logout failed:', error);
