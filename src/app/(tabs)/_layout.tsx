@@ -56,6 +56,13 @@ export default function TabLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+      name='bottomsheettest'
+      options={{
+        title: 'bottomsheettest',
+        tabBarIcon: ({ color }) => <IconBookMark size={24} color={color} />,
+      }}
+      />
     </Tabs>
   );
 }
