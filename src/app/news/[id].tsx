@@ -13,6 +13,7 @@ import type { BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
 import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
 import { ThemeProvider, useTheme } from '@react-navigation/native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+
 import React, {
   useCallback,
   useEffect,
@@ -21,6 +22,7 @@ import React, {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Text } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 
 import { Header } from '@/components/common/Header/Header';
@@ -450,6 +452,20 @@ const NewsDetailsContent = ({ id }: Props) => {
               </Box>
             </Box>
           </Box>
+
+          <Text selectable={true}>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere,
+            incidunt exercitationem? Ipsum ex doloremque, quidem saepe fuga
+            nulla consectetur labore iure necessitatibus animi illo praesentium
+            ipsa autem dicta asperiores officiis! Lorem ipsum dolor sit amet
+            consectetur adipisicing elit. Facere, incidunt exercitationem? Ipsum
+            ex doloremque, quidem saepe fuga nulla consectetur labore iure
+            necessitatibus animi illo praesentium ipsa autem dicta asperiores
+            officiis! Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Facere, incidunt exercitationem? Ipsum ex doloremque, quidem saepe
+            fuga nulla consectetur labore iure necessitatibus animi illo
+            praesentium ipsa autem dicta asperiores officiis!
+          </Text>
 
           <Box mb={16}>
             <RenderHtml
