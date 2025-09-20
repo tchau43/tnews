@@ -19,9 +19,13 @@ const newResources = Object.keys(resources).reduce(
   {} as Record<keyof typeof resources, ResourceLanguage>,
 );
 
-export const initI18n = () => {
-  const savedLanguage = languageStorage.getLanguage();
-  const initialLanguage = savedLanguage || 'en';
+export const initI18n = (preferred?: string) => {
+  const savedLanguage = preferred ?? languageStorage.getLanguage();
+  const supported = Object.keys(resources);
+  const initialLanguage =
+    savedLanguage && supported.includes(savedLanguage as string)
+      ? (savedLanguage as string)
+      : 'en';
 
   i18n.use(initReactI18next).init({
     lng: initialLanguage,

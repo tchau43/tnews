@@ -40,11 +40,21 @@ export default function LanguageScreen() {
     }
   }, []);
 
+  useEffect(() => {
+    const handler = (lng: string) => {
+      if (lng === 'en' || lng === 'vi') {
+        setSelectedLanguage(lng as Language);
+      }
+    };
+    i18n.on('languageChanged', handler);
+    return () => i18n.off('languageChanged', handler);
+  }, [i18n]);
+
   const handleLanguageSelect = (languageCode: Language) => {
     if (languageCode === selectedLanguage) return;
-    setSelectedLanguage(languageCode);
     languageStorage.setLanguage(languageCode);
     i18n.changeLanguage(languageCode);
+    // state will sync via languageChanged listener
   };
 
   return (

@@ -10,8 +10,8 @@ export const languageStorage = {
   },
 
   getLanguage: (): Language | null => {
-    const language = storage.getString(LANGUAGE_STORAGE_KEY);
-    return language as Language | null;
+    const raw = storage.getString(LANGUAGE_STORAGE_KEY);
+    return raw === 'en' || raw === 'vi' ? (raw as Language) : null;
   },
 
   removeLanguage: (): void => {

@@ -31,7 +31,6 @@ export const vi = {
     createAccount: 'Tạo tài khoản',
     maybeLater: 'Để sau',
     select: 'Chọn',
-    continue: 'Tiếp tục',
     follow: 'Theo dõi',
     following: 'Đang theo dõi',
   },
