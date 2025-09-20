@@ -158,7 +158,7 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
                       {!isInternal && (
                         <Item
                           icon='Globe'
-                          label='Go to Internal'
+                          label={t('signInPrompt.goToInternal')}
                           href='/internal'
                         />
                       )}
@@ -171,17 +171,17 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
             <>
               <Box alignItems='center' justifyContent='center' pb={32} px={28} marginTop={Math.max(top, 16)}>
                 <Text fontSize={FontSize.EXTRA_LARGE} fontWeight='bold' align='center'>
-                  Sign in for more feature
+                  {t('signInPrompt.title')}
                 </Text>
                 <Text fontSize={FontSize.SMALL} color={colors.textSecondary} align='center' style={{ marginTop: 8 }}>
-                  To access this feature,
+                  {t('signInPrompt.description1')}
                 </Text>
                 <Text fontSize={FontSize.SMALL} color={colors.textSecondary} align='center'>
-                  please sign in to your account
+                  {t('signInPrompt.description2')}
                 </Text>
                 <Box mt={12} width={'50%'}>
                   <Button
-                    text='Sign in'
+                    text={t('signInPrompt.signInButton')}
                     onPress={() => router.push('/(auth)/login')}
                   />
                 </Box>

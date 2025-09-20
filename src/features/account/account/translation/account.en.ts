@@ -46,4 +46,11 @@ export const account = {
     delete: 'Delete Account',
     confirmDelete: 'Delete',
   },
+  signInPrompt: {
+    title: 'Sign in for more features',
+    description1: 'To access this feature,',
+    description2: 'please sign in to your account',
+    signInButton: 'Sign in',
+    goToInternal: 'Go to Internal',
+  },
 } as const;

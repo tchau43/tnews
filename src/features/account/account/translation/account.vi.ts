@@ -46,4 +46,11 @@ export const account = {
     delete: 'Xóa tài khoản',
     confirmDelete: 'Xóa',
   },
+  signInPrompt: {
+    title: 'Đăng nhập để có thêm tính năng',
+    description1: 'Để truy cập tính năng này,',
+    description2: 'vui lòng đăng nhập vào tài khoản của bạn',
+    signInButton: 'Đăng nhập',
+    goToInternal: 'Chuyển đến Nội bộ',
+  },
 } as const;
