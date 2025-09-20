@@ -7,6 +7,7 @@ import { useTheme } from '@react-navigation/native';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import dayjs from '@/lib/dayjs';
+import { TouchableOpacity } from 'react-native';
 
 export interface DateFieldProps {
   value?: string;

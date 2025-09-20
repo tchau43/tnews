@@ -119,43 +119,50 @@ function Button({
         onLongPress={onLongPress}
         style={[buttonAnimatedStyle, contentStyle]}
       >
-        {loading && <Spinner color={loadingColor} />}
-        {variant === 'custom' && !loading && (
+        {variant === 'custom' && (
           <>
-            {typeof children === 'object' && children}
-            {typeof children === 'function' && children(textColor)}
+            {loading && <Spinner color={loadingColor} />}
+            {!loading && (
+              <>
+                {typeof children === 'object' && children}
+                {typeof children === 'function' && children(textColor)}
+              </>
+            )}
           </>
         )}
-        {variant !== 'custom' && !loading && (
+        {variant !== 'custom' && (
           <>
-            {icon && !iconAfter && renderIconWithColor(icon, textColor)}
+            {loading && <Spinner color={loadingColor} />}
+            {icon && !iconAfter && !loading && renderIconWithColor(icon, textColor)}
+            
             {(hasText || hasSubtext) && (
               <Box
-                ml={icon && !iconAfter ? 4 : 0}
-                mr={icon && !iconAfter ? 4 : 0}
+                ml={(icon && !iconAfter) || loading ? 4 : 0}
+                mr={(icon && iconAfter) || loading ? 4 : 0}
               >
                 <Text
                   selectable={false}
                   fontWeight={variant === 'text' ? 'semibold' : 'bold'}
-                  align={noIcon ? 'center' : 'left'}
+                  align={noIcon && !loading ? 'center' : 'left'}
                   color={textColor}
-                  style={textStyle}
+                  style={[textStyle, loading && { opacity: 0 }]}
                 >
                   {text}
                 </Text>
                 {hasSubtext && (
                   <Text
                     selectable={false}
-                    align={noIcon ? 'center' : 'left'}
+                    align={noIcon && !loading ? 'center' : 'left'}
                     color={textColor}
-                    style={subtextStyle}
+                    style={[subtextStyle, loading && { opacity: 0.7 }]}
                   >
                     {subtext}
                   </Text>
                 )}
               </Box>
             )}
-            {icon && iconAfter && renderIconWithColor(icon, textColor)}
+            
+            {icon && iconAfter && !loading && renderIconWithColor(icon, textColor)}
           </>
         )}
       </Content>

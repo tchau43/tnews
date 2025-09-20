@@ -11,11 +11,10 @@ import Svg, { Path } from 'react-native-svg';
 
 interface SpinnerProps {
   color?: string;
+  spinnerSize?: number;
 }
 
-function Spinner({ color }: SpinnerProps): JSX.Element {
-  const spinnerSize = 20;
-
+function Spinner({ color, spinnerSize = 20 }: SpinnerProps): JSX.Element {
   const rotation = useSharedValue(0);
   const animatedStyles = useAnimatedStyle(() => ({
     transform: [
@@ -31,7 +30,7 @@ function Spinner({ color }: SpinnerProps): JSX.Element {
         duration: 700,
         easing: Easing.linear,
       }),
-      -1
+      -1,
     );
     return () => cancelAnimation(rotation);
   }, [rotation]);
@@ -42,16 +41,17 @@ function Spinner({ color }: SpinnerProps): JSX.Element {
         {
           alignItems: 'center',
           justifyContent: 'center',
+          position: 'absolute',
           width: spinnerSize,
           height: spinnerSize,
         },
         animatedStyles,
       ]}
     >
-      <Svg width={spinnerSize} height={spinnerSize} viewBox="0 0 180 180">
+      <Svg width={spinnerSize} height={spinnerSize} viewBox='0 0 180 180'>
         <Path
-          d="M23,90 A67,67 0 0,1 157,90"
-          fill="none"
+          d='M23,90 A67,67 0 0,1 157,90'
+          fill='none'
           stroke={color}
           strokeWidth={18}
         />

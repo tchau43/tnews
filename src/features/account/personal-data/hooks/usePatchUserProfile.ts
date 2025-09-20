@@ -5,6 +5,7 @@ import { Gender, type User } from '@/types/user';
 import type { UpdateUserProfileRequest } from '../types';
 import { updateUserProfile } from '../api/patchUserProfile';
 import { convertToISO } from '@/utils/date';
+import { useRouter } from 'expo-router';
 
 type FieldError = {
   name?: string;
@@ -20,6 +21,7 @@ type ErrorArray = {
 };
 
 export const usePatchUserProfile = (user: User) => {
+  const router = useRouter();
   const [hasSubmittedSuccessfully, setHasSubmittedSuccessfully] =
     useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldError>({});
@@ -87,6 +89,7 @@ export const usePatchUserProfile = (user: User) => {
       setHasSubmittedSuccessfully(true);
       setFieldErrors({});
       clearErrors();
+      router.back();
     },
     onError: (error: any) => {
       setHasSubmittedSuccessfully(false);

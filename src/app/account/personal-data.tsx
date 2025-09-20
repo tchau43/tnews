@@ -1,8 +1,7 @@
 import React from 'react';
-import { StyleSheet, ScrollView, Image } from 'react-native';
+import { StyleSheet, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import { useForm } from 'react-hook-form';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import Input from '@/components/common/TextField/Input';
@@ -12,12 +11,9 @@ import { GenderField } from '@/features/account/personal-data/components/GenderF
 import { PhoneField } from '@/features/account/personal-data/components/PhoneField';
 import { usePatchUserProfile } from '@/features/account/personal-data/hooks/usePatchUserProfile';
 import { useAuth } from '@/features/auth/hooks/useAuth';
-import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
-import { useTheme } from '@react-navigation/native';
-import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Gender } from '@/features/account/personal-data/types/gender';
 import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
+import Button from '@/components/common/Button/Button';
 
 export default function PersonalDataScreen() {
   const { colors } = useTheme();
@@ -25,7 +21,6 @@ export default function PersonalDataScreen() {
   const insets = useSafeAreaInsets();
   const { scrollProps } = useKeyboardAwareScroll();
   const { user } = useAuth();
-  console.log(user);
 
   const {
     control,
@@ -39,6 +34,10 @@ export default function PersonalDataScreen() {
     isButtonLoading,
     fieldErrors,
   } = usePatchUserProfile(user!);
+
+  const onSubmit = () => {
+    handleSubmit();
+  };
 
   return (
     <KeyboardAwareScrollView
@@ -107,33 +106,14 @@ export default function PersonalDataScreen() {
             onChange={handleDateChange}
           />
 
-            <GenderField
-              value={genderValue}
-              onChange={val =>
-                setValue('gender', val, {
-                  shouldDirty: true,
-                  shouldTouch: true,
-                  shouldValidate: true,
-                })
-              }
-            />
+          <GenderField value={genderValue} onChange={handleGenderChange} />
         </Box>
         <Box mt={24}>
           <Button
             text={t('actions.saveChanges')}
-            onPress={handleSubmit(onSubmit)}
-            style={{
-              backgroundColor: colors.primary,
-              borderRadius: 40,
-              paddingVertical: 4,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-            textStyle={{
-              color: colors.onPrimary,
-              fontSize: FontSize.LARGE,
-              fontWeight: 'bold',
-            }}
+            onPress={onSubmit}
+            disabled={isButtonDisabled}
+            loading={isButtonLoading}
           />
         </Box>
       </Box>
@@ -146,7 +126,5 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });
