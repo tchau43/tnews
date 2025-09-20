@@ -3,6 +3,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { en } from './en';
 import { vi } from './vi';
+import { languageStorage } from '@/storage/languageStorage';
 
 const resources = {
   en,
@@ -19,7 +20,11 @@ const newResources = Object.keys(resources).reduce(
 );
 
 export const initI18n = () => {
+  const savedLanguage = languageStorage.getLanguage();
+  const initialLanguage = savedLanguage || 'en';
+
   i18n.use(initReactI18next).init({
+    lng: initialLanguage,
     fallbackLng: 'en',
     debug: process.env.NODE_ENV !== 'production',
     resources: newResources,

@@ -7,6 +7,7 @@ import { useTheme } from '@react-navigation/native';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import dayjs from '@/lib/dayjs';
+import { TouchableOpacity } from 'react-native';
 
 export interface DateFieldProps {
   value?: string;
@@ -37,7 +38,7 @@ export function DateField({
     const todayISO = getTodayISO();
     const normalizedISO = dateString > todayISO ? todayISO : dateString;
     const formatted = dayjs(normalizedISO).format('MMMM DD, YYYY');
-    onChange?.(formatted);
+    onChange?.(formatted, normalizedISO);
   };
 
   const handlePress = () => {

@@ -17,7 +17,7 @@ export default function GetStarted() {
 
   const insets = useSafeAreaInsets();
 
-  const bgTransform = useMemo(() => [{ scale: 1.4 }, { translateY: 30 }], []);
+  const bgTransform = useMemo(() => [{ scale: 1.55 }, { translateY: 30 }], []);
 
   return (
     <Box

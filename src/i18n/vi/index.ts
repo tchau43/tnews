@@ -13,7 +13,7 @@ import { saved } from '@/features/saved/translations/saved.vi';
 export const vi = {
   common: {
     goBackHint: 'Quay lại màn hình trước',
-    appName: '',
+    appName: 'Teaser News',
     ok: 'OK',
     cancel: 'Hủy',
     yes: 'Có',
@@ -27,7 +27,11 @@ export const vi = {
     back: 'Quay lại',
     next: 'Tiếp theo',
     submit: 'Gửi',
+    signin: 'Đăng nhập',
+    createAccount: 'Tạo tài khoản',
+    maybeLater: 'Để sau',
     select: 'Chọn',
+    continue: 'Tiếp tục',
     follow: 'Theo dõi',
     following: 'Đang theo dõi',
   },
@@ -54,6 +58,10 @@ export const vi = {
   privacyPolicy,
   supportCenter,
   termAndConditions,
+  getStarted: {
+    title: 'Cập nhật tin tức chỉ với một lần chạm trên nền tảng của chúng tôi.',
+    description: 'Từ khắp nơi trên thế giới, bạn sẽ không bao giờ bỏ lỡ nhiều điều.',
+  },
   language: {
     title: 'Ngôn ngữ được đề xuất',
     languages: {
