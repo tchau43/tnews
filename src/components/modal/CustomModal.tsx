@@ -13,6 +13,7 @@ import ButtonX from '@/assets/icons/ButtonX';
 import type { ButtonVariant } from '../common/Button/types';
 import Button from '../common/Button';
 import { BREAKPOINTS } from '@/constants/enum';
+import { useTheme } from '@react-navigation/native';
 
 export interface SimpleButtonModalProps {
   header?: string;
@@ -60,7 +61,7 @@ export default function CustomModal({
   secondaryButtonProps,
 }: SimpleButtonModalProps) {
   const { width, height } = useWindowDimensions();
-
+  const { colors } = useTheme();
   const isWideScreen = width > BREAKPOINTS.MD;
   const modalWidth = isWideScreen ? Math.min(500, width - 48) : width - 48;
   const modalMaxHeight = isWideScreen ? height * 0.8 : undefined;
@@ -82,10 +83,13 @@ export default function CustomModal({
         <Box
           width={modalWidth}
           maxWidth={500}
-          backgroundColor={'#F7F7F7'}
+          backgroundColor={colors.card}
           borderRadius={12}
           p={16}
-          style={[modalMaxHeight ? { maxHeight: modalMaxHeight } : null, cardStyle]}
+          style={[
+            modalMaxHeight ? { maxHeight: modalMaxHeight } : null,
+            cardStyle,
+          ]}
         >
           {showCloseButton && (
             <TouchableOpacity
@@ -98,7 +102,7 @@ export default function CustomModal({
           )}
 
           <Box style={headerStyle}>
-            <Text fontSize={20} fontWeight='bold'>
+            <Text fontSize={20} color={colors.text} fontWeight='bold'>
               {header}
             </Text>
           </Box>
