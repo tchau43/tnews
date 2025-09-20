@@ -35,7 +35,6 @@ export default function PersonalDataScreen() {
       fullName: 'John Doe',
       phoneNumber: '123 456 789',
       email: 'johndoe@example.com',
-      dateOfBirth: 'December 22, 1987',
       gender: Gender.MALE,
     },
   });
