@@ -135,7 +135,7 @@ const HomeScreen = () => {
               borderRadius={24}
               mt={10}
             >
-              <Text>{t('retry')}</Text>
+              <Text color={colors.follow.text}>{t('retry')}</Text>
             </Box>
           </Box>
         </ScrollView>
