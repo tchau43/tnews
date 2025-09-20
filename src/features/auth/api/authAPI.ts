@@ -1,6 +1,8 @@
 import apiManager from '@/managers/APIManager';
 import type { User } from '@/types/api';
-import i18n from '@/i18n/config'; // Import i18n instance từ config
+import i18n from '@/i18n/config';
+
+const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL;
 
 export interface LoginRequest {
   email: string;
@@ -269,7 +271,7 @@ export const authAPI = {
       const platform = params?.platform || 'mobile';
       const redirectUri = params?.redirectUri || 'teasernews://oauth-callback';
 
-      const discordAuthUrl = `https://nonreductional-nonhumorous-marylouise.ngrok-free.app/api/auth/discord?platform=${platform}&redirectUri=${encodeURIComponent(redirectUri)}`;
+      const discordAuthUrl = `${BASE_URL}/api/auth/discord?platform=${platform}&redirectUri=${encodeURIComponent(redirectUri)}`;
 
       return discordAuthUrl;
     } catch (error: any) {
