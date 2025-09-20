@@ -14,7 +14,7 @@ export default function PublisherItem(props: PublisherDetail) {
   const { colors } = useTheme();
 
   return (
-    <Box mx={8} mb={12}>
+    <Box mb={24}>
       <Box
         flexDirection='row'
         alignItems='center'
@@ -36,25 +36,13 @@ export default function PublisherItem(props: PublisherDetail) {
             justifyContent='flex-start'
             alignItems='center'
           >
-            {props.avatarUrl ? (
-              <Image
-                style={{ width: 56, height: 56, borderRadius: 28 }}
-                source={{ uri: props.avatarUrl }}
-                accessibilityLabel={`${props.name} avatar`}
-              />
-            ) : (
-              <Box
-                width={56}
-                height={56}
-                borderRadius={28}
-                alignItems='center'
-                justifyContent='center'
-                accessibilityLabel={`${props.name} avatar placeholder`}
-                accessible
-              >
-                <Text fontWeight='bold'>{props.name?.charAt(0)}</Text>
-              </Box>
-            )}
+            <Image
+              source={props.avatar}
+              style={{ width: 56, height: 56, borderRadius: 28 }}
+              accessibilityRole='image'
+              accessibilityLabel={`${props.name} avatar`}
+            />
+
             <Box ml={10}>
               <Text fontWeight='semibold' fontSize={FontSize.EXTRA_LARGE}>
                 {props.name}

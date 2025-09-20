@@ -17,7 +17,7 @@ export default function NotificationContent({
   mode,
 }: NotificationContentProps) {
   const { colors } = useTheme();
-  const { top } = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
   const { data: sections, isLoading, isError } = useNotificationSections();
   const { t } = useTranslation('home');
 
@@ -38,7 +38,7 @@ export default function NotificationContent({
   }
 
   return (
-    <Box backgroundColor={colors.surface} flex={1}>
+    <Box backgroundColor={colors.surface} flex={1} paddingBottom={bottom}>
       <Header title={t('notification')} />
       <FlatList
         contentContainerStyle={styles.content}

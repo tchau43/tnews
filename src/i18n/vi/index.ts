@@ -6,6 +6,7 @@ import { termAndConditions } from '@/features/account/termAndConditions/translat
 import { post } from '@/features/author/translation/post.vi';
 import { publisherDetail } from '@/features/author/translation/publisherDetail.vi';
 import { explore } from '@/features/explore/translations/explore.vi';
+import { home } from '@/features/home/translation/home.vi';
 import { attendance } from '@/features/attendance/translation/attendance.vi';
 import { newsdetails } from '@/features/news/translations/newsdetails.vi';
 import { publishers } from '@/features/publishers/translation/publishers.vi';
@@ -74,4 +75,16 @@ export const vi = {
   post,
   newsdetails,
   saved,
+  home,
+  timeSince: {
+    justNow: 'Bây giờ',
+    second_one: '{{count}} giây trước',
+    second_other: '{{count}} giây trước',
+    minute_one: '{{count}} phút trước',
+    minute_other: '{{count}} phút trước',
+    hour_one: '{{count}} giờ trước',
+    hour_other: '{{count}} giờ trước',
+    day_one: '{{count}} ngày trước',
+    day_other: '{{count}} ngày trước',
+  },
 };
