@@ -26,3 +26,12 @@ export type Pagination = {
   beforeCursor: string | null;
   totalRecords: number;
 }
+
+export interface SearchParams {
+  afterCursor?: string;
+  beforeCursor?: string;
+  limit?: number;
+  q?: string;
+  sortBy?: string;
+  order?: string;
+}
