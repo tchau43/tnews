@@ -38,12 +38,12 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
   return (
     <Box>
       <Text
-        fontSize={14}
+        fontSize={FontSize.MEDIUM}
         fontWeight='medium'
         color={colors.text}
         style={{ marginBottom: 6 }}
       >
-        {t('createScreen.leaveType')} <Text color={colors.palette.red}>*</Text>
+        {t('createScreen.leaveType')} <Text color={colors.primary}>*</Text>
       </Text>
 
       <Controller
@@ -67,7 +67,7 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
               activeOpacity={0.7}
             >
               <Text
-                fontSize={16}
+                fontSize={FontSize.LARGE}
                 color={value ? colors.text : colors.placeholder}
                 style={{ flex: 1 }}
               >

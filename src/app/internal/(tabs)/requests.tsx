@@ -1,5 +1,5 @@
-import React from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useCallback } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TouchableOpacity } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -17,6 +17,14 @@ import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 export default function RequestScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('leaveRequest');
+
+  const navigateCreateLeaveRequest = useCallback(() => {
+    router.push('/internal/leave-request/create-leave-request');
+  }, []);
+
+  const navigateLeaveRequestHistory = useCallback(() => {
+    router.push('/internal/leave-request/leave-request-history');
+  }, []);
 
   return (
     <SafeAreaView
@@ -49,16 +57,21 @@ export default function RequestScreen() {
               </Text>
             </Box>
             <TouchableOpacity
-              style={[styles.iconButton, { borderColor: colors.border }]}
-              onPress={() =>
-                router.push('/internal/leave-request/create-leave-request')
-              }
+              style={[
+                styles.iconButton,
+                { borderColor: colors.border, backgroundColor: colors.card },
+              ]}
+              onPress={navigateCreateLeaveRequest}
             >
               <Pencil />
             </TouchableOpacity>
             <Box ml={8}>
               <TouchableOpacity
-                style={[styles.iconButton, { borderColor: colors.border }]}
+                style={[
+                  styles.iconButton,
+                  { borderColor: colors.border, backgroundColor: colors.card },
+                ]}
+                onPress={navigateLeaveRequestHistory}
               >
                 <Reader />
               </TouchableOpacity>

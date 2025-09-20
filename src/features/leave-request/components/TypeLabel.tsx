@@ -9,7 +9,7 @@ import type { LeaveType } from '../types';
 
 const TypeLabel = ({ type }: { type: LeaveType }) => {
   const { colors } = useTheme();
-  const { t } = useTranslation('leaveRequest', { keyPrefix: 'historyScreen' });
+  const { t } = useTranslation('leaveRequest');
 
   const colorMap = useMemo<Record<LeaveType, { bg: string; text: string }>>(
     () => ({

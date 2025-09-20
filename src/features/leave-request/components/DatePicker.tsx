@@ -7,12 +7,15 @@ import { Text } from '@/components/common/Text/Text';
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import { DatePickerModal } from '@/components/common/DatePickerModal';
 import { formatDate } from '../utils/date';
+import { FontSize } from '@/theme/fonts';
 
 type DateInputProps<T extends FieldValues> = {
   control: Control<T>;
   label: string;
   name: Path<T>;
   error?: string;
+  minDate?: string;
+  maxDate?: string;
 };
 
 export function DatePicker<T extends FieldValues>({
@@ -20,6 +23,8 @@ export function DatePicker<T extends FieldValues>({
   label,
   name,
   error,
+  minDate,
+  maxDate,
 }: DateInputProps<T>) {
   const { colors } = useTheme();
   const [showPicker, setShowPicker] = useState(false);
@@ -27,12 +32,12 @@ export function DatePicker<T extends FieldValues>({
   return (
     <Box>
       <Text
-        fontSize={14}
+        fontSize={FontSize.MEDIUM}
         fontWeight='medium'
         color={colors.text}
         style={{ marginBottom: 6 }}
       >
-        {label} <Text color='#DF1C41'>*</Text>
+        {label} <Text color={colors.primary}>*</Text>
       </Text>
 
       <Controller
@@ -46,9 +51,9 @@ export function DatePicker<T extends FieldValues>({
               activeOpacity={0.7}
             >
               <Text
-                fontSize={16}
+                fontSize={FontSize.LARGE}
                 color={value ? colors.text : colors.placeholder}
-                style={styles.inputText}
+                style={{ flex: 1 }}
               >
                 {value ? formatDate(value) : 'DD/MM/YYYY'}
               </Text>
@@ -57,6 +62,8 @@ export function DatePicker<T extends FieldValues>({
 
             <DatePickerModal
               visible={showPicker}
+              minDate={minDate}
+              maxDate={maxDate}
               onClose={() => setShowPicker(false)}
               selectedDate={value}
               onDateSelect={date => {
@@ -88,5 +95,4 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: '#FFFFFF',
   },
-  inputText: { flex: 1 },
 });

@@ -20,7 +20,7 @@ const TimeFilterButton = ({
   value: TimeFilter;
   onChange: (TimeFilter: TimeFilter) => void;
 }) => {
-  const { t } = useTranslation('leaveRequest', { keyPrefix: 'historyScreen' });
+  const { t } = useTranslation('leaveRequest');
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const bottomSheetRef = useRef<BottomSheetModal>(null);

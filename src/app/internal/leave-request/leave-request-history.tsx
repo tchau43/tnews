@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { FlatList, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@react-navigation/native';
@@ -39,11 +39,28 @@ const LeaveRequestHistory = () => {
     filter: selectedTimeFilter,
   });
 
-  const groupedData: Record<Status, LeaveRequest[]> = {
-    approved: data?.filter(item => item.status === Status.APPROVED) || [],
-    pending: data?.filter(item => item.status === Status.PENDING) || [],
-    rejected: data?.filter(item => item.status === Status.REJECTED) || [],
-  };
+  const groupedData = useMemo(() => {
+    const acc: Record<Status, LeaveRequest[]> = {
+      [Status.APPROVED]: [],
+      [Status.PENDING]: [],
+      [Status.REJECTED]: [],
+    };
+
+    if (data) {
+      for (const item of data) {
+        acc[item.status].push(item);
+      }
+
+      (Object.keys(acc) as Status[]).forEach(status => {
+        acc[status].sort(
+          (a, b) =>
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+        );
+      });
+    }
+
+    return acc;
+  }, [data]);
 
   const pages = Object.values(Status).map(status => ({
     key: status,

@@ -26,6 +26,8 @@ export interface LeaveRequest {
   validFrom: string;
   validTo: string;
   status: Status;
+  createdAt: string;
+  updatedAt: string;
 }
 export interface SearchLeaveRequestParams extends SearchParams {
   filter?: TimeFilter;
