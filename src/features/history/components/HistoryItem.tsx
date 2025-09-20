@@ -15,13 +15,11 @@ export const HistoryItem: React.FC<HistoryItemProps> = ({ item }) => {
   const getStatusColor = (status: string | null) => {
     switch (status) {
       case 'all_day':
-        return { bg: '#FDF2F8', text: '#BE185D' }; // Light pink
+        return { bg: colors.errorInputBg, text: colors.error }; 
       case 'morning':
-        return { bg: '#EFF6FF', text: '#2563EB' }; // Light blue
+        return { bg: colors.palette.sky[0], text: colors.palette.sky[100] };
       case 'afternoon':
-        return { bg: '#FEF3C7', text: '#D97706' }; // Light orange
-      default:
-        return { bg: '#F3F4F6', text: '#6B7280' }; // Light gray
+        return { bg: colors.palette.warning[0], text: colors.palette.warning[100] }; 
     }
   };
 
@@ -33,8 +31,6 @@ export const HistoryItem: React.FC<HistoryItemProps> = ({ item }) => {
         return 'Morning';
       case 'afternoon':
         return 'Afternoon';
-      default:
-        return '';
     }
   };
 
@@ -43,8 +39,9 @@ export const HistoryItem: React.FC<HistoryItemProps> = ({ item }) => {
 
   return (
     <Box
-      padding={16}
-      mx={16}
+      paddingY={8}
+      paddingX={16}
+      marginX={24}
       my={4}
       borderRadius={12}
       borderWidth={1}
@@ -57,13 +54,13 @@ export const HistoryItem: React.FC<HistoryItemProps> = ({ item }) => {
         alignItems='flex-start'
       >
         {/* Left side - Date and Time */}
-        <Box flex={1}>
+        <Box flex={1} gap={4}>
           <Text
             style={{
               fontSize: FontSize.MEDIUM,
               fontWeight: '500',
-              marginBottom: 4,
               color: colors.text,
+              height: 23,
             }}
           >
             {item.date}
@@ -72,8 +69,8 @@ export const HistoryItem: React.FC<HistoryItemProps> = ({ item }) => {
             style={{
               fontSize: FontSize.MEDIUM,
               fontWeight: '400',
-              opacity: 0.7,
               color: colors.textSecondary,
+              height: 23,
             }}
           >
             {item.time}
@@ -85,16 +82,17 @@ export const HistoryItem: React.FC<HistoryItemProps> = ({ item }) => {
           {item.type === 'leave_request' && (
             <Box
               px={12}
-              py={6}
+              height={23}
               borderRadius={16}
-              backgroundColor='#FDF2F8'
-              alignSelf='flex-start'
+              backgroundColor={colors.errorInputBg}
+              alignSelf='flex-end'
+              justifyContent='center'
             >
               <Text
                 style={{
                   fontSize: 12,
                   fontWeight: '500',
-                  color: '#BE185D',
+                  color: colors.error,
                 }}
               >
                 Leave request
@@ -105,16 +103,17 @@ export const HistoryItem: React.FC<HistoryItemProps> = ({ item }) => {
           {statusText && (
             <Box
               px={12}
-              py={6}
+              height={23}
               borderRadius={16}
-              backgroundColor={statusColor.bg}
-              alignSelf='flex-start'
+              backgroundColor={statusColor?.bg}
+              alignSelf='flex-end'
+              justifyContent='center'
             >
               <Text
                 style={{
                   fontSize: 12,
                   fontWeight: '500',
-                  color: statusColor.text,
+                  color: statusColor?.text,
                 }}
               >
                 {statusText}
