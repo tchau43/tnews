@@ -1,15 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { TextInput, TouchableOpacity } from 'react-native';
+import {
+  Keyboard,
+  TextInput,
+  TouchableOpacity,
+} from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button';
 import { useTheme } from '@react-navigation/native';
 import { router, useLocalSearchParams } from 'expo-router';
 import Letter from '@/assets/icons/Letter';
-import { Header } from '@/components/common/Header/Header';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
+import { ErrorText } from '@/features/auth/components/ErrorText';
+import { Header } from '@/components/common/Header/HeaderBar';
+import { FontSize } from '@/theme/fonts';
 import KeyboardView from '@/components/common/KeyboardView';
 
 export default function OTPScreen() {
@@ -26,6 +32,13 @@ export default function OTPScreen() {
     return () => clearInterval(id);
   }, [countdown]);
 
+  useEffect(() => {
+    const isComplete = otp.every(d => d.length === 1);
+    if (isComplete) {
+      Keyboard.dismiss();
+    }
+  }, [otp]);
+
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
   const inputRefs = useRef<Array<TextInput | null>>([]);
@@ -36,7 +49,9 @@ export default function OTPScreen() {
 
   const {
     sendForgotPasswordEmail,
+    verifyOTP,
     isSendingEmail,
+    isVerifyingOTP,
     clearError,
   } = useForgotPassword();
 
@@ -91,7 +106,7 @@ export default function OTPScreen() {
 
     try {
       const result = await sendForgotPasswordEmail({ email: emailFromParams });
-      
+
       if (result.success) {
         setOtp(Array(otpLength).fill(''));
         setCountdown(60);
@@ -110,32 +125,46 @@ export default function OTPScreen() {
     const otpString = otp.join('');
 
     setOtpError(null);
+    clearError();
 
     if (!/^\d{5}$/.test(otpString)) {
       setOtpError(t('error.otpInvalid'));
       return;
     }
 
+    if (!emailFromParams) {
+      setOtpError(t('error.emailNotFound'));
+      return;
+    }
+
     try {
-      router.push({
-        pathname: '/(auth)/new-password',
-        params: {
-          otp: otpString,
-          email: emailFromParams,
-        },
+      const result = await verifyOTP({
+        email: emailFromParams,
+        otp: otpString,
       });
+
+      if (result.success) {
+        router.push({
+          pathname: '/(auth)/new-password',
+          params: {
+            otp: otpString,
+            email: emailFromParams,
+          },
+        });
+      } else {
+        setOtpError(result.error || t('error.otpInvalid'));
+      }
     } catch (error: any) {
-      console.error('Navigation error:', error);
-      setOtpError(t('error.err') || 'Có lỗi xảy ra');
+      setOtpError(error.message || t('error.otpInvalid'));
     }
   };
 
-  const isLoading = isSendingEmail;
+  const isLoading = isSendingEmail || isVerifyingOTP;
 
   return (
-    <KeyboardView contentContainerStyle={{ flex: 1 }}>
+    <KeyboardView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }} disableKeyboardAvoid={true} keyboardOffset={insets.bottom}>
       <Box flex={1} bgColor={colors.surface}>
-        <Box px={24} pt={16}>
+        <Box pt={insets.top + 16}>
           <Header title={t('login.forgotPasswordScreen.title')} />
         </Box>
 
@@ -146,6 +175,7 @@ export default function OTPScreen() {
           px={24}
           borderTopLeftRadius={24}
           borderTopRightRadius={24}
+          pb={insets.bottom + 6}
         >
           <Box alignItems='center' flex={1}>
             <Box
@@ -170,12 +200,16 @@ export default function OTPScreen() {
               </Box>
             </Box>
 
-            <Text fontSize={20} fontWeight='bold' style={{ marginBottom: 8 }}>
+            <Text
+              fontSize={FontSize.EXTRA_EXTRA_LARGE}
+              fontWeight='bold'
+              style={{ marginBottom: 8 }}
+            >
               {t('login.forgotPasswordScreen.otp')}
             </Text>
 
             <Text
-              fontSize={14}
+              fontSize={FontSize.MEDIUM}
               color={colors.textSecondary}
               align='center'
               style={{ marginBottom: 32, lineHeight: 20 }}
@@ -194,7 +228,7 @@ export default function OTPScreen() {
                   onChangeText={text => handleChange(text, idx)}
                   keyboardType='number-pad'
                   textContentType='oneTimeCode'
-                  autoComplete='sms-otp'
+                  autoComplete='one-time-code'
                   onKeyPress={({ nativeEvent: { key } }) => {
                     handleKeyPress(key, idx);
                   }}
@@ -214,7 +248,7 @@ export default function OTPScreen() {
                       ? colors.background
                       : colors.palette.blue[50],
                     textAlign: 'center',
-                    fontSize: 20,
+                    fontSize: FontSize.EXTRA_EXTRA_LARGE,
                     marginHorizontal: 6,
                     color: isLoading ? colors.textSecondary : colors.text,
                   }}
@@ -225,9 +259,7 @@ export default function OTPScreen() {
 
             {otpError && (
               <Box mb={16} px={16}>
-                <Text fontSize={12} color={colors.palette.red[500]}>
-                  {otpError}
-                </Text>
+                <ErrorText fontSize={FontSize.SMALL}>{otpError}</ErrorText>
               </Box>
             )}
 
@@ -238,7 +270,11 @@ export default function OTPScreen() {
               gap={4}
               mb={8}
             >
-              <Text fontSize={14} color={colors.textSecondary} align='center'>
+              <Text
+                fontSize={FontSize.MEDIUM}
+                color={colors.textSecondary}
+                align='center'
+              >
                 {t('login.forgotPasswordScreen.zeroCode')}{' '}
               </Text>
 
@@ -265,14 +301,14 @@ export default function OTPScreen() {
 
             {isLoading && (
               <Box mb={16}>
-                <Text fontSize={12} color={colors.primary}>
+                <Text fontSize={FontSize.SMALL} color={colors.primary}>
                   {t('sending')}
                 </Text>
               </Box>
             )}
           </Box>
 
-          <Box mb={6} flex={1} justifyContent='flex-end'>
+          <Box flex={1} justifyContent='flex-end'>
             <Button
               text={t('login.forgotPasswordScreen.verify')}
               variant='primary'
@@ -281,7 +317,7 @@ export default function OTPScreen() {
               disabled={!isComplete}
               textStyle={{
                 paddingVertical: 4,
-                fontSize: 16,
+                fontSize: FontSize.LARGE,
               }}
             />
           </Box>

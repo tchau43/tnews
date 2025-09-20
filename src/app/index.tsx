@@ -22,20 +22,26 @@ export default function Index() {
           return;
         }
 
-        await new Promise(resolve => setTimeout(resolve, 300));
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
+        if (hasNavigated.current) {
+          return;
+        }
 
         const accessToken = await getAccessToken();
-
         hasNavigated.current = true;
 
         if (!hasSeenOnboarding) {
           router.replace('/onboarding');
         } else if (accessToken && user) {
           router.replace('/(tabs)');
+        } else if (accessToken && !user) {
+          router.replace('/(tabs)');
         } else {
           router.replace('/get-started');
         }
       } catch (error) {
+        console.error('Navigation error:', error);
         hasNavigated.current = true;
         router.replace(hasSeenOnboarding ? '/get-started' : '/onboarding');
       } finally {
