@@ -5,7 +5,7 @@ import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import type { LeaveType } from '../types/types';
+import type { LeaveType } from '../types';
 
 const TypeLabel = ({ type }: { type: LeaveType }) => {
   const { colors } = useTheme();

@@ -13,6 +13,7 @@ import Running from '@/assets/icons/Running';
 import Pencil from '@/assets/icons/Pencil';
 import Reader from '@/assets/icons/Reader';
 import Pulling from '@/assets/icons/Pulling';
+import { BorderRadius } from '@/theme/borderRadius';
 
 export default function RequestScreen() {
   const { colors } = useTheme();
@@ -30,16 +31,18 @@ export default function RequestScreen() {
         </Box>
       </Box>
 
-      <Box style={styles.container}>
-        <Box style={styles.listWrapper}>
+      <Box px={24}>
+        <Box pt={16}>
           <Box
-            style={[
-              styles.itemBox,
-              {
-                backgroundColor: colors.background,
-                borderColor: colors.border,
-              },
-            ]}
+            flexDirection='row'
+            alignItems='center'
+            justifyContent='center'
+            border={1}
+            borderRadius={12}
+            px={16}
+            height={48}
+            bgColor={colors.background}
+            borderColor={colors.border}
           >
             <Running />
             <Box ml={12} flex={1}>
@@ -71,14 +74,15 @@ export default function RequestScreen() {
           </Box>
 
           <Box
-            style={[
-              styles.itemBox,
-              {
-                backgroundColor: colors.background,
-                borderColor: colors.border,
-                marginTop: 12,
-              },
-            ]}
+            width={32}
+            height={32}
+            justifyContent='center'
+            alignItems='center'
+            borderRadius={BorderRadius.FULL}
+            border={1}
+            backgroundColor={colors.background}
+            borderColor={colors.border}
+            marginTop={12}
           >
             <Pulling />
             <Box ml={12} flex={1}>
@@ -112,21 +116,6 @@ export default function RequestScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    paddingHorizontal: 25,
-  },
-  listWrapper: {
-    paddingTop: 16,
-  },
-  itemBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: 16,
-    height: 48,
-  },
   iconButton: {
     width: 32,
     height: 32,

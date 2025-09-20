@@ -25,16 +25,12 @@ const DeleteButton = ({ leaveRequestId }: { leaveRequestId: string }) => {
         setConfirmModalVisible(false);
       },
       onError: err => {
-        console.log('Xóa thất bại', err.message);
+        console.log('Delete failed', err.message);
       },
     });
   }, [leaveRequestId]);
 
-  const handleKeep = useCallback(() => {
-    setConfirmModalVisible(false);
-  }, []);
-
-  const handleCancel = useCallback(() => {
+  const handleClose = useCallback(() => {
     setConfirmModalVisible(false);
   }, []);
 
@@ -60,11 +56,11 @@ const DeleteButton = ({ leaveRequestId }: { leaveRequestId: string }) => {
         transparent
         visible={confirmModalVisible}
         animationType='fade'
-        onRequestClose={handleCancel}
+        onRequestClose={handleClose}
       >
         <Pressable
           style={[StyleSheet.absoluteFill, styles.overlay]}
-          onPress={handleCancel}
+          onPress={handleClose}
         />
 
         <Box flex={1} alignItems='center' justifyContent='center'>
@@ -107,10 +103,9 @@ const DeleteButton = ({ leaveRequestId }: { leaveRequestId: string }) => {
                 contentStyle={{
                   backgroundColor: colors.primary,
                 }}
-                onPress={handleKeep}
+                onPress={handleClose}
               />
             </Box>
-
             <Box width={'100%'} mt={8}>
               <Button
                 variant={'tertiary'}

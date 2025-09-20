@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
-import type { LeaveRequest } from '../types/types';
+import type { LeaveRequest } from '../types';
 import { TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { BorderRadius } from '@/theme/borderRadius';

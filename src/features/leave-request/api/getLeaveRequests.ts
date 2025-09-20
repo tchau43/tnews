@@ -1,4 +1,4 @@
-import type { LeaveRequest, SearchLeaveRequestParams } from '../types/types';
+import type { LeaveRequest, SearchLeaveRequestParams } from '../types';
 import apiManager from '@/managers/APIManager';
 
 export const getLeaveRequests = async ({

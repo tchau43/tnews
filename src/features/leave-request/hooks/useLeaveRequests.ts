@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import type { LeaveRequest, SearchLeaveRequestParams } from '../types/types';
+import type { LeaveRequest, SearchLeaveRequestParams } from '../types';
 import { getLeaveRequests } from '../api/getLeaveRequests';
 
 export function useLeaveRequestsQuery(params: SearchLeaveRequestParams) {

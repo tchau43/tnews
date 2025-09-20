@@ -4,14 +4,14 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { TIME_FILTERS } from '../types/types';
-import type { TimeFilter } from '../types/types';
+import { TimeFilter } from '../types';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Button from '@/components/common/Button';
 import { FontSize } from '@/theme/fonts';
 import TimeFilterRadioButton from './TimeFilterRadioButton';
 import FilterLeftIcon from '@/assets/icons/FilterLeftIcon';
 import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
+import { TimeFilterTranslationKeyMap } from '../constants';
 
 const TimeFilterButton = ({
   value,
@@ -25,7 +25,7 @@ const TimeFilterButton = ({
   const insets = useSafeAreaInsets();
   const bottomSheetRef = useRef<BottomSheetModal>(null);
 
-  const [tempValue, setTempValue] = useState<TimeFilter>('thisMonth');
+  const [tempValue, setTempValue] = useState<TimeFilter>(TimeFilter.THIS_MONTH);
 
   const openSheet = useCallback(() => bottomSheetRef.current?.present(), []);
 
@@ -34,7 +34,7 @@ const TimeFilterButton = ({
   }, []);
 
   const handleReset = () => {
-    onChange('thisMonth');
+    onChange(TimeFilter.THIS_MONTH);
     closeSheet();
   };
   const handleApply = () => {
@@ -47,11 +47,11 @@ const TimeFilterButton = ({
   }, [value]);
 
   return (
-    <Box>
+    <>
       <Button
         variant='text'
         icon={<FilterLeftIcon />}
-        text={t(`timeFilters.${value}`)}
+        text={t(`timeFilters.${TimeFilterTranslationKeyMap[value]}`)}
         contentStyle={{
           backgroundColor: colors.background,
           borderWidth: 1,
@@ -66,6 +66,7 @@ const TimeFilterButton = ({
         }}
         onPress={openSheet}
       />
+
       <BottomSheet
         ref={bottomSheetRef}
         backdropComponent={props => (
@@ -79,7 +80,7 @@ const TimeFilterButton = ({
       >
         <Box px={24} pt={11} pb={insets.bottom}>
           <Box py={16}>
-            {(Object.keys(TIME_FILTERS) as TimeFilter[]).map(time => (
+            {(Object.keys(TimeFilter) as TimeFilter[]).map(time => (
               <TimeFilterRadioButton
                 key={time}
                 time={time}
@@ -117,7 +118,7 @@ const TimeFilterButton = ({
           </Box>
         </Box>
       </BottomSheet>
-    </Box>
+    </>
   );
 };
 

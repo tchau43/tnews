@@ -12,8 +12,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
-import { TIME_FILTERS } from '@/features/leave-request/types/types';
-import type { Status, TimeFilter } from '@/features/leave-request/types/types';
+import { Status, TimeFilter } from '@/features/leave-request/types';
 import StatusTabBar from '@/features/leave-request/components/StatusTabBar';
 import TimeFilterButton from '@/features/leave-request/components/TimeFilterButton';
 import LeaveRequestItem from '@/features/leave-request/components/LeaveRequestItem';
@@ -26,26 +25,26 @@ const LeaveRequestHistory = () => {
   const { t } = useTranslation('leaveRequest');
 
   const [selectedTimeFilter, setSelectedTimeFilter] =
-    React.useState<TimeFilter>('thisMonth');
+    React.useState<TimeFilter>(TimeFilter.THIS_MONTH);
 
   const flatListRef = useRef<FlatList>(null);
 
   const scrollX = useSharedValue(0);
 
   const { data, isPending } = useLeaveRequestsQuery({
-    filter: TIME_FILTERS[selectedTimeFilter],
+    filter: selectedTimeFilter,
   });
 
   const groupedData: Record<Status, typeof data> = {
-    approved: data?.filter(item => item.status === 'approved') || [],
-    pending: data?.filter(item => item.status === 'pending') || [],
-    rejected: data?.filter(item => item.status === 'rejected') || [],
+    approved: data?.filter(item => item.status === Status.APPROVED) || [],
+    pending: data?.filter(item => item.status === Status.PENDING) || [],
+    rejected: data?.filter(item => item.status === Status.REJECTED) || [],
   };
 
-  const pages = (['pending', 'approved', 'rejected'] as Status[]).map(key => ({
-    key,
-    title: t(`historyScreen.${key}`),
-    data: groupedData[key],
+  const pages = Object.values(Status).map(status => ({
+    key: status,
+    title: t(`historyScreen.${status}`),
+    data: groupedData[status],
   }));
 
   const scrollHandler = useAnimatedScrollHandler({

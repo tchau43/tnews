@@ -6,8 +6,8 @@ import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity } from 'react-native';
-import { TIME_FILTERS } from '../types/types';
-import type { TimeFilter } from '../types/types';
+import { TimeFilter } from '../types';
+import { TimeFilterTranslationKeyMap } from '../constants';
 
 const TimeFilterRadioButton = ({
   time,
@@ -21,7 +21,7 @@ const TimeFilterRadioButton = ({
   const { t } = useTranslation('leaveRequest');
   const { colors } = useTheme();
 
-  const isLast = time === 'thisYear';
+  const isLast = time === TimeFilter.THIS_YEAR;
 
   const handleSelect = () => {
     onSelect(time);
@@ -52,10 +52,10 @@ const TimeFilterRadioButton = ({
             border={1}
             borderColor={colors.border}
             rounded={BorderRadius.FULL}
-          ></Box>
+          />
         )}
         <Text fontSize={FontSize.LARGE}>
-          {t(`historyScreen.timeFilters.${time}`)}
+          {t(`historyScreen.timeFilters.${TimeFilterTranslationKeyMap[time]}`)}
         </Text>
       </Box>
     </TouchableOpacity>

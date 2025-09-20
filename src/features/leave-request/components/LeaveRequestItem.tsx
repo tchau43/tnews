@@ -4,10 +4,10 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import type { LeaveRequest } from '../types/types';
+import { Status, type LeaveRequest } from '../types';
 import ActionBar from './ActionBar';
 import TypeLabel from './TypeLabel';
-import { formatISOToLocalDate } from '../utils/date';
+import dayjs from 'dayjs';
 
 const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
   const { colors } = useTheme();
@@ -19,9 +19,9 @@ const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
         h={8}
         borderTopRadius={12}
         bgColor={
-          item.status === 'pending'
+          item.status === Status.PENDING
             ? colors.palette.warning[100]
-            : item.status === 'approved'
+            : item.status === Status.APPROVED
               ? colors.palette.success[100]
               : colors.palette.error[100]
         }
@@ -38,7 +38,7 @@ const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
               color={'#6B6B6B'}
               style={{ marginTop: 6 }}
             >
-              {`${formatISOToLocalDate(item.validFrom)} - ${formatISOToLocalDate(item.validTo)}`}
+              {`${dayjs(item.validFrom).format('DD/MM/YYYY')} - ${dayjs(item.validTo).format('DD/MM/YYYY')}`}
             </Text>
           </Box>
 

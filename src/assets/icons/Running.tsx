@@ -1,8 +1,12 @@
 import * as React from 'react';
 import Svg, { Rect, Defs, Pattern, Use, Image } from 'react-native-svg';
-const Running = () => (
-  <Svg width={32} height={32} viewBox='0 0 32 32' fill='none'>
-    <Rect width={32} height={32} fill='url(#pattern0_12704_6338)' />
+import type { IconProps } from './types';
+
+const DEFAULT_SIZE = 32;
+
+const Running = ({ size = DEFAULT_SIZE, ...rest }: IconProps) => (
+  <Svg width={size} height={size} viewBox='0 0 32 32' fill='none' {...rest}>
+    <Rect width={size} height={size} fill='url(#pattern0_12704_6338)' />
     <Defs>
       <Pattern
         id='pattern0_12704_6338'

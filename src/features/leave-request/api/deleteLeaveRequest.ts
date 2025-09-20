@@ -1,4 +1,4 @@
-import type { LeaveRequest } from '../types/types';
+import type { LeaveRequest } from '../types';
 import apiManager from '@/managers/APIManager';
 
 export const deleteLeaveRequest = async (id: string): Promise<LeaveRequest> => {

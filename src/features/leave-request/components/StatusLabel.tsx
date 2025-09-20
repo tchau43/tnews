@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Box } from '@/components/common/Layout/Box';
-import type { Status } from '../types/types';
+import type { Status } from '../types';
 import { useTheme } from '@react-navigation/native';
 import { BorderRadius } from '@/theme/borderRadius';
 import { Text } from '@/components/common/Text/Text';

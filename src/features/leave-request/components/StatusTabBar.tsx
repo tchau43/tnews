@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dimensions, useWindowDimensions } from 'react-native';
+import { useWindowDimensions } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import Animated, {
   useSharedValue,
@@ -12,9 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { Box } from '@/components/common/Layout/Box';
 import { BorderRadius } from '@/theme/borderRadius';
 import { FontSize } from '@/theme/fonts';
-import { STATUS, type Status } from '../types/types';
-
-const { width: screenWidth } = useWindowDimensions();
+import { Status } from '../types';
 
 const StatusTabBar = ({
   scrollX,
@@ -25,6 +23,7 @@ const StatusTabBar = ({
 }) => {
   const { colors } = useTheme();
   const { t } = useTranslation('leaveRequest');
+  const { width: screenWidth } = useWindowDimensions();
 
   const itemWidth = useSharedValue(0);
 
@@ -37,7 +36,7 @@ const StatusTabBar = ({
   });
 
   const handleLayout = (e: LayoutChangeEvent) => {
-    itemWidth.value = e.nativeEvent.layout.width / Object.keys(STATUS).length;
+    itemWidth.value = e.nativeEvent.layout.width / Object.keys(Status).length;
   };
 
   return (
@@ -62,7 +61,7 @@ const StatusTabBar = ({
         ]}
       />
 
-      {Object.entries(STATUS).map(([key, value], index) => {
+      {Object.entries(Status).map(([key, value], index) => {
         const animatedTextStyle = useAnimatedStyle(() => {
           const inputRange = [
             (index - 1) * screenWidth,
