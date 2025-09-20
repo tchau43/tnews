@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import React from 'react';
 import { ImageBackground, StyleSheet, TouchableOpacity } from 'react-native';
 import type { EventCardItem } from '../types';
+import { FontSize } from '@/theme/fonts';
 
 type Props = EventCardItem & {
   onPress?: (id: string) => void;
@@ -47,7 +48,7 @@ export const EventCard: React.FC<Props> = ({
                 backgroundColor='rgba(255, 255, 255, 0.32)'
               >
                 <Text
-                  fontSize={12}
+                  fontSize={FontSize.SMALL}
                   fontWeight='semibold'
                   color={colors.onPrimary}
                 >
@@ -57,7 +58,7 @@ export const EventCard: React.FC<Props> = ({
               <Box flex={1} justifyContent='flex-end'>
                 <Text
                   numberOfLines={2}
-                  fontSize={16}
+                  fontSize={FontSize.LARGE}
                   fontWeight='bold'
                   color={colors.onPrimary}
                   style={styles.title}
