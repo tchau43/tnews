@@ -3,6 +3,7 @@ import { personalData } from '@/features/account/personal-data/translation/perso
 import { privacyPolicy } from '@/features/account/privacy-policy/translation/privacy-policy.vi';
 import { supportCenter } from '@/features/account/support-center/translation/support-center.vi';
 import { termAndConditions } from '@/features/account/termAndConditions/translation/termAndConditions.vi';
+import { auth } from '@/features/auth/translation/auth.vi';
 import { post } from '@/features/author/translation/post.vi';
 import { publisherDetail } from '@/features/author/translation/publisherDetail.vi';
 import { explore } from '@/features/explore/translations/explore.vi';
@@ -80,6 +81,7 @@ export const vi = {
   post,
   newsdetails,
   saved,
+  auth,
   home,
   timeSince: {
     justNow: 'Bây giờ',
