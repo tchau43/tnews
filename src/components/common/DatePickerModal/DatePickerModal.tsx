@@ -15,11 +15,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { FontSize } from '@/theme/fonts';
 import { ChevronLeft } from '@/assets/icons/ChevronLeft';
 import { BlurView } from 'expo-blur';
-import Reanimated, {
-  useAnimatedProps,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
+import Reanimated, { useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
 import dayjs from '@/lib/dayjs';
 
 export interface DatePickerModalProps {
@@ -27,8 +23,8 @@ export interface DatePickerModalProps {
   onClose: () => void;
   selectedDate?: string;
   onDateSelect: (date: string) => void;
-  minDate?: string;
   maxDate?: string; // YYYY-MM-DD format
+  minDate?: string;
 }
 
 export function DatePickerModal({
@@ -36,8 +32,8 @@ export function DatePickerModal({
   onClose,
   selectedDate,
   onDateSelect,
-  minDate,
   maxDate,
+  minDate
 }: DatePickerModalProps) {
   const { colors } = useTheme();
   const { width } = Dimensions.get('window');
@@ -49,13 +45,14 @@ export function DatePickerModal({
   });
 
   const AnimatedBlurView = Reanimated.createAnimatedComponent(BlurView);
-
+  
   const [forceRender, setForceRender] = useState(0);
-
+  
   const [showYearPicker, setShowYearPicker] = useState(false);
   const scrollViewRef = useRef<ScrollView>(null);
 
   useEffect(() => {
+    
     if (visible) {
       if (selectedDate) {
         setCurrentDate(selectedDate);
@@ -72,13 +69,15 @@ export function DatePickerModal({
   };
 
   const navigateMonth = (direction: 'prev' | 'next') => {
-    const current = new Date(currentDate + 'T00:00:00');
+    
+    const current = new Date(currentDate + 'T00:00:00'); 
     const year = current.getFullYear();
     const month = current.getMonth();
-
+    
+    
     let newYear = year;
     let newMonth = month;
-
+    
     if (direction === 'next') {
       newMonth = month + 1;
       if (newMonth > 11) {
@@ -92,12 +91,12 @@ export function DatePickerModal({
         newYear = year - 1;
       }
     }
-
+    
     const newDate = new Date(newYear, newMonth, 1);
     const formattedDate = `${newYear}-${String(newMonth + 1).padStart(2, '0')}-01`;
-
+    
     setCurrentDate(formattedDate);
-    setForceRender(prev => prev + 1);
+    setForceRender(prev => prev + 1); 
   };
 
   const getCurrentMonthYear = () => {
@@ -129,7 +128,7 @@ export function DatePickerModal({
     if (scrollViewRef) {
       setTimeout(() => {
         scrollViewRef.scrollTo({
-          y: 0,
+          y: 0, 
           animated: true,
         });
       }, 100);
@@ -151,14 +150,14 @@ export function DatePickerModal({
       animationType='fade'
       onRequestClose={onClose}
     >
-      <Pressable
+      <Pressable 
         style={{
           flex: 1,
           backgroundColor: 'transparent',
           justifyContent: 'center',
           alignItems: 'center',
           paddingHorizontal: 0,
-        }}
+        }} 
         onPress={onClose}
       >
         {/* Blur overlay that fills the screen */}
@@ -171,10 +170,7 @@ export function DatePickerModal({
         {/* Dim background at 50% black on top of blur */}
         <Box
           pointerEvents='none'
-          style={[
-            StyleSheet.absoluteFillObject,
-            { backgroundColor: 'rgba(0,0,0,0.5)' },
-          ]}
+          style={[StyleSheet.absoluteFillObject, { backgroundColor: 'rgba(0,0,0,0.5)' }]}
         />
         <Pressable
           style={{
@@ -201,10 +197,10 @@ export function DatePickerModal({
             paddingTop={16}
             paddingY={12}
             marginX={10}
-            marginBottom={8}
-            zIndex={1}
+            marginBottom={8}  
+            zIndex={1}            
           >
-            <TouchableOpacity
+            <TouchableOpacity 
               onPress={() => {
                 setShowYearPicker(true);
                 setTimeout(() => {
@@ -213,7 +209,7 @@ export function DatePickerModal({
               }}
               style={{ flexDirection: 'row', alignItems: 'center' }}
             >
-              <Text
+              <Text 
                 style={{
                   fontSize: FontSize.EXTRA_LARGE,
                   fontWeight: 'semibold',
@@ -223,66 +219,62 @@ export function DatePickerModal({
               >
                 {getCurrentMonthYear()}
               </Text>
-              <ChevronLeft
-                size={FontSize.EXTRA_EXTRA_LARGE}
-                color={colors.text}
-                style={{ transform: [{ rotate: '180deg' }] }}
+              <ChevronLeft 
+                size={FontSize.EXTRA_EXTRA_LARGE} 
+                color={colors.text} 
+                style={{ transform: [{ rotate: '180deg' }] }} 
               />
             </TouchableOpacity>
             <Box flexDirection='row' alignItems='center' gap={16}>
-              <TouchableOpacity
+              <TouchableOpacity 
                 onPress={() => navigateMonth('prev')}
                 style={{ padding: 4 }}
               >
                 <ChevronLeft size={FontSize.HEADING} color={colors.text} />
               </TouchableOpacity>
-              <TouchableOpacity
+              <TouchableOpacity 
                 onPress={() => navigateMonth('next')}
                 style={{ padding: 4 }}
               >
-                <ChevronLeft
-                  size={FontSize.HEADING}
-                  color={colors.text}
-                  style={{ transform: [{ rotate: '180deg' }] }}
+                <ChevronLeft 
+                  size={FontSize.HEADING} 
+                  color={colors.text} 
+                  style={{ transform: [{ rotate: '180deg' }] }} 
                 />
               </TouchableOpacity>
             </Box>
           </Box>
-
+          
           {/* Custom Day Header - Uppercase */}
           <Box
-            flexDirection='row'
-            justifyContent='space-around'
-            alignItems='center'
-            paddingY={8}
-            // paddingX={16}
-            backgroundColor={colors.background}
-            zIndex={1}
-            marginTop={-12}
+              flexDirection='row'
+              justifyContent='space-around'
+              alignItems='center'
+              paddingY={8}
+              // paddingX={16}
+              backgroundColor={colors.background}
+              zIndex={1}
+              marginTop={-12}
           >
-            {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map(
-              (day, index) => (
-                <Text
-                  key={index}
-                  style={{
-                    fontSize: FontSize.MEDIUM,
-                    color:
-                      (colors as any)?.palette?.greyscale?.[200] ??
-                      colors.textSecondary,
-                    fontWeight: '500',
-                    textAlign: 'center',
-                    flex: 1,
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  {day}
-                </Text>
-              ),
-            )}
+            {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((day, index) => (
+              <Text 
+                key={index}
+                style={{
+                  fontSize: FontSize.MEDIUM,
+                  color: (colors as any)?.palette?.greyscale?.[200] ?? colors.textSecondary,
+                  fontWeight: '500',
+                  textAlign: 'center',
+                  flex: 1,
+                  textTransform: 'uppercase',
+                }}
+              >
+                {day}
+              </Text>
+            ))}
           </Box>
-
+          
           <Calendar
-            key={`${currentDate}-${forceRender}`}
+            key={`${currentDate}-${forceRender}`} 
             current={currentDate}
             onDayPress={handleDayPress}
             onMonthChange={(month: any) => {
@@ -303,8 +295,8 @@ export function DatePickerModal({
             }
             minDate={minDate}
             maxDate={maxDate}
-            firstDay={0}
-            enableSwipeMonths={false}
+            firstDay={0} 
+            enableSwipeMonths={false} 
             disableMonthChange={false}
             style={{
               borderRadius: 16,
@@ -312,44 +304,42 @@ export function DatePickerModal({
               marginTop: -24,
               paddingHorizontal: 0,
             }}
-            theme={
-              {
-                backgroundColor: colors.background,
-                calendarBackground: colors.background,
-                textSectionTitleColor: colors.textSecondary,
-                selectedDayBackgroundColor: colors.primary,
-                selectedDayTextColor: colors.onPrimary,
-                todayTextColor: colors.text,
-                dayTextColor: colors.text,
-                textDisabledColor: colors.textTertiary,
-                dotColor: colors.primary,
-                selectedDotColor: colors.onPrimary,
-                arrowColor: 'transparent',
-                disabledArrowColor: 'transparent',
-                monthTextColor: 'transparent',
-                indicatorColor: colors.primary,
-                textDayFontSize: FontSize.EXTRA_LARGE,
-                textMonthFontSize: 1,
-                textDayHeaderFontSize: FontSize.MEDIUM,
-                'stylesheet.day.basic': {
-                  base: {
-                    width: 40,
-                    height: 40,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    borderRadius: 20,
-                  },
-                  today: {
-                    backgroundColor: colors.primary + '20',
-                    borderRadius: 20,
-                  },
-                  selected: {
-                    backgroundColor: colors.primary,
-                    borderRadius: 20,
-                  },
+            theme={{
+              backgroundColor: colors.background,
+              calendarBackground: colors.background,
+              textSectionTitleColor: colors.textSecondary,
+              selectedDayBackgroundColor: colors.primary,
+              selectedDayTextColor: colors.onPrimary,
+              todayTextColor: colors.text,
+              dayTextColor: colors.text,
+              textDisabledColor: colors.textTertiary,
+              dotColor: colors.primary,
+              selectedDotColor: colors.onPrimary,
+              arrowColor: 'transparent',
+              disabledArrowColor: 'transparent',
+              monthTextColor: 'transparent',
+              indicatorColor: colors.primary,
+              textDayFontSize: FontSize.EXTRA_LARGE,
+              textMonthFontSize: 1,
+              textDayHeaderFontSize: FontSize.MEDIUM,
+              'stylesheet.day.basic': {
+                base: {
+                  width: 40,
+                  height: 40,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: 20,
                 },
-              } as any
-            }
+                today: {
+                  backgroundColor: colors.primary + '20',
+                  borderRadius: 20,
+                },
+                selected: {
+                  backgroundColor: colors.primary,
+                  borderRadius: 20,
+                },
+              },
+            } as any}
             hideArrows={true}
             hideExtraDays={true}
             hideDayNames={true}
@@ -361,10 +351,10 @@ export function DatePickerModal({
         <Modal
           visible={showYearPicker}
           transparent={true}
-          animationType='fade'
+          animationType="fade"
           onRequestClose={() => setShowYearPicker(false)}
         >
-          <Pressable
+          <Pressable 
             style={{
               flex: 1,
               backgroundColor: 'rgba(0, 0, 0, 0.5)',
@@ -383,7 +373,7 @@ export function DatePickerModal({
               }}
               onPress={e => e.stopPropagation()}
             >
-              <Text
+              <Text 
                 style={{
                   fontSize: FontSize.EXTRA_LARGE,
                   fontWeight: 'bold',
@@ -394,7 +384,7 @@ export function DatePickerModal({
               >
                 Select Year
               </Text>
-              <ScrollView
+              <ScrollView 
                 ref={scrollViewRef}
                 style={{ maxHeight: 300 }}
                 showsVerticalScrollIndicator={true}
@@ -404,17 +394,14 @@ export function DatePickerModal({
                   }, 100);
                 }}
               >
-                {generateYears().map(year => (
+                {generateYears().map((year) => (
                   <TouchableOpacity
                     key={year}
                     onPress={() => handleYearSelect(year)}
                     style={{
                       paddingVertical: 12,
                       paddingHorizontal: 16,
-                      backgroundColor:
-                        year === getCurrentYear()
-                          ? colors.primary
-                          : 'transparent',
+                      backgroundColor: year === getCurrentYear() ? colors.primary : 'transparent',
                       borderRadius: 8,
                       marginVertical: 2,
                     }}
@@ -422,13 +409,9 @@ export function DatePickerModal({
                     <Text
                       style={{
                         fontSize: FontSize.LARGE,
-                        color:
-                          year === getCurrentYear()
-                            ? colors.onPrimary
-                            : colors.text,
+                        color: year === getCurrentYear() ? colors.onPrimary : colors.text,
                         textAlign: 'center',
-                        fontWeight:
-                          year === getCurrentYear() ? 'bold' : 'normal',
+                        fontWeight: year === getCurrentYear() ? 'bold' : 'normal',
                       }}
                     >
                       {year}

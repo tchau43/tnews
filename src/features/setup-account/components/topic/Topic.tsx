@@ -1,14 +1,12 @@
 import React from 'react';
 import Button from '@/components/common/Button';
 import { Box } from '@/components/common/Layout/Box';
-import { useTheme } from '@react-navigation/native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { TopicKey } from '../../types/setup-account';
 import TopicItem from './TopicItem';
 import { setupAccount } from '../../translations/setup-account.en';
-import { router } from 'expo-router';
 import { ScrollView } from 'react-native-gesture-handler';
 import { FontSize } from '@/theme/fonts';
 

@@ -6,8 +6,8 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import { DatePickerModal } from '@/components/common/DatePickerModal';
-import { formatDate } from '../utils/date';
 import { FontSize } from '@/theme/fonts';
+import dayjs from 'dayjs';
 
 type DateInputProps<T extends FieldValues> = {
   control: Control<T>;
@@ -55,7 +55,7 @@ export function DatePicker<T extends FieldValues>({
                 color={value ? colors.text : colors.placeholder}
                 style={{ flex: 1 }}
               >
-                {value ? formatDate(value) : 'DD/MM/YYYY'}
+                {value ? dayjs(value).format('DD/MM/YYYY') : 'DD/MM/YYYY'}
               </Text>
               <ChevronDown size={20} color={colors.text} />
             </TouchableOpacity>

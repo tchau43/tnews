@@ -11,7 +11,7 @@ import { useCallback, useRef, useState } from 'react';
 import { Control, Controller, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity } from 'react-native';
-import { LeaveType } from '../types/types';
+import { LeaveType } from '../types';
 
 interface LeaveTypeSelectorProps {
   control: Control<any>;
@@ -24,7 +24,11 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
   const leaveTypeValue = useWatch({ control, name: 'type' });
   const [tempValue, setTempValue] = useState<string>(leaveTypeValue);
 
-  const LEAVE_TYPE_OPTIONS: LeaveType[] = ['all_day', 'morning', 'afternoon'];
+  const LEAVE_TYPE_OPTIONS: LeaveType[] = [
+    LeaveType.ALLDAY,
+    LeaveType.MORNING,
+    LeaveType.AFTERNOON,
+  ];
 
   const openSheet = useCallback(() => bottomSheetRef.current?.present(), []);
   const closeSheet = useCallback(() => {
