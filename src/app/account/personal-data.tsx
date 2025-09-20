@@ -21,6 +21,7 @@ export default function PersonalDataScreen() {
   const insets = useSafeAreaInsets();
   const { scrollProps } = useKeyboardAwareScroll();
   const { user } = useAuth();
+  console.log(user);
 
   const {
     control,
@@ -84,7 +85,11 @@ export default function PersonalDataScreen() {
             }}
           />
 
-          <PhoneField control={control} name='phone' />
+          <PhoneField
+            control={control}
+            name='phone'
+            error={fieldErrors.phone}
+          />
 
           <Input
             as={TextField}

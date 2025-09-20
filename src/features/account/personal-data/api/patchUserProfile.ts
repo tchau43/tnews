@@ -8,6 +8,7 @@ export async function updateUserProfile(
   data: UpdateUserProfileRequest,
 ): Promise<User> {
   const res = await apiManager.patch<User>(ENDPOINT, data);
+  console.log('res', res);
   if (res.response?.data) return res.response.data;
   throw res.error.data.details;
 }

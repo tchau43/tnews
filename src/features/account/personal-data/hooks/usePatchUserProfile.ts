@@ -6,6 +6,7 @@ import type { UpdateUserProfileRequest } from '../types';
 import { updateUserProfile } from '../api/patchUserProfile';
 import { convertToISO } from '@/utils/date';
 import { useRouter } from 'expo-router';
+import { queryClient } from '@/lib/react-query';
 
 type FieldError = {
   name?: string;
@@ -87,6 +88,7 @@ export const usePatchUserProfile = (user: User) => {
     mutationFn: (data: UpdateUserProfileRequest) => updateUserProfile(data),
     onSuccess: () => {
       setHasSubmittedSuccessfully(true);
+      queryClient.invalidateQueries({ queryKey: ['user'] });
       setFieldErrors({});
       clearErrors();
       router.back();

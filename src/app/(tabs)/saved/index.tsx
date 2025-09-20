@@ -74,6 +74,11 @@ const SearchNewsScreen = () => {
     handleCloseModal();
   };
 
+  const handleSignIn = () => {
+    router.push('/(auth)/login');
+    handleCloseModal();
+  };
+
   if (!user) {
     return (
       <Box flex={1}>
@@ -84,7 +89,7 @@ const SearchNewsScreen = () => {
         <UnlockFeaturesModal
           visible={showUnlockModal}
           onClose={handleCloseModal}
-          onSignIn={() => router.push('/(auth)/login')}
+          onSignIn={handleSignIn}
           onMaybeLater={onMaybeLater}
         />
       </Box>

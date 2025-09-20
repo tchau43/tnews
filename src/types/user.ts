@@ -3,9 +3,9 @@ export type User = {
   discordId?: string;
   name: string;
   displayName?: string;
-  phone?: string;
-  email?: string;
-  dateOfBirth?: string;
+  phone: string;
+  email: string;
+  dateOfBirth: string;
   dateFormat?: string;
   gender?: Gender;
   avatar?: string;
