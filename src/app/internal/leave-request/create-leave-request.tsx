@@ -17,10 +17,10 @@ import { DatePicker } from '@/features/leave-request/components/DatePicker';
 import { FontSize } from '@/theme/fonts';
 import { useCreateLeaveRequestMutation } from '@/features/leave-request/hooks/useCreateLeaveRequest';
 import {
-  CreateLeaveRequestForm,
   createLeaveRequestSchema,
 } from '@/features/leave-request/types/schema';
-import { ActivityIndicator, StyleSheet } from 'react-native';
+import type { CreateLeaveRequestForm } from '@/features/leave-request/types/schema';
+import { ActivityIndicator } from 'react-native';
 import SimpleModal from '@/components/modal/SimpleModal';
 import CheckCircle from '@/assets/icons/svg/CheckCircle';
 import dayjs from 'dayjs';
@@ -48,12 +48,13 @@ const CreateLeaveRequestScreen = () => {
   });
 
   const validFrom = useWatch({ control, name: 'validFrom' });
+  const validTo = useWatch({ control, name: 'validTo' });
 
   const { mutate, isPending } = useCreateLeaveRequestMutation();
 
   const onSubmit = (data: CreateLeaveRequestForm) => {
     mutate(data, {
-      onSuccess: result => {
+      onSuccess: () => {
         setShowSuccessModal(true);
       },
       onError: err => {
@@ -114,6 +115,9 @@ const CreateLeaveRequestScreen = () => {
                   label={t('createScreen.fromDate')}
                   name='validFrom'
                   minDate={dayjs().format('YYYY-MM-DD')}
+                  maxDate={
+                    validTo ? dayjs(validTo).format('YYYY-MM-DD') : undefined
+                  }
                 />
 
                 <DatePicker
@@ -125,18 +129,18 @@ const CreateLeaveRequestScreen = () => {
 
                 <LeaveTypeSelector control={control} />
 
-                <Box>
+                <Box pb={38}>
                   <Text
                     fontSize={FontSize.MEDIUM}
                     fontWeight='medium'
                     color={colors.text}
-                    style={{ marginBottom: 6 }}
+                    // style={{ marginBottom: 6 }}
                   >
                     {t('createScreen.reasonLabel')}
                     <Text color={colors.primary}> *</Text>
                   </Text>
 
-                  <Box mt={-16}>
+                  <Box mt={-14}>
                     <Controller
                       control={control}
                       name='reason'
@@ -187,9 +191,7 @@ const CreateLeaveRequestScreen = () => {
       </KeyboardView>
 
       <SimpleModal
-        header={t('submitSuccessHeader', {
-          defaultValue: 'Form Submitted Successfully',
-        })}
+        header={t('createScreen.title')}
         visible={showSuccessModal}
         handleClose={() => setShowSuccessModal(false)}
         handlePressButton={handleViewSubmissionHistory}

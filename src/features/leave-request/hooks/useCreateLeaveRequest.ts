@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
-import type { LeaveRequest } from '../types/types';
 import { createLeaveRequest } from '../api/createLeaveRequests';
 import { CreateLeaveRequestForm } from '../types/schema';
+import type { LeaveRequest } from '../types';
 
 export function useCreateLeaveRequestMutation() {
   return useMutation<LeaveRequest, Error, CreateLeaveRequestForm>({

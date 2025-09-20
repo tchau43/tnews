@@ -1,13 +1,6 @@
 import apiManager from '@/managers/APIManager';
-import { LeaveRequest } from '../types/types';
-import { CreateLeaveRequestForm } from '../types/schema';
-
-export type CreateLeaveRequestPayload = {
-  validFrom: string;
-  validTo: string;
-  type: string;
-  reason: string;
-};
+import type { CreateLeaveRequestForm } from '../types/schema';
+import type { LeaveRequest } from '../types';
 
 export const createLeaveRequest = async (
   payload: CreateLeaveRequestForm,

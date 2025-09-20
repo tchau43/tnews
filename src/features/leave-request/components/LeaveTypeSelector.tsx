@@ -1,3 +1,4 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
 import Button from '@/components/common/Button';
@@ -5,10 +6,11 @@ import RadioButton from '@/components/common/Button/RadioButton';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
-import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
+import { BottomSheetBackdrop } from '@gorhom/bottom-sheet';
+import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
-import { useCallback, useRef, useState } from 'react';
-import { Control, Controller, useWatch } from 'react-hook-form';
+import type { Control } from 'react-hook-form';
+import { Controller, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity } from 'react-native';
 import { LeaveType } from '../types';
@@ -22,7 +24,9 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
   const { t } = useTranslation('leaveRequest');
   const bottomSheetRef = useRef<BottomSheetModal>(null);
   const leaveTypeValue = useWatch({ control, name: 'type' });
-  const [tempValue, setTempValue] = useState<string>(leaveTypeValue);
+  const [tempValue, setTempValue] = useState<LeaveType | null>(
+    leaveTypeValue ?? null,
+  );
 
   const LEAVE_TYPE_OPTIONS: LeaveType[] = [
     LeaveType.ALLDAY,
@@ -35,9 +39,13 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
     bottomSheetRef.current?.dismiss();
   }, []);
 
-  const handleChangeTempValue = useCallback((value: string) => {
+  const handleChangeTempValue = useCallback((value: LeaveType) => {
     setTempValue(value);
   }, []);
+
+  useEffect(() => {
+    setTempValue(leaveTypeValue ?? null);
+  }, [leaveTypeValue]);
 
   return (
     <Box>
@@ -93,7 +101,6 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
                 />
               )}
               onDismiss={() => {
-                closeSheet();
                 setTempValue(leaveTypeValue);
               }}
             >

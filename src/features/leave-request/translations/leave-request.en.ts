@@ -43,5 +43,11 @@ export const leaveRequest = {
     viewSubmissionHistory: 'View Submission History',
     cancelRequest: 'Cancel Request',
     backtoHome: 'Back To Home',
+    validation: {
+      validFromRequired: 'Please select a start date.',
+      validToRequired: 'Please select an end date.',
+      reasonRequired: 'Please provide a reason.',
+      invalidDateRange: 'End date must be after start date.',
+    },
   },
 };

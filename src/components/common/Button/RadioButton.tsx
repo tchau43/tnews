@@ -2,10 +2,8 @@ import React from 'react';
 import {
   TouchableOpacity,
   StyleSheet,
-  StyleProp,
-  ViewStyle,
-  TextStyle,
 } from 'react-native';
+import type { StyleProp, ViewStyle, TextStyle } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { BorderRadius } from '@/theme/borderRadius';

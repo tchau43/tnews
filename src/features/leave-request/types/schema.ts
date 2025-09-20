@@ -2,10 +2,10 @@ import z from 'zod';
 
 export const createLeaveRequestSchema = z
   .object({
-    validFrom: z.string().nonempty('Vui lòng chọn ngày bắt đầu'),
-    validTo: z.string().nonempty('Vui lòng chọn ngày kết thúc'),
+    validFrom: z.string().nonempty('leaveRequest.createScreen.validation.validFromRequired'),
+    validTo: z.string().nonempty('leaveRequest.createScreen.validation.validToRequired'),
     type: z.string(),
-    reason: z.string().min(1, 'Vui lòng nhập lý do'),
+    reason: z.string().min(1, 'leaveRequest.createScreen.validation.reasonRequired'),
   })
   .refine(
     data => {
@@ -14,7 +14,7 @@ export const createLeaveRequestSchema = z
       return !isNaN(from.getTime()) && !isNaN(to.getTime()) && from <= to;
     },
     {
-      message: 'Ngày bắt đầu phải nhỏ hơn hoặc bằng ngày kết thúc',
+      message: 'leaveRequest.createScreen.validation.invalidDateRange',
       path: ['validTo'],
     },
   );

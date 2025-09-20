@@ -1,5 +1,7 @@
+import React from 'react';
 import { useTheme } from '@react-navigation/native';
-import { Control, Controller, FieldValues, Path } from 'react-hook-form';
+import type { Control, FieldValues, Path } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
 import { useState } from 'react';
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
@@ -46,7 +48,7 @@ export function DatePicker<T extends FieldValues>({
         render={({ field: { value, onChange } }) => (
           <>
             <TouchableOpacity
-              style={[styles.inputContainer, { borderColor: colors.border }]}
+              style={[styles.inputContainer, { borderColor: colors.border, backgroundColor: colors.background }]}
               onPress={() => setShowPicker(true)}
               activeOpacity={0.7}
             >
@@ -93,6 +95,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderWidth: 1,
     borderRadius: 6,
-    backgroundColor: '#FFFFFF',
   },
 });
