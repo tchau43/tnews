@@ -14,6 +14,7 @@ import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useTranslation } from 'react-i18next';
 import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
 import Button from '@/components/common/Button/Button';
+import { FontSize } from '@/theme/fonts';
 
 export default function PersonalDataScreen() {
   const { colors } = useTheme();

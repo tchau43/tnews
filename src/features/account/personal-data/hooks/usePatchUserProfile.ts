@@ -1,3 +1,4 @@
+import { DateField } from '@/features/account/personal-data/components/DateField';
 import { useMutation } from '@tanstack/react-query';
 import { useState, useCallback, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
@@ -7,6 +8,7 @@ import { updateUserProfile } from '../api/patchUserProfile';
 import { convertToISO } from '@/utils/date';
 import { useRouter } from 'expo-router';
 import { queryClient } from '@/lib/react-query';
+import { date } from 'zod';
 
 type FieldError = {
   name?: string;
@@ -121,9 +123,8 @@ export const usePatchUserProfile = (user: User) => {
   }, [watch, mutation]);
 
   const handleDateChange = useCallback(
-    (date: string, dateFormat: string) => {
-      setValue('dateFormat', dateFormat);
-      setValue('dateOfBirth', convertToISO(date), {
+    (date: { date: string; iso: string }) => {
+      setValue('dateOfBirth', date.iso, {
         shouldDirty: true,
         shouldTouch: true,
         shouldValidate: true,
