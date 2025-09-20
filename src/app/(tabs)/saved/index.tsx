@@ -11,7 +11,7 @@ import { useSearchNewsMutation } from '@/features/saved/hooks/useSearchNewsMutat
 import { BookmarkCardItem, toBookmarkCardItem } from '@/features/saved/types';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -31,14 +31,17 @@ const SearchNewsScreen = () => {
     searchText?: string;
   }>();
   const [searchText, setSearchText] = useState(initSearchText);
+  const pathname = usePathname();
   const [inputSearchText, setInputSearchText] = useState('');
   const { colors } = useTheme();
 
   useEffect(() => {
-    if (!user) {
-      setShowUnlockModal(true);
+    if (pathname === '/saved') {
+      if (!user) {
+        setShowUnlockModal(true);
+      }
     }
-  }, [user]);
+  }, [user, pathname]);
 
   const {
     data: bookmarkData,
@@ -53,7 +56,6 @@ const SearchNewsScreen = () => {
   const handleCloseModal = () => {
     setShowUnlockModal(false);
   };
-  const { top } = useSafeAreaInsets();
   const itemNewsCard: BookmarkCardItem[] =
     bookmarkData?.data.map((item, index) => toBookmarkCardItem(item)) || [];
 
@@ -65,15 +67,17 @@ const SearchNewsScreen = () => {
 
   const handleSearch = useCallback(() => {
     const q = query.trim();
-
     if (!q) return;
   }, []);
 
-  // }, [searchText, mutate]);
+  const onMaybeLater = () => {
+    router.back();
+    handleCloseModal();
+  };
 
   if (!user) {
     return (
-      <Box flex={1} paddingTop={top}>
+      <Box flex={1}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />
         <Box alignItems='center'>
           <AlertNoAuth />
@@ -82,13 +86,11 @@ const SearchNewsScreen = () => {
           visible={showUnlockModal}
           onClose={handleCloseModal}
           onSignIn={() => router.push('/(auth)/login')}
-          onMaybeLater={() => router.push('/')}
+          onMaybeLater={onMaybeLater}
         />
       </Box>
     );
-  }
-
-  if (isLoading) {
+  } else if (isLoading) {
     return (
       <Box style={{ flex: 1, backgroundColor: colors.surface }}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />
@@ -98,9 +100,7 @@ const SearchNewsScreen = () => {
         </Box>
       </Box>
     );
-  }
-
-  if (error || isError) {
+  } else if (error || isError) {
     return (
       <Box style={{ flex: 1, backgroundColor: colors.surface }}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />
@@ -109,48 +109,45 @@ const SearchNewsScreen = () => {
         </Box>
       </Box>
     );
-  }
-
-  return (
-    <Box style={{ flex: 1, backgroundColor: colors.surface }}>
-      <Box style={{ backgroundColor: colors.surface }}>
+  } else
+    return (
+      <Box style={{ flex: 1, backgroundColor: colors.surface }}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />
-      </Box>
-      <Box px={24} paddingTop={10}>
-        <Box
-          flexDirection='row'
-          alignItems='center'
-          backgroundColor={colors.card}
-          borderRadius={24}
-          paddingX={16}
-          marginY={10}
-        >
-          <SearchIcon color={colors.textSecondary} size={18} />
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            placeholder={t('search')}
-            placeholderTextColor={colors.text}
-            style={[styles.searchInput, { height: 52, color: colors.text }]}
-            selectionColor={colors.text}
-            onSubmitEditing={handleSearch}
+        <Box px={24} paddingTop={10}>
+          <Box
+            flexDirection='row'
+            alignItems='center'
+            backgroundColor={colors.card}
+            borderRadius={24}
+            paddingX={16}
+            marginY={10}
+          >
+            <SearchIcon color={colors.textSecondary} size={18} />
+            <TextInput
+              value={query}
+              onChangeText={setQuery}
+              placeholder={t('search')}
+              placeholderTextColor={colors.text}
+              style={[styles.searchInput, { height: 52, color: colors.text }]}
+              selectionColor={colors.text}
+              onSubmitEditing={handleSearch}
+            />
+          </Box>
+
+          <FlatList
+            contentContainerStyle={{ marginTop: 24, paddingBottom: 60 }}
+            data={itemNewsCard ?? []}
+            keyExtractor={item => item.id.toString()}
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}
+            renderItem={({ item }) => (
+              <NewsCard data={item} searchText={searchText} />
+            )}
+            ItemSeparatorComponent={() => <Box h={16} />}
           />
         </Box>
-
-        <FlatList
-          contentContainerStyle={{ marginTop: 24, paddingBottom: 60 }}
-          data={itemNewsCard ?? []}
-          keyExtractor={item => item.id.toString()}
-          showsVerticalScrollIndicator={false}
-          showsHorizontalScrollIndicator={false}
-          renderItem={({ item }) => (
-            <NewsCard data={item} searchText={searchText} />
-          )}
-          ItemSeparatorComponent={() => <Box h={16} />}
-        />
       </Box>
-    </Box>
-  );
+    );
 };
 
 export default SearchNewsScreen;
