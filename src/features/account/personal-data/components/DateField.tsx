@@ -6,7 +6,6 @@ import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DatePickerModal } from '@/components/common/DatePickerModal';
 import dayjs from '@/lib/dayjs';
 
 export interface DateFieldProps {

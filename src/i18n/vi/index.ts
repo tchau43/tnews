@@ -73,7 +73,6 @@ export const vi = {
   post,
   newsdetails,
   saved,
-  home
   home,
   timeSince: {
     justNow: 'Bây giờ',
