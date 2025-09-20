@@ -16,7 +16,6 @@ export const useForgotPassword = () => {
   const sendForgotPasswordMutation = useMutation({
     mutationFn: (data: ForgotPasswordRequest) => authAPI.forgotPassword(data),
     onSuccess: (response, variables) => {
-      console.log('Forgot password email sent successfully');
       setEmail(variables.email);
       setIsEmailSent(true);
     },
@@ -29,7 +28,6 @@ export const useForgotPassword = () => {
   const verifyOTPMutation = useMutation({
     mutationFn: (data: VerifyOTPRequest) => authAPI.verifyOTP(data),
     onSuccess: () => {
-      console.log('OTP verified successfully');
       setIsOTPVerified(true);
     },
     onError: (error: any) => {
@@ -41,7 +39,6 @@ export const useForgotPassword = () => {
   const resetPasswordMutation = useMutation({
     mutationFn: (data: ResetPasswordRequest) => authAPI.resetPassword(data),
     onSuccess: () => {
-      console.log('Password reset successfully');
       setIsPasswordReset(true);
     },
     onError: (error: any) => {
@@ -51,43 +48,30 @@ export const useForgotPassword = () => {
   });
 
   const sendForgotPasswordEmail = async (data: ForgotPasswordRequest) => {
-    console.log('Send forgot password email request:', data);
 
     try {
       const result = await sendForgotPasswordMutation.mutateAsync(data);
-      console.log('Send email success result:', result);
       return { success: true, message: result.message };
     } catch (error: any) {
-      console.error('Send email error in hook:', error);
-      console.error('Send email error response:', error.response?.data);
       return { success: false, error: error.message };
     }
   };
 
   const verifyOTP = async (data: VerifyOTPRequest) => {
-    console.log('Verify OTP request:', data);
-
     try {
       const result = await verifyOTPMutation.mutateAsync(data);
-      console.log('Verify OTP success result:', result);
       return { success: true, message: result.message };
     } catch (error: any) {
-      console.error('Verify OTP error in hook:', error);
       console.error('Verify OTP error response:', error.response?.data);
       return { success: false, error: error.message };
     }
   };
 
   const resetUserPassword = async (data: ResetPasswordRequest) => {
-    console.log('Reset password request:', data);
-
     try {
       const result = await resetPasswordMutation.mutateAsync(data);
-      console.log('Reset password success result:', result);
       return { success: true, message: result.message };
     } catch (error: any) {
-      console.error('Reset password error in hook:', error);
-      console.error('Reset password error response:', error.response?.data);
       return { success: false, error: error.message };
     }
   };
