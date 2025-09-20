@@ -269,7 +269,7 @@ export const authAPI = {
       const platform = params?.platform || 'mobile';
       const redirectUri = params?.redirectUri || 'teasernews://oauth-callback';
 
-      const discordAuthUrl = `https://strong-finch-curious.ngrok-free.app/api/auth/discord?platform=${platform}&redirectUri=${encodeURIComponent(redirectUri)}`;
+      const discordAuthUrl = `https://nonreductional-nonhumorous-marylouise.ngrok-free.app/api/auth/discord?platform=${platform}&redirectUri=${encodeURIComponent(redirectUri)}`;
 
       return discordAuthUrl;
     } catch (error: any) {
