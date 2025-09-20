@@ -1,8 +1,8 @@
-import React from 'react';
-import { Box } from '@/components/common/Layout/Box';
-import { useRouter } from 'expo-router';
-import { Text } from '@/components/common/Text/Text';
 import Button from '@/components/common/Button/Button';
+import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
+import { useRouter } from 'expo-router';
+import React from 'react';
 
 const IndexScreen = () => {
   const router = useRouter();
