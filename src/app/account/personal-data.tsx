@@ -2,6 +2,9 @@ import React from 'react';
 import { StyleSheet, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import Input from '@/components/common/TextField/Input';
@@ -36,6 +39,24 @@ export default function PersonalDataScreen() {
     isButtonLoading,
     fieldErrors,
   } = usePatchUserProfile(user!);
+  const personalDataSchema = z.object({
+    fullName: z.string().min(1, t('validation.fullNameRequired')),
+    phoneNumber: z.string().min(1, t('validation.phoneNumberRequired')),
+    email: z.string().email(t('validation.emailInvalid')).min(1, t('validation.emailRequired')),
+    dateOfBirth: z.string().optional(),
+    gender: z.nativeEnum(Gender),
+  });
+
+  const { control, handleSubmit, setValue, watch, formState: { errors } } = useForm<PersonalDataForm>({
+    resolver: zodResolver(personalDataSchema),
+    defaultValues: {
+      fullName: '',
+      phoneNumber: '',
+      email: '',
+      gender: Gender.OTHER,
+    },
+    mode: 'onBlur',
+  });
 
   const onSubmit = () => {
     handleSubmit();
@@ -73,38 +94,36 @@ export default function PersonalDataScreen() {
             </Box>
           </Box>
 
-          <Input
-            as={TextField}
-            control={control}
-            error={fieldErrors.name}
-            name='name'
-            label={t('labels.fullName')}
-            placeholder={t('placeholders.fullName')}
-            innerInputWrapper={{
-              backgroundColor: colors.background,
-              borderRadius: 12,
-            }}
-          />
+            <Input
+              as={TextField}
+              control={control}
+              name='fullName'
+              label={t('labels.fullName')}
+              placeholder={t('placeholders.fullName')}
+              error={errors.fullName?.message}
+              innerInputWrapper={{
+                backgroundColor: colors.background,
+                // marginTop: -16,
+                borderRadius: 12,
+              }}
+            />
 
-          <PhoneField
-            control={control}
-            name='phone'
-            error={fieldErrors.phone}
-          />
+            <PhoneField control={control} name='phoneNumber' error={errors.phoneNumber?.message}/>
 
-          <Input
-            as={TextField}
-            control={control}
-            name='email'
-            error={fieldErrors.email}
-            label={t('labels.email')}
-            placeholder={t('placeholders.email')}
-            keyboardType='email-address'
-            innerInputWrapper={{
-              backgroundColor: colors.background,
-              borderRadius: 12,
-            }}
-          />
+            <Input
+              as={TextField}
+              control={control}
+              name='email'
+              label={t('labels.email')}
+              placeholder={t('placeholders.email')}
+              keyboardType='email-address'
+              error={errors.email?.message}
+              innerInputWrapper={{
+                backgroundColor: colors.background,
+                // marginTop: -16,
+                borderRadius: 12,
+              }}
+            />
 
           <DateField
             value={dateOfBirthValue}

@@ -17,6 +17,15 @@ export const personalData = {
   actions: {
     saveChanges: 'Save Changes',
   },
+  validation: {
+    fullNameRequired: 'Full name is required',
+    phoneNumberRequired: 'Phone number is required',
+    phoneNumberInvalid: 'Phone number is invalid',
+    phoneNumberTooShort: 'Phone number is too short (minimum 8 digits)',
+    phoneNumberTooLong: 'Phone number is too long (maximum 15 digits)',
+    emailRequired: 'Email is required',
+    emailInvalid: 'Email is invalid',
+  },
   options: {
     male: 'Male',
     female: 'Female',
