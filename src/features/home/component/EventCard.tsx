@@ -6,6 +6,7 @@ import React from 'react';
 import { ImageBackground, StyleSheet, TouchableOpacity } from 'react-native';
 import type { Post } from '../types';
 import { useTimeAgo } from '../hooks/useTimeAgo';
+import { FontSize } from '@/theme/fonts';
 
 
 export const EventCard: React.FC<Post> = ({
@@ -15,7 +16,6 @@ export const EventCard: React.FC<Post> = ({
   source,
   id,
 }) => {
-  console.log('🚀 ~ EventCard ~ imageUrl:', imageUrl);
   const { colors } = useTheme();
   const timeAgo = useTimeAgo();
   const onPressCard = (id: string) => {
