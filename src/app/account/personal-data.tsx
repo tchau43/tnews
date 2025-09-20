@@ -137,9 +137,10 @@ export default function PersonalDataScreen() {
           <Button
             text={t('actions.saveChanges')}
             onPress={handleSubmit(onSubmit)}
-            style={{
+            contentStyle={{
               backgroundColor: colors.primary,
               borderRadius: 40,
+              height: 52,
               paddingVertical: 4,
               alignItems: 'center',
               justifyContent: 'center',
