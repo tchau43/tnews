@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type {
   GestureResponderEvent,
   PressableProps,
@@ -86,6 +86,7 @@ function Button({
   const noIcon = !icon;
   const hasText = Boolean(text);
   const hasSubtext = Boolean(subtext);
+  const [textHeight, setTextHeight] = useState(20);
 
   if (variant === 'text-inline') {
     return (
@@ -119,50 +120,46 @@ function Button({
         onLongPress={onLongPress}
         style={[buttonAnimatedStyle, contentStyle]}
       >
-        {variant === 'custom' && (
+        {loading && <Spinner spinnerSize={textHeight} color={loadingColor} />}
+        {variant === 'custom' && !loading && (
           <>
-            {loading && <Spinner color={loadingColor} />}
-            {!loading && (
-              <>
-                {typeof children === 'object' && children}
-                {typeof children === 'function' && children(textColor)}
-              </>
-            )}
+            {typeof children === 'object' && children}
+            {typeof children === 'function' && children(textColor)}
           </>
         )}
-        {variant !== 'custom' && (
+        {variant !== 'custom' && !loading && (
           <>
-            {loading && <Spinner color={loadingColor} />}
-            {icon && !iconAfter && !loading && renderIconWithColor(icon, textColor)}
-            
+            {icon && !iconAfter && renderIconWithColor(icon, textColor)}
             {(hasText || hasSubtext) && (
               <Box
-                ml={(icon && !iconAfter) || loading ? 4 : 0}
-                mr={(icon && iconAfter) || loading ? 4 : 0}
+                ml={icon && !iconAfter ? 4 : 0}
+                mr={icon && !iconAfter ? 4 : 0}
               >
                 <Text
                   selectable={false}
                   fontWeight={variant === 'text' ? 'semibold' : 'bold'}
-                  align={noIcon && !loading ? 'center' : 'left'}
+                  align={noIcon ? 'center' : 'left'}
                   color={textColor}
-                  style={[textStyle, loading && { opacity: 0 }]}
+                  style={textStyle}
+                  onLayout={event => {
+                    setTextHeight(event.nativeEvent.layout.height);
+                  }}
                 >
                   {text}
                 </Text>
                 {hasSubtext && (
                   <Text
                     selectable={false}
-                    align={noIcon && !loading ? 'center' : 'left'}
+                    align={noIcon ? 'center' : 'left'}
                     color={textColor}
-                    style={[subtextStyle, loading && { opacity: 0.7 }]}
+                    style={subtextStyle}
                   >
                     {subtext}
                   </Text>
                 )}
               </Box>
             )}
-            
-            {icon && iconAfter && !loading && renderIconWithColor(icon, textColor)}
+            {icon && iconAfter && renderIconWithColor(icon, textColor)}
           </>
         )}
       </Content>

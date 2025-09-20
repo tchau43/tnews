@@ -41,7 +41,6 @@ function Spinner({ color, spinnerSize = 20 }: SpinnerProps): JSX.Element {
         {
           alignItems: 'center',
           justifyContent: 'center',
-          position: 'absolute',
           width: spinnerSize,
           height: spinnerSize,
         },
