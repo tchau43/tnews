@@ -12,13 +12,15 @@ import { FontSize } from '@/theme/fonts';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
 
 type ProfileForm = {
   fullName: string;
   bio: string;
 };
 
-export default function ProfileScreen() {
+export default function Profile() {
+  const { scrollProps } = useKeyboardAwareScroll();
   const { colors } = useTheme();
   const { bottom } = useSafeAreaInsets();
   const router = useRouter();
@@ -42,17 +44,20 @@ export default function ProfileScreen() {
   // Không cần thiết nữa!
 
   return (
-    <Box flex={1} bgColor={colors.surface} pb={Math.max(bottom, 16)}>
-      <Box backgroundColor={colors.surface} flex={1}>
-        <KeyboardAwareScrollView
-          keyboardShouldPersistTaps='handled'
-          keyboardDismissMode='interactive'
-          contentContainerStyle={{
+    <KeyboardAwareScrollView
+      {...scrollProps}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
+      style={{ flex: 1, backgroundColor: colors.surface }}
+      contentContainerStyle={{ flexGrow: 1, paddingBottom: Math.max(bottom, 16) }}
+    >
+      <Box flex={1} bgColor={colors.surface}>
+        <Box backgroundColor={colors.surface} flex={1}
+          style={{
             // paddingHorizontal: 20,
             paddingTop: 40,
-            paddingBottom: 24 + bottom,
+            // paddingBottom: 24 + bottom,
           }}
-          showsVerticalScrollIndicator={false}
         >
           <Box alignItems='center' mb={32}>
             <Avatars
@@ -76,24 +81,6 @@ export default function ProfileScreen() {
               height: 52,
             }}
           />
-
-          {/* <Input
-            as={TextField}
-            control={control}
-            name='username'
-            label={t('profile.labels.username')}
-            placeholder={t('profile.placeholders.username')}
-            autoCapitalize='none'
-            autoCorrect={false}
-            autoComplete='username'
-            maxLength={30}
-            innerInputWrapper={{
-              backgroundColor: colors.background,
-              borderRadius: 12,
-              height: 52,
-            }}
-          /> */}
-
           <Input
             as={TextAreaWithCounter}
             control={control}
@@ -105,28 +92,32 @@ export default function ProfileScreen() {
             backgroundColor={colors.background}
             textAreaStyle={{
               borderRadius: 12,
-              height: 120,
+              // height: 120,
               alignItems: 'flex-start',
             }}
           />
-        </KeyboardAwareScrollView>
-        <Button
-          text={t('profile.actions.continue')}
-          onPress={handleSubmit(onSubmit)}
-          style={{
-            backgroundColor: colors.primary,
-            borderRadius: 40,
-            justifyContent: 'center',
-            // marginHorizontal: 20,
-          }}
-          textStyle={{
-            paddingVertical: 4,
-            color: colors.onPrimary,
-            fontSize: FontSize.LARGE,
-            fontWeight: 'bold',
-          }}
-        />
+        </Box>
+        <Box>
+          <Button
+            text={t('profile.actions.continue')}
+            onPress={handleSubmit(onSubmit)}
+            variant='primary'
+            contentStyle={{
+              backgroundColor: colors.primary,
+              borderRadius: 40,
+              justifyContent: 'center',
+              // marginHorizontal: 20,
+            }}
+            textStyle={{
+              paddingVertical: 4,
+              color: colors.onPrimary,
+              fontSize: FontSize.LARGE,
+              fontWeight: 'bold',
+            }}
+          />
+        </Box>
       </Box>
-    </Box>
+    </KeyboardAwareScrollView>
+
   );
 }

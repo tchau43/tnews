@@ -25,16 +25,16 @@ import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 
 import { Header } from '@/components/common/Header/Header';
 import { MoreButton } from '@/components/common/Header/HeaderMoreButton';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useRecentNews } from '@/features/home/hooks/useRecentNews';
 import UpNextList from '@/features/news/components/UpNextList/UpNextList';
 import { useDeleteBookmarks } from '@/features/news/hooks/useDeleteBookmarks';
 import { useDeleteReactions } from '@/features/news/hooks/useDeleteReactions';
 import { useGetNewsDetails } from '@/features/news/hooks/useGetNewsDetails';
-import { useGetReactions } from '@/features/news/hooks/useGetReactions';
 import { usePostBookmark } from '@/features/news/hooks/usePostBookmarks';
 import { usePostReactions } from '@/features/news/hooks/usePostReactions';
 import { UiNews } from '@/features/news/types/api';
-import { useBookmarks } from '@/features/saved/hooks/useBookmarks';
+import { FontSize } from '@/theme/fonts';
 import {
   Alert,
   Image,
@@ -48,11 +48,9 @@ import {
 import RenderHtml from 'react-native-render-html';
 
 const NewsDetailsScreen = () => {
-  const { id, bookmarkId } = useLocalSearchParams<{
+  const { id } = useLocalSearchParams<{
     id: string;
-    bookmarkId?: string;
   }>();
-  console.log('🚀🚀🚀🚀🚀 :', id);
 
   const { colorScheme, overide } = useNewsDetailZustand();
   const localTheme = useMemo(
@@ -136,6 +134,7 @@ const NewsDetailsContent = ({ id }: Props) => {
       timeRead: 6,
     },
   ];
+  const { user } = useAuth();
 
   const displaySheetRef = useRef<BottomSheetModal>(null);
 
@@ -146,8 +145,6 @@ const NewsDetailsContent = ({ id }: Props) => {
   });
   // const id = '172220fd-a913-4940-9180-046cec43dc29';
   // const id = '414e40a2-6154-481a-8ccf-d87ed8a7dfd3';
-  const userId = '047eb7b9-e2a7-41b9-9126-5c077665eafc';
-  const bookmarkId = 'fd5e47ef-9d39-4b85-a6ba-4a5c4b8215bf';
 
   const dataAddReaction = {
     postId: id,
@@ -159,67 +156,54 @@ const NewsDetailsContent = ({ id }: Props) => {
   const { mutate: addReaction } = usePostReactions();
   const { mutate: deleteReaction } = useDeleteReactions();
   const { data: recentNews } = useRecentNews();
-  console.log('🚀 ~ NewsDetailsContent ~ recentNews:', recentNews);
-
-  const {
-    data: reactionsData,
-    isLoading,
-    error,
-  } = useGetReactions({
-    reactionsId: id,
-  });
-
-  const { data: bookmarksData } = useBookmarks({ limit: 10 });
-  const isBookmarked = useMemo(
-    () => !!bookmarksData?.data?.some(b => String(b.post.id) === String(id)),
-    [bookmarksData, id],
-  );
   const { data: newsDetailsData } = useGetNewsDetails({
     postId: id,
-    userId: userId,
+    userId: user?.id,
   });
-
-  // useEffect(() => {
-  //   if (newsDetailsData?.data) {
-  //     setSocial({
-  //       react: newsDetailsData.data.isReacted || false,
-  //       bookmark: newsDetailsData.data.isBookmarked || false,
-  //       reactCount: newsDetailsData.data.reactionCount || 0,
-  //     });
-  //   }
-  // }, [newsDetailsData]);
-
+  const bookmarkId = newsDetailsData?.data.userBookmark?.id || '';
+  // console.log('🚀 ~ NewsDetailsContent ~ bookmarkId:', bookmarkId);
   useEffect(() => {
-    setSocial(prev => ({ ...prev, bookmark: isBookmarked }));
-  }, [isBookmarked]);
+    if (newsDetailsData?.data) {
+      setSocial({
+        react: newsDetailsData.data.isReacted || false,
+        bookmark: newsDetailsData.data.isBookmarked || false,
+        reactCount: newsDetailsData.data.reactionCount || 0,
+      });
+    }
+  }, [newsDetailsData]);
 
   const handleToggleBookMark = () => {
-    if (!social.bookmark) {
-      addBookmark(String(id), {
-        onSuccess: () => setSocial(prev => ({ ...prev, bookmark: true })),
-      });
+    if (user?.id !== undefined) {
+      if (!social.bookmark) {
+        addBookmark(String(id), {
+          onSuccess: () => setSocial(prev => ({ ...prev, bookmark: true })),
+        });
+      } else {
+        deleteBookmark(String(bookmarkId), {
+          onSuccess: () => setSocial(prev => ({ ...prev, bookmark: false })),
+        });
+      }
     } else {
-      deleteBookmark(String(bookmarkId), {
-        onSuccess: () => setSocial(prev => ({ ...prev, bookmark: false })),
-      });
+      setShowModalLogin(true);
     }
   };
 
   const handleToggleReactions = () => {
-    if (!social.react) {
-      addReaction(dataAddReaction, {
-        onSuccess: () => setSocial(prev => ({ ...prev, react: true })),
-      });
+    if (user?.id !== undefined) {
+      if (!social.react) {
+        addReaction(dataAddReaction, {
+          onSuccess: () => setSocial(prev => ({ ...prev, react: true })),
+        });
+      } else {
+        deleteReaction(dataAddReaction, {
+          onSuccess: () => setSocial(prev => ({ ...prev, react: false })),
+        });
+      }
     } else {
-      deleteReaction(dataAddReaction, {
-        onSuccess: () => setSocial(prev => ({ ...prev, react: false })),
-      });
+      setShowModalLogin(true);
     }
   };
 
-  const handleBack = () => {
-    router.back();
-  };
   const handleShowMenu = (event: any) => {
     event.target.measure(
       (
@@ -298,44 +282,31 @@ const NewsDetailsContent = ({ id }: Props) => {
   };
 
   const onShare = async () => {
-    try {
-      const result = await Share.share({
-        message: `Check out this news: ${newsData?.title || 'News Article'}`,
-        url: newsData?.url || 'https://example.com',
-        title: newsData?.title || 'News Article',
-      });
+    if (user?.id !== undefined) {
+      try {
+        const result = await Share.share({
+          message: `Check out this news: ${newsData?.title || 'News Article'}`,
+          url: newsData?.url || 'https://example.com',
+          title: newsData?.title || 'News Article',
+        });
 
-      if (result.action === Share.sharedAction) {
-        if (result.activityType) {
-        } else {
-          console.log('Shared successfully');
+        if (result.action === Share.sharedAction) {
+          if (result.activityType) {
+          } else {
+          }
+        } else if (result.action === Share.dismissedAction) {
         }
-      } else if (result.action === Share.dismissedAction) {
+        setShowMenu(false);
+      } catch (error: any) {
+        Alert.alert('Error', error.message);
       }
-      setShowMenu(false);
-    } catch (error: any) {
-      Alert.alert('Error', error.message);
+    } else {
+      setShowModalLogin(true);
     }
   };
 
   const [showSocial, setShowSocial] = useState(true);
   const scrollRef = useRef(0);
-
-  // const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-  //   const scrollY = e.nativeEvent.contentOffset.y;
-
-  //   if (scrollY < 50) {
-  //     setShowSocial(true);
-  //   } else {
-  //     if (scrollY > scrollRef.current) {
-  //       setShowSocial(false);
-  //     } else {
-  //       setShowSocial(true);
-  //     }
-  //   }
-
-  //   scrollRef.current = scrollY;
-  // };
 
   const lastScrollY = useRef(0);
 
@@ -378,6 +349,7 @@ const NewsDetailsContent = ({ id }: Props) => {
   return (
     <Box flex={1}>
       <Box backgroundColor={colors.backgroundNews}>
+        {/* <Box backgroundColor={'red'}> */}
         <Header
           title={t('newsDetails')}
           showBackButton={true}
@@ -458,7 +430,7 @@ const NewsDetailsContent = ({ id }: Props) => {
                   />
                   <Box mr={8}>
                     <NewsDetailText
-                      fontSize={16}
+                      fontSize={FontSize.LARGE}
                       fontWeight='bold'
                       color={colors.text}
                     >
@@ -468,7 +440,7 @@ const NewsDetailsContent = ({ id }: Props) => {
                 </Box>
                 <Box>
                   <NewsDetailText
-                    fontSize={27}
+                    fontSize={FontSize.HEADING}
                     fontWeight='bold'
                     color={colors.text}
                   >
@@ -487,9 +459,9 @@ const NewsDetailsContent = ({ id }: Props) => {
               tagsStyles={{
                 p: {
                   color: colors.textSecondary,
-                  fontSize: 16 * fontScale,
+                  fontSize: FontSize.LARGE * fontScale,
                   fontFamily: font,
-                  lineHeight: 16 * fontScale * 1.5,
+                  lineHeight: FontSize.LARGE * fontScale * 1.5,
                   marginBottom: 16,
                   marginTop: 0,
                   padding: 0,
@@ -500,7 +472,7 @@ const NewsDetailsContent = ({ id }: Props) => {
                 },
               }}
               baseStyle={{
-                fontSize: 16 * fontScale,
+                fontSize: FontSize.LARGE * fontScale,
                 lineHeight: 16 * fontScale * 1.5,
                 color: colors.textSecondary,
               }}
@@ -509,7 +481,11 @@ const NewsDetailsContent = ({ id }: Props) => {
 
           {/* List Post */}
           <Box>
-            <NewsDetailText fontSize={16} fontWeight='bold' color={colors.text}>
+            <NewsDetailText
+              fontSize={FontSize.LARGE}
+              fontWeight='bold'
+              color={colors.text}
+            >
               {t('upNext')}
             </NewsDetailText>
             <Box w='100%' mt={16}>

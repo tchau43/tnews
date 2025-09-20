@@ -6,6 +6,7 @@ import NewsCard from '@/features/saved/components/NewsCard';
 import { useBookmarks } from '@/features/saved/hooks/useBookmarks';
 import { useSearchNewsMutation } from '@/features/saved/hooks/useSearchNewsMutation';
 import { BookmarkCardItem, toBookmarkCardItem } from '@/features/saved/types';
+import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useRef, useState } from 'react';
@@ -127,6 +128,6 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   input: {
-    fontSize: 14,
+    fontSize: FontSize.MEDIUM,
   },
 });

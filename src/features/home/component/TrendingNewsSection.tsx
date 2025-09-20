@@ -6,6 +6,7 @@ import { useTheme } from '@react-navigation/native';
 import type { TrendingItemProps } from '@/features/home/types';
 import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native-gesture-handler';
+import { FontSize } from '@/theme/fonts';
 
 export function TrendingNewsSection({
   title = 'Trending News',
@@ -23,7 +24,11 @@ export function TrendingNewsSection({
         justifyContent='space-between'
         marginY={18}
       >
-        <Text fontSize={18} fontWeight='semibold' color={colors.text}>
+        <Text
+          fontSize={FontSize.LARGE}
+          fontWeight='semibold'
+          color={colors.text}
+        >
           {title}
         </Text>
         <Box
@@ -33,7 +38,7 @@ export function TrendingNewsSection({
           accessibilityHint='Opens the full list of trending news'
           hitSlop={8}
         >
-          <Text fontSize={15} fontWeight='semibold' color={colors.primary}>
+          <Text fontSize={FontSize.MEDIUM} fontWeight='semibold' color={colors.primary}>
             {t('seeAll')}
           </Text>
         </Box>
@@ -48,7 +53,7 @@ export function TrendingNewsSection({
         )}
         ListEmptyComponent={
           <Box alignItems='center' justifyContent='center' paddingY={20}>
-            <Text fontSize={14} color={colors.textSecondary}>
+            <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
               {t('noData')}
             </Text>
           </Box>

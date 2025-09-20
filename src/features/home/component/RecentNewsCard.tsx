@@ -6,6 +6,7 @@ import { Text } from '@/components/common/Text/Text';
 import type { ViewStyle } from 'react-native';
 import { timeAgo } from '@/utils/date';
 import type { INews } from '@/features/news/types/type';
+import { FontSize } from '@/theme/fonts';
 
 type Props = {
   item: INews;
@@ -45,7 +46,7 @@ export const RecentNewsCard = memo(function RecentNewsCard({
         <Box flex={1} justifyContent='center'>
           <Text
             numberOfLines={2}
-            fontSize={14}
+            fontSize={FontSize.MEDIUM}
             fontWeight='semibold'
             style={styles.title}
           >
@@ -53,7 +54,7 @@ export const RecentNewsCard = memo(function RecentNewsCard({
           </Text>
 
           <Box flexDirection='row' alignItems='center'>
-            <Text fontSize={12} color={colors.textSecondary}>
+            <Text fontSize={FontSize.SMALL} color={colors.textSecondary}>
               {timeAgo(item.updatedAt)}
             </Text>
             {item.source ? (
@@ -65,7 +66,7 @@ export const RecentNewsCard = memo(function RecentNewsCard({
                   backgroundColor={colors.textSecondary}
                   mx={6}
                 />
-                <Text fontSize={12} color={colors.textSecondary}>
+                <Text fontSize={FontSize.SMALL} color={colors.textSecondary}>
                   {item.source}
                 </Text>
               </>
