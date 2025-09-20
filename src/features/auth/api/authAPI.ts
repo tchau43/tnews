@@ -160,7 +160,7 @@ export const authAPI = {
     try {
       await apiManager.post('/api/auth/sign-out');
     } catch (error) {
-      console.warn('Logout API call failed, but continuing with local cleanup');
+      // Ignore errors on sign-out
     }
   },
 
@@ -196,8 +196,6 @@ export const authAPI = {
 
       return response.response;
     } catch (error: any) {
-      console.error('API forgotPassword error:', error);
-      console.error('API forgotPassword error response:', error.response?.data);
       const message =
         error.response?.data?.message ||
         getTranslatedError('error.failedToSendEmail');
@@ -206,8 +204,6 @@ export const authAPI = {
   },
 
   verifyOTP: async (data: VerifyOTPRequest): Promise<APIResponse> => {
-    console.log('API verifyOTP request:', data);
-
     try {
       const response = await apiManager.post<APIResponse>(
         '/api/auth/verify-otp',
@@ -217,9 +213,6 @@ export const authAPI = {
         },
       );
 
-      console.log('API verifyOTP response:', response);
-      console.log('API verifyOTP response data:', response.response);
-
       if (!response?.response) {
         throw new Error(
           getTranslatedError('error.otpInvalid', 'Invalid OTP code'),
@@ -228,8 +221,6 @@ export const authAPI = {
 
       return response.response;
     } catch (error: any) {
-      console.error('API verifyOTP error:', error);
-      console.error('API verifyOTP error response:', error.response?.data);
       const message =
         error.response?.data?.message ||
         getTranslatedError('error.otpInvalid', 'Invalid OTP code');
@@ -238,8 +229,6 @@ export const authAPI = {
   },
 
   resetPassword: async (data: ResetPasswordRequest): Promise<APIResponse> => {
-    console.log('API resetPassword request:', data);
-
     try {
       const response = await apiManager.post<APIResponse>(
         '/api/auth/reset-password',
@@ -249,9 +238,6 @@ export const authAPI = {
           newPassword: data.newPassword,
         },
       );
-
-      console.log('API resetPassword response:', response);
-      console.log('API resetPassword response data:', response.response);
 
       if (!response?.response) {
         throw new Error(
@@ -264,8 +250,6 @@ export const authAPI = {
 
       return response.response;
     } catch (error: any) {
-      console.error('API resetPassword error:', error);
-      console.error('API resetPassword error response:', error.response?.data);
       const message =
         error.response?.data?.message ||
         getTranslatedError(
@@ -289,7 +273,6 @@ export const authAPI = {
 
       return discordAuthUrl;
     } catch (error: any) {
-      console.error('API getDiscordAuthUrl error:', error);
       throw new Error(getTranslatedError('error.discordLoginFailed'));
     }
   },
