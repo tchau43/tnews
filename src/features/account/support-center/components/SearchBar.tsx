@@ -5,6 +5,7 @@ import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
 import { useTheme } from '@react-navigation/native';
 import { Search01 } from '@/assets/icons/svg/Search01';
+import { FontSize } from '@/theme/fonts';
 
 interface SearchBarProps {
   value: string;
@@ -53,7 +54,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         testID='supportCenter.searchInput'
         style={{
           flex: 1,
-          fontSize: 16,
+          fontSize: FontSize.LARGE,
           color: colors.text,
         }}
       />

@@ -1,16 +1,16 @@
-import React, { useState } from 'react';
-import { TouchableOpacity } from 'react-native';
-import { useTheme } from '@react-navigation/native';
+import Calendar from '@/assets/icons/svg/Calendar';
+import { DatePickerModal } from '@/components/common/DatePickerModal';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
-import Calendar from '@/assets/icons/svg/Calendar';
+import { useTheme } from '@react-navigation/native';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DatePickerModal } from '@/components/common/DatePickerModal';
+import dayjs from '@/lib/dayjs';
 
 export interface DateFieldProps {
   value?: string;
-  onChange?: (date: string) => void;
+  onChange?: (date: string, date2: string) => void;
   label?: string;
   placeholder?: string;
 }
@@ -36,13 +36,8 @@ export function DateField({
   const handleDateSelect = (dateString: string) => {
     const todayISO = getTodayISO();
     const normalizedISO = dateString > todayISO ? todayISO : dateString;
-    const date = new Date(normalizedISO);
-    const formattedDate = date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    });
-    onChange?.(formattedDate);
+    const formatted = dayjs(normalizedISO).format('MMMM DD, YYYY');
+    onChange?.(formatted);
   };
 
   const handlePress = () => {
@@ -81,15 +76,6 @@ export function DateField({
             if (monthNum) {
               const paddedDay = day.padStart(2, '0');
               const isoDate = `${year}-${monthNum}-${paddedDay}`;
-              if (__DEV__) {
-                // eslint-disable-next-line no-console
-                console.log(
-                  '[DateField] Converting:',
-                  formattedDate,
-                  '→',
-                  isoDate,
-                );
-              }
               return isoDate;
             }
           }
@@ -98,28 +84,12 @@ export function DateField({
 
       const date = new Date(formattedDate);
       if (isNaN(date.getTime())) {
-        if (__DEV__) {
-          // eslint-disable-next-line no-console
-          console.log('[DateField] Invalid date:', formattedDate);
-        }
         return '';
       }
       const isoDate = date.toISOString().split('T')[0];
-      if (__DEV__) {
-        // eslint-disable-next-line no-console
-        console.log(
-          '[DateField] Converting (fallback):',
-          formattedDate,
-          '→',
-          isoDate,
-        );
-      }
+      
       return isoDate;
     } catch (error) {
-      if (__DEV__) {
-        // eslint-disable-next-line no-console
-        console.log('[DateField] Error converting date:', formattedDate, error);
-      }
       return '';
     }
   };
@@ -127,7 +97,7 @@ export function DateField({
   return (
     <>
       <Box gap={6} mb={12}>
-        <Text fontSize={FontSize.MEDIUM} color={colors.text}>
+        <Text fontSize={FontSize.MEDIUM} color={colors.text} fontWeight='medium'>
           {label || t('labels.dateOfBirth')}
         </Text>
         <TouchableOpacity

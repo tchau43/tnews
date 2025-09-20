@@ -4,21 +4,20 @@ import { useTheme } from '@react-navigation/native';
 import { router } from 'expo-router';
 import React from 'react';
 import { ImageBackground, StyleSheet, TouchableOpacity } from 'react-native';
-import type { EventCardItem } from '../types';
+import type { Post } from '../types';
+import { useTimeAgo } from '../hooks/useTimeAgo';
+import { FontSize } from '@/theme/fonts';
 
-type Props = EventCardItem & {
-  onPress?: (id: string) => void;
-};
 
-export const EventCard: React.FC<Props> = ({
-  imageUrl,
-  category,
-  title,
-  timeText,
-  readTimeText,
+export const EventCard: React.FC<Post> = ({
+  content,
+  imageUrl = '',
+  updatedAt,
+  source,
+  id,
 }) => {
   const { colors } = useTheme();
-
+  const timeAgo = useTimeAgo();
   const onPressCard = (id: string) => {
     router.push(`/news/${id}`);
   };
@@ -28,8 +27,8 @@ export const EventCard: React.FC<Props> = ({
       <TouchableOpacity
         activeOpacity={0.85}
         accessibilityRole='button'
-        accessibilityLabel={title}
-        onPress={() => onPressCard('0b2bc0e3-957b-44fd-9822-94f2813c8297')}
+        accessibilityLabel={content}
+        onPress={() => onPressCard(id)}
       >
         <Box borderRadius={16} overflow='hidden'>
           <ImageBackground
@@ -38,35 +37,20 @@ export const EventCard: React.FC<Props> = ({
             resizeMode='cover'
           >
             <Box p={14} gap={8} flex={1} paddingY={10} maxHeight={200}>
-              <Box
-                alignSelf='flex-start'
-                px={10}
-                py={6}
-                borderRadius={15}
-                backgroundColor='rgba(255, 255, 255, 0.32)'
-              >
-                <Text
-                  fontSize={12}
-                  fontWeight='semibold'
-                  color={colors.onPrimary}
-                >
-                  {category}
-                </Text>
-              </Box>
               <Box flex={1} justifyContent='flex-end'>
                 <Text
                   numberOfLines={2}
-                  fontSize={16}
+                  fontSize={FontSize.LARGE}
                   fontWeight='bold'
                   color={colors.onPrimary}
                   style={styles.title}
                 >
-                  {title}
+                  {content}
                 </Text>
               </Box>
               <Box flexDirection='row' alignItems='center' gap={8}>
                 <Text fontSize={12} color={colors.onPrimary}>
-                  {timeText}
+                  {timeAgo(updatedAt)}
                 </Text>
                 <Box
                   width={4}
@@ -75,7 +59,7 @@ export const EventCard: React.FC<Props> = ({
                   backgroundColor={colors.timeText}
                 />
                 <Text fontSize={12} color={colors.onPrimary}>
-                  {readTimeText}
+                  {source}
                 </Text>
               </Box>
             </Box>

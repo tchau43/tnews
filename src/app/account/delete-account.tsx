@@ -14,6 +14,7 @@ import React, { useCallback, useRef, useState } from 'react';
 import type { ScrollView } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { FontSize } from '@/theme/fonts';
 
 const DeleteAccountScreen = () => {
   const { t } = useTranslation('account');
@@ -80,7 +81,7 @@ const DeleteAccountScreen = () => {
 
           {selectedReason === DELETE_REASONS.other && (
             <TextAreaWithCounter
-              label={t('deleteAccount.otherReasonPlaceholder')}
+              // label={t('deleteAccount.otherReasonPlaceholder')}
               placeholder={t('deleteAccount.otherReasonPlaceholder')}
               value={otherReason}
               onChangeText={handleChangeOtherReason}
@@ -88,6 +89,7 @@ const DeleteAccountScreen = () => {
               textAreaStyle={{
                 height: 132,
               }}
+              marginTop={-28}
               onFocus={() => ensureContainerVisible(120)}
             />
           )}

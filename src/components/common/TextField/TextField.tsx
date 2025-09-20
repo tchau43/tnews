@@ -8,6 +8,8 @@ import { Box } from '@/components/common/Layout/Box';
 import { getFontFamily, Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import type { TextFieldProps } from '@/components/common/TextField/types';
+import { FontSize } from '@/theme/fonts';
+import { ErrorText } from '@/features/auth/components/ErrorText';
 
 const TextField = forwardRef<any, TextFieldProps>(
   (
@@ -112,7 +114,7 @@ const TextField = forwardRef<any, TextFieldProps>(
       >
         <Box flexDirection={'row'} alignItems='center'>
           <Text
-            fontSize={14}
+            fontSize={FontSize.MEDIUM}
             fontWeight='medium'
             color={labelColor ? labelColor : colors.text}
           >
@@ -195,7 +197,8 @@ const TextField = forwardRef<any, TextFieldProps>(
           )}
         </Box>
         {(!isEmpty(hint) || !isEmpty(error)) && (
-          <Text color={colors.error}>{error || hint}</Text>
+          // <Text color={colors.error}>{error || hint}</Text>
+          <ErrorText>{error || hint}</ErrorText>
         )}
       </Box>
     );
@@ -210,12 +213,12 @@ const styles = StyleSheet.create({
   inputContainerStyle: {},
   inputText: {
     flex: 1,
-    fontSize: 16,
+    fontSize: FontSize.LARGE,
     fontFamily: getFontFamily(),
     paddingHorizontal: 0, // fix padding in android input
   },
   inputStyleError: {
-    fontSize: 16,
+    fontSize: FontSize.LARGE,
     lineHeight: 24,
   },
   containerInput: {

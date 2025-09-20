@@ -94,7 +94,7 @@ export default function PersonalDataScreen() {
               }}
             />
 
-            <PhoneField control={control} name='phoneNumber' />
+            <PhoneField control={control} name='phoneNumber'/>
 
             <Input
               as={TextField}

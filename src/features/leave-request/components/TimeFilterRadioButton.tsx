@@ -1,0 +1,65 @@
+import React from 'react';
+import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
+import { BorderRadius } from '@/theme/borderRadius';
+import { FontSize } from '@/theme/fonts';
+import { useTheme } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { TouchableOpacity } from 'react-native';
+import { TimeFilter } from '../types';
+import { TimeFilterTranslationKeyMap } from '../constants';
+
+const TimeFilterRadioButton = ({
+  time,
+  isSelected,
+  onSelect,
+}: {
+  time: TimeFilter;
+  isSelected: boolean;
+  onSelect: (time: TimeFilter) => void;
+}) => {
+  const { t } = useTranslation('leaveRequest');
+  const { colors } = useTheme();
+
+  const isLast = time === TimeFilter.THIS_YEAR;
+
+  const handleSelect = () => {
+    onSelect(time);
+  };
+
+  return (
+    <TouchableOpacity onPress={handleSelect}>
+      <Box
+        height={42}
+        flexDirection='row'
+        alignItems='center'
+        gap={8}
+        paddingBottom={16}
+        borderBottom={1}
+        borderColor={colors.border}
+        marginBottom={isLast ? 0 : 16}
+      >
+        {isSelected ? (
+          <Box
+            boxSize={16}
+            border={5}
+            borderColor={colors.palette.orange[1]}
+            rounded={BorderRadius.FULL}
+          />
+        ) : (
+          <Box
+            boxSize={16}
+            border={1}
+            borderColor={colors.border}
+            rounded={BorderRadius.FULL}
+          />
+        )}
+        <Text fontSize={FontSize.LARGE}>
+          {t(`historyScreen.timeFilters.${TimeFilterTranslationKeyMap[time]}`)}
+        </Text>
+      </Box>
+    </TouchableOpacity>
+  );
+};
+
+export default TimeFilterRadioButton;
