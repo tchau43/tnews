@@ -24,7 +24,6 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
   const [showLogoutDialog, setShowLogoutDialog] = React.useState(false);
   const themeMode = useThemeStore(s => s.themeMode);
   const setThemeMode = useThemeStore(s => s.setThemeMode);
-  
 
   const { user, logout } = useAuth();
 
@@ -47,12 +46,15 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
   }, []);
 
   return (
-    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ backgroundColor: colors.surface }}>
+    <ScrollView
+      style={{ flex: 1 }}
+      contentContainerStyle={{ backgroundColor: colors.surface }}
+    >
       <Box flex={1}>
         {/* Use real user data if available */}
-        <UserProfile 
-          name={user?.name || 'John Doe'} 
-          email={user?.email || 'johndoe@example.com'} 
+        <UserProfile
+          name={user?.name || 'John Doe'}
+          email={user?.email || 'johndoe@example.com'}
         />
         <Box
           py={32}
@@ -119,7 +121,9 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
                       activeColor={colors.primary}
                       inactiveColor={colors.toggleInactive}
                       value={themeMode === 'dark'}
-                      onToggle={(v: boolean) => setThemeMode(v ? 'dark' : 'light')}
+                      onToggle={(v: boolean) =>
+                        setThemeMode(v ? 'dark' : 'light')
+                      }
                     />
                   }
                 />
@@ -150,11 +154,7 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
                   iconColor={colors.error}
                 />
                 {!isInternal && (
-                  <Item 
-                    icon='Globe' 
-                    label='Go to Internal' 
-                    // href='/internal' 
-                  />
+                  <Item icon='Globe' label='Go to Internal' href='/internal' />
                 )}
               </Section>
             </Box>
