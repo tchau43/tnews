@@ -1,4 +1,5 @@
 import SearchIcon from '@/assets/icons/svg/SearchIcon';
+import AlertNoAuth from '@/assets/svg/AlertNoAuth';
 import { Header } from '@/components/common/Header/Header';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -74,10 +75,9 @@ const SearchNewsScreen = () => {
     return (
       <Box flex={1} paddingTop={top}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />
-        <ImageBackground
-          source={require('@/assets/images/NoAuth.png')}
-          style={{ width: '100%', height: 308 }}
-        />
+        <Box alignItems='center'>
+          <AlertNoAuth />
+        </Box>
         <UnlockFeaturesModal
           visible={showUnlockModal}
           onClose={handleCloseModal}
