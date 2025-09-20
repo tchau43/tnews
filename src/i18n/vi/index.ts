@@ -3,6 +3,7 @@ import { personalData } from '@/features/account/personal-data/translation/perso
 import { privacyPolicy } from '@/features/account/privacy-policy/translation/privacy-policy.vi';
 import { supportCenter } from '@/features/account/support-center/translation/support-center.vi';
 import { termAndConditions } from '@/features/account/termAndConditions/translation/termAndConditions.vi';
+import { auth } from '@/features/auth/translation/auth.vi';
 import { post } from '@/features/author/translation/post.vi';
 import { publisherDetail } from '@/features/author/translation/publisherDetail.vi';
 import { explore } from '@/features/explore/translations/explore.vi';
@@ -13,7 +14,7 @@ import { saved } from '@/features/saved/translations/saved.vi';
 export const vi = {
   common: {
     goBackHint: 'Quay lại màn hình trước',
-    appName: '',
+    appName: 'Teaser News',
     ok: 'OK',
     cancel: 'Hủy',
     yes: 'Có',
@@ -27,6 +28,9 @@ export const vi = {
     back: 'Quay lại',
     next: 'Tiếp theo',
     submit: 'Gửi',
+    signin: 'Đăng nhập',
+    createAccount: 'Tạo tài khoản',
+    maybeLater: 'Để sau',
     select: 'Chọn',
     follow: 'Theo dõi',
     following: 'Đang theo dõi',
@@ -54,6 +58,10 @@ export const vi = {
   privacyPolicy,
   supportCenter,
   termAndConditions,
+  getStarted: {
+    title: 'Cập nhật tin tức chỉ với một lần chạm trên nền tảng của chúng tôi.',
+    description: 'Từ khắp nơi trên thế giới, bạn sẽ không bao giờ bỏ lỡ nhiều điều.',
+  },
   language: {
     title: 'Ngôn ngữ được đề xuất',
     languages: {
@@ -73,6 +81,7 @@ export const vi = {
   post,
   newsdetails,
   saved,
+  auth,
   home,
   timeSince: {
     justNow: 'Bây giờ',

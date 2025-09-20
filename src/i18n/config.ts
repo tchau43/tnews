@@ -3,6 +3,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { en } from './en';
 import { vi } from './vi';
+import { languageStorage } from '@/storage/languageStorage';
 
 const resources = {
   en,
@@ -18,8 +19,16 @@ const newResources = Object.keys(resources).reduce(
   {} as Record<keyof typeof resources, ResourceLanguage>,
 );
 
-export const initI18n = () => {
+export const initI18n = (preferred?: string) => {
+  const savedLanguage = preferred ?? languageStorage.getLanguage();
+  const supported = Object.keys(resources);
+  const initialLanguage =
+    savedLanguage && supported.includes(savedLanguage as string)
+      ? (savedLanguage as string)
+      : 'en';
+
   i18n.use(initReactI18next).init({
+    lng: initialLanguage,
     fallbackLng: 'en',
     debug: process.env.NODE_ENV !== 'production',
     resources: newResources,
@@ -45,6 +54,7 @@ export const initI18n = () => {
       'publishers',
       'publisherDetail',
       'post',
+      'leaveRequest',
     ],
   });
 };

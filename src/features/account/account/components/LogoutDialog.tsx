@@ -39,7 +39,7 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
       onDismiss={onClose}
       // onChange not needed; onDismiss will propagate close
     >
-      <Box p={24} w='100%' justifyContent='flex-end' flex={1}>
+      <Box p={24} w='100%'>
         {/* Warning Icon */}
         <Box alignItems='center' mb={32}>
           <RedAlert size={76} />
