@@ -307,28 +307,29 @@ const NewsDetailsContent = ({ id }: Props) => {
 
   const [showSocial, setShowSocial] = useState(true);
   const scrollRef = useRef(0);
-
   const lastScrollY = useRef(0);
+  const isScrolling = useRef(false);
+  const scrollDirection = useRef<'up' | 'down' | null>(null);
 
-  const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const scrollY = e.nativeEvent.contentOffset.y;
-    scrollRef.current = scrollY; // vị trí hiện tại
-  };
+  // const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+  //   const scrollY = e.nativeEvent.contentOffset.y;
+  //   scrollRef.current = scrollY; // vị trí hiện tại
+  // };
 
-  const handleMomentumEnd = () => {
-    if (scrollRef.current < 50) {
-      setShowSocial(true);
-    } else {
-      if (scrollRef.current > lastScrollY.current) {
-        // user kéo xuống
-        setShowSocial(false);
-      } else {
-        // user kéo lên
-        setShowSocial(true);
-      }
-    }
-    lastScrollY.current = scrollRef.current;
-  };
+  // const handleMomentumEnd = () => {
+  //   if (scrollRef.current < 50) {
+  //     setShowSocial(true);
+  //   } else {
+  //     if (scrollRef.current > lastScrollY.current) {
+  //       // user kéo xuống
+  //       setShowSocial(false);
+  //     } else {
+  //       // user kéo lên
+  //       setShowSocial(true);
+  //     }
+  //   }
+  //   lastScrollY.current = scrollRef.current;
+  // };
 
   const router = useRouter();
 
@@ -345,6 +346,63 @@ const NewsDetailsContent = ({ id }: Props) => {
   };
 
   const upNextData = convertApiToUiNews(recentNews || []);
+
+  const handleScrollBeginDrag = () => {
+    isScrolling.current = true;
+  };
+
+  const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (!isScrolling.current) return;
+
+    const scrollY = e.nativeEvent.contentOffset.y;
+    const currentScrollY = scrollRef.current;
+
+    // Chỉ xử lý khi đang scroll và có sự thay đổi đáng kể
+    if (Math.abs(scrollY - currentScrollY) > 5) {
+      if (scrollY > currentScrollY) {
+        scrollDirection.current = 'down';
+      } else {
+        scrollDirection.current = 'up';
+      }
+      scrollRef.current = scrollY;
+    }
+  };
+
+  const handleScrollEndDrag = () => {
+    isScrolling.current = false;
+    handleScrollLogic();
+  };
+
+  const handleMomentumScrollEnd = () => {
+    isScrolling.current = false;
+    handleScrollLogic();
+  };
+
+  const handleScrollLogic = () => {
+    const currentScrollY = scrollRef.current;
+
+    // Nếu ở đầu trang (scrollY < 50), luôn hiện social bar
+    if (currentScrollY < 50) {
+      setShowSocial(true);
+      lastScrollY.current = currentScrollY;
+      return;
+    }
+
+    // Chỉ ẩn/hiện khi có sự thay đổi hướng scroll rõ ràng
+    if (
+      scrollDirection.current === 'down' &&
+      currentScrollY > lastScrollY.current + 20
+    ) {
+      setShowSocial(false);
+    } else if (
+      scrollDirection.current === 'up' &&
+      currentScrollY < lastScrollY.current - 20
+    ) {
+      setShowSocial(true);
+    }
+
+    lastScrollY.current = currentScrollY;
+  };
 
   return (
     <Box flex={1}>
@@ -388,9 +446,11 @@ const NewsDetailsContent = ({ id }: Props) => {
       <ScrollView
         style={{ flex: 1, backgroundColor: colors.backgroundNews }}
         contentInsetAdjustmentBehavior='never'
+        onScrollBeginDrag={handleScrollBeginDrag}
         onScroll={handleScroll}
         scrollEventThrottle={16}
-        onMomentumScrollEnd={handleMomentumEnd}
+        onScrollEndDrag={handleScrollEndDrag}
+        onMomentumScrollEnd={handleMomentumScrollEnd}
       >
         <Box
           bgColor={colors.backgroundNews}
