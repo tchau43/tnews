@@ -2,6 +2,7 @@ export type APIGenericResponseData<T> = {
   success: boolean;
   message: string;
   data?: T;
+  pagination?: Pagination;
 };
 
 export type APIGenericResponse<T> = {
@@ -17,4 +18,20 @@ export interface User {
   email: string;
   name: string;
   phone: string | null;
+}
+
+export type Pagination = {
+  limit: number;
+  afterCursor: string | null;
+  beforeCursor: string | null;
+  totalRecords: number;
+}
+
+export interface SearchParams {
+  afterCursor?: string;
+  beforeCursor?: string;
+  limit?: number;
+  q?: string;
+  sortBy?: string;
+  order?: string;
 }

@@ -21,6 +21,22 @@ dayjs.locale(
   undefined,
   true,
 );
+dayjs.locale(
+  {
+    ...dayjs.Ls.vi,
+    relativeTime: {
+      ...dayjs.Ls.vi.relativeTime,
+      m: '1 phút',
+      h: '1 giờ',
+      d: '1 ngày',
+      M: '1 tháng',
+      y: '1 năm',
+    },
+  },
+  undefined,
+  true,
+);
+
 dayjs.locale(normalizeLang(i18n.language));
 
 i18n.on('languageChanged', lng => {
