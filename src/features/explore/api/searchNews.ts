@@ -30,9 +30,10 @@ export const searchNews = async ({
   if (order) params.append('order', order);
   if (source) params.append('source', source);
 
-  const { response, error } = await apiManager.get<INews[]>('/api/posts', {
+  const { response, error } = await apiManager.get<INews[]>(
+    '/api/posts',
     params,
-  });
+  );
 
   if (error) {
     throw error;

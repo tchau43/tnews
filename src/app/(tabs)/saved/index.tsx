@@ -5,10 +5,7 @@ import { Text } from '@/components/common/Text/Text';
 import NewsCard from '@/features/saved/components/NewsCard';
 import { useBookmarks } from '@/features/saved/hooks/useBookmarks';
 import { useSearchNewsMutation } from '@/features/saved/hooks/useSearchNewsMutation';
-import type {
-  BookmarkCardItem,
-  toBookmarkCardItem,
-} from '@/features/saved/types';
+import { BookmarkCardItem, toBookmarkCardItem } from '@/features/saved/types';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useLocalSearchParams } from 'expo-router';

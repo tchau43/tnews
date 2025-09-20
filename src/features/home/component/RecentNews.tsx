@@ -53,7 +53,7 @@ export const RecentNewsSection: React.FC<SectionProps> = ({
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           <Box alignItems='center' justifyContent='center' paddingY={20}>
-            <Text fontSize={14} color={colors.textSecondary}>
+            <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
               {t('noData')}
             </Text>
           </Box>

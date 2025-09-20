@@ -56,7 +56,6 @@ export const HomeTopic: FC<Props> = ({ data, selectedId, onChange }) => {
   );
 };
 
-
 const styles = StyleSheet.create({
   list: {
     height: 50,
@@ -69,6 +68,6 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 10
+    marginRight: 10,
   },
 });

@@ -66,8 +66,6 @@ export type PostReactions = {
 
 export type PostDetail = {
   id: string;
-  createdAt: string; // ISO date string
-  updatedAt: string; // ISO date string
   content: string;
   imageUrl: string;
   source: string;
@@ -75,9 +73,39 @@ export type PostDetail = {
   sourceId: string;
   author: string;
   authorUrl: string | null;
+  createdAt: string;
+  updatedAt: string;
   reactionCount: number;
   isReacted: boolean;
   isBookmarked: boolean;
+  userBookmark: UserBookmark | null;
+};
+
+export type UserBookmark = {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  post: {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    content: string;
+    imageUrl: string;
+    source: string;
+    sourceUrl: string;
+    sourceId: string;
+    author: string;
+    authorUrl: string | null;
+  };
+  user: {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    discordId: string | null;
+    email: string;
+    name: string;
+    phone: string | null;
+  };
 };
 
 export type GetParamsPostDetails = {
