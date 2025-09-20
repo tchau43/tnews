@@ -80,15 +80,13 @@ export default function RegisterScreen() {
     try {
       await registerMutation.mutateAsync(payload);
     } catch (error: any) {
-      const errorField: 'email' | 'password' = error.message
-        .toLowerCase()
-        .includes('email')
+      const msg = error instanceof Error ? error.message : String(error ?? '');
+      const errorField: 'email' | 'password' = /email/i.test(msg)
         ? 'email'
         : 'password';
-
       setError(errorField, {
         type: 'manual',
-        message: error.message,
+        message: msg,
       });
     }
   };
