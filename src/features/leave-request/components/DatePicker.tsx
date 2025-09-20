@@ -78,7 +78,7 @@ export function DatePicker<T extends FieldValues>({
       />
 
       {error && (
-        <Text fontSize={12} color='red' style={{ marginTop: 4 }}>
+        <Text fontSize={12} color={colors.error} style={{ marginTop: 4 }}>
           {error}
         </Text>
       )}

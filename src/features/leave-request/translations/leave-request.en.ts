@@ -41,7 +41,6 @@ export const leaveRequest = {
     successSubmit: 'Form Submitted Successfully',
     successSubmitSubtitle: 'Your information has been received.',
     viewSubmissionHistory: 'View Submission History',
-    cancelRequest: 'Cancel Request',
     backtoHome: 'Back To Home',
     validation: {
       validFromRequired: 'Please select a start date.',
