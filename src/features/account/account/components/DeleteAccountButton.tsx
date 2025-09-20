@@ -31,6 +31,7 @@ const DeleteAccountButton = ({ onDelete }: { onDelete: () => void }) => {
           contentStyle={{
             borderWidth: 1,
             borderColor: themeColors.error,
+            height: 52,
           }}
           textStyle={{
             color: themeColors.error,

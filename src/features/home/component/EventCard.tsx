@@ -40,7 +40,7 @@ export const EventCard: React.FC<Post> = ({
               <Box flex={1} justifyContent='flex-end'>
                 <Text
                   numberOfLines={2}
-                  fontSize={16}
+                  fontSize={FontSize.LARGE}
                   fontWeight='bold'
                   color={colors.onPrimary}
                   style={styles.title}

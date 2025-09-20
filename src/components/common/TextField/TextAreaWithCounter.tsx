@@ -21,6 +21,20 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
       showCounter = true,
       counterColor,
       backgroundColor,
+      padding,
+      paddingHorizontal,
+      paddingVertical,
+      paddingTop,
+      paddingRight,
+      paddingBottom,
+      paddingLeft,
+      margin,
+      marginHorizontal,
+      marginVertical,
+      marginTop,
+      marginRight,
+      marginBottom,
+      marginLeft,
       ...props
     },
     ref,
@@ -59,6 +73,22 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
           innerInputRef.current?.focus?.();
         }}
         h={132}
+        // margin controls
+        m={margin}
+        mx={marginHorizontal}
+        my={marginVertical}
+        mt={marginTop}
+        mr={marginRight}
+        mb={marginBottom}
+        ml={marginLeft}
+        // padding controls
+        p={padding}
+        px={paddingHorizontal}
+        py={paddingVertical}
+        pt={paddingTop}
+        pr={paddingRight}
+        pb={paddingBottom}
+        pl={paddingLeft}
       >
         <Box position='relative'>
           <TextField

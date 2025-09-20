@@ -74,4 +74,16 @@ export const vi = {
   newsdetails,
   saved,
   home
+  home,
+  timeSince: {
+    justNow: 'Bây giờ',
+    second_one: '{{count}} giây trước',
+    second_other: '{{count}} giây trước',
+    minute_one: '{{count}} phút trước',
+    minute_other: '{{count}} phút trước',
+    hour_one: '{{count}} giờ trước',
+    hour_other: '{{count}} giờ trước',
+    day_one: '{{count}} ngày trước',
+    day_other: '{{count}} ngày trước',
+  },
 };
