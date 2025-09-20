@@ -80,7 +80,7 @@ const TimeFilterButton = ({
       >
         <Box px={24} pt={11} pb={insets.bottom}>
           <Box py={16}>
-            {(Object.keys(TimeFilter) as TimeFilter[]).map(time => (
+            {(Object.values(TimeFilter) as TimeFilter[]).map(time => (
               <TimeFilterRadioButton
                 key={time}
                 time={time}

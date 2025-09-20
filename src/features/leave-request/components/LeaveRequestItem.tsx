@@ -35,7 +35,7 @@ const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
             <Text
               fontSize={FontSize.MEDIUM}
               fontWeight='medium'
-              color={'#6B6B6B'}
+              color={colors.palette.neutral[2]}
               style={{ marginTop: 6 }}
             >
               {`${dayjs(item.validFrom).format('DD/MM/YYYY')} - ${dayjs(item.validTo).format('DD/MM/YYYY')}`}
@@ -48,7 +48,7 @@ const LeaveRequestItem = ({ item }: { item: LeaveRequest }) => {
           <Text
             fontSize={FontSize.MEDIUM}
             fontWeight='medium'
-            color={'#999999'}
+            color={colors.palette.neutral[3]}
           >
             {t('historyScreen.reason')}
           </Text>

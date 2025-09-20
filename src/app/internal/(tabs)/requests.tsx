@@ -38,7 +38,7 @@ export default function RequestScreen() {
             alignItems='center'
             justifyContent='center'
             border={1}
-            borderRadius={12}
+            borderRadius={BorderRadius.SEMI_LARGE}
             px={16}
             height={48}
             bgColor={colors.background}
@@ -74,13 +74,14 @@ export default function RequestScreen() {
           </Box>
 
           <Box
-            width={32}
-            height={32}
-            justifyContent='center'
+            flexDirection='row'
             alignItems='center'
-            borderRadius={BorderRadius.FULL}
+            justifyContent='center'
             border={1}
-            backgroundColor={colors.background}
+            borderRadius={12}
+            px={16}
+            height={48}
+            bgColor={colors.background}
             borderColor={colors.border}
             marginTop={12}
           >
