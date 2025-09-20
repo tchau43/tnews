@@ -13,6 +13,7 @@ import { publishers } from '@/features/publishers/translation/publishers.en';
 import { saved } from '@/features/saved/translations/saved.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
 import { topic } from '@/features/topics/translation/topic.en';
+import { leaveRequest } from '@/features/leave-request/translations/leave-request.en';
 
 export const en = {
   common: {
@@ -82,6 +83,7 @@ export const en = {
     language: 'Language',
     pushNotification: 'Push Notifications',
     termsAndConditions: 'Terms and Conditions',
+    request: 'Request',
   },
   account,
   personalData,
@@ -129,6 +131,7 @@ export const en = {
     day_other: '{{count}} days ago',
   },
   post,
+  leaveRequest,
 };
 
 export default en;
