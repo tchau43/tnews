@@ -28,6 +28,6 @@ export interface LeaveRequest {
   status: Status;
 }
 export interface SearchLeaveRequestParams extends SearchParams {
-  filter?: string;
-  status?: string;
+  filter?: TimeFilter;
+  status?: Status;
 }

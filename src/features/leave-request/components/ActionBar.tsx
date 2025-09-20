@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
-import type { LeaveRequest } from '../types';
+import { Status, type LeaveRequest } from '../types';
 import { TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { BorderRadius } from '@/theme/borderRadius';
@@ -11,7 +11,7 @@ import StatusLabel from './StatusLabel';
 const ActionBar = ({ item }: { item: LeaveRequest }) => {
   const { colors } = useTheme();
 
-  if (item.status === 'pending') {
+  if (item.status === Status.PENDING) {
     return (
       <Box flexDirection='row' gap={8}>
         <TouchableOpacity>

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import Svg, { Path } from 'react-native-svg';
-import { IconProps } from './types';
+import type { IconProps } from './types';
 
 const DEFAULT_SIZE = 18;
 const DEFAULT_COLOR = '#6B6B6B';

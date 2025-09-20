@@ -34,6 +34,7 @@ const TimeFilterButton = ({
   }, []);
 
   const handleReset = () => {
+    setTempValue(TimeFilter.THIS_MONTH);
     onChange(TimeFilter.THIS_MONTH);
     closeSheet();
   };

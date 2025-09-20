@@ -1,4 +1,4 @@
-import { SearchLeaveRequestParams } from '@/features/leave-request/types';
+import type { SearchLeaveRequestParams } from '@/features/leave-request/types';
 
 export const leaveRequestKeys = {
   all: ['leaveRequests'] as const,

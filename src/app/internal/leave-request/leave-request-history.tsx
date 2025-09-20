@@ -12,7 +12,11 @@ import { Box } from '@/components/common/Layout/Box';
 import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
-import { Status, TimeFilter } from '@/features/leave-request/types';
+import {
+  type LeaveRequest,
+  Status,
+  TimeFilter,
+} from '@/features/leave-request/types';
 import StatusTabBar from '@/features/leave-request/components/StatusTabBar';
 import TimeFilterButton from '@/features/leave-request/components/TimeFilterButton';
 import LeaveRequestItem from '@/features/leave-request/components/LeaveRequestItem';
@@ -35,7 +39,7 @@ const LeaveRequestHistory = () => {
     filter: selectedTimeFilter,
   });
 
-  const groupedData: Record<Status, typeof data> = {
+  const groupedData: Record<Status, LeaveRequest[]> = {
     approved: data?.filter(item => item.status === Status.APPROVED) || [],
     pending: data?.filter(item => item.status === Status.PENDING) || [],
     rejected: data?.filter(item => item.status === Status.REJECTED) || [],
@@ -101,7 +105,7 @@ const LeaveRequestHistory = () => {
             <Box width={width} px={24} mt={16}>
               <FlatList
                 data={item.data}
-                keyExtractor={row => row.id.toString()}
+                keyExtractor={row => row.id}
                 renderItem={({ item: row }) => <LeaveRequestItem item={row} />}
                 contentContainerStyle={{ marginBottom: 6, gap: 16 }}
                 showsVerticalScrollIndicator={false}

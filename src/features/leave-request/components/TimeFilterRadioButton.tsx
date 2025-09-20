@@ -45,7 +45,7 @@ const TimeFilterRadioButton = ({
             border={5}
             borderColor={colors.palette.orange[1]}
             rounded={BorderRadius.FULL}
-          ></Box>
+          />
         ) : (
           <Box
             boxSize={16}
