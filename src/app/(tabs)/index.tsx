@@ -22,6 +22,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/common/Text/Text';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 
 const HomeScreen = () => {
   const { user } = useAuth();
