@@ -12,8 +12,7 @@ import { publishers } from '@/features/publishers/translation/publishers.en';
 import { saved } from '@/features/saved/translations/saved.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
 import { topic } from '@/features/topics/translation/topic.en';
-import { publisherDetail } from '@/features/author/translation/publisherDetail.en';
-import { attendance } from '@/features/attendance/translation/attendance.en';
+import { leaveRequest } from '@/features/leave-request/translations/leave-request.en';
 
 export const en = {
   common: {
@@ -46,17 +45,17 @@ export const en = {
     page1: {
       title: 'Welcome aboard, news enthusiast!',
       description:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'Discover the latest stories and trusted updates tailored just for you. Stay informed anytime, anywhere.',
     },
     page2: {
       title: 'Read news with only one app, Morning!',
       description:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'From politics to lifestyle, get access to official sources all in one place. No more switching between apps.',
     },
     page3: {
       title: 'Get ready to explore the world of news!',
       description:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'Dive into reliable headlines and trending topics. With Teaser News, you’ll always stay ahead of the conversation.',
     },
   },
   getStarted: {
@@ -83,6 +82,7 @@ export const en = {
     language: 'Language',
     pushNotification: 'Push Notifications',
     termsAndConditions: 'Terms and Conditions',
+    request: 'Request',
   },
   account,
   personalData,
@@ -130,7 +130,7 @@ export const en = {
     day_other: '{{count}} days ago',
   },
   post,
-  attendance
+  leaveRequest,
 };
 
 export default en;

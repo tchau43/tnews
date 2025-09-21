@@ -37,6 +37,7 @@ declare module 'i18next' {
       timeSince: Translation<typeof en.timeSince>;
       publisherDetail: Translation<typeof en.publisherDetail>;
       post: Translation<typeof en.post>;
+      leaveRequest: Translation<typeof en.leaveRequest>;
     };
   }
 }

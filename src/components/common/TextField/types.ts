@@ -64,4 +64,20 @@ export interface TextAreaWithCounterProps
   counterStyle?: TextStyle;
   counterColor?: string;
   backgroundColor?: string;
+  // Padding controls for the whole block
+  padding?: number;
+  paddingHorizontal?: number;
+  paddingVertical?: number;
+  paddingTop?: number;
+  paddingRight?: number;
+  paddingBottom?: number;
+  paddingLeft?: number;
+  // Margin controls for the whole block
+  margin?: number;
+  marginHorizontal?: number;
+  marginVertical?: number;
+  marginTop?: number;
+  marginRight?: number;
+  marginBottom?: number;
+  marginLeft?: number;
 }

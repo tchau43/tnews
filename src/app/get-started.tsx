@@ -17,14 +17,14 @@ export default function GetStarted() {
 
   const insets = useSafeAreaInsets();
 
-  const bgTransform = useMemo(() => [{ scale: 1.4 }, { translateY: 30 }], []);
+  const bgTransform = useMemo(() => [{ scale: 1.55 }, { translateY: 30 }], []);
 
   return (
     <Box
       flex={1}
       bgColor={colors.background}
       pt={insets.top}
-      pb={insets.bottom}
+      pb={insets.bottom + 6}
     >
       <ImageBackground
         accessible={false}
@@ -48,7 +48,7 @@ export default function GetStarted() {
           <Text
             fontSize={FontSize.TITLE}
             align='center'
-            fontWeight='semibold'
+            fontWeight='bold'
             style={{
               marginBottom: 16,
             }}
@@ -56,7 +56,7 @@ export default function GetStarted() {
             {tStarted('title')}
           </Text>
 
-          <Text fontSize={FontSize.MEDIUM} align='center'>
+          <Text fontSize={FontSize.MEDIUM} align='center' color={colors.textSecondary}>
             {tStarted('description')}
           </Text>
         </Box>

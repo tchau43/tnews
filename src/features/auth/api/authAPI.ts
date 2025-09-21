@@ -1,6 +1,8 @@
 import apiManager from '@/managers/APIManager';
 import type { User } from '@/types/api';
-import i18n from '@/i18n/config'; // Import i18n instance từ config
+import i18n from '@/i18n/config';
+
+const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL;
 
 export interface LoginRequest {
   email: string;
@@ -14,6 +16,11 @@ export interface RegisterRequest {
 
 export interface ForgotPasswordRequest {
   email: string;
+}
+
+export interface VerifyOTPRequest {
+  email: string;
+  otp: string;
 }
 
 export interface ResetPasswordRequest {
@@ -155,7 +162,7 @@ export const authAPI = {
     try {
       await apiManager.post('/api/auth/sign-out');
     } catch (error) {
-      console.warn('Logout API call failed, but continuing with local cleanup');
+      // Ignore errors on sign-out
     }
   },
 
@@ -181,18 +188,44 @@ export const authAPI = {
     try {
       const response = await apiManager.post<APIResponse>(
         '/api/auth/forgot-password',
-        data,
+        {
+          email: data.email,
+        },
       );
-
-      if (!response?.response?.data) {
+      if (!response?.response) {
         throw new Error(getTranslatedError('error.failedToSendEmail'));
       }
 
-      return response.response.data; // Changed from response.response to response.response.data
+      return response.response;
     } catch (error: any) {
       const message =
         error.response?.data?.message ||
         getTranslatedError('error.failedToSendEmail');
+      throw new Error(message);
+    }
+  },
+
+  verifyOTP: async (data: VerifyOTPRequest): Promise<APIResponse> => {
+    try {
+      const response = await apiManager.post<APIResponse>(
+        '/api/auth/verify-otp',
+        {
+          email: data.email,
+          otp: data.otp,
+        },
+      );
+
+      if (!response?.response) {
+        throw new Error(
+          getTranslatedError('error.otpInvalid', 'Invalid OTP code'),
+        );
+      }
+
+      return response.response;
+    } catch (error: any) {
+      const message =
+        error.response?.data?.message ||
+        getTranslatedError('error.otpInvalid', 'Invalid OTP code');
       throw new Error(message);
     }
   },
@@ -208,15 +241,23 @@ export const authAPI = {
         },
       );
 
-      if (!response?.response?.data) {
-        throw new Error(getTranslatedError('error.resetPasswordFailed'));
+      if (!response?.response) {
+        throw new Error(
+          getTranslatedError(
+            'error.resetPasswordFailed',
+            'Failed to reset password',
+          ),
+        );
       }
 
-      return response.response.data; // Changed from response.response to response.response.data
+      return response.response;
     } catch (error: any) {
       const message =
         error.response?.data?.message ||
-        getTranslatedError('error.resetPasswordFailed');
+        getTranslatedError(
+          'error.resetPasswordFailed',
+          'Failed to reset password',
+        );
       throw new Error(message);
     }
   },
@@ -227,23 +268,12 @@ export const authAPI = {
     redirectUri?: string;
   }): Promise<string> => {
     try {
-      const response = await apiManager.get<DiscordAuthUrlResponse>(
-        '/api/auth/discord',
-        {
-          params: {
-            platform: params?.platform || 'mobile',
-            redirectUri: params?.redirectUri || 'teasernews://oauth-callback',
-          },
-        },
-      );
+      const platform = params?.platform || 'mobile';
+      const redirectUri = params?.redirectUri || 'teasernews://oauth-callback';
 
-      const authUrl = response.response?.data?.authUrl;
+      const discordAuthUrl = `${BASE_URL}/api/auth/discord?platform=${platform}&redirectUri=${encodeURIComponent(redirectUri)}`;
 
-      if (!authUrl) {
-        throw new Error(getTranslatedError('error.discordLoginFailed'));
-      }
-
-      return authUrl;
+      return discordAuthUrl;
     } catch (error: any) {
       throw new Error(getTranslatedError('error.discordLoginFailed'));
     }

@@ -8,6 +8,7 @@ import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, TouchableOpacity } from 'react-native';
 import { HighlightedTitle } from './HighlightedTitle';
+import { FontSize } from '@/theme/fonts';
 
 const NewsCard = ({
   news,
@@ -53,7 +54,7 @@ const NewsCard = ({
           />
           <Box flexDirection='row' alignItems='center' marginTop={6}>
             <Text
-              fontSize={12}
+              fontSize={FontSize.SMALL}
               color={themeColors.textSecondary}
               numberOfLines={1}
               ellipsizeMode='tail'
@@ -62,7 +63,7 @@ const NewsCard = ({
               {`${t('by')} ${news.author}`}
             </Text>
 
-            <Text fontSize={12} color={themeColors.textSecondary}>
+            <Text fontSize={FontSize.SMALL} color={themeColors.textSecondary}>
               {`• ${news.source}`}
             </Text>
           </Box>

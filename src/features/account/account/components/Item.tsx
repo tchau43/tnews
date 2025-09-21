@@ -67,6 +67,7 @@ export const Item: React.FC<ItemProps> = ({
       accessibilityRole='button'
       accessibilityState={{ disabled: !onPress && !href }}
       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      activeOpacity={0.7}
     >
       <Box
         width={size || 24}
