@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Image,
   ImageBackground,
@@ -7,98 +7,187 @@ import {
   StyleSheet,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useTheme } from '@react-navigation/native';
 import dayjs from 'dayjs';
-import 'dayjs/locale/vi';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import GreetingHeader from '@/features/attendance/components/GreetingHeader';
-import { useAuthStore } from '@/store/authStore';
-import { formatHm, workedDurationExcludingLunch } from '@/utils/time';
-import { useCheckAction } from '@/features/attendance/hooks/useCheckAction';
-import type { CheckActionMode } from '@/features/attendance/hooks/useCheckAction';
-import { useTranslation } from 'react-i18next';
-import { useTodayAttendance } from '@/features/attendance/hooks/useGetTodayAttendance';
 import SimpleModal from '@/components/modal/SimpleModal';
 import { Alert } from '@/assets/svg/attendance/Alert';
-import { DESIGN_DIMENSIONS } from '@/constants/enum';
 import BackGroundUp from '@/assets/svg/attendance/BackGroundUp';
 import BackGroundDown from '@/assets/svg/attendance/BackGroundDown';
+import { FontSize } from '@/theme/fonts';
+import { useAttendance } from '@/features/attendance/hooks/useAttend';
+import { useTheme } from '@react-navigation/native';
 
 const IndexScreen = () => {
   const { top } = useSafeAreaInsets();
-  const [now, setNow] = useState(new Date());
+  const { width } = useWindowDimensions();
+  const [parentH, setParentH] = useState(0);
   const { colors } = useTheme();
-  const hour = now.getHours();
-  const { t } = useTranslation('attendance');
-  const { width, height } = useWindowDimensions();
-  const HEIGHT_CONTAINER = (height / DESIGN_DIMENSIONS.SCREEN_HEIGHT) * 551;
+  
 
-  useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const titleByTime = useMemo(() => {
-    if (hour < 12) return t('goodMorning');
-    if (hour < 18) return t('goodAfternoon');
-    return t('goodEvening');
-  }, [hour, t]);
+  const {
+    now,
+    titleByTime,
+    userName,
+    fromText,
+    fromHasValue,
+    toDisplayText,
+    toHasValue,
+    centerImageSource,
+    pressHandler,
+    isSubmitting,
+    modalContent,
+    t,
+  } = useAttendance();
 
   return (
     <Box paddingTop={top} paddingX={24} flex={1} alignItems='center'>
-      <GreetingHeader title={titleByTime} hashtag={'TEST'} />
-      <Box
-        position='absolute'
-        top={(282 / DESIGN_DIMENSIONS.SCREEN_HEIGHT) * height}
-      >
-        <ImageBackground
-          source={require('@/assets/images/Touch.png')}
-          resizeMode='cover'
-          style={styles.imageTouch}
+      <GreetingHeader title={titleByTime} hashtag={userName} />
+
+      <Box position='absolute' top={parentH / 2}>
+        <TouchableOpacity
+          onPress={pressHandler}
+          disabled={isSubmitting}
+          activeOpacity={0.8}
         >
-          <Text fontSize={18} fontWeight='bold'>Check in</Text>
-        </ImageBackground>
+          <Box opacity={isSubmitting ? 0.6 : 1}>
+            <ImageBackground
+              source={require('@/assets/images/Touch.png')}
+              resizeMode='cover'
+              style={styles.imageTouch}
+            >
+              <Text fontSize={FontSize.MEDIUM} fontWeight='bold'>
+                {centerImageSource}
+              </Text>
+            </ImageBackground>
+          </Box>
+        </TouchableOpacity>
       </Box>
+
       <Box
-        height={HEIGHT_CONTAINER}
+        flex={1}
+        mb={36}
         mt={24}
         width={'100%'}
         alignItems='center'
         justifyContent='space-between'
+        pb={(parentH * 235) / 551 - 58}
+        onLayout={e => setParentH(e.nativeEvent.layout.height)}
       >
         <Box position='absolute' top={0}>
-          <BackGroundUp
-            width={width - 48}
-            height={Math.ceil((235 / DESIGN_DIMENSIONS.SCREEN_HEIGHT) * height)}
-          />
+          <BackGroundUp width={width - 48} height={(parentH * 235) / 551} />
         </Box>
-        <Box position='absolute' bottom={0}>
-          <BackGroundDown
-            width={width - 48}
-            height={
-              Math.ceil((283 / DESIGN_DIMENSIONS.SCREEN_HEIGHT) * height) + 10
-            }
-          />
+        <Box position='absolute' bottom={0} paddingBottom={0}>
+          <BackGroundDown width={width - 48} height={(parentH * 283) / 551} />
         </Box>
+
         <Box alignItems='center' width={'100%'} paddingTop={24}>
           <Text
             fontWeight='bold'
-            fontSize={40}
+            fontSize={FontSize.CLOCK}
             color={colors.background}
             style={{ lineHeight: 40 }}
           >
             {dayjs(now).format('hh:mm A')}
           </Text>
-          <Text fontWeight='bold' fontSize={12} color={colors.background}>
+          <Text fontSize={FontSize.LARGE} color={colors.background}>
             {dayjs(now).format('dddd, MMMM-DD, YYYY')}
           </Text>
         </Box>
+
+        <Image
+          source={require('@/assets/images/fox.png')}
+          resizeMode='cover'
+          style={{
+            borderRadius: 24,
+            position: 'absolute',
+            bottom: 6,
+            right: 0,
+          }}
+        />
+
         <Box
-          position='absolute'
-          top={(282 / DESIGN_DIMENSIONS.SCREEN_HEIGHT) * height}
-        ></Box>
+          width={'100%'}
+          flexDirection='row'
+          justifyContent='space-between'
+          paddingX={16}
+        >
+          <Box alignItems='flex-start'>
+            <Box mb={5}>
+              <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
+                {t('from')}
+              </Text>
+            </Box>
+            <Text
+              fontSize={FontSize.EXTRA_LARGE}
+              fontWeight='bold'
+              color={fromHasValue ? colors.text : colors.textSecondary}
+            >
+              {fromText}
+            </Text>
+          </Box>
+
+          <Box alignItems='flex-end'>
+            <Box mb={5}>
+              <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
+                {t('to')}
+              </Text>
+            </Box>
+            <Text
+              fontSize={FontSize.EXTRA_LARGE}
+              fontWeight='bold'
+              color={toHasValue ? colors.text : colors.textSecondary}
+            >
+              {toDisplayText}
+            </Text>
+          </Box>
+        </Box>
       </Box>
+
+      <SimpleModal
+        visible={modalContent.visible}
+        showCloseButton={false}
+        handleClose={modalContent.onClose}
+        buttonText={t('continue')}
+        buttonVariant='primary'
+        handlePressButton={modalContent.onContinue}
+        secondaryButtonText={
+          modalContent.isSubmitting ? t('continue') : t('checkout')
+        }
+        onPressSecondaryButton={modalContent.onForceCheckout}
+        bodyStyle={{ alignItems: 'center' }}
+        footerStyle={{ gap: 12 }}
+        secondaryButtonProps={{ textStyle: { color: colors.text } }}
+        contentComponent={
+          <Box alignItems='center'>
+            <Box
+              width={80}
+              height={80}
+              alignItems='center'
+              justifyContent='center'
+              marginBottom={16}
+            >
+              <Alert />
+            </Box>
+            <Box mt={15} mb={10} justifyContent='center'>
+              <Text fontSize={16} fontWeight='bold' color={colors.text}>
+                {t('title')}
+                <Text fontSize={17} fontWeight='bold' color={colors.primary}>
+                  {modalContent.workedTime}
+                </Text>
+              </Text>
+            </Box>
+            <Box mb={20}>
+              <Text fontSize={12} align='center' color={colors.textSecondary}>
+                {t('subTitle1')}
+                {'\n'}
+                {t('subTitle2')}
+              </Text>
+            </Box>
+          </Box>
+        }
+      />
     </Box>
   );
 };
@@ -107,8 +196,8 @@ export default IndexScreen;
 
 const styles = StyleSheet.create({
   imageTouch: {
-    width: 174,
-    height: 174,
+    width: 190,
+    height: 190,
     justifyContent: 'flex-end',
     alignItems: 'center',
     paddingBottom: 40,

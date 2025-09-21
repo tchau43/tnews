@@ -4,7 +4,7 @@ export const attendance = {
   goodEvening: 'Chào buổi tối!',
   from: 'Từ',
   to: 'Đến',
-  title: 'Thời gian làm việc hôm nay:',
+  title: 'Thời gian làm việc:',
   subTitle1: 'Thời lượng này ít hơn tiêu chuẩn 8 giờ.',
   subTitle2: 'Bạn vẫn muốn chấm công ra ngay bây giờ chứ?',
   continue: 'Tiếp tục làm việc',

@@ -16,17 +16,14 @@ const BackGroundDown = ({
   const originalHeight = 283;
   const diffWidth = width - originalWidth;
   const diffHeight = height - originalHeight;
-  const halfDiff = diffWidth; // Không chia 2, lấy toàn bộ diff
+  const halfDiff = diffWidth; 
   
-  // Offset để dịch chuyển khi width nhỏ hơn original
   const offset = diffWidth < 0 ? Math.abs(halfDiff) : 0;
 
-  // Các điểm bên phải - mở rộng theo halfDiff
   const rightEdge = 327 + halfDiff + offset;
   const rightCornerH = 301 + halfDiff + offset;
   const rightControlX = 315.359 + halfDiff + offset;
   
-  // Curve points - GIỮ NGUYÊN VỊ TRÍ TUYỆT ĐỐI (theo đúng path gốc)
   const curveRightH = 280.005;
   const curveRightControl1 = 268.142;
   const curveRightControl2 = 258.096;
@@ -41,12 +38,10 @@ const BackGroundDown = ({
   const curveLeftStartPoint = 57.8583;
   const curveLeftH = 45.9949;
   
-  // Các điểm bên trái - co lại theo halfDiff
   const leftCornerH = 26 - halfDiff + offset;
   const leftControlX = 11.6406 - halfDiff + offset;
   const leftEdge = 0 - halfDiff + offset;
 
-  // ViewBox để bao phủ toàn bộ shape
   const viewBoxX = Math.min(leftEdge, 0);
   const viewBoxWidth = Math.max(rightEdge, width) - viewBoxX;
 

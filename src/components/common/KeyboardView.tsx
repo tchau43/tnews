@@ -1,6 +1,6 @@
-import { getTodayAttendance } from '@/features/attendance/apis/getTodayAttendance';
-import type { Attendance } from '@/features/attendance/types/attendance';
-import { useQuery } from '@tanstack/react-query';
+import React from 'react';
+import type { KeyboardAvoidingViewProps } from 'react-native-keyboard-controller';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 type KeyboardViewProps = KeyboardAvoidingViewProps & {
   children: React.ReactNode;

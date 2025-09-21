@@ -73,4 +73,5 @@ export const FontSize = {
   TITLE: normalize(24),
   HEADING: normalize(28),
   DISPLAY: normalize(32),
+  CLOCK: normalize(40),
 } as const;
