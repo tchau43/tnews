@@ -133,7 +133,9 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
         topInset={calculatedTopInset}
         {...rest}
       >
-        <BottomSheetView style={{ paddingBottom: Math.max(insets.bottom, 16) }}>
+        <BottomSheetView
+          style={{ paddingBottom: Math.max(insets.bottom, 16), flex: 1 }}
+        >
           {children}
         </BottomSheetView>
       </BottomSheetModal>

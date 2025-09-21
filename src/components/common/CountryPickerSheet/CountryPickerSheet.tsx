@@ -6,7 +6,7 @@ import React, {
   useMemo,
   useCallback,
 } from 'react';
-import { StyleSheet, Pressable } from 'react-native';
+import { Pressable } from 'react-native';
 import {
   BottomSheetTextInput,
   BottomSheetFlatList,
@@ -74,36 +74,41 @@ const CountryPickerSheet = forwardRef<
 
   const renderCountryItem = useCallback(
     ({ item }: { item: Country }) => (
-      <Pressable
-        style={[
-          styles.countryItem,
-          {
+      <Box mx={24}>
+        <Pressable
+          style={{
+            borderRadius: 8,
             backgroundColor:
               selectedCountry?.code === item.code
                 ? colors.primary + '10'
                 : 'transparent',
-          },
-        ]}
-        onPress={() => handleSelectCountry(item)}
-      >
-        <Box
-          flexDirection='row'
-          alignItems='center'
-          paddingX={16}
-          paddingY={12}
+          }}
+          onPress={() => handleSelectCountry(item)}
         >
-          <Text fontSize={FontSize.LARGE} style={styles.flag}>
-            {item.flag}
-          </Text>
-          <Text
-            fontSize={FontSize.MEDIUM}
-            color={colors.text}
-            style={styles.countryName}
-          >
-            {item.name}
-          </Text>
-        </Box>
-      </Pressable>
+          <Box flexDirection='row' alignItems='center' paddingY={16}>
+            <Text
+              fontSize={FontSize.LARGE}
+              style={{
+                marginRight: 12,
+                fontSize: 20,
+              }}
+            >
+              {item.flag}
+            </Text>
+            <Text
+              fontSize={FontSize.MEDIUM}
+              color={colors.text}
+              style={{
+                flex: 1,
+                fontFamily: getFontFamily(),
+              }}
+            >
+              {item.name}
+            </Text>
+          </Box>
+        </Pressable>
+        <Box height={1} backgroundColor={colors.border} />
+      </Box>
     ),
     [selectedCountry, colors, handleSelectCountry],
   );
@@ -113,25 +118,24 @@ const CountryPickerSheet = forwardRef<
       flexDirection='row'
       alignItems='center'
       marginX={16}
-      marginBottom={16}
-      paddingX={12}
-      paddingY={8}
-      style={[
-        styles.searchContainer,
-        {
-          backgroundColor: colors.background,
-          borderColor: colors.border,
-        },
-      ]}
+      marginBottom={8}
+      paddingX={18}
+      h={52}
+      borderWidth={1}
+      borderRadius={100}
+      borderColor={colors.border}
+      backgroundColor={colors.surface}
     >
-      <SearchIcon size={20} color={colors.textSecondary} />
+      <SearchIcon size={18} color={colors.textSecondary} />
       <BottomSheetTextInput
-        style={[
-          styles.searchInput,
-          {
-            color: colors.text,
-          },
-        ]}
+        style={{
+          flex: 1,
+          fontSize: FontSize.MEDIUM,
+          fontFamily: getFontFamily(),
+          paddingHorizontal: 12,
+          paddingVertical: 8,
+          color: colors.text,
+        }}
         placeholder='Search'
         placeholderTextColor={colors.placeholder}
         value={searchQuery}
@@ -140,7 +144,13 @@ const CountryPickerSheet = forwardRef<
         autoCapitalize='none'
       />
       {searchQuery.length > 0 && (
-        <Pressable onPress={clearSearch} style={styles.clearButton}>
+        <Pressable
+          onPress={clearSearch}
+          style={{
+            padding: 4,
+            marginLeft: 8,
+          }}
+        >
           <Text fontSize={FontSize.LARGE} color={colors.textSecondary}>
             ×
           </Text>
@@ -155,6 +165,9 @@ const CountryPickerSheet = forwardRef<
       snapPoints={snapPoints}
       enablePanDownToClose
       enableOverDrag={false}
+      keyboardBehavior='interactive'
+      enableDynamicSizing={false}
+      keyboardBlurBehavior='restore'
     >
       <Box flex={1} paddingX={0} paddingY={0}>
         {renderSearchInput()}
@@ -164,11 +177,14 @@ const CountryPickerSheet = forwardRef<
           keyExtractor={item => item.code}
           renderItem={renderCountryItem}
           showsVerticalScrollIndicator={true}
-          style={styles.countryList}
-          contentContainerStyle={[
-            styles.countryListContent,
-            { paddingBottom: Math.max(insets.bottom, 16) },
-          ]}
+          style={{
+            flex: 1,
+            maxHeight: '100%',
+          }}
+          contentContainerStyle={{
+            flexGrow: 1,
+            paddingBottom: Math.max(insets.bottom, 16),
+          }}
           ListEmptyComponent={
             <Box alignItems='center' justifyContent='center' paddingY={40}>
               <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
@@ -184,46 +200,5 @@ const CountryPickerSheet = forwardRef<
 });
 
 CountryPickerSheet.displayName = 'CountryPickerSheet';
-
-const styles = StyleSheet.create({
-  searchContainer: {
-    borderWidth: 1,
-    borderRadius: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  searchInput: {
-    flex: 1,
-    fontSize: FontSize.MEDIUM,
-    fontFamily: getFontFamily(),
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-  },
-  clearButton: {
-    padding: 4,
-    marginLeft: 8,
-  },
-  countryList: {
-    flex: 1,
-    maxHeight: '100%',
-  },
-  countryListContent: {
-    flexGrow: 1,
-    paddingBottom: 16,
-  },
-  countryItem: {
-    borderRadius: 8,
-    marginHorizontal: 16,
-    marginVertical: 2,
-  },
-  flag: {
-    marginRight: 12,
-    fontSize: 20,
-  },
-  countryName: {
-    flex: 1,
-    fontFamily: getFontFamily(),
-  },
-});
 
 export default CountryPickerSheet;
