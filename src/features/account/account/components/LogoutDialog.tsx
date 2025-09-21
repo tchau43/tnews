@@ -5,6 +5,7 @@ import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Button from '@/components/common/Button';
+import ButtonSecondary from '@/components/common/Button/ButtonSecondary';
 import RedAlert from '@/assets/icons/svg/RedAlert';
 import BottomSheet, {
   type AppBottomSheetRef,
@@ -71,18 +72,13 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
 
         <Box flexDirection='row' gap={12}>
           <Box flex={1}>
-            <Button
+            <ButtonSecondary
               text={t('logout.confirm')}
-              variant='tertiary'
               onPress={onConfirm}
               contentStyle={{
-                backgroundColor: colors.background,
-                borderWidth: 1,
-                borderColor: colors.error,
                 paddingVertical: 12,
               }}
               textStyle={{
-                color: colors.error,
                 fontWeight: 'bold',
                 fontSize: FontSize.LARGE,
               }}
