@@ -6,7 +6,9 @@ import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Button from '@/components/common/Button';
 import RedAlert from '@/assets/icons/svg/RedAlert';
-import BottomSheet, { type AppBottomSheetRef } from '@/components/common/BottomSheet/BottomSheet';
+import BottomSheet, {
+  type AppBottomSheetRef,
+} from '@/components/common/BottomSheet/BottomSheet';
 
 export interface LogoutDialogProps {
   visible: boolean;
@@ -27,7 +29,6 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
     if (visible) {
       bottomSheetRef.current?.present();
     } else {
-      // Prefer close() for consistency with other components using BottomSheet
       bottomSheetRef.current?.close();
     }
   }, [visible]);
@@ -35,17 +36,15 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
   return (
     <BottomSheet
       ref={bottomSheetRef}
+      visible={visible}
       enableBackdropClose
       onDismiss={onClose}
-      // onChange not needed; onDismiss will propagate close
     >
       <Box p={24} w='100%'>
-        {/* Warning Icon */}
         <Box alignItems='center' mb={32}>
           <RedAlert size={76} />
         </Box>
 
-        {/* Title */}
         <Text
           fontSize={24}
           fontWeight='bold'
@@ -58,7 +57,6 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
           {t('logout.title')}
         </Text>
 
-        {/* Message */}
         <Text
           fontSize={FontSize.MEDIUM}
           color={colors.textSecondary}
@@ -71,7 +69,6 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
           {t('logout.message')}
         </Text>
 
-        {/* Action Buttons */}
         <Box flexDirection='row' gap={12}>
           <Box flex={1}>
             <Button

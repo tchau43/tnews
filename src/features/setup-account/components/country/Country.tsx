@@ -11,7 +11,7 @@ import ChevronDownIcon from '@/assets/icons/ChevronDownIcon';
 import CountryPickerSheet, {
   type CountryPickerSheetRef,
 } from '@/components/common/CountryPickerSheet/CountryPickerSheet';
-import { COUNTRIES } from '@/constants/country';
+import { COUNTRIES } from '@/constants/countries';
 
 const Country = ({ onNext }: { onNext: () => void }) => {
   const [countryCode, setCountryCode] = useState<string | null>(null);
@@ -56,7 +56,7 @@ const Country = ({ onNext }: { onNext: () => void }) => {
         </Text>
 
         <TouchableOpacity
-          onPress={() => pickerRef.current?.open()}
+          onPress={() => pickerRef.current?.present()}
           style={[
             styles.countryButton,
             {
@@ -88,7 +88,7 @@ const Country = ({ onNext }: { onNext: () => void }) => {
 
         <CountryPickerSheet
           ref={pickerRef}
-          onSelect={item => {
+          onSelectCountry={item => {
             setCountryCode(item.code);
             pickerRef.current?.close();
           }}

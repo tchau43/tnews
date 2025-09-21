@@ -54,7 +54,7 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
       <Box position='absolute' top={height / 2} left={0} right={0} bottom={0} backgroundColor={colors.background} />
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
         <Box flex={1}>
-          {user ? (
+          {/* {user ? ( */}
             <>
               <UserProfile
                 name={user?.name || 'John Doe'}
@@ -167,57 +167,6 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
                 </Box>
               </Box>
             </>
-          ) : (
-            <>
-              <Box alignItems='center' justifyContent='center' pb={32} px={28} marginTop={Math.max(top, 16)}>
-                <Text fontSize={FontSize.EXTRA_LARGE} fontWeight='bold' align='center'>
-                  {t('signInPrompt.title')}
-                </Text>
-                <Text fontSize={FontSize.SMALL} color={colors.textSecondary} align='center' style={{ marginTop: 8 }}>
-                  {t('signInPrompt.description1')}
-                </Text>
-                <Text fontSize={FontSize.SMALL} color={colors.textSecondary} align='center'>
-                  {t('signInPrompt.description2')}
-                </Text>
-                <Box mt={12} width={'50%'}>
-                  <Button
-                    text={t('signInPrompt.signInButton')}
-                    onPress={() => router.push('/(auth)/login')}
-                  />
-                </Box>
-              </Box>
-              <Box
-                py={32}
-                backgroundColor={colors.background}
-                borderTopLeftRadius={16}
-                borderTopRightRadius={16}
-                flex={1}
-              // minHeight={height/2}
-              >
-                <Box style={styles.card}>
-                  <Box flexDirection='column' gap={20}>
-                    <Section title={t('sections.about')}>
-                      <Item
-                        icon='QuestionCircle'
-                        label={t('items.supportCenter')}
-                        href='/account/support-center'
-                      />
-                      <Item
-                        icon='Locked'
-                        label={t('items.privacyPolicy')}
-                        href='/account/privacy-policy'
-                      />
-                      <Item
-                        icon='DocumentKey'
-                        label={t('items.termsAndConditions')}
-                        href='/account/terms-and-conditions'
-                      />
-                    </Section>
-                  </Box>
-                </Box>
-              </Box>
-            </>
-          )}
         </Box>
         <LogoutDialog
           visible={showLogoutDialog}
@@ -235,3 +184,58 @@ const styles = StyleSheet.create({
     paddingHorizontal: 28,
   },
 });
+
+
+
+
+          // ) : (
+          //   <>
+          //     <Box alignItems='center' justifyContent='center' pb={32} px={28} marginTop={Math.max(top, 16)}>
+          //       <Text fontSize={FontSize.EXTRA_LARGE} fontWeight='bold' align='center'>
+          //         {t('signInPrompt.title')}
+          //       </Text>
+          //       <Text fontSize={FontSize.SMALL} color={colors.textSecondary} align='center' style={{ marginTop: 8 }}>
+          //         {t('signInPrompt.description1')}
+          //       </Text>
+          //       <Text fontSize={FontSize.SMALL} color={colors.textSecondary} align='center'>
+          //         {t('signInPrompt.description2')}
+          //       </Text>
+          //       <Box mt={12} width={'50%'}>
+          //         <Button
+          //           text={t('signInPrompt.signInButton')}
+          //           onPress={() => router.push('/(auth)/login')}
+          //         />
+          //       </Box>
+          //     </Box>
+          //     <Box
+          //       py={32}
+          //       backgroundColor={colors.background}
+          //       borderTopLeftRadius={16}
+          //       borderTopRightRadius={16}
+          //       flex={1}
+          //     // minHeight={height/2}
+          //     >
+          //       <Box style={styles.card}>
+          //         <Box flexDirection='column' gap={20}>
+          //           <Section title={t('sections.about')}>
+          //             <Item
+          //               icon='QuestionCircle'
+          //               label={t('items.supportCenter')}
+          //               href='/account/support-center'
+          //             />
+          //             <Item
+          //               icon='Locked'
+          //               label={t('items.privacyPolicy')}
+          //               href='/account/privacy-policy'
+          //             />
+          //             <Item
+          //               icon='DocumentKey'
+          //               label={t('items.termsAndConditions')}
+          //               href='/account/terms-and-conditions'
+          //             />
+          //           </Section>
+          //         </Box>
+          //       </Box>
+          //     </Box>
+          //   </>
+          // )}

@@ -14,9 +14,10 @@ import BottomSheet, {
 export interface GenderFieldProps {
   value?: Gender;
   onChange: (val: Gender) => void;
+  visible?: boolean;
 }
 
-export function GenderField({ value, onChange }: GenderFieldProps) {
+export function GenderField({ value, onChange, visible }: GenderFieldProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
   const sheetRef = React.useRef<AppBottomSheetRef>(null);
@@ -31,10 +32,6 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
         accessibilityLabel={t('labels.selectGender')}
         accessibilityHint={t('labels.gender')}
         onPress={() => {
-          if (__DEV__) {
-            // eslint-disable-next-line no-console
-            console.log('[GenderField] open pressed. hasRef =', !!sheetRef.current);
-          }
           sheetRef.current?.present();
         }}
       >
@@ -61,14 +58,9 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
 
       <BottomSheet
         ref={sheetRef}
-        // initialIndex={-1}
+        visible={visible}
         enableBackdropClose={true}
-        onChange={index => {
-          if (__DEV__) {
-            // eslint-disable-next-line no-console
-            console.log('[GenderField] BottomSheet onChange index =', index);
-          }
-        }}
+        onChange={index => {}}
       >
         <Box px={16} pt={8} pb={12}>
           <Box mb={20} alignItems='center'>

@@ -18,7 +18,7 @@ import CountryPickerSheet, {
 } from '@/components/common/CountryPickerSheet/CountryPickerSheet';
 import type { Control, FieldValues, Path } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-// import { Search01 } from '@/assets/icons/svg/Search01';
+import type { Country } from '@/constants/countries';
 
 export interface PhoneFieldProps<FV extends FieldValues> {
   control: Control<FV>;
@@ -37,8 +37,10 @@ export function PhoneField<FV extends FieldValues>({
 }: PhoneFieldProps<FV>) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
-  const [country, setCountry] = useState<{ flag: string }>({
-    // dialCode: '+84',
+  const [selectedCountry, setSelectedCountry] = useState<Country | null>({
+    name: 'Vietnam',
+    dial_code: '+84',
+    code: 'VN',
     flag: '🇻🇳',
   });
   const [showCountryPicker, setShowCountryPicker] = useState(false);
@@ -86,7 +88,9 @@ export function PhoneField<FV extends FieldValues>({
         borderWidth={0.9}
         borderRadius={12}
         height={52}
-        borderColor={error ? colors.error : isFocused ? colors.primary : colors.border}
+        borderColor={
+          error ? colors.error : isFocused ? colors.primary : colors.border
+        }
         backgroundColor={colors.background}
       >
         <TouchableOpacity
@@ -96,7 +100,7 @@ export function PhoneField<FV extends FieldValues>({
           onPress={() => {
             setShowCountryPicker(true);
             setIsFocused(true);
-            pickerRef.current?.open();
+            pickerRef.current?.present();
           }}
           activeOpacity={0.8}
           style={[
@@ -114,7 +118,7 @@ export function PhoneField<FV extends FieldValues>({
             color={colors.text}
             style={{ transform: [{ translateY: 0 }] }}
           >
-            {country.flag}
+            {selectedCountry?.flag || '🇻🇳'}
           </Text>
           <Animated.View style={[chevronAnimatedStyle, { marginLeft: 8 }]}>
             <ChevronDown
@@ -155,13 +159,10 @@ export function PhoneField<FV extends FieldValues>({
 
       <CountryPickerSheet
         ref={pickerRef}
-        onClose={() => {
-          setShowCountryPicker(false);
-          setIsFocused(false);
-        }}
-        onSelect={item => {
-          setCountry({ flag: item.flag });
-          onCountryChange?.(item.dial_code);
+        selectedCountry={selectedCountry}
+        onSelectCountry={country => {
+          setSelectedCountry(country);
+          onCountryChange?.(country.dial_code);
           setShowCountryPicker(false);
           setIsFocused(false);
         }}
