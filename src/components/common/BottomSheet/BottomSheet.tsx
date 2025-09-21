@@ -14,7 +14,7 @@ import {
 } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Reanimated, {
+import {
   useAnimatedProps,
   useSharedValue,
   withTiming,
@@ -61,6 +61,16 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
     const { colors, dark } = useTheme();
     const insets = useSafeAreaInsets();
 
+    const blur = useSharedValue(0);
+
+    useEffect(() => {
+      blur.value = withTiming(visible ? 2 : 0, { duration: 200 });
+    }, [visible]);
+
+    const animatedProps = useAnimatedProps(() => ({
+      intensity: blur.value,
+    }));
+
     useImperativeHandle(ref, () => ({
       present: () => {
         bottomSheetModalRef.current?.present();
@@ -76,15 +86,6 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
     const CustomBackdrop = useCallback(
       ({ animatedIndex, style }: BottomSheetBackdropProps) => {
         const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
-        const blur = useSharedValue(0);
-
-        useEffect(() => {
-          blur.value = withTiming(visible ? 2 : 0, { duration: 200 });
-        }, [visible]);
-
-        const animatedProps = useAnimatedProps(() => ({
-          intensity: blur.value,
-        }));
 
         return (
           <>
@@ -97,7 +98,7 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
             <Animated.View
               style={[
                 StyleSheet.absoluteFillObject,
-                { backgroundColor: 'rgba(0,0,0,0.5)' },
+                { backgroundColor: backdropColor || 'rgba(0,0,0,0.5)' },
                 style,
               ]}
               pointerEvents='none'
@@ -111,7 +112,7 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
           </>
         );
       },
-      [visible, dark, enableBackdropClose],
+      [animatedProps, dark, enableBackdropClose],
     );
 
     const calculatedTopInset = topInset !== undefined ? topInset : insets.top;

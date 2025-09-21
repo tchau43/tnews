@@ -13,6 +13,7 @@ import {
 } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
@@ -33,171 +34,181 @@ export interface CountryPickerSheetProps {
   onSelectCountry?: (country: Country) => void;
   selectedCountry?: Country | null;
   snapPoints?: string[];
+  onDismiss?: () => void;
 }
 
 const CountryPickerSheet = forwardRef<
   CountryPickerSheetRef,
   CountryPickerSheetProps
->(({ onSelectCountry, selectedCountry, snapPoints = ['40%'] }, ref) => {
-  const bottomSheetRef = useRef<AppBottomSheetRef>(null);
-  const [searchQuery, setSearchQuery] = useState('');
-  const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
+>(
+  (
+    { onSelectCountry, selectedCountry, snapPoints = ['40%'], onDismiss },
+    ref,
+  ) => {
+    const bottomSheetRef = useRef<AppBottomSheetRef>(null);
+    const [searchQuery, setSearchQuery] = useState('');
+    const { colors } = useTheme();
+    const { t } = useTranslation('common');
+    const insets = useSafeAreaInsets();
 
-  useImperativeHandle(ref, () => ({
-    present: () => bottomSheetRef.current?.present(),
-    dismiss: () => bottomSheetRef.current?.dismiss(),
-    close: () => bottomSheetRef.current?.close(),
-  }));
+    useImperativeHandle(ref, () => ({
+      present: () => bottomSheetRef.current?.present(),
+      dismiss: () => bottomSheetRef.current?.dismiss(),
+      close: () => bottomSheetRef.current?.close(),
+    }));
 
-  const filteredCountries = useMemo(() => {
-    if (!searchQuery.trim()) {
-      return COUNTRIES;
-    }
+    const filteredCountries = useMemo(() => {
+      if (!searchQuery.trim()) {
+        return COUNTRIES;
+      }
 
-    return COUNTRIES.filter(country =>
-      country.name.toLowerCase().includes(searchQuery.toLowerCase()),
+      return COUNTRIES.filter(
+        country =>
+          country.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          country.code.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          country.dial_code.includes(searchQuery),
+      );
+    }, [searchQuery]);
+
+    const handleSelectCountry = useCallback(
+      (country: Country) => {
+        onSelectCountry?.(country);
+        bottomSheetRef.current?.close();
+      },
+      [onSelectCountry],
     );
-  }, [searchQuery]);
 
-  const handleSelectCountry = useCallback(
-    (country: Country) => {
-      onSelectCountry?.(country);
-      bottomSheetRef.current?.close();
-    },
-    [onSelectCountry],
-  );
+    const clearSearch = useCallback(() => {
+      setSearchQuery('');
+    }, []);
 
-  const clearSearch = useCallback(() => {
-    setSearchQuery('');
-  }, []);
-
-  const renderCountryItem = useCallback(
-    ({ item }: { item: Country }) => (
-      <Box mx={24}>
-        <Pressable
-          style={{
-            borderRadius: 8,
-            backgroundColor:
-              selectedCountry?.code === item.code
-                ? colors.primary + '10'
-                : 'transparent',
-          }}
-          onPress={() => handleSelectCountry(item)}
-        >
-          <Box flexDirection='row' alignItems='center' paddingY={16}>
-            <Text
-              fontSize={FontSize.LARGE}
-              style={{
-                marginRight: 12,
-                fontSize: 20,
-              }}
-            >
-              {item.flag}
-            </Text>
-            <Text
-              fontSize={FontSize.MEDIUM}
-              color={colors.text}
-              style={{
-                flex: 1,
-                fontFamily: getFontFamily(),
-              }}
-            >
-              {item.name}
-            </Text>
-          </Box>
-        </Pressable>
-        <Box height={1} backgroundColor={colors.border} />
-      </Box>
-    ),
-    [selectedCountry, colors, handleSelectCountry],
-  );
-
-  const renderSearchInput = () => (
-    <Box
-      flexDirection='row'
-      alignItems='center'
-      marginX={16}
-      marginBottom={8}
-      paddingX={18}
-      h={52}
-      borderWidth={1}
-      borderRadius={100}
-      borderColor={colors.border}
-      backgroundColor={colors.surface}
-    >
-      <SearchIcon size={18} color={colors.textSecondary} />
-      <BottomSheetTextInput
-        style={{
-          flex: 1,
-          fontSize: FontSize.MEDIUM,
-          fontFamily: getFontFamily(),
-          paddingHorizontal: 12,
-          paddingVertical: 8,
-          color: colors.text,
-        }}
-        placeholder='Search'
-        placeholderTextColor={colors.placeholder}
-        value={searchQuery}
-        onChangeText={setSearchQuery}
-        autoCorrect={false}
-        autoCapitalize='none'
-      />
-      {searchQuery.length > 0 && (
-        <Pressable
-          onPress={clearSearch}
-          style={{
-            padding: 4,
-            marginLeft: 8,
-          }}
-        >
-          <Text fontSize={FontSize.LARGE} color={colors.textSecondary}>
-            ×
-          </Text>
-        </Pressable>
-      )}
-    </Box>
-  );
-
-  return (
-    <BottomSheet
-      ref={bottomSheetRef}
-      snapPoints={snapPoints}
-      enablePanDownToClose
-      enableOverDrag={false}
-      keyboardBehavior='interactive'
-      enableDynamicSizing={false}
-      keyboardBlurBehavior='restore'
-    >
-      <Box flex={1} paddingX={0} paddingY={0}>
-        {renderSearchInput()}
-
-        <BottomSheetFlatList
-          data={filteredCountries}
-          keyExtractor={item => item.code}
-          renderItem={renderCountryItem}
-          showsVerticalScrollIndicator={true}
-          style={{
-            flex: 1,
-            maxHeight: '100%',
-          }}
-          contentContainerStyle={{
-            flexGrow: 1,
-            paddingBottom: Math.max(insets.bottom, 16),
-          }}
-          ListEmptyComponent={
-            <Box alignItems='center' justifyContent='center' paddingY={40}>
-              <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
-                No countries found
+    const renderCountryItem = useCallback(
+      ({ item }: { item: Country }) => (
+        <Box mx={24}>
+          <Pressable
+            style={{
+              borderRadius: 8,
+              backgroundColor:
+                selectedCountry?.code === item.code
+                  ? `${colors.primary}10`
+                  : 'transparent',
+            }}
+            onPress={() => handleSelectCountry(item)}
+          >
+            <Box flexDirection='row' alignItems='center' paddingY={16}>
+              <Text
+                fontSize={FontSize.LARGE}
+                style={{
+                  marginRight: 12,
+                  fontSize: 20,
+                }}
+              >
+                {item.flag}
+              </Text>
+              <Text
+                fontSize={FontSize.MEDIUM}
+                color={colors.text}
+                style={{
+                  flex: 1,
+                  fontFamily: getFontFamily(),
+                }}
+              >
+                {item.name}
               </Text>
             </Box>
-          }
-          keyboardShouldPersistTaps='handled'
+          </Pressable>
+          <Box height={1} backgroundColor={colors.border} />
+        </Box>
+      ),
+      [selectedCountry, colors, handleSelectCountry],
+    );
+
+    const renderSearchInput = () => (
+      <Box
+        flexDirection='row'
+        alignItems='center'
+        marginX={16}
+        marginBottom={8}
+        paddingX={18}
+        h={52}
+        borderWidth={1}
+        borderRadius={100}
+        borderColor={colors.border}
+        backgroundColor={colors.surface}
+      >
+        <SearchIcon size={18} color={colors.textSecondary} />
+        <BottomSheetTextInput
+          style={{
+            flex: 1,
+            fontSize: FontSize.MEDIUM,
+            fontFamily: getFontFamily(),
+            paddingHorizontal: 12,
+            paddingVertical: 8,
+            color: colors.text,
+          }}
+          placeholder={t('search')}
+          placeholderTextColor={colors.placeholder}
+          value={searchQuery}
+          onChangeText={setSearchQuery}
+          autoCorrect={false}
+          autoCapitalize='none'
         />
+        {searchQuery.length > 0 && (
+          <Pressable
+            onPress={clearSearch}
+            style={{
+              padding: 4,
+              marginLeft: 8,
+            }}
+          >
+            <Text fontSize={FontSize.LARGE} color={colors.textSecondary}>
+              ×
+            </Text>
+          </Pressable>
+        )}
       </Box>
-    </BottomSheet>
-  );
-});
+    );
+
+    return (
+      <BottomSheet
+        ref={bottomSheetRef}
+        snapPoints={snapPoints}
+        enablePanDownToClose
+        enableOverDrag={false}
+        keyboardBehavior='interactive'
+        enableDynamicSizing={false}
+        keyboardBlurBehavior='restore'
+        onDismiss={onDismiss}
+      >
+        <Box flex={1} paddingX={0} paddingY={0}>
+          {renderSearchInput()}
+
+          <BottomSheetFlatList
+            data={filteredCountries}
+            keyExtractor={item => item.code}
+            renderItem={renderCountryItem}
+            showsVerticalScrollIndicator={true}
+            style={{
+              flex: 1,
+            }}
+            contentContainerStyle={{
+              flexGrow: 1,
+              paddingBottom: Math.max(insets.bottom, 16),
+            }}
+            ListEmptyComponent={
+              <Box alignItems='center' justifyContent='center' paddingY={40}>
+                <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
+                  No countries found
+                </Text>
+              </Box>
+            }
+            keyboardShouldPersistTaps='handled'
+          />
+        </Box>
+      </BottomSheet>
+    );
+  },
+);
 
 CountryPickerSheet.displayName = 'CountryPickerSheet';
 

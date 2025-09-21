@@ -88,9 +88,9 @@ const Country = ({ onNext }: { onNext: () => void }) => {
 
         <CountryPickerSheet
           ref={pickerRef}
+          selectedCountry={selectedCountry ?? null}
           onSelectCountry={item => {
             setCountryCode(item.code);
-            pickerRef.current?.close();
           }}
         />
       </Box>

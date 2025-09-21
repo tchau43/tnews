@@ -25,14 +25,6 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
   const { t } = useTranslation('account');
   const bottomSheetRef = useRef<AppBottomSheetRef>(null);
 
-  useEffect(() => {
-    if (visible) {
-      bottomSheetRef.current?.present();
-    } else {
-      bottomSheetRef.current?.close();
-    }
-  }, [visible]);
-
   return (
     <BottomSheet
       ref={bottomSheetRef}

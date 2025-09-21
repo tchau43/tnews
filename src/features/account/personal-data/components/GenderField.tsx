@@ -56,12 +56,7 @@ export function GenderField({ value, onChange, visible }: GenderFieldProps) {
         </Box>
       </TouchableOpacity>
 
-      <BottomSheet
-        ref={sheetRef}
-        visible={visible}
-        enableBackdropClose={true}
-        onChange={index => {}}
-      >
+      <BottomSheet ref={sheetRef} enableBackdropClose={true}>
         <Box px={16} pt={8} pb={12}>
           <Box mb={20} alignItems='center'>
             <Text
