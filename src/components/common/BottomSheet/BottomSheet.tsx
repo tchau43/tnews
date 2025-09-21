@@ -78,7 +78,6 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
         const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
         const blur = useSharedValue(0);
 
-        // Animate blur based on bottom sheet visibility
         useEffect(() => {
           blur.value = withTiming(visible ? 2 : 0, { duration: 200 });
         }, [visible]);
@@ -89,14 +88,12 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
 
         return (
           <>
-            {/* Blur overlay that fills the screen */}
             <AnimatedBlurView
               animatedProps={animatedProps}
               tint={dark ? 'dark' : 'light'}
               style={[StyleSheet.absoluteFillObject, style]}
               pointerEvents='none'
             />
-            {/* Dim background at 50% black on top of blur */}
             <Animated.View
               style={[
                 StyleSheet.absoluteFillObject,
@@ -105,7 +102,6 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
               ]}
               pointerEvents='none'
             />
-            {/* Touchable backdrop */}
             <Pressable
               style={[StyleSheet.absoluteFillObject]}
               onPress={() =>
