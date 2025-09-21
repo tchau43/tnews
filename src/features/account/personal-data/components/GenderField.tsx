@@ -22,6 +22,14 @@ export function GenderField({ value, onChange, visible }: GenderFieldProps) {
   const { t } = useTranslation('personalData');
   const sheetRef = React.useRef<AppBottomSheetRef>(null);
 
+  React.useEffect(() => {
+    if (visible === undefined) return;
+    const sheet = sheetRef.current;
+    if (!sheet) return;
+    if (visible) sheet.present();
+    else sheet.dismiss();
+  }, [visible]);
+
   return (
     <Box gap={6} mb={12}>
       <Text fontSize={FontSize.MEDIUM} color={colors.text} fontWeight='medium'>

@@ -39,6 +39,7 @@ export const en = {
     continue: 'Continue',
     follow: 'Follow',
     following: 'Following',
+    noResults: 'No results found',
   },
   onboarding: {
     skip: 'Skip',

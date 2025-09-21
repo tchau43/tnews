@@ -86,13 +86,13 @@ const CountryPickerSheet = forwardRef<
       ({ item }: { item: Country }) => (
         <Box mx={24}>
           <Pressable
-            style={{
-              borderRadius: 8,
-              backgroundColor:
-                selectedCountry?.code === item.code
-                  ? `${colors.primary}10`
-                  : 'transparent',
-            }}
+            // style={{
+            //   borderRadius: 16,
+            //   backgroundColor:
+            //     selectedCountry?.code === item.code
+            //       ? `${colors.primary}10`
+            //       : 'transparent',
+            // }}
             onPress={() => handleSelectCountry(item)}
           >
             <Box flexDirection='row' alignItems='center' paddingY={16}>
@@ -198,7 +198,7 @@ const CountryPickerSheet = forwardRef<
             ListEmptyComponent={
               <Box alignItems='center' justifyContent='center' paddingY={40}>
                 <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
-                  No countries found
+                  {t('noResults')}
                 </Text>
               </Box>
             }

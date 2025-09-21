@@ -23,6 +23,8 @@ import Animated from 'react-native-reanimated';
 import { BlurView } from 'expo-blur';
 import { StyleSheet, Pressable } from 'react-native';
 
+const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
+
 export interface AppBottomSheetRef {
   present: () => void;
   dismiss: () => void;
@@ -67,6 +69,17 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       blur.value = withTiming(visible ? 2 : 0, { duration: 200 });
     }, [visible]);
 
+    useEffect(() => {
+      if (visible === undefined) return;
+      const sheet = bottomSheetModalRef.current;
+      if (!sheet) return;
+      if (visible) {
+        sheet.present();
+      } else {
+        sheet.dismiss();
+      }
+    }, [visible]);
+
     const animatedProps = useAnimatedProps(() => ({
       intensity: blur.value,
     }));
@@ -85,8 +98,6 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
 
     const CustomBackdrop = useCallback(
       ({ animatedIndex, style }: BottomSheetBackdropProps) => {
-        const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
-
         return (
           <>
             <AnimatedBlurView
@@ -98,21 +109,33 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
             <Animated.View
               style={[
                 StyleSheet.absoluteFillObject,
-                { backgroundColor: backdropColor || 'rgba(0,0,0,0.5)' },
+                {
+                  backgroundColor:
+                    backdropColor ?? `rgba(0,0,0,${backdropOpacity ?? 0.5})`,
+                },
                 style,
               ]}
               pointerEvents='none'
             />
-            <Pressable
-              style={[StyleSheet.absoluteFillObject]}
-              onPress={() =>
-                enableBackdropClose && bottomSheetModalRef.current?.close()
-              }
-            />
+            {enableBackdropPress !== false && (
+              <Pressable
+                style={[StyleSheet.absoluteFillObject]}
+                onPress={() =>
+                  enableBackdropClose && bottomSheetModalRef.current?.close()
+                }
+              />
+            )}
           </>
         );
       },
-      [animatedProps, dark, enableBackdropClose],
+      [
+        animatedProps,
+        dark,
+        enableBackdropClose,
+        backdropColor,
+        backdropOpacity,
+        enableBackdropPress,
+      ],
     );
 
     const calculatedTopInset = topInset !== undefined ? topInset : insets.top;
