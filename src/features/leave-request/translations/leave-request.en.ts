@@ -1,5 +1,3 @@
-import { use } from 'react';
-
 export const leaveRequest = {
   title: 'Request',
   leaveRequest: 'Leave Request',
