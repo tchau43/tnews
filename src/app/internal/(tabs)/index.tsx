@@ -17,6 +17,7 @@ import { BackGroundUp } from '@/assets/svg/attendance/BackGroundUp';
 import { BackGroundDown } from '@/assets/svg/attendance/BackGroundDown';
 import ErrorPopup from '@/features/attendance/components/ErrorModal';
 import AttendanceModal from '@/features/attendance/components/AttendanceModal';
+import { FontSize } from '@/theme/fonts';
 
 const CONTAINER_HORIZONTAL_MARGIN = 48;
 const BASE_WIDTH = 327;
@@ -33,6 +34,7 @@ const IndexScreen = () => {
   const {
     now,
     titleByTime,
+    formatDate,
     userName,
     fromText,
     fromHasValue,
@@ -73,17 +75,14 @@ const IndexScreen = () => {
           <Box alignItems='center' width={'100%'} paddingTop={20 * scale}>
             <Text
               fontWeight='bold'
-              fontSize={40 * scale}
+              fontSize={FontSize.CLOCK}
               color={colors.background}
+              style={{ lineHeight: 40 }}
             >
               {dayjs(now).format('hh:mm A')}
             </Text>
-            <Text
-              fontWeight='bold'
-              fontSize={12 * scale}
-              color={colors.background}
-            >
-              {dayjs(now).format('dddd, MMMM-DD, YYYY')}
+            <Text fontSize={FontSize.LARGE} color={colors.background}>
+              {formatDate}
             </Text>
           </Box>
         </Box>

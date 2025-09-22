@@ -17,6 +17,15 @@ export const useAttendance = () => {
     dayjs.locale(i18n.language.startsWith('vi') ? 'vi' : 'en');
   }, [i18n.language]);
 
+  const formatDate = useMemo(() => {
+    if (i18n.language.startsWith('vi')) {
+      const formatted = dayjs(now).format('dddd, [ngày] DD [tháng] M, YYYY');
+      return formatted.replace('thứ', 'Thứ');
+    } else {
+      return dayjs(now).format('dddd, MMMM-DD, YYYY');
+    }
+  }, [now, i18n.language]);
+
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
@@ -27,11 +36,11 @@ export const useAttendance = () => {
   const checkOut = data?.checkOut ?? null;
 
   const getNow = useCallback(() => new Date(), []);
-  const { 
-    onPress, 
-    isSubmitting, 
-    showPopup, 
-    setShowPopup, 
+  const {
+    onPress,
+    isSubmitting,
+    showPopup,
+    setShowPopup,
     forceCheckout,
     error,
     clearError,
@@ -84,40 +93,46 @@ export const useAttendance = () => {
     onPress(centerMode);
   }, [onPress, centerMode]);
 
-  const modalContent = useMemo(() => ({
-    visible: showPopup,
-    onClose: () => setShowPopup(false),
-    onContinue: () => setShowPopup(false),
-    onForceCheckout: forceCheckout,
-    workedTime: formatHm(workedMsNow),
-    isSubmitting,
-  }), [showPopup, setShowPopup, forceCheckout, workedMsNow, isSubmitting]);
+  const modalContent = useMemo(
+    () => ({
+      visible: showPopup,
+      onClose: () => setShowPopup(false),
+      onContinue: () => setShowPopup(false),
+      onForceCheckout: forceCheckout,
+      workedTime: formatHm(workedMsNow),
+      isSubmitting,
+    }),
+    [showPopup, setShowPopup, forceCheckout, workedMsNow, isSubmitting],
+  );
 
   // Error modal content
-  const errorModalContent = useMemo(() => ({
-    visible: !!error,
-    onClose: clearError,
-    message: error || '',
-  }), [error, clearError]);
+  const errorModalContent = useMemo(
+    () => ({
+      visible: !!error,
+      onClose: clearError,
+      message: error || '',
+    }),
+    [error, clearError],
+  );
 
   return {
     now,
     titleByTime,
-    
+    formatDate,
     userName: user?.name,
-    
+
     fromText,
     fromHasValue,
     toDisplayText,
     toHasValue,
-    
+
     centerImageSource,
     pressHandler,
     isSubmitting,
-    
+
     modalContent,
-    errorModalContent, 
-    
+    errorModalContent,
+
     t,
   };
 };
