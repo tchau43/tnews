@@ -40,6 +40,7 @@ export const en = {
     follow: 'Follow',
     following: 'Following',
     noResults: 'No results found',
+    clear: 'Clear',
   },
   onboarding: {
     skip: 'Skip',

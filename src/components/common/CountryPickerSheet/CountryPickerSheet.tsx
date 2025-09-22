@@ -155,6 +155,8 @@ const CountryPickerSheet = forwardRef<
         />
         {searchQuery.length > 0 && (
           <Pressable
+            accessibilityRole='button'
+            accessibilityLabel={t('clear')}
             onPress={clearSearch}
             style={{
               padding: 4,
@@ -178,7 +180,10 @@ const CountryPickerSheet = forwardRef<
         keyboardBehavior='interactive'
         enableDynamicSizing={false}
         keyboardBlurBehavior='restore'
-        onDismiss={onDismiss}
+        onDismiss={() => {
+          setSearchQuery('');
+          onDismiss?.();
+        }}
       >
         <Box flex={1} paddingX={0} paddingY={0}>
           {renderSearchInput()}

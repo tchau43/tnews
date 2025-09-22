@@ -8,7 +8,6 @@ import React, {
 import {
   BottomSheetModal,
   BottomSheetView,
-  BottomSheetBackdrop,
   type BottomSheetModalProps,
   type BottomSheetBackdropProps,
 } from '@gorhom/bottom-sheet';
@@ -52,8 +51,9 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       backdropOpacity,
       backdropColor,
       enableBackdropPress = true,
-      visible = false,
+      visible,
       enableBackdropClose = true,
+      onChange,
       ...rest
     },
     ref,
@@ -66,6 +66,7 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
     const blur = useSharedValue(0);
 
     useEffect(() => {
+      if (visible === undefined) return;
       blur.value = withTiming(visible ? 2 : 0, { duration: 200 });
     }, [visible]);
 
@@ -147,6 +148,12 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
         enablePanDownToClose={true}
         enableOverDrag={false}
         backdropComponent={CustomBackdrop}
+        onChange={(index, position, type) => {
+          if (visible === undefined) {
+            blur.value = withTiming(index >= 0 ? 2 : 0, { duration: 200 });
+          }
+          onChange?.(index, position, type);
+        }}
         backgroundStyle={{
           backgroundColor: colors.card,
           borderRadius: 20,

@@ -15,9 +15,15 @@ export interface GenderFieldProps {
   value?: Gender;
   onChange: (val: Gender) => void;
   visible?: boolean;
+  onVisibleChange?: (next: boolean) => void;
 }
 
-export function GenderField({ value, onChange, visible }: GenderFieldProps) {
+export function GenderField({
+  value,
+  onChange,
+  visible,
+  onVisibleChange,
+}: GenderFieldProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
   const sheetRef = React.useRef<AppBottomSheetRef>(null);
@@ -38,9 +44,12 @@ export function GenderField({ value, onChange, visible }: GenderFieldProps) {
       <TouchableOpacity
         accessibilityRole='button'
         accessibilityLabel={t('labels.selectGender')}
-        accessibilityHint={t('labels.gender')}
         onPress={() => {
-          sheetRef.current?.present();
+          if (visible === undefined) {
+            sheetRef.current?.present();
+          } else {
+            onVisibleChange?.(true);
+          }
         }}
       >
         <Box
@@ -64,7 +73,14 @@ export function GenderField({ value, onChange, visible }: GenderFieldProps) {
         </Box>
       </TouchableOpacity>
 
-      <BottomSheet ref={sheetRef} enableBackdropClose={true}>
+      <BottomSheet
+        ref={sheetRef}
+        visible={visible}
+        enableBackdropClose={true}
+        onDismiss={() => {
+          if (visible !== undefined) onVisibleChange?.(false);
+        }}
+      >
         <Box px={16} pt={8} pb={12}>
           <Box mb={20} alignItems='center'>
             <Text
@@ -82,7 +98,11 @@ export function GenderField({ value, onChange, visible }: GenderFieldProps) {
                 accessibilityState={{ selected: value === option }}
                 onPress={() => {
                   onChange(option);
-                  sheetRef.current?.close();
+                  if (visible === undefined) {
+                    sheetRef.current?.close();
+                  } else {
+                    onVisibleChange?.(false);
+                  }
                 }}
                 style={{ paddingVertical: 16 }}
               >
