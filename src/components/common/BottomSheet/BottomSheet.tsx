@@ -8,13 +8,12 @@ import React, {
 import {
   BottomSheetModal,
   BottomSheetView,
-  BottomSheetBackdrop,
   type BottomSheetModalProps,
   type BottomSheetBackdropProps,
 } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Reanimated, {
+import {
   useAnimatedProps,
   useSharedValue,
   withTiming,
@@ -22,6 +21,8 @@ import Reanimated, {
 import Animated from 'react-native-reanimated';
 import { BlurView } from 'expo-blur';
 import { StyleSheet, Pressable } from 'react-native';
+
+const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
 
 export interface AppBottomSheetRef {
   present: () => void;
@@ -50,8 +51,9 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       backdropOpacity,
       backdropColor,
       enableBackdropPress = true,
-      visible = false,
+      visible,
       enableBackdropClose = true,
+      onChange,
       ...rest
     },
     ref,
@@ -60,6 +62,28 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
 
     const { colors, dark } = useTheme();
     const insets = useSafeAreaInsets();
+
+    const blur = useSharedValue(0);
+
+    useEffect(() => {
+      if (visible === undefined) return;
+      blur.value = withTiming(visible ? 2 : 0, { duration: 200 });
+    }, [visible]);
+
+    useEffect(() => {
+      if (visible === undefined) return;
+      const sheet = bottomSheetModalRef.current;
+      if (!sheet) return;
+      if (visible) {
+        sheet.present();
+      } else {
+        sheet.dismiss();
+      }
+    }, [visible]);
+
+    const animatedProps = useAnimatedProps(() => ({
+      intensity: blur.value,
+    }));
 
     useImperativeHandle(ref, () => ({
       present: () => {
@@ -75,17 +99,6 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
 
     const CustomBackdrop = useCallback(
       ({ animatedIndex, style }: BottomSheetBackdropProps) => {
-        const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
-        const blur = useSharedValue(0);
-
-        useEffect(() => {
-          blur.value = withTiming(visible ? 2 : 0, { duration: 200 });
-        }, [visible]);
-
-        const animatedProps = useAnimatedProps(() => ({
-          intensity: blur.value,
-        }));
-
         return (
           <>
             <AnimatedBlurView
@@ -97,21 +110,35 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
             <Animated.View
               style={[
                 StyleSheet.absoluteFillObject,
-                { backgroundColor: 'rgba(0,0,0,0.5)' },
+                {
+                  backgroundColor:
+                    backdropColor ?? `rgba(0,0,0,${backdropOpacity ?? 0.5})`,
+                },
                 style,
               ]}
               pointerEvents='none'
             />
-            <Pressable
-              style={[StyleSheet.absoluteFillObject]}
-              onPress={() =>
-                enableBackdropClose && bottomSheetModalRef.current?.close()
-              }
-            />
+            {enableBackdropPress !== false && (
+              <Pressable
+                style={[StyleSheet.absoluteFillObject]}
+                accessibilityRole='button'
+                accessibilityLabel='Close bottom sheet'
+                onPress={() =>
+                  enableBackdropClose && bottomSheetModalRef.current?.close()
+                }
+              />
+            )}
           </>
         );
       },
-      [visible, dark, enableBackdropClose],
+      [
+        animatedProps,
+        dark,
+        enableBackdropClose,
+        backdropColor,
+        backdropOpacity,
+        enableBackdropPress,
+      ],
     );
 
     const calculatedTopInset = topInset !== undefined ? topInset : insets.top;
@@ -123,6 +150,12 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
         enablePanDownToClose={true}
         enableOverDrag={false}
         backdropComponent={CustomBackdrop}
+        onChange={(index, position, type) => {
+          if (visible === undefined) {
+            blur.value = withTiming(index >= 0 ? 2 : 0, { duration: 200 });
+          }
+          onChange?.(index, position, type);
+        }}
         backgroundStyle={{
           backgroundColor: colors.card,
           borderRadius: 20,

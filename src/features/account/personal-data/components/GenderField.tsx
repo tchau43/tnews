@@ -15,12 +15,26 @@ export interface GenderFieldProps {
   value?: Gender;
   onChange: (val: Gender) => void;
   visible?: boolean;
+  onVisibleChange?: (next: boolean) => void;
 }
 
-export function GenderField({ value, onChange, visible }: GenderFieldProps) {
+export function GenderField({
+  value,
+  onChange,
+  visible,
+  onVisibleChange,
+}: GenderFieldProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
   const sheetRef = React.useRef<AppBottomSheetRef>(null);
+
+  React.useEffect(() => {
+    if (visible === undefined) return;
+    const sheet = sheetRef.current;
+    if (!sheet) return;
+    if (visible) sheet.present();
+    else sheet.dismiss();
+  }, [visible]);
 
   return (
     <Box gap={6} mb={12}>
@@ -30,9 +44,13 @@ export function GenderField({ value, onChange, visible }: GenderFieldProps) {
       <TouchableOpacity
         accessibilityRole='button'
         accessibilityLabel={t('labels.selectGender')}
-        accessibilityHint={t('labels.gender')}
+        accessibilityState={{ expanded: visible === true }}
         onPress={() => {
-          sheetRef.current?.present();
+          if (visible === undefined) {
+            sheetRef.current?.present();
+          } else {
+            onVisibleChange?.(true);
+          }
         }}
       >
         <Box
@@ -60,7 +78,9 @@ export function GenderField({ value, onChange, visible }: GenderFieldProps) {
         ref={sheetRef}
         visible={visible}
         enableBackdropClose={true}
-        onChange={index => {}}
+        onDismiss={() => {
+          if (visible !== undefined) onVisibleChange?.(false);
+        }}
       >
         <Box px={16} pt={8} pb={12}>
           <Box mb={20} alignItems='center'>
@@ -79,7 +99,11 @@ export function GenderField({ value, onChange, visible }: GenderFieldProps) {
                 accessibilityState={{ selected: value === option }}
                 onPress={() => {
                   onChange(option);
-                  sheetRef.current?.close();
+                  if (visible === undefined) {
+                    sheetRef.current?.close();
+                  } else {
+                    onVisibleChange?.(false);
+                  }
                 }}
                 style={{ paddingVertical: 16 }}
               >
