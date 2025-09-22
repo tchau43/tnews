@@ -1,6 +1,8 @@
 // src/features/news/components/DisplaySetting/ListFont.tsx
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import { BorderRadius } from '@/theme/borderRadius';
+import { FontSize } from '@/theme/fonts';
 import { FontKey } from '@/types/fonts';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
@@ -39,13 +41,13 @@ function ListFont({ value, onChange, fonts = DEFAULT_FONTS }: Props) {
             h={30}
             px={12}
             py={4}
-            rounded={20}
+            rounded={BorderRadius.EXTRA_LARGE}
             bgColor={selected ? colors.fontBg : colors.notFontBg}
-            onPress={() => onChange(f)} // ← Chỉ gọi onChange
+            onPress={() => onChange(f)}
           >
             <Text
-              fontSize={16}
-              fontWeight={selected ? 'bold' : 'medium'}
+              fontSize={FontSize.LARGE}
+              fontWeight={'medium'}
               color={selected ? colors.font : colors.textSecondary}
             >
               {f}
