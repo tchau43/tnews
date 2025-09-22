@@ -388,12 +388,11 @@ const NewsDetailsContent = ({ id }: Props) => {
               <Box mb={8}>
                 <Box flexDirection='row' alignItems='center' mb={10}>
                   <Image
-                    source={{ uri: newsDetailsData?.data?.sourceUrl }}
-                    // source={
-                    //   newsDetailsData?.data?.sourceUrl
-                    //     ? { uri: newsDetailsData.data.sourceUrl }
-                    //     : require('@/assets/images/iconNews.png')
-                    // }
+                    source={
+                      newsDetailsData?.data?.sourceUrl
+                        ? { uri: newsDetailsData.data.sourceUrl }
+                        : require('@/assets/images/iconNews.png')
+                    }
                     style={{
                       width: 24,
                       height: 24,
