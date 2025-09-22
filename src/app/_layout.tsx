@@ -114,10 +114,11 @@ export default function RootLayout() {
                       <Stack.Screen name='index' />
                       <Stack.Screen name='onboarding' />
                       <Stack.Screen name='get-started' />
-                      <Stack.Screen name='internal' />
                       <Stack.Screen name='(auth)' />
                       <Stack.Screen name='(tabs)' />
                       <Stack.Screen name='+not-found' />
+                      <Stack.Screen name='account' />
+                      <Stack.Screen name='internal' />
                       <Stack.Screen name='oauth-callback' />
                     </Stack>
                   </BottomSheetModalProvider>

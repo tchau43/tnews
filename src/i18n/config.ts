@@ -52,6 +52,7 @@ export const initI18n = (preferred?: string) => {
       'home',
       'auth',
       'publishers',
+      'attendance',
       'publisherDetail',
       'post',
       'leaveRequest',
