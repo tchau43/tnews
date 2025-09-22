@@ -46,7 +46,7 @@ const IndexScreen = () => {
     <Box paddingTop={top} paddingX={24} flex={1} alignItems='center'>
       <GreetingHeader title={titleByTime} hashtag={userName} />
 
-      <Box position='absolute' top={parentH / 2}>
+      <Box position='absolute' top={parentH * 0.52}>
         <TouchableOpacity
           onPress={pressHandler}
           disabled={isSubmitting}
@@ -74,13 +74,14 @@ const IndexScreen = () => {
         alignItems='center'
         justifyContent='space-between'
         pb={(parentH * 235) / 551 - 58}
+        maxHeight={600}
         onLayout={e => setParentH(e.nativeEvent.layout.height)}
       >
         <Box position='absolute' top={0}>
-          <BackGroundUp width={width - 48} height={(parentH * 235) / 551} />
+          <BackGroundUp width={width - 48} height={parentH * 0.45} />
         </Box>
         <Box position='absolute' bottom={0} paddingBottom={0}>
-          <BackGroundDown width={width - 48} height={(parentH * 283) / 551} />
+          <BackGroundDown width={width - 48} height={parentH * 0.52} />
         </Box>
 
         <Box alignItems='center' width={'100%'} paddingTop={24}>
@@ -103,11 +104,10 @@ const IndexScreen = () => {
           style={{
             borderRadius: 24,
             position: 'absolute',
-            bottom: 6,
+            bottom: 0,
             right: 0,
           }}
         />
-
         <Box
           width={'100%'}
           flexDirection='row'
@@ -199,8 +199,8 @@ export default IndexScreen;
 
 const styles = StyleSheet.create({
   imageTouch: {
-    width: 190,
-    height: 190,
+    width: 175,
+    height: 175,
     justifyContent: 'flex-end',
     alignItems: 'center',
     paddingBottom: 40,

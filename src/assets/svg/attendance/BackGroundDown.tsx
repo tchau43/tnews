@@ -50,6 +50,7 @@ const BackGroundDown = ({
       width={width}
       height={height}
       viewBox={`${viewBoxX} 0 ${viewBoxWidth} ${height}`}
+      preserveAspectRatio="none"   
       fill='none'
       {...props}
     >
@@ -62,8 +63,8 @@ const BackGroundDown = ({
             C ${leftEdge},11.6406 ${leftControlX},0 ${leftCornerH},0 
             H ${curveLeftH} 
             C ${curveLeftStartPoint},0 ${curveLeftControl1},8.22194 ${curveLeftControl2},18.879 
-            C ${curveLeftControl3},52.1122 ${curveLeftControl4},75 ${curveCenter},75 
-            C ${curveRightControl4},75 ${curveRightControl3},52.1122 ${curveRightEndPoint},18.879 
+            C ${curveLeftControl3},52.1122 ${curveLeftControl4},68 ${curveCenter},68 
+            C ${curveRightControl4},68 ${curveRightControl3},52.1122 ${curveRightEndPoint},18.879 
             C ${curveRightControl2},8.22195 ${curveRightControl1},0 ${curveRightH},0 
             H ${rightCornerH} 
             C ${rightControlX},0 ${rightEdge},11.6406 ${rightEdge},26 
