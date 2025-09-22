@@ -92,14 +92,6 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
 
             <BottomSheet
               ref={bottomSheetRef}
-              backdropComponent={props => (
-                <BottomSheetBackdrop
-                  {...props}
-                  appearsOnIndex={0}
-                  disappearsOnIndex={-1}
-                  pressBehavior='close'
-                />
-              )}
               onDismiss={() => {
                 setTempValue(leaveTypeValue);
               }}

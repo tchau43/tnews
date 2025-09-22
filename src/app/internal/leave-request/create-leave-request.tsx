@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useTheme } from '@react-navigation/native';
@@ -9,7 +9,6 @@ import { GoBackButton } from '@/components/common/Header/HeaderGoBack';
 import { useTranslation } from 'react-i18next';
 import TextAreaWithCounter from '@/components/common/TextField/TextAreaWithCounter';
 import { Ionicons } from '@expo/vector-icons';
-import KeyboardView from '@/components/common/KeyboardView';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import LeaveTypeSelector from '@/features/leave-request/components/LeaveTypeSelector';
@@ -18,11 +17,14 @@ import { FontSize } from '@/theme/fonts';
 import { useCreateLeaveRequestMutation } from '@/features/leave-request/hooks/useCreateLeaveRequest';
 import { createLeaveRequestSchema } from '@/features/leave-request/types/schema';
 import type { CreateLeaveRequestForm } from '@/features/leave-request/types/schema';
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, ScrollView } from 'react-native';
 import SimpleModal from '@/components/modal/SimpleModal';
 import CheckCircle from '@/assets/icons/svg/CheckCircle';
 import dayjs from 'dayjs';
 import PaidLeaveToggle from '@/features/leave-request/components/PaidLeaveToggle';
+import { BorderRadius } from '@/theme/borderRadius';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
 
 const CreateLeaveRequestScreen = () => {
   const router = useRouter();
@@ -51,6 +53,17 @@ const CreateLeaveRequestScreen = () => {
 
   const { mutate, isPending } = useCreateLeaveRequestMutation();
 
+  const scrollRef = useRef<ScrollView | null>(null);
+  const [containerY, setContainerY] = useState(0);
+  const { scrollProps } = useKeyboardAwareScroll({
+    bottomOffset: 100,
+  });
+
+  const ensureContainerVisible = (extra: number) => {
+    const targetY = Math.max(0, containerY - extra);
+    scrollRef.current?.scrollTo?.({ y: targetY, animated: true });
+  };
+
   const onSubmit = (data: CreateLeaveRequestForm) => {
     mutate(data, {
       onSuccess: () => {
@@ -74,8 +87,15 @@ const CreateLeaveRequestScreen = () => {
 
   return (
     <>
-      <KeyboardView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
-        <Box flex={1} px={24} pt={insets.top} pb={insets.bottom + 6}>
+      <KeyboardAwareScrollView
+        ref={scrollRef}
+        {...scrollProps}
+        keyboardShouldPersistTaps='handled'
+        keyboardDismissMode='on-drag'
+        style={{ flex: 1, paddingTop: insets.top }}
+        contentContainerStyle={{ flexGrow: 1 }}
+      >
+        <Box flex={1} px={24} pb={insets.bottom + 6}>
           <Box flexDirection='row' alignItems='center' mt={8}>
             <GoBackButton onBack={() => router.back()} />
             <Box flex={1} alignItems='center' mr={40}>
@@ -96,17 +116,17 @@ const CreateLeaveRequestScreen = () => {
                 mt={24}
                 mb={12}
                 p={12}
-                borderRadius={12}
+                borderRadius={BorderRadius.SEMI_LARGE}
               >
                 <Box flexDirection='row' alignItems='center' gap={8}>
                   <Ionicons
                     name='alert-circle-outline'
-                    size={20}
+                    size={FontSize.EXTRA_EXTRA_LARGE}
                     color={colors.iconWarning}
                   />
                   <Box flex={1}>
                     <Text
-                      fontSize={12}
+                      fontSize={FontSize.SMALL}
                       color={colors.iconWarning}
                       fontWeight='light'
                     >
@@ -121,7 +141,7 @@ const CreateLeaveRequestScreen = () => {
                 gap={16}
                 pt={12}
                 px={16}
-                borderRadius={12}
+                borderRadius={BorderRadius.SEMI_LARGE}
               >
                 <DatePicker
                   control={control}
@@ -142,7 +162,10 @@ const CreateLeaveRequestScreen = () => {
 
                 <LeaveTypeSelector control={control} />
 
-                <Box pb={16}>
+                <Box
+                  pb={16}
+                  onLayout={e => setContainerY(e.nativeEvent.layout.y)}
+                >
                   <Text
                     fontSize={FontSize.MEDIUM}
                     fontWeight='medium'
@@ -163,6 +186,7 @@ const CreateLeaveRequestScreen = () => {
                           placeholder={t('createScreen.placeholderReason')}
                           value={value}
                           onChangeText={onChange}
+                          onFocus={() => ensureContainerVisible(120)}
                         />
                       )}
                     />
@@ -203,7 +227,7 @@ const CreateLeaveRequestScreen = () => {
             />
           </Box>
         </Box>
-      </KeyboardView>
+      </KeyboardAwareScrollView>
 
       <SimpleModal
         header={t('createScreen.title')}
