@@ -1,8 +1,9 @@
-import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useCallback, useRef } from 'react';
+import type { RefObject } from 'react';
 
 export type BottomSheetController = {
-  ref: React.RefObject<BottomSheetModal | null>;
+  ref: RefObject<BottomSheetModal | null>;
   present: () => void;
   dismiss: () => void;
   close: () => void;
@@ -13,23 +14,26 @@ export type BottomSheetController = {
 };
 
 export function useBottomSheet(): BottomSheetController {
-  const ref = useRef<BottomSheetModal>(null);
+  const ref = useRef<BottomSheetModal | null>(null);
+  const presentedRef = useRef(false);
 
   const present = useCallback(() => {
     ref.current?.present();
+    presentedRef.current = true;
   }, []);
 
   const dismiss = useCallback(() => {
     ref.current?.dismiss();
+    presentedRef.current = false;
   }, []);
 
   const close = useCallback(() => {
     ref.current?.close();
+    presentedRef.current = false;
   }, []);
 
   const isPresented = useCallback(() => {
-    const anyRef = ref.current as any;
-    return Boolean(anyRef?.isPresented ?? anyRef);
+    return presentedRef.current;
   }, []);
 
   const snapToIndex = useCallback((index: number) => {

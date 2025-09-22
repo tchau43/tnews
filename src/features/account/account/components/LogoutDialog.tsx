@@ -72,7 +72,10 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
             <Button
               text={t('logout.confirm')}
               variant='tertiary'
-              onPress={onConfirm}
+              onPress={() => {
+                dismiss();
+                onConfirm();
+              }}
               contentStyle={{
                 backgroundColor: colors.background,
                 borderWidth: 1,

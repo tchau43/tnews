@@ -13,9 +13,7 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
-import CountryPickerSheet, {
-  type CountryPickerSheetRef,
-} from '@/components/common/CountryPickerSheet/CountryPickerSheet';
+import CountryPickerSheet from '@/components/common/CountryPickerSheet/CountryPickerSheet';
 import type { Control, FieldValues, Path } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import type { Country } from '@/constants/countries';
@@ -47,17 +45,17 @@ export function PhoneField<FV extends FieldValues>({
   const [showCountryPicker, setShowCountryPicker] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const chevronAnimation = useSharedValue(0);
-  const { ref: pickerRef, present, close } = useBottomSheet();
+  const { ref: pickerRef, present, dismiss } = useBottomSheet();
 
   useEffect(() => {
     if (!showCountryPicker) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       setShowCountryPicker(false);
-      close();
+      dismiss();
       return true;
     });
     return () => sub.remove();
-  }, [showCountryPicker, close]);
+  }, [showCountryPicker, dismiss]);
 
   useEffect(() => {
     chevronAnimation.value = withTiming(showCountryPicker ? 1 : 0, {

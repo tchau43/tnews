@@ -25,7 +25,7 @@ export function GenderField({
 }: GenderFieldProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
-  const { ref: sheetRef, present, dismiss, close } = useBottomSheet();
+  const { ref: sheetRef, present, dismiss } = useBottomSheet();
 
   React.useEffect(() => {
     if (visible === undefined) return;
@@ -96,7 +96,7 @@ export function GenderField({
                 onPress={() => {
                   onChange(option);
                   if (visible === undefined) {
-                    close();
+                    dismiss();
                   } else {
                     onVisibleChange?.(false);
                   }

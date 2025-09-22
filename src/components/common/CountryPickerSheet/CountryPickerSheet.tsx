@@ -92,13 +92,6 @@ const CountryPickerSheet = forwardRef<
             accessibilityState={{
               selected: selectedCountry?.code === item.code,
             }}
-            // style={{
-            //   borderRadius: 16,
-            //   backgroundColor:
-            //     selectedCountry?.code === item.code
-            //       ? `${colors.primary}10`
-            //       : 'transparent',
-            // }}
             onPress={() => handleSelectCountry(item)}
           >
             <Box flexDirection='row' alignItems='center' paddingY={16}>
