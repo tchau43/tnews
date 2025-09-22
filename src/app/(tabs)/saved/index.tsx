@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   ImageBackground,
+  RefreshControl,
   StyleSheet,
   TextInput,
 } from 'react-native';
@@ -46,6 +47,7 @@ const SearchNewsScreen = () => {
     error,
     isError,
     refetch,
+    isRefetching,
   } = useBookmarks({
     limit: 10,
   });
@@ -93,7 +95,7 @@ const SearchNewsScreen = () => {
       <Box style={{ flex: 1, backgroundColor: colors.surface }}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />
         <Box flex={1} justifyContent='center' alignItems='center'>
-          <ActivityIndicator size='large' />
+          <ActivityIndicator size='large' color={colors.primary} />
           <Text style={{ marginTop: 16 }}>Loading bookmarks...</Text>
         </Box>
       </Box>
@@ -147,6 +149,9 @@ const SearchNewsScreen = () => {
             <NewsCard data={item} searchText={searchText} />
           )}
           ItemSeparatorComponent={() => <Box h={16} />}
+          refreshControl={
+            <RefreshControl refreshing={isRefetching} onRefresh={refetch} />
+          }
         />
       </Box>
     </Box>
