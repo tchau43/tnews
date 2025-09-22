@@ -72,7 +72,7 @@ const IndexScreen = () => {
             <BackGroundUp width={Math.min(containerWidth, 365)} />
           </Box>
 
-          <Box alignItems='center' width={'100%'} paddingTop={20 * scale}>
+          <Box alignItems='center' width={'100%'} paddingTop={20}>
             <Text
               fontWeight='bold'
               fontSize={FontSize.CLOCK}
@@ -92,7 +92,7 @@ const IndexScreen = () => {
           overflow='hidden'
           height={scaledHeightDown}
           alignItems='center'
-          paddingTop={90}
+          paddingTop={parentH / 8}
           paddingX={16}
           width={Math.min(containerWidth, 365)}
         >
