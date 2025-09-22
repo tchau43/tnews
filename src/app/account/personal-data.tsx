@@ -25,7 +25,6 @@ export default function PersonalDataScreen() {
   const insets = useSafeAreaInsets();
   const { scrollProps } = useKeyboardAwareScroll();
   const { user } = useAuth();
-  console.log(user);
 
   const {
     control,
@@ -35,32 +34,9 @@ export default function PersonalDataScreen() {
     handleDateChange,
     handleGenderChange,
     handleSubmit,
-    isButtonDisabled,
     isButtonLoading,
-    fieldErrors,
+    errors,
   } = usePatchUserProfile(user!);
-  const personalDataSchema = z.object({
-    fullName: z.string().min(1, t('validation.fullNameRequired')),
-    phoneNumber: z.string().min(1, t('validation.phoneNumberRequired')),
-    email: z.string().email(t('validation.emailInvalid')).min(1, t('validation.emailRequired')),
-    dateOfBirth: z.string().optional(),
-    gender: z.nativeEnum(Gender),
-  });
-
-  const { control, handleSubmit, setValue, watch, formState: { errors } } = useForm<PersonalDataForm>({
-    resolver: zodResolver(personalDataSchema),
-    defaultValues: {
-      fullName: '',
-      phoneNumber: '',
-      email: '',
-      gender: Gender.OTHER,
-    },
-    mode: 'onBlur',
-  });
-
-  const onSubmit = () => {
-    handleSubmit();
-  };
 
   return (
     <KeyboardAwareScrollView
@@ -94,36 +70,38 @@ export default function PersonalDataScreen() {
             </Box>
           </Box>
 
-            <Input
-              as={TextField}
-              control={control}
-              name='fullName'
-              label={t('labels.fullName')}
-              placeholder={t('placeholders.fullName')}
-              error={errors.fullName?.message}
-              innerInputWrapper={{
-                backgroundColor: colors.background,
-                // marginTop: -16,
-                borderRadius: 12,
-              }}
-            />
+          <Input
+            as={TextField}
+            control={control}
+            name='name'
+            error={errors.name?.message}
+            label={t('labels.fullName')}
+            placeholder={t('placeholders.fullName')}
+            innerInputWrapper={{
+              backgroundColor: colors.background,
+              borderRadius: 12,
+            }}
+          />
 
-            <PhoneField control={control} name='phoneNumber' error={errors.phoneNumber?.message}/>
+          <PhoneField
+            control={control}
+            name='phone'
+            error={errors.phone?.message}
+          />
 
-            <Input
-              as={TextField}
-              control={control}
-              name='email'
-              label={t('labels.email')}
-              placeholder={t('placeholders.email')}
-              keyboardType='email-address'
-              error={errors.email?.message}
-              innerInputWrapper={{
-                backgroundColor: colors.background,
-                // marginTop: -16,
-                borderRadius: 12,
-              }}
-            />
+          <Input
+            as={TextField}
+            control={control}
+            name='email'
+            error={errors.email?.message}
+            label={t('labels.email')}
+            placeholder={t('placeholders.email')}
+            keyboardType='email-address'
+            innerInputWrapper={{
+              backgroundColor: colors.background,
+              borderRadius: 12,
+            }}
+          />
 
           <DateField
             value={dateOfBirthValue}
@@ -136,7 +114,8 @@ export default function PersonalDataScreen() {
         <Box mt={24}>
           <Button
             text={t('actions.saveChanges')}
-            onPress={onSubmit}
+            loading={isButtonLoading}
+            onPress={handleSubmit}
             contentStyle={{
               backgroundColor: colors.primary,
               borderRadius: 40,

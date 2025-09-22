@@ -165,13 +165,6 @@ export function PhoneField<FV extends FieldValues>({
             textContentType='telephoneNumber'
             autoComplete='tel'
             onFocus={() => setIsFocused(true)}
-            onBlur={() => {
-              setIsFocused(false);
-              // Validate on blur to check if field is empty
-              if (currentValue.trim() === '') {
-                setLocalError(t('validation.phoneNumberRequired'));
-              }
-            }}
             onChangeText={(text) => {
               setCurrentValue(text);
               // Clear error when user starts typing
