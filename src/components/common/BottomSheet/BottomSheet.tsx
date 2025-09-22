@@ -10,25 +10,22 @@ import {
   BottomSheetView,
   type BottomSheetModalProps,
   type BottomSheetBackdropProps,
+  BottomSheetBackdrop,
 } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
+  Extrapolation,
+  interpolate,
   useAnimatedProps,
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
 import Animated from 'react-native-reanimated';
 import { BlurView } from 'expo-blur';
-import { StyleSheet, Pressable } from 'react-native';
+import { StyleSheet, Pressable, Platform } from 'react-native';
 
 const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
-
-export interface AppBottomSheetRef {
-  present: () => void;
-  dismiss: () => void;
-  close: () => void;
-}
 
 export interface AppBottomSheetProps
   extends Omit<BottomSheetModalProps, 'children' | 'ref' | 'index'> {
@@ -38,11 +35,10 @@ export interface AppBottomSheetProps
   backdropOpacity?: number;
   backdropColor?: string;
   enableBackdropPress?: boolean;
-  visible?: boolean;
   enableBackdropClose?: boolean;
 }
 
-const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
+const BottomSheet = forwardRef<BottomSheetModal, AppBottomSheetProps>(
   (
     {
       children,
@@ -51,88 +47,49 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
       backdropOpacity,
       backdropColor,
       enableBackdropPress = true,
-      visible,
       enableBackdropClose = true,
       onChange,
       ...rest
     },
     ref,
   ) => {
-    const bottomSheetModalRef = useRef<BottomSheetModal>(null);
-
     const { colors, dark } = useTheme();
     const insets = useSafeAreaInsets();
 
-    const blur = useSharedValue(0);
-
-    useEffect(() => {
-      if (visible === undefined) return;
-      blur.value = withTiming(visible ? 2 : 0, { duration: 200 });
-    }, [visible]);
-
-    useEffect(() => {
-      if (visible === undefined) return;
-      const sheet = bottomSheetModalRef.current;
-      if (!sheet) return;
-      if (visible) {
-        sheet.present();
-      } else {
-        sheet.dismiss();
-      }
-    }, [visible]);
-
-    const animatedProps = useAnimatedProps(() => ({
-      intensity: blur.value,
-    }));
-
-    useImperativeHandle(ref, () => ({
-      present: () => {
-        bottomSheetModalRef.current?.present();
-      },
-      dismiss: () => {
-        bottomSheetModalRef.current?.dismiss();
-      },
-      close: () => {
-        bottomSheetModalRef.current?.close();
-      },
-    }));
-
     const CustomBackdrop = useCallback(
-      ({ animatedIndex, style }: BottomSheetBackdropProps) => {
+      (props: BottomSheetBackdropProps) => {
+
+        const animatedProps = useAnimatedProps(() => {
+          const intensity = interpolate(
+            props.animatedIndex.value,
+            [-1, 0],
+            [0, 2],
+            Extrapolation.CLAMP,
+          );
+
+          return {
+            intensity,
+          };
+        });
+
+
         return (
           <>
-            <AnimatedBlurView
+            {Platform.OS === 'ios' && <AnimatedBlurView
               animatedProps={animatedProps}
               tint={dark ? 'dark' : 'light'}
-              style={[StyleSheet.absoluteFillObject, style]}
+              style={[StyleSheet.absoluteFillObject, props.style]}
               pointerEvents='none'
+            />}
+            <BottomSheetBackdrop
+              {...props}
+              appearsOnIndex={0}
+              disappearsOnIndex={-1}
             />
-            <Animated.View
-              style={[
-                StyleSheet.absoluteFillObject,
-                {
-                  backgroundColor:
-                    backdropColor ?? `rgba(0,0,0,${backdropOpacity ?? 0.5})`,
-                },
-                style,
-              ]}
-              pointerEvents='none'
-            />
-            {enableBackdropPress !== false && (
-              <Pressable
-                style={[StyleSheet.absoluteFillObject]}
-                accessibilityRole='button'
-                accessibilityLabel='Close bottom sheet'
-                onPress={() =>
-                  enableBackdropClose && bottomSheetModalRef.current?.close()
-                }
-              />
-            )}
           </>
         );
       },
       [
-        animatedProps,
         dark,
         enableBackdropClose,
         backdropColor,
@@ -145,17 +102,11 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
 
     return (
       <BottomSheetModal
-        ref={bottomSheetModalRef}
+        ref={ref}
         index={initialIndex}
         enablePanDownToClose={true}
         enableOverDrag={false}
         backdropComponent={CustomBackdrop}
-        onChange={(index, position, type) => {
-          if (visible === undefined) {
-            blur.value = withTiming(index >= 0 ? 2 : 0, { duration: 200 });
-          }
-          onChange?.(index, position, type);
-        }}
         backgroundStyle={{
           backgroundColor: colors.card,
           borderRadius: 20,

@@ -7,9 +7,8 @@ import { FontSize } from '@/theme/fonts';
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import { useTranslation } from 'react-i18next';
 import { Gender } from '../types/gender';
-import BottomSheet, {
-  type AppBottomSheetRef,
-} from '@/components/common/BottomSheet/BottomSheet';
+import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 
 export interface GenderFieldProps {
   value?: Gender;
@@ -26,7 +25,7 @@ export function GenderField({
 }: GenderFieldProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
-  const sheetRef = React.useRef<AppBottomSheetRef>(null);
+  const sheetRef = React.useRef<BottomSheetModal>(null);
 
   React.useEffect(() => {
     if (visible === undefined) return;
@@ -76,7 +75,6 @@ export function GenderField({
 
       <BottomSheet
         ref={sheetRef}
-        visible={visible}
         enableBackdropClose={true}
         onDismiss={() => {
           if (visible !== undefined) onVisibleChange?.(false);
