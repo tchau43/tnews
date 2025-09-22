@@ -19,7 +19,7 @@ const GreetingHeader: React.FC<Props> = ({
 }) => {
   const { colors } = useTheme();
   return (
-    <Box flexDirection='row' alignItems='center' mt={16}>
+    <Box flexDirection='row' alignItems='center'>
       <Box flex={1}>
         <Text fontWeight='bold'>{title}</Text>
         {!!hashtag && (
