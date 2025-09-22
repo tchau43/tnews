@@ -80,4 +80,5 @@ export interface TextAreaWithCounterProps
   marginRight?: number;
   marginBottom?: number;
   marginLeft?: number;
+  isRequired?: boolean;
 }

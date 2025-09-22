@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react';
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react';
 import type { TextInput } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
@@ -35,11 +35,13 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
       marginRight,
       marginBottom,
       marginLeft,
+      isRequired,
       ...props
     },
     ref,
   ) => {
     const { colors } = useTheme();
+    const [hasBlurred, setHasBlurred] = useState<boolean>(false);
     const innerInputRef = useRef<TextInput | null>(null);
 
     // Expose the inner input ref to parent
@@ -51,20 +53,24 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
       const baseStyle = {
         position: 'absolute' as const,
         zIndex: 1,
+        pointerEvents: 'none' as const,
       };
 
       switch (counterPosition) {
         case 'bottom-right':
-          return { ...baseStyle, bottom: 24, right: 12 };
+          return { ...baseStyle, bottom: 8, right: 12 };
         case 'top-left':
-          return { ...baseStyle, top: 24, left: 12 };
+          return { ...baseStyle, top: 8, left: 12 };
         case 'top-right':
-          return { ...baseStyle, top: 24, right: 12 };
+          return { ...baseStyle, top: 8, right: 12 };
         case 'bottom-left':
         default:
-          return { ...baseStyle, bottom: 24, left: 12 };
+          return { ...baseStyle, bottom: 8, left: 12 };
       }
     };
+
+    const isValueEmpty = !value || value.toString().trim().length === 0;
+    const shouldShowRequiredError = Boolean(isRequired && hasBlurred && isValueEmpty);
 
     return (
       <Box
@@ -72,7 +78,7 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
         onPress={() => {
           innerInputRef.current?.focus?.();
         }}
-        h={132}
+        h={160 + ((props.error || shouldShowRequiredError) ? 20 : 0)}
         // margin controls
         m={margin}
         mx={marginHorizontal}
@@ -95,6 +101,15 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
             {...props}
             ref={innerInputRef}
             label={label}
+            toolTip={
+              isRequired ? (
+                <Text color={colors.error}>
+                  {' '}
+                  *
+                </Text>
+              ) : props.toolTip
+            }
+            toolTipStyle={props.toolTipStyle}
             placeholder={placeholder}
             value={value}
             onChangeText={onChangeText}
@@ -102,28 +117,33 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
             multiline
             numberOfLines={4}
             textAlignVertical='top'
+            onBlur={() => {
+              setHasBlurred(true);
+              props.onBlur?.();
+            }}
+            error={props.error ?? (shouldShowRequiredError ? 'Trường này là bắt buộc' : undefined)}
+            right={
+              showCounter ? (
+                <Text
+                  fontSize={12}
+                  color={counterColor || colors.textSecondary}
+                  style={counterStyle}
+                >
+                  {characterCount}/{maxLength}
+                </Text>
+              ) : undefined
+            }
+            iconRightStyle={getCounterPositionStyle()}
             innerInputWrapper={{
               backgroundColor: backgroundColor || colors.card,
               borderRadius: 12,
-              height: 132, // consider minHeight if supporting Dynamic Type
+              minHeight: 132,
               paddingTop: 8,
               alignItems: 'flex-start',
               paddingBottom: showCounter ? 28 : 18, // Tạo space cho counter
               ...textAreaStyle,
             }}
           />
-
-          {showCounter && (
-            <Box pointerEvents='none' style={getCounterPositionStyle()}>
-              <Text
-                fontSize={12}
-                color={counterColor || colors.textSecondary}
-                style={counterStyle}
-              >
-                {characterCount}/{maxLength}
-              </Text>
-            </Box>
-          )}
         </Box>
       </Box>
     );

@@ -14,6 +14,7 @@ import { saved } from '@/features/saved/translations/saved.en';
 import { setupAccount } from '@/features/setup-account/translations/setup-account.en';
 import { topic } from '@/features/topics/translation/topic.en';
 import { leaveRequest } from '@/features/leave-request/translations/leave-request.en';
+import { overtime } from '@/features/overtime/translations/overtime.en';
 
 export const en = {
   common: {
@@ -134,6 +135,7 @@ export const en = {
   },
   post,
   leaveRequest,
+  overtime,
 };
 
 export default en;
