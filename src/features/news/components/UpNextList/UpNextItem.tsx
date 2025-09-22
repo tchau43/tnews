@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Image, TouchableOpacity } from 'react-native';
 import NewsDetailText from '../Text/NewsDetailText';
 import { UpNextItemType } from './UpNextList';
-import { useCallback } from 'react';
+import React, { useCallback } from 'react';
 import { useRouter } from 'expo-router';
 import { FontSize } from '@/theme/fonts';
 import { BorderRadius } from '@/theme/borderRadius';

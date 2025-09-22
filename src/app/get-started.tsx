@@ -11,21 +11,13 @@ import { FontSize } from '@/theme/fonts';
 
 export default function GetStarted() {
   const router = useRouter();
-  const { t } = useTranslation('common');
-  const { t: tStarted } = useTranslation('getStarted');
+  const { t } = useTranslation(['common', 'getStarted']);
   const { colors } = useTheme();
 
   const insets = useSafeAreaInsets();
 
-  const bgTransform = useMemo(() => [{ scale: 1.55 }], []);
-
   return (
-    <Box
-      flex={1}
-      bgColor={colors.background}
-      // pt={insets.top}
-      pb={insets.bottom + 6}
-    >
+    <Box flex={1} bgColor={colors.background} pb={insets.bottom + 6}>
       <ImageBackground
         source={require('../assets/images/get-started.jpg')}
         style={{ flex: 1 }}
@@ -35,7 +27,7 @@ export default function GetStarted() {
           height: '150%',
           top: 0,
           position: 'absolute',
-          left: '-25%', // 👈 dịch sang trái 25% để cân giữa
+          left: '-25%',
         }}
       />
 
@@ -55,7 +47,7 @@ export default function GetStarted() {
               marginBottom: 16,
             }}
           >
-            {tStarted('title')}
+            {t('getStarted:title')}
           </Text>
 
           <Text
@@ -63,7 +55,7 @@ export default function GetStarted() {
             align='center'
             color={colors.textSecondary}
           >
-            {tStarted('description')}
+            {t('getStarted:description')}
           </Text>
         </Box>
 
