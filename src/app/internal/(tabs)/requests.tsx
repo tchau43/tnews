@@ -96,6 +96,9 @@ export default function RequestScreen() {
                 styles.iconButton,
                 { borderColor: colors.border, backgroundColor: colors.card },
               ]}
+              onPress={() =>
+                router.push('/internal/overtime/otRequest')
+              }
             >
               <Pencil />
             </TouchableOpacity>
@@ -105,6 +108,9 @@ export default function RequestScreen() {
                   styles.iconButton,
                   { borderColor: colors.border, backgroundColor: colors.card },
                 ]}
+                onPress={() => {
+                  router.push('/internal/overtime/otRequestHistory');
+                }}
               >
                 <Reader />
               </TouchableOpacity>

@@ -55,6 +55,7 @@ export const initI18n = (preferred?: string) => {
       'publisherDetail',
       'post',
       'leaveRequest',
+      'overtime',
     ],
   });
 };

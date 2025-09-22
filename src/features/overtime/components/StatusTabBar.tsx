@@ -1,0 +1,116 @@
+import React, { useState } from 'react';
+import { TouchableOpacity, Animated } from 'react-native';
+import { useTheme } from '@react-navigation/native';
+import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
+import { useTranslation } from 'react-i18next';
+import type { OTStatus } from '../types';
+import type { StyleProp, ViewStyle } from 'react-native';
+import { FontSize } from '@/theme/fonts';
+
+interface StatusTabBarProps {
+  selectedStatus: OTStatus;
+  onStatusChange: (status: OTStatus) => void;
+  style?: StyleProp<ViewStyle>;
+}
+
+export default function StatusTabBar({
+  selectedStatus,
+  onStatusChange,
+  style,
+}: StatusTabBarProps) {
+  const { colors } = useTheme();
+  const { t } = useTranslation('overtime');
+  // const containerRef = useRef<View>(null);
+  const [containerWidth, setContainerWidth] = useState(0);
+
+  const tabs = [
+    { key: 'pending' as OTStatus, label: t('pending') },
+    { key: 'approved' as OTStatus, label: t('approved') },
+    { key: 'rejected' as OTStatus, label: t('rejected') },
+  ];
+
+  const selectedIndexRaw = tabs.findIndex(tab => tab.key === selectedStatus);
+  const selectedIndex = selectedIndexRaw < 0 ? 0 : selectedIndexRaw;
+  const animatedValue = React.useRef(new Animated.Value(selectedIndex)).current;
+
+  React.useEffect(() => {
+    Animated.timing(animatedValue, {
+      toValue: selectedIndex,
+      duration: 200,
+      useNativeDriver: true,
+    }).start();
+  }, [selectedIndex, animatedValue]);
+  const tabWidth = containerWidth / tabs.length; 
+  // console.log('Current tabWidth:', tabWidth);
+
+  return (
+    <Box px={16} pb={16} position='relative' style={style}>
+      <Box px={8} py={8} bgColor={colors.surface} borderRadius={9999}>
+      <Box 
+        flexDirection='row' 
+        bgColor={colors.surface} 
+        borderRadius={25} 
+        // py={8}
+        alignItems='center'
+        position='relative'
+        onLayout={(event) => {
+          const { width } = event.nativeEvent.layout;
+          setContainerWidth(width);
+        }}
+      >
+        <Animated.View
+          style={[
+            {
+              position: 'absolute',
+              // left: 4,
+              height: 40,
+              borderRadius: 999,
+            },
+            {
+              backgroundColor: colors.primary,
+              width: tabWidth,
+              transform: [
+                {
+                  translateX: animatedValue.interpolate({
+                    inputRange: [0, 1, 2],
+                    outputRange: [0, tabWidth, tabWidth * 2],
+                  }),
+                },
+              ],
+            },
+          ]}
+        />
+        
+        {tabs.map((tab, index) => {
+          const isSelected = selectedStatus === tab.key;
+
+          return (
+            <Box
+              key={tab.key}
+              flex={1}
+              alignItems='center'
+              justifyContent='center'
+              py={8}
+            >
+              <TouchableOpacity
+                onPress={() => onStatusChange(tab.key)}
+                style={{ zIndex: 1 }}
+              >
+                <Text
+                  fontSize={FontSize.MEDIUM}
+                  fontWeight={isSelected ? 'semibold' : 'medium'}
+                  color={isSelected ? colors.background : colors.textSecondary}
+                >
+                  {tab.label}
+                </Text>
+              </TouchableOpacity>
+            </Box>
+          );
+        })}
+      </Box>
+      </Box>
+    </Box>
+  );
+}
+

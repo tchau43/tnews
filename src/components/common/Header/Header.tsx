@@ -16,6 +16,8 @@ export interface HeaderProps {
   rightComponent?: React.ReactNode;
   fallbackRoute?: Href;
   showMore?: boolean;
+  backgroundColor?: string;
+  iconSize?: number;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -25,6 +27,8 @@ export const Header: React.FC<HeaderProps> = ({
   rightComponent,
   fallbackRoute = '/',
   showMore = true,
+  backgroundColor,
+  iconSize = 24,
 }) => {
   const { colors } = useTheme();
   const router = useRouter();
@@ -42,7 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <Box backgroundColor={colors.surface} pt={top + 16} px={24} pb={28}>
+    <Box backgroundColor={backgroundColor || colors.surface} pt={top + 16} px={24} pb={28}>
       <Box
         flexDirection='row'
         alignItems='center'
@@ -68,7 +72,7 @@ export const Header: React.FC<HeaderProps> = ({
                 alignItems='center'
                 justifyContent='center'
               >
-                <ChevronLeft size={24} color={colors.text} />
+                <ChevronLeft size={iconSize} color={colors.text} />
               </Box>
             </TouchableOpacity>
           )}

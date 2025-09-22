@@ -11,6 +11,8 @@ import { home } from '@/features/home/translation/home.vi';
 import { newsdetails } from '@/features/news/translations/newsdetails.vi';
 import { publishers } from '@/features/publishers/translation/publishers.vi';
 import { saved } from '@/features/saved/translations/saved.vi';
+import { overtime } from '@/features/overtime/translations/overtime.vi';
+
 export const vi = {
   common: {
     goBackHint: 'Quay lại màn hình trước',
@@ -97,4 +99,5 @@ export const vi = {
     day_one: '{{count}} ngày trước',
     day_other: '{{count}} ngày trước',
   },
+  overtime,
 };
