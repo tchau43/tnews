@@ -72,16 +72,19 @@ const IndexScreen = () => {
             <BackGroundUp width={Math.min(containerWidth, 365)} />
           </Box>
 
-          <Box alignItems='center' width={'100%'} paddingTop={20}>
+          <Box alignItems='center' width={'100%'}>
             <Text
               fontWeight='bold'
               fontSize={FontSize.CLOCK}
               color={colors.background}
-              style={{ lineHeight: 40 }}
             >
               {dayjs(now).format('hh:mm A')}
             </Text>
-            <Text fontSize={FontSize.LARGE} color={colors.background}>
+            <Text
+              fontSize={FontSize.LARGE}
+              color={colors.background}
+              style={{ lineHeight: FontSize.LARGE }}
+            >
               {formatDate}
             </Text>
           </Box>
