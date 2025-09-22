@@ -1,8 +1,8 @@
 import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import CustomModal from './CustomModal';
 import { useTranslation } from 'react-i18next';
+import CustomModal from './CustomModal';
 
 interface UnlockFeaturesModalProps {
   visible: boolean;
