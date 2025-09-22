@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
-import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+import Animated, { useSharedValue, useAnimatedStyle, withSpring, withTiming } from 'react-native-reanimated';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
@@ -25,10 +25,10 @@ export default function TopTabBar({
   tabs,
   selectedKey,
   onChange,
-  containerBg = '#eee',
-  activeBg = '#007bff',
-  inactiveTextColor = '#555',
-  activeTextColor = '#fff',
+  containerBg,
+  activeBg,
+  inactiveTextColor,
+  activeTextColor,
   height = 40,
   radius = 20,
   padding = 4,
@@ -40,7 +40,9 @@ export default function TopTabBar({
   useEffect(() => {
     if (containerW > 0) {
       const tabWidth = (containerW - padding * 2) / tabs.length;
-      translateX.value = withSpring(selectedIndex * tabWidth);
+        translateX.value = withTiming(selectedIndex * tabWidth, {
+      duration: 300,
+    });
     }
   }, [selectedIndex, containerW]);
 
