@@ -10,11 +10,13 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import type { ButtonProps } from '../common/Button';
 import ButtonX from '@/assets/icons/ButtonX';
+import { BREAKPOINTS } from '@/constants/enum';
 import type { ButtonVariant } from '../common/Button/types';
 import Button from '../common/Button';
-import { BREAKPOINTS } from '@/constants/enum';
+import { useTheme } from '@react-navigation/native';
+import { FontSize } from '@/theme/fonts';
 
-export interface SimpleButtonModalProps {
+export interface CustomModalProps {
   header?: string;
   visible: boolean;
   handleClose: () => void;
@@ -58,12 +60,12 @@ export default function CustomModal({
   secondButtonVariant = 'text',
   primaryButtonProps,
   secondaryButtonProps,
-}: SimpleButtonModalProps) {
-  const { width, height } = useWindowDimensions();
-
+}: CustomModalProps) {
+  const { width } = useWindowDimensions();
+  const { colors } = useTheme();
   const isWideScreen = width > BREAKPOINTS.MD;
   const modalWidth = isWideScreen ? Math.min(500, width - 48) : width - 48;
-  const modalMaxHeight = isWideScreen ? height * 0.8 : undefined;
+  const modalMaxHeight = isWideScreen ? '80%' : undefined;
 
   return (
     <Modal
@@ -82,10 +84,10 @@ export default function CustomModal({
         <Box
           width={modalWidth}
           maxWidth={500}
-          backgroundColor={'#F7F7F7'}
+          backgroundColor={colors.card}
           borderRadius={12}
           p={16}
-          style={[modalMaxHeight ? { maxHeight: modalMaxHeight } : null, cardStyle]}
+          style={[{ maxHeight: modalMaxHeight }, cardStyle]}
         >
           {showCloseButton && (
             <TouchableOpacity
@@ -98,13 +100,13 @@ export default function CustomModal({
           )}
 
           <Box style={headerStyle}>
-            <Text fontSize={20} fontWeight='bold'>
+            <Text fontSize={FontSize.EXTRA_EXTRA_LARGE} fontWeight='bold'>
               {header}
             </Text>
           </Box>
 
           <Box style={bodyStyle}>
-            {contentComponent || <Text fontSize={14}>{contentText}</Text>}
+            {contentComponent || <Text fontSize={FontSize.MEDIUM}>{contentText}</Text>}
           </Box>
 
           <Box gap={12} style={footerStyle}>

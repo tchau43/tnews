@@ -1,5 +1,4 @@
 import { useCallback, useRef, useState } from 'react';
-import { Alert } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
 import { workedDurationExcludingLunch, EIGHT_HOURS_MS } from '@/utils/time';
 import { useCheckIn, useCheckOut } from './useCreateAttendance';
@@ -9,7 +8,6 @@ export type CheckActionMode = 'checkin' | 'checkout';
 type UseCheckActionOptions = {
   getNow?: () => Date;
   manual?: boolean;
-  silentError?: boolean;
   minMs?: number;
   checkInIso?: string | null;
   invalidateKey?: readonly unknown[];
@@ -23,6 +21,7 @@ export function useCheckAction(opts?: UseCheckActionOptions) {
 
   const qc = useQueryClient();
   const [showPopup, setShowPopup] = useState(false);
+  const [error, setError] = useState<string | null>(null);  
   const busyRef = useRef(false);
 
   const checkInMutation = useCheckIn();
@@ -33,9 +32,15 @@ export function useCheckAction(opts?: UseCheckActionOptions) {
     (checkOutMutation as any).isPending ||
     busyRef.current;
 
+  const clearError = useCallback(() => {
+    setError(null);
+  }, []);
+
   const onPress = useCallback(
     async (mode: CheckActionMode) => {
       if (busyRef.current) return;
+
+      setError(null); 
 
       if (mode === 'checkin') {
         busyRef.current = true;
@@ -43,8 +48,7 @@ export function useCheckAction(opts?: UseCheckActionOptions) {
           await checkInMutation.mutateAsync(manual);
           qc.invalidateQueries({ queryKey: invalidateKey });
         } catch (e: any) {
-          if (!opts?.silentError)
-            Alert.alert('Error', e?.message || 'Failed to check in.');
+          setError(e?.message || 'Failed to check in.');
         } finally {
           busyRef.current = false;
         }
@@ -57,8 +61,7 @@ export function useCheckAction(opts?: UseCheckActionOptions) {
         null;
 
       if (!checkInIso) {
-        if (!opts?.silentError)
-          Alert.alert('Notice', 'You have not checked in yet.');
+        setError('You have not checked in yet.');
         return;
       }
 
@@ -75,8 +78,7 @@ export function useCheckAction(opts?: UseCheckActionOptions) {
         await checkOutMutation.mutateAsync(manual);
         qc.invalidateQueries({ queryKey: invalidateKey });
       } catch (e: any) {
-        if (!opts?.silentError)
-          Alert.alert('Error', e?.message || 'Failed to check out.');
+        setError(e?.message || 'Failed to check out.');
       } finally {
         busyRef.current = false;
       }
@@ -87,7 +89,6 @@ export function useCheckAction(opts?: UseCheckActionOptions) {
       manual,
       getNow,
       minMs,
-      opts?.silentError,
       opts?.checkInIso,
       invalidateKey,
       qc,
@@ -95,24 +96,26 @@ export function useCheckAction(opts?: UseCheckActionOptions) {
   );
 
   const forceCheckout = useCallback(async () => {
+    setError(null); 
     busyRef.current = true;
     try {
       await checkOutMutation.mutateAsync(manual);
       qc.invalidateQueries({ queryKey: invalidateKey });
     } catch (e: any) {
-      if (!opts?.silentError)
-        Alert.alert('Error', e?.message || 'Failed to check out.');
+      setError(e?.message || 'Failed to check out.');
     } finally {
       busyRef.current = false;
       setShowPopup(false);
     }
-  }, [
-    checkOutMutation.mutateAsync,
-    manual,
-    opts?.silentError,
-    invalidateKey,
-    qc,
-  ]);
+  }, [checkOutMutation.mutateAsync, manual, invalidateKey, qc]);
 
-  return { onPress, isSubmitting, showPopup, setShowPopup, forceCheckout };
+  return {
+    onPress,
+    isSubmitting,
+    showPopup,
+    setShowPopup,
+    forceCheckout,
+    error,
+    clearError,
+  };
 }

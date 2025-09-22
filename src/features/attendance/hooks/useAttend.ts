@@ -27,13 +27,20 @@ export const useAttendance = () => {
   const checkOut = data?.checkOut ?? null;
 
   const getNow = useCallback(() => new Date(), []);
-  const { onPress, isSubmitting, showPopup, setShowPopup, forceCheckout } =
-    useCheckAction({
-      getNow,
-      manual: true,
-      checkInIso: checkIn,
-      invalidateKey: ['attendance', 'current'],
-    });
+  const { 
+    onPress, 
+    isSubmitting, 
+    showPopup, 
+    setShowPopup, 
+    forceCheckout,
+    error,
+    clearError,
+  } = useCheckAction({
+    getNow,
+    manual: true,
+    checkInIso: checkIn,
+    invalidateKey: ['attendance', 'current'],
+  });
 
   const hour = now.getHours();
   const hasCheckedOut = !!checkOut;
@@ -86,6 +93,13 @@ export const useAttendance = () => {
     isSubmitting,
   }), [showPopup, setShowPopup, forceCheckout, workedMsNow, isSubmitting]);
 
+  // Error modal content
+  const errorModalContent = useMemo(() => ({
+    visible: !!error,
+    onClose: clearError,
+    message: error || '',
+  }), [error, clearError]);
+
   return {
     now,
     titleByTime,
@@ -102,6 +116,7 @@ export const useAttendance = () => {
     isSubmitting,
     
     modalContent,
+    errorModalContent, 
     
     t,
   };

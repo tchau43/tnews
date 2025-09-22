@@ -14,4 +14,6 @@ export const attendance = {
   checkInButton: 'Check in',
   checkOutButton: 'Check out',
   goodNight: 'Good Night',
+  close: 'Đóng',
+  error: 'Lỗi'
 };

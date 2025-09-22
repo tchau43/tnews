@@ -13,5 +13,7 @@ export const attendance = {
   checkOutButton: 'Check out',
   goodNight: 'Good Night',
   inTime: 'In time',
-  outTime: 'Out time'
+  outTime: 'Out time',
+  close: 'Close',
+  error: 'Error'
 };

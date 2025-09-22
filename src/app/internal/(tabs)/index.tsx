@@ -11,20 +11,20 @@ import dayjs from 'dayjs';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import GreetingHeader from '@/features/attendance/components/GreetingHeader';
-import SimpleModal from '@/components/modal/SimpleModal';
 import { Alert } from '@/assets/svg/attendance/Alert';
 import BackGroundUp from '@/assets/svg/attendance/BackGroundUp';
 import BackGroundDown from '@/assets/svg/attendance/BackGroundDown';
 import { FontSize } from '@/theme/fonts';
 import { useAttendance } from '@/features/attendance/hooks/useAttend';
 import { useTheme } from '@react-navigation/native';
+import ErrorPopup from '@/features/attendance/components/ErrorModal';
+import CustomModal from '@/components/modal/CustomModal';
 
 const IndexScreen = () => {
   const { top } = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const [parentH, setParentH] = useState(0);
   const { colors } = useTheme();
-  
 
   const {
     now,
@@ -38,6 +38,7 @@ const IndexScreen = () => {
     pressHandler,
     isSubmitting,
     modalContent,
+    errorModalContent,
     t,
   } = useAttendance();
 
@@ -144,17 +145,19 @@ const IndexScreen = () => {
           </Box>
         </Box>
       </Box>
-
-      <SimpleModal
+      <ErrorPopup
+        visible={errorModalContent.visible}
+        onClose={errorModalContent.onClose}
+        message={errorModalContent.message}
+      />
+      <CustomModal
         visible={modalContent.visible}
         showCloseButton={false}
         handleClose={modalContent.onClose}
         buttonText={t('continue')}
         buttonVariant='primary'
         handlePressButton={modalContent.onContinue}
-        secondaryButtonText={
-          modalContent.isSubmitting ? t('continue') : t('checkout')
-        }
+        secondaryButtonText={t('checkout')}
         onPressSecondaryButton={modalContent.onForceCheckout}
         bodyStyle={{ alignItems: 'center' }}
         footerStyle={{ gap: 12 }}
