@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
@@ -8,7 +8,7 @@ import Button from '@/components/common/Button';
 import ButtonSecondary from '@/components/common/Button/ButtonSecondary';
 import RedAlert from '@/assets/icons/svg/RedAlert';
 import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
-import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { useBottomSheet } from '@/hooks/useBottomSheet';
 
 export interface LogoutDialogProps {
   onClose: () => void;
@@ -23,15 +23,15 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
 }) => {
   const { colors } = useTheme();
   const { t } = useTranslation('account');
-  const bottomSheetRef = useRef<BottomSheetModal>(null);
+  const { ref: bottomSheetRef, present, dismiss } = useBottomSheet();
 
   useEffect(() => {
     if (visible) {
-      bottomSheetRef.current?.present();
+      present();
     } else {
-      bottomSheetRef.current?.dismiss();
+      dismiss();
     }
-  }, [visible]);
+  }, [visible, present, dismiss]);
 
   return (
     <BottomSheet
@@ -72,7 +72,10 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
           <Box flex={1}>
             <ButtonSecondary
               text={t('logout.confirm')}
-              onPress={onConfirm}
+              onPress={() => {
+                dismiss();
+                onConfirm();
+              }}
               contentStyle={{
                 paddingVertical: 12,
               }}

@@ -1,7 +1,6 @@
 import React, {
   forwardRef,
   useImperativeHandle,
-  useRef,
   useState,
   useMemo,
   useCallback,
@@ -10,7 +9,6 @@ import { Pressable } from 'react-native';
 import {
   BottomSheetTextInput,
   BottomSheetFlatList,
-  type BottomSheetModal,
 } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -22,6 +20,7 @@ import { getFontFamily } from '@/components/common/Text/Text';
 import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
 import { COUNTRIES, type Country } from '@/constants/countries';
 import SearchIcon from '@/assets/icons/IconSearch';
+import { useBottomSheet } from '@/hooks/useBottomSheet';
 
 export interface CountryPickerSheetRef {
   present: () => void;
@@ -44,16 +43,16 @@ const CountryPickerSheet = forwardRef<
     { onSelectCountry, selectedCountry, snapPoints = ['40%'], onDismiss },
     ref,
   ) => {
-    const bottomSheetRef = useRef<BottomSheetModal>(null);
+    const { ref: bottomSheetRef, present, dismiss, close } = useBottomSheet();
     const [searchQuery, setSearchQuery] = useState('');
     const { colors } = useTheme();
     const { t } = useTranslation('common');
     const insets = useSafeAreaInsets();
 
     useImperativeHandle(ref, () => ({
-      present: () => bottomSheetRef.current?.present(),
-      dismiss: () => bottomSheetRef.current?.dismiss(),
-      close: () => bottomSheetRef.current?.close(),
+      present,
+      dismiss,
+      close,
     }));
 
     const filteredCountries = useMemo(() => {
@@ -76,9 +75,9 @@ const CountryPickerSheet = forwardRef<
     const handleSelectCountry = useCallback(
       (country: Country) => {
         onSelectCountry?.(country);
-        bottomSheetRef.current?.close();
+        close();
       },
-      [onSelectCountry],
+      [onSelectCountry, close],
     );
 
     const clearSearch = useCallback(() => {
@@ -93,13 +92,6 @@ const CountryPickerSheet = forwardRef<
             accessibilityState={{
               selected: selectedCountry?.code === item.code,
             }}
-            // style={{
-            //   borderRadius: 16,
-            //   backgroundColor:
-            //     selectedCountry?.code === item.code
-            //       ? `${colors.primary}10`
-            //       : 'transparent',
-            // }}
             onPress={() => handleSelectCountry(item)}
           >
             <Box flexDirection='row' alignItems='center' paddingY={16}>

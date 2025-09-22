@@ -8,7 +8,7 @@ import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import { useTranslation } from 'react-i18next';
 import { Gender } from '../types/gender';
 import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
-import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { useBottomSheet } from '@/hooks/useBottomSheet';
 
 export interface GenderFieldProps {
   value?: Gender;
@@ -25,15 +25,13 @@ export function GenderField({
 }: GenderFieldProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
-  const sheetRef = React.useRef<BottomSheetModal>(null);
+  const { ref: sheetRef, present, dismiss } = useBottomSheet();
 
   React.useEffect(() => {
     if (visible === undefined) return;
-    const sheet = sheetRef.current;
-    if (!sheet) return;
-    if (visible) sheet.present();
-    else sheet.dismiss();
-  }, [visible]);
+    if (visible) present();
+    else dismiss();
+  }, [visible, present, dismiss]);
 
   return (
     <Box gap={6} mb={12}>
@@ -46,7 +44,7 @@ export function GenderField({
         accessibilityState={{ expanded: visible === true }}
         onPress={() => {
           if (visible === undefined) {
-            sheetRef.current?.present();
+            present();
           } else {
             onVisibleChange?.(true);
           }
@@ -98,7 +96,7 @@ export function GenderField({
                 onPress={() => {
                   onChange(option);
                   if (visible === undefined) {
-                    sheetRef.current?.close();
+                    dismiss();
                   } else {
                     onVisibleChange?.(false);
                   }
