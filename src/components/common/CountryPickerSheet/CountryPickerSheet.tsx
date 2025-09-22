@@ -62,12 +62,16 @@ const CountryPickerSheet = forwardRef<
         return COUNTRIES;
       }
 
-      return COUNTRIES.filter(
-        country =>
-          country.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          country.code.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          country.dial_code.includes(searchQuery),
-      );
+      const q = searchQuery.toLowerCase();
+      return COUNTRIES.filter(country => {
+        const name = country.name.toLowerCase();
+        const code = country.code.toLowerCase();
+        return (
+          name.includes(q) ||
+          code.includes(q) ||
+          country.dial_code.includes(searchQuery)
+        );
+      });
     }, [searchQuery]);
 
     const handleSelectCountry = useCallback(
@@ -86,6 +90,10 @@ const CountryPickerSheet = forwardRef<
       ({ item }: { item: Country }) => (
         <Box mx={24}>
           <Pressable
+            accessibilityRole='button'
+            accessibilityState={{
+              selected: selectedCountry?.code === item.code,
+            }}
             // style={{
             //   borderRadius: 16,
             //   backgroundColor:

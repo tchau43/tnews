@@ -44,6 +44,7 @@ export function GenderField({
       <TouchableOpacity
         accessibilityRole='button'
         accessibilityLabel={t('labels.selectGender')}
+        accessibilityState={{ expanded: visible === true }}
         onPress={() => {
           if (visible === undefined) {
             sheetRef.current?.present();

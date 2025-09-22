@@ -121,6 +121,8 @@ const BottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
             {enableBackdropPress !== false && (
               <Pressable
                 style={[StyleSheet.absoluteFillObject]}
+                accessibilityRole='button'
+                accessibilityLabel='Close bottom sheet'
                 onPress={() =>
                   enableBackdropClose && bottomSheetModalRef.current?.close()
                 }
