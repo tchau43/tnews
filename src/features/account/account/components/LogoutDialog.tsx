@@ -7,29 +7,35 @@ import { useTranslation } from 'react-i18next';
 import Button from '@/components/common/Button';
 import ButtonSecondary from '@/components/common/Button/ButtonSecondary';
 import RedAlert from '@/assets/icons/svg/RedAlert';
-import BottomSheet, {
-  type AppBottomSheetRef,
-} from '@/components/common/BottomSheet/BottomSheet';
+import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 
 export interface LogoutDialogProps {
-  visible: boolean;
   onClose: () => void;
+  visible: boolean;
   onConfirm: () => void;
 }
 
 export const LogoutDialog: React.FC<LogoutDialogProps> = ({
-  visible,
   onClose,
+  visible,
   onConfirm,
 }) => {
   const { colors } = useTheme();
   const { t } = useTranslation('account');
-  const bottomSheetRef = useRef<AppBottomSheetRef>(null);
+  const bottomSheetRef = useRef<BottomSheetModal>(null);
+
+  useEffect(() => {
+    if (visible) {
+      bottomSheetRef.current?.present();
+    } else {
+      bottomSheetRef.current?.dismiss();
+    }
+  }, [visible]);
 
   return (
     <BottomSheet
       ref={bottomSheetRef}
-      visible={visible}
       enableBackdropClose
       onDismiss={onClose}
     >

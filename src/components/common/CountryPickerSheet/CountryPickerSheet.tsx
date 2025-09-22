@@ -10,6 +10,7 @@ import { Pressable } from 'react-native';
 import {
   BottomSheetTextInput,
   BottomSheetFlatList,
+  type BottomSheetModal,
 } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -18,9 +19,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import { getFontFamily } from '@/components/common/Text/Text';
-import BottomSheet, {
-  type AppBottomSheetRef,
-} from '@/components/common/BottomSheet/BottomSheet';
+import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
 import { COUNTRIES, type Country } from '@/constants/countries';
 import SearchIcon from '@/assets/icons/IconSearch';
 
@@ -45,7 +44,7 @@ const CountryPickerSheet = forwardRef<
     { onSelectCountry, selectedCountry, snapPoints = ['40%'], onDismiss },
     ref,
   ) => {
-    const bottomSheetRef = useRef<AppBottomSheetRef>(null);
+    const bottomSheetRef = useRef<BottomSheetModal>(null);
     const [searchQuery, setSearchQuery] = useState('');
     const { colors } = useTheme();
     const { t } = useTranslation('common');
