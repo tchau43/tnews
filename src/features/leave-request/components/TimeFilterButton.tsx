@@ -107,9 +107,6 @@ const TimeFilterButton = ({
               variant={'primary'}
               text={t('apply')}
               style={{ flex: 1 }}
-              contentStyle={{
-                backgroundColor: colors.primary,
-              }}
               textStyle={{
                 fontSize: FontSize.LARGE,
                 fontWeight: 'semibold',

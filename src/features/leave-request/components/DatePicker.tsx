@@ -48,7 +48,13 @@ export function DatePicker<T extends FieldValues>({
         render={({ field: { value, onChange } }) => (
           <>
             <TouchableOpacity
-              style={[styles.inputContainer, { borderColor: colors.border, backgroundColor: colors.background }]}
+              style={[
+                styles.inputContainer,
+                {
+                  borderColor: colors.border,
+                  backgroundColor: colors.background,
+                },
+              ]}
               onPress={() => setShowPicker(true)}
               activeOpacity={0.7}
             >
@@ -78,7 +84,11 @@ export function DatePicker<T extends FieldValues>({
       />
 
       {error && (
-        <Text fontSize={12} color={colors.error} style={{ marginTop: 4 }}>
+        <Text
+          fontSize={FontSize.SMALL}
+          color={colors.error}
+          style={{ marginTop: 4 }}
+        >
           {error}
         </Text>
       )}

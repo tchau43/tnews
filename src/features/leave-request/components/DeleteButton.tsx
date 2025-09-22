@@ -35,7 +35,7 @@ const DeleteButton = ({ leaveRequestId }: { leaveRequestId: string }) => {
   }, []);
 
   return (
-    <Box>
+    <>
       <Box>
         <TouchableOpacity onPress={() => setConfirmModalVisible(true)}>
           <Box
@@ -125,7 +125,7 @@ const DeleteButton = ({ leaveRequestId }: { leaveRequestId: string }) => {
           </Box>
         </Box>
       </Modal>
-    </Box>
+    </>
   );
 };
 

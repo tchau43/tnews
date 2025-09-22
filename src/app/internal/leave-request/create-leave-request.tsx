@@ -16,14 +16,13 @@ import LeaveTypeSelector from '@/features/leave-request/components/LeaveTypeSele
 import { DatePicker } from '@/features/leave-request/components/DatePicker';
 import { FontSize } from '@/theme/fonts';
 import { useCreateLeaveRequestMutation } from '@/features/leave-request/hooks/useCreateLeaveRequest';
-import {
-  createLeaveRequestSchema,
-} from '@/features/leave-request/types/schema';
+import { createLeaveRequestSchema } from '@/features/leave-request/types/schema';
 import type { CreateLeaveRequestForm } from '@/features/leave-request/types/schema';
 import { ActivityIndicator } from 'react-native';
 import SimpleModal from '@/components/modal/SimpleModal';
 import CheckCircle from '@/assets/icons/svg/CheckCircle';
 import dayjs from 'dayjs';
+import PaidLeaveToggle from '@/features/leave-request/components/PaidLeaveToggle';
 
 const CreateLeaveRequestScreen = () => {
   const router = useRouter();
@@ -129,7 +128,7 @@ const CreateLeaveRequestScreen = () => {
 
                 <LeaveTypeSelector control={control} />
 
-                <Box pb={38}>
+                <Box pb={16}>
                   <Text
                     fontSize={FontSize.MEDIUM}
                     fontWeight='medium'
@@ -155,6 +154,8 @@ const CreateLeaveRequestScreen = () => {
                     />
                   </Box>
                 </Box>
+
+                <PaidLeaveToggle />
               </Box>
             </Box>
 
