@@ -17,24 +17,26 @@ export default function GetStarted() {
 
   const insets = useSafeAreaInsets();
 
-  const bgTransform = useMemo(() => [{ scale: 1.55 }, { translateY: 30 }], []);
+  const bgTransform = useMemo(() => [{ scale: 1.55 }], []);
 
   return (
     <Box
       flex={1}
       bgColor={colors.background}
-      pt={insets.top}
+      // pt={insets.top}
       pb={insets.bottom + 6}
     >
       <ImageBackground
-        accessible={false}
-        importantForAccessibility='no-hide-descendants'
         source={require('../assets/images/get-started.jpg')}
-        style={{
-          flex: 1,
-          transform: bgTransform,
-        }}
+        style={{ flex: 1 }}
         resizeMode='cover'
+        imageStyle={{
+          width: '150%',
+          height: '150%',
+          top: 0,
+          position: 'absolute',
+          left: '-25%', // 👈 dịch sang trái 25% để cân giữa
+        }}
       />
 
       <Box
@@ -56,7 +58,11 @@ export default function GetStarted() {
             {tStarted('title')}
           </Text>
 
-          <Text fontSize={FontSize.MEDIUM} align='center' color={colors.textSecondary}>
+          <Text
+            fontSize={FontSize.MEDIUM}
+            align='center'
+            color={colors.textSecondary}
+          >
             {tStarted('description')}
           </Text>
         </Box>

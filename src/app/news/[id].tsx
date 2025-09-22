@@ -90,7 +90,6 @@ const NewsDetailsContent = ({ id }: Props) => {
   const [currentValue, setCurrentValue] = useState(value);
   const [bg, setBg] = useState<ExploreThemeBg>(backgroundColor);
   const [font, setFont] = useState<FontKey>(fontFamily);
-  const [heartCount, setHeartCount] = useState(764);
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
 
@@ -305,8 +304,6 @@ const NewsDetailsContent = ({ id }: Props) => {
     lastScrollY.current = scrollRef.current;
   };
 
-  const router = useRouter();
-
   const convertApiToUiNews = (apiData: INews[]): UiNews[] => {
     const data = apiData.map(item => ({
       id: item.id,
@@ -320,8 +317,6 @@ const NewsDetailsContent = ({ id }: Props) => {
   };
 
   const upNextData = convertApiToUiNews(recentNews || []);
-
-  console.log('data: ', newsDetailsData?.data);
 
   return (
     <Box flex={1}>
