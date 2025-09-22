@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { TouchableOpacity, BackHandler } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import Animated, {
@@ -13,12 +13,11 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
-import CountryPickerSheet, {
-  type CountryPickerSheetRef,
-} from '@/components/common/CountryPickerSheet/CountryPickerSheet';
+import CountryPickerSheet from '@/components/common/CountryPickerSheet/CountryPickerSheet';
 import type { Control, FieldValues, Path } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import type { Country } from '@/constants/countries';
+import { useBottomSheet } from '@/hooks/useBottomSheet';
 
 export interface PhoneFieldProps<FV extends FieldValues> {
   control: Control<FV>;
@@ -46,17 +45,17 @@ export function PhoneField<FV extends FieldValues>({
   const [showCountryPicker, setShowCountryPicker] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const chevronAnimation = useSharedValue(0);
-  const pickerRef = useRef<CountryPickerSheetRef>(null);
+  const { ref: pickerRef, present, dismiss } = useBottomSheet();
 
   useEffect(() => {
     if (!showCountryPicker) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       setShowCountryPicker(false);
-      pickerRef.current?.close();
+      dismiss();
       return true;
     });
     return () => sub.remove();
-  }, [showCountryPicker]);
+  }, [showCountryPicker, dismiss]);
 
   useEffect(() => {
     chevronAnimation.value = withTiming(showCountryPicker ? 1 : 0, {
@@ -100,7 +99,7 @@ export function PhoneField<FV extends FieldValues>({
           onPress={() => {
             setShowCountryPicker(true);
             setIsFocused(true);
-            pickerRef.current?.present();
+            present();
           }}
           activeOpacity={0.8}
           style={[

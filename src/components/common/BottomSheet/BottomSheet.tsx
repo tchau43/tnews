@@ -1,9 +1,5 @@
 import React, {
   forwardRef,
-  useImperativeHandle,
-  useRef,
-  useCallback,
-  useEffect,
 } from 'react';
 import {
   BottomSheetModal,
@@ -18,14 +14,47 @@ import {
   Extrapolation,
   interpolate,
   useAnimatedProps,
-  useSharedValue,
-  withTiming,
 } from 'react-native-reanimated';
 import Animated from 'react-native-reanimated';
 import { BlurView } from 'expo-blur';
-import { StyleSheet, Pressable, Platform } from 'react-native';
+import { StyleSheet, Platform } from 'react-native';
 
 const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
+
+const BackdropWithBlur = (props: BottomSheetBackdropProps) => {
+  const { dark } = useTheme();
+
+  const animatedProps = useAnimatedProps(() => {
+    const intensity = interpolate(
+      props.animatedIndex.value,
+      [-1, 0],
+      [0, 2],
+      Extrapolation.CLAMP,
+    );
+
+    return {
+      intensity,
+    } as any;
+  });
+
+  return (
+    <>
+      {Platform.OS === 'ios' && (
+        <AnimatedBlurView
+          animatedProps={animatedProps}
+          tint={dark ? 'dark' : 'light'}
+          style={[StyleSheet.absoluteFillObject, props.style]}
+          pointerEvents='none'
+        />
+      )}
+      <BottomSheetBackdrop
+        {...props}
+        appearsOnIndex={0}
+        disappearsOnIndex={-1}
+      />
+    </>
+  );
+};
 
 export interface AppBottomSheetProps
   extends Omit<BottomSheetModalProps, 'children' | 'ref' | 'index'> {
@@ -53,50 +82,8 @@ const BottomSheet = forwardRef<BottomSheetModal, AppBottomSheetProps>(
     },
     ref,
   ) => {
-    const { colors, dark } = useTheme();
+    const { colors } = useTheme();
     const insets = useSafeAreaInsets();
-
-    const CustomBackdrop = useCallback(
-      (props: BottomSheetBackdropProps) => {
-
-        const animatedProps = useAnimatedProps(() => {
-          const intensity = interpolate(
-            props.animatedIndex.value,
-            [-1, 0],
-            [0, 2],
-            Extrapolation.CLAMP,
-          );
-
-          return {
-            intensity,
-          };
-        });
-
-
-        return (
-          <>
-            {Platform.OS === 'ios' && <AnimatedBlurView
-              animatedProps={animatedProps}
-              tint={dark ? 'dark' : 'light'}
-              style={[StyleSheet.absoluteFillObject, props.style]}
-              pointerEvents='none'
-            />}
-            <BottomSheetBackdrop
-              {...props}
-              appearsOnIndex={0}
-              disappearsOnIndex={-1}
-            />
-          </>
-        );
-      },
-      [
-        dark,
-        enableBackdropClose,
-        backdropColor,
-        backdropOpacity,
-        enableBackdropPress,
-      ],
-    );
 
     const calculatedTopInset = topInset !== undefined ? topInset : insets.top;
 
@@ -106,7 +93,7 @@ const BottomSheet = forwardRef<BottomSheetModal, AppBottomSheetProps>(
         index={initialIndex}
         enablePanDownToClose={true}
         enableOverDrag={false}
-        backdropComponent={CustomBackdrop}
+        backdropComponent={BackdropWithBlur}
         backgroundStyle={{
           backgroundColor: colors.card,
           borderRadius: 20,
