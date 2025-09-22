@@ -92,7 +92,7 @@ const IndexScreen = () => {
           overflow='hidden'
           height={scaledHeightDown}
           alignItems='center'
-          paddingTop={parentH / 8}
+          paddingTop={parentH / 7}
           paddingX={16}
           width={Math.min(containerWidth, 365)}
         >
@@ -114,13 +114,13 @@ const IndexScreen = () => {
           >
             <Box alignItems='flex-start'>
               <Box mb={5}>
-                <Text fontSize={12 * scale} color={colors.textSecondary}>
+                <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary}>
                   {t('from')}
                 </Text>
               </Box>
               <Text
-                fontSize={16 * scale}
-                fontWeight='bold'
+                fontSize={FontSize.EXTRA_LARGE}
+                fontWeight='semibold'
                 color={fromHasValue ? colors.text : colors.textSecondary}
               >
                 {fromText}
