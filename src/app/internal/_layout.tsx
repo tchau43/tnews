@@ -13,7 +13,7 @@ export default function InternalLayout() {
       value={colorScheme === 'dark' ? darkThemeInternal : lightThemeInternal}
     >
       <BottomSheetModalProvider>
-        <Stack screenOptions={{ headerShown: false }}></Stack>
+        <Stack screenOptions={{ headerShown: false }} />
       </BottomSheetModalProvider>
     </ThemeProvider>
   );

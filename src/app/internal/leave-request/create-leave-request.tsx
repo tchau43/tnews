@@ -79,7 +79,11 @@ const CreateLeaveRequestScreen = () => {
           <Box flexDirection='row' alignItems='center' mt={8}>
             <GoBackButton onBack={() => router.back()} />
             <Box flex={1} alignItems='center' mr={40}>
-              <Text fontSize={18} fontWeight='semibold' color={colors.text}>
+              <Text
+                fontSize={FontSize.EXTRA_LARGE}
+                fontWeight='semibold'
+                color={colors.text}
+              >
                 {t('createScreen.title')}
               </Text>
             </Box>
@@ -87,15 +91,25 @@ const CreateLeaveRequestScreen = () => {
 
           <Box flex={1}>
             <Box flex={1}>
-              <Box bgColor='#FFF6E0' mt={24} mb={12} p={12} borderRadius={12}>
+              <Box
+                bgColor={colors.bgWarning}
+                mt={24}
+                mb={12}
+                p={12}
+                borderRadius={12}
+              >
                 <Box flexDirection='row' alignItems='center' gap={8}>
                   <Ionicons
                     name='alert-circle-outline'
                     size={20}
-                    color='#966422'
+                    color={colors.iconWarning}
                   />
                   <Box flex={1}>
-                    <Text fontSize={12} color='#966422' fontWeight='light'>
+                    <Text
+                      fontSize={12}
+                      color={colors.iconWarning}
+                      fontWeight='light'
+                    >
                       {t('createScreen.warning')}
                     </Text>
                   </Box>
@@ -165,7 +179,7 @@ const CreateLeaveRequestScreen = () => {
                 isPending ? (
                   <ActivityIndicator
                     size='small'
-                    color={colors.palette.white}
+                    color={colors.text}
                     style={{ marginRight: 8 }}
                   />
                 ) : undefined
@@ -201,20 +215,7 @@ const CreateLeaveRequestScreen = () => {
         onPressSecondaryButton={handleGoBackHome}
         contentText={t('createScreen.successSubmitSubtitle')}
         primaryButtonProps={{}}
-        headerIcon={
-          <Box
-            width={80}
-            height={80}
-            borderRadius={80}
-            alignItems='center'
-            justifyContent='center'
-            borderColor={colors.palette.success[100]}
-            bgColor={colors.palette.success[0]}
-            borderWidth={2}
-          >
-            <CheckCircle />
-          </Box>
-        }
+        headerIcon={<CheckCircle />}
       />
     </>
   );

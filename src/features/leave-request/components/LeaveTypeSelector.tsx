@@ -134,16 +134,15 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
 
                 <Box flexDirection='row' gap={16} mt={24} pb={6}>
                   <Button
-                    variant='text'
+                    variant='secondary'
                     text={t('reset')}
                     style={{
                       flex: 1,
                     }}
                     contentStyle={{
                       borderWidth: 1,
-                      borderColor: colors.palette.orange[1],
+                      borderColor: colors.primary,
                     }}
-                    textStyle={{ color: colors.palette.orange[1] }}
                     onPress={() => {
                       onChange(null);
                       closeSheet();
@@ -154,14 +153,9 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
                     text={t('apply')}
                     rounded
                     style={{ flex: 1 }}
-                    contentStyle={{
-                      backgroundColor: colors.primary,
-                      paddingVertical: 11,
-                    }}
                     textStyle={{
                       fontSize: FontSize.LARGE,
                       fontWeight: 'semibold',
-                      // color: colors.background,
                     }}
                     onPress={() => {
                       onChange(tempValue);

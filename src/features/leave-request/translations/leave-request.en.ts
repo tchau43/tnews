@@ -1,3 +1,5 @@
+import { use } from 'react';
+
 export const leaveRequest = {
   title: 'Request',
   leaveRequest: 'Leave Request',
@@ -48,5 +50,7 @@ export const leaveRequest = {
       reasonRequired: 'Please provide a reason.',
       invalidDateRange: 'End date must be after start date.',
     },
+    usePaidLeave: 'Use Paid Leave Days',
+    paidLeaveRemaining: 'paid leave days remaining',
   },
 };

@@ -36,21 +36,19 @@ const DeleteButton = ({ leaveRequestId }: { leaveRequestId: string }) => {
 
   return (
     <>
-      <Box>
-        <TouchableOpacity onPress={() => setConfirmModalVisible(true)}>
-          <Box
-            border={1}
-            borderColor={colors.palette.neutral[8]}
-            borderRadius={BorderRadius.FULL}
-            backgroundColor={colors.palette.orange[6]}
-            padding={4}
-            alignItems='center'
-            justifyContent='center'
-          >
-            <DeleteIcon />
-          </Box>
-        </TouchableOpacity>
-      </Box>
+      <TouchableOpacity onPress={() => setConfirmModalVisible(true)}>
+        <Box
+          border={1}
+          borderColor={colors.palette.neutral[8]}
+          borderRadius={BorderRadius.FULL}
+          backgroundColor={colors.palette.orange[6]}
+          padding={4}
+          alignItems='center'
+          justifyContent='center'
+        >
+          <DeleteIcon />
+        </Box>
+      </TouchableOpacity>
 
       <Modal
         transparent
