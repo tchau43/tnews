@@ -1,0 +1,36 @@
+import * as React from 'react';
+import Svg, { Rect, Defs, Pattern, Use, Image } from 'react-native-svg';
+const UnactiveTouchID = () => (
+  <Svg
+    width={49}
+    height={49}
+    viewBox="0 0 49 49"
+    fill="none"
+  >
+    <Rect
+      x={0.5}
+      y={0.5}
+      width={48}
+      height={48}
+      fill="url(#pattern0_14770_5296)"
+    />
+    <Defs>
+      <Pattern
+        id="pattern0_14770_5296"
+        patternContentUnits="objectBoundingBox"
+        width={1}
+        height={1}
+      >
+        <Use xlinkHref="#image0_14770_5296" transform="scale(0.0111111)" />
+      </Pattern>
+      <Image
+        id="image0_14770_5296"
+        width={90}
+        height={90}
+        preserveAspectRatio="none"
+        xlinkHref="data:image/png;base64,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"
+      />
+    </Defs>
+  </Svg>
+);
+export default UnactiveTouchID;
