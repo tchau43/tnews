@@ -6,7 +6,6 @@ import RadioButton from '@/components/common/Button/RadioButton';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
-import { BottomSheetBackdrop } from '@gorhom/bottom-sheet';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useTheme } from '@react-navigation/native';
 import type { Control } from 'react-hook-form';
@@ -28,7 +27,7 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
     leaveTypeValue ?? null,
   );
 
-  const LEAVE_TYPE_OPTIONS: LeaveType[] = [
+  const LEAVE_TYPE_OPTIONS: ReadonlyArray<LeaveType> = [
     LeaveType.ALLDAY,
     LeaveType.MORNING,
     LeaveType.AFTERNOON,
@@ -64,6 +63,8 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
         render={({ field: { value, onChange } }) => (
           <>
             <TouchableOpacity
+              accessibilityRole='button'
+              accessibilityLabel={t('createScreen.leaveType')}
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
@@ -73,7 +74,7 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
                 borderWidth: 1,
                 borderRadius: 6,
                 borderColor: colors.border,
-                backgroundColor: '#FFFFFF',
+                backgroundColor: colors.card,
               }}
               onPress={openSheet}
               activeOpacity={0.7}
@@ -93,11 +94,11 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
             <BottomSheet
               ref={bottomSheetRef}
               onDismiss={() => {
-                setTempValue(leaveTypeValue);
+                setTempValue(leaveTypeValue ?? null);
               }}
             >
               <Box
-                backgroundColor='#fff'
+                backgroundColor={colors.card}
                 borderRadius={16}
                 py={12}
                 px={18}

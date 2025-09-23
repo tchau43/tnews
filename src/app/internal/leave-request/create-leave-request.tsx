@@ -17,7 +17,8 @@ import { FontSize } from '@/theme/fonts';
 import { useCreateLeaveRequestMutation } from '@/features/leave-request/hooks/useCreateLeaveRequest';
 import { createLeaveRequestSchema } from '@/features/leave-request/types/schema';
 import type { CreateLeaveRequestForm } from '@/features/leave-request/types/schema';
-import { ActivityIndicator, ScrollView } from 'react-native';
+import { ActivityIndicator } from 'react-native';
+import type { ScrollView } from 'react-native';
 import SimpleModal from '@/components/modal/SimpleModal';
 import CheckCircle from '@/assets/icons/svg/CheckCircle';
 import dayjs from 'dayjs';
@@ -36,7 +37,7 @@ const CreateLeaveRequestScreen = () => {
   const {
     control,
     handleSubmit,
-    formState: { isValid, errors },
+    formState: { isValid },
   } = useForm<CreateLeaveRequestForm>({
     resolver: zodResolver(createLeaveRequestSchema),
     defaultValues: {
@@ -54,15 +55,9 @@ const CreateLeaveRequestScreen = () => {
   const { mutate, isPending } = useCreateLeaveRequestMutation();
 
   const scrollRef = useRef<ScrollView | null>(null);
-  const [containerY, setContainerY] = useState(0);
   const { scrollProps } = useKeyboardAwareScroll({
     bottomOffset: 100,
   });
-
-  const ensureContainerVisible = (extra: number) => {
-    const targetY = Math.max(0, containerY - extra);
-    scrollRef.current?.scrollTo?.({ y: targetY, animated: true });
-  };
 
   const onSubmit = (data: CreateLeaveRequestForm) => {
     mutate(data, {
@@ -78,12 +73,12 @@ const CreateLeaveRequestScreen = () => {
   const handleViewSubmissionHistory = useCallback(() => {
     setShowSuccessModal(false);
     router.replace('/internal/leave-request/leave-request-history');
-  }, []);
+  }, [router]);
 
   const handleGoBackHome = useCallback(() => {
     setShowSuccessModal(false);
     router.replace('/internal/(tabs)');
-  }, []);
+  }, [router]);
 
   return (
     <>
@@ -162,10 +157,7 @@ const CreateLeaveRequestScreen = () => {
 
                 <LeaveTypeSelector control={control} />
 
-                <Box
-                  pb={16}
-                  onLayout={e => setContainerY(e.nativeEvent.layout.y)}
-                >
+                <Box pb={16}>
                   <Text
                     fontSize={FontSize.MEDIUM}
                     fontWeight='medium'
@@ -186,7 +178,6 @@ const CreateLeaveRequestScreen = () => {
                           placeholder={t('createScreen.placeholderReason')}
                           value={value}
                           onChangeText={onChange}
-                          onFocus={() => ensureContainerVisible(120)}
                         />
                       )}
                     />
