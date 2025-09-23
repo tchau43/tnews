@@ -90,7 +90,6 @@ const NewsDetailsContent = ({ id }: Props) => {
   const [currentValue, setCurrentValue] = useState(value);
   const [bg, setBg] = useState<ExploreThemeBg>(backgroundColor);
   const [font, setFont] = useState<FontKey>(fontFamily);
-  const [heartCount, setHeartCount] = useState(764);
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
 
@@ -111,29 +110,7 @@ const NewsDetailsContent = ({ id }: Props) => {
   const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
   const min = 10;
   const max = 20;
-  const upNextMock: UpNextItemType[] = [
-    {
-      id: 'nx-1',
-      title: 'Elon Musk may be on the brink of achieving the impossible: S...',
-      image: require('@/assets/images/upNext1.png'),
-      timeAgo: 1,
-      timeRead: 6,
-    },
-    {
-      id: 'nx-2',
-      title: 'The US now considers these cartels and gangs terrorist gro...',
-      image: require('@/assets/images/upNext2.png'),
-      timeAgo: 11,
-      timeRead: 6,
-    },
-    {
-      id: 'nx-3',
-      title: 'Barcelona player Mapi León denies ‘touching the private pa...',
-      image: require('@/assets/images/upNext3.png'),
-      timeAgo: 23,
-      timeRead: 6,
-    },
-  ];
+
   const { user } = useAuth();
 
   const displaySheetRef = useRef<BottomSheetModal>(null);
@@ -143,8 +120,6 @@ const NewsDetailsContent = ({ id }: Props) => {
     bookmark: false,
     reactCount: 0,
   });
-  // const id = '172220fd-a913-4940-9180-046cec43dc29';
-  // const id = '414e40a2-6154-481a-8ccf-d87ed8a7dfd3';
 
   const dataAddReaction = {
     postId: id,
@@ -161,7 +136,6 @@ const NewsDetailsContent = ({ id }: Props) => {
     userId: user?.id,
   });
   const bookmarkId = newsDetailsData?.data.userBookmark?.id || '';
-  // console.log('🚀 ~ NewsDetailsContent ~ bookmarkId:', bookmarkId);
   useEffect(() => {
     if (newsDetailsData?.data) {
       setSocial({
@@ -330,15 +304,13 @@ const NewsDetailsContent = ({ id }: Props) => {
     lastScrollY.current = scrollRef.current;
   };
 
-  const router = useRouter();
-
   const convertApiToUiNews = (apiData: INews[]): UiNews[] => {
     const data = apiData.map(item => ({
       id: item.id,
       title: item.content,
       image: item.imageUrl,
-      timeAgo: 1, // fix cứng
-      timeRead: 6, // fix cứng
+      timeAgo: 1,
+      timeRead: 6,
     }));
 
     return data.slice(0, 3);
@@ -391,13 +363,15 @@ const NewsDetailsContent = ({ id }: Props) => {
         onScroll={handleScroll}
         scrollEventThrottle={16}
         onMomentumScrollEnd={handleMomentumEnd}
+        keyboardShouldPersistTaps='handled'
+        nestedScrollEnabled={true}
       >
         <Box
           bgColor={colors.backgroundNews}
           w='100%'
           h='100%'
           px={24}
-          py={20}
+          py={12}
           position='relative'
         >
           {/* Content */}
@@ -414,12 +388,11 @@ const NewsDetailsContent = ({ id }: Props) => {
               <Box mb={8}>
                 <Box flexDirection='row' alignItems='center' mb={10}>
                   <Image
-                    source={require('@/assets/images/iconNews.png')}
-                    // source={
-                    //   newsDetailsData?.data?.sourceUrl
-                    //     ? { uri: newsDetailsData.data.sourceUrl }
-                    //     : require('@/assets/images/iconNews.png')
-                    // }
+                    source={
+                      newsDetailsData?.data?.sourceUrl
+                        ? { uri: newsDetailsData.data.sourceUrl }
+                        : require('@/assets/images/iconNews.png')
+                    }
                     style={{
                       width: 24,
                       height: 24,
@@ -456,6 +429,9 @@ const NewsDetailsContent = ({ id }: Props) => {
               contentWidth={width}
               source={{ html: newsDetailsData?.data.content || htmlContent }}
               defaultTextProps={{ selectable: true }}
+              renderersProps={{
+                text: { selectable: true },
+              }}
               tagsStyles={{
                 p: {
                   color: colors.textSecondary,

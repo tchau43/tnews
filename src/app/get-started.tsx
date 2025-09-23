@@ -11,30 +11,24 @@ import { FontSize } from '@/theme/fonts';
 
 export default function GetStarted() {
   const router = useRouter();
-  const { t } = useTranslation('common');
-  const { t: tStarted } = useTranslation('getStarted');
+  const { t } = useTranslation(['common', 'getStarted']);
   const { colors } = useTheme();
 
   const insets = useSafeAreaInsets();
 
-  const bgTransform = useMemo(() => [{ scale: 1.55 }, { translateY: 30 }], []);
-
   return (
-    <Box
-      flex={1}
-      bgColor={colors.background}
-      pt={insets.top}
-      pb={insets.bottom + 6}
-    >
+    <Box flex={1} bgColor={colors.background} pb={insets.bottom + 6}>
       <ImageBackground
-        accessible={false}
-        importantForAccessibility='no-hide-descendants'
         source={require('../assets/images/get-started.jpg')}
-        style={{
-          flex: 1,
-          transform: bgTransform,
-        }}
+        style={{ flex: 1 }}
         resizeMode='cover'
+        imageStyle={{
+          width: '150%',
+          height: '150%',
+          top: 0,
+          position: 'absolute',
+          left: '-25%',
+        }}
       />
 
       <Box
@@ -53,11 +47,15 @@ export default function GetStarted() {
               marginBottom: 16,
             }}
           >
-            {tStarted('title')}
+            {t('getStarted:title')}
           </Text>
 
-          <Text fontSize={FontSize.MEDIUM} align='center' color={colors.textSecondary}>
-            {tStarted('description')}
+          <Text
+            fontSize={FontSize.MEDIUM}
+            align='center'
+            color={colors.textSecondary}
+          >
+            {t('getStarted:description')}
           </Text>
         </Box>
 

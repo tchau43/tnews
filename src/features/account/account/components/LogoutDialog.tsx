@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
@@ -6,47 +6,44 @@ import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Button from '@/components/common/Button';
 import RedAlert from '@/assets/icons/svg/RedAlert';
-import BottomSheet, { type AppBottomSheetRef } from '@/components/common/BottomSheet/BottomSheet';
+import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
 import ButtonSecondary from '@/components/common/Button/ButtonSecondary';
+import { useBottomSheet } from '@/hooks/useBottomSheet';
 
 export interface LogoutDialogProps {
-  visible: boolean;
   onClose: () => void;
+  visible: boolean;
   onConfirm: () => void;
 }
 
 export const LogoutDialog: React.FC<LogoutDialogProps> = ({
-  visible,
   onClose,
+  visible,
   onConfirm,
 }) => {
   const { colors } = useTheme();
   const { t } = useTranslation('account');
-  const bottomSheetRef = useRef<AppBottomSheetRef>(null);
+  const { ref: bottomSheetRef, present, dismiss } = useBottomSheet();
 
   useEffect(() => {
     if (visible) {
-      bottomSheetRef.current?.present();
+      present();
     } else {
-      // Prefer close() for consistency with other components using BottomSheet
-      bottomSheetRef.current?.close();
+      dismiss();
     }
-  }, [visible]);
+  }, [visible, present, dismiss]);
 
   return (
     <BottomSheet
       ref={bottomSheetRef}
       enableBackdropClose
       onDismiss={onClose}
-      // onChange not needed; onDismiss will propagate close
     >
       <Box p={24} w='100%'>
-        {/* Warning Icon */}
         <Box alignItems='center' mb={32}>
           <RedAlert size={76} />
         </Box>
 
-        {/* Title */}
         <Text
           fontSize={24}
           fontWeight='bold'
@@ -59,7 +56,6 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
           {t('logout.title')}
         </Text>
 
-        {/* Message */}
         <Text
           fontSize={FontSize.MEDIUM}
           color={colors.textSecondary}
@@ -72,12 +68,14 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
           {t('logout.message')}
         </Text>
 
-        {/* Action Buttons */}
         <Box flexDirection='row' gap={12}>
           <Box flex={1}>
             <ButtonSecondary
               text={t('logout.confirm')}
-              onPress={onConfirm}
+              onPress={() => {
+                dismiss();
+                onConfirm();
+              }}
               borderColor={colors.error}
               textColor={colors.error}
               contentStyle={{
