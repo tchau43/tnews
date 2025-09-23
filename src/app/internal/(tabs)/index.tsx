@@ -1,12 +1,16 @@
+import BlackLines from '@/assets/svg/BLackLines';
+import Decor from '@/assets/svg/Decor';
 import Bell from '@/assets/svg/homeInternal/Bell';
 import FilterLeft from '@/assets/svg/homeInternal/FilterLeft';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { ChartHome } from '@/features/homeInternal/components/ChartHome';
-import OverviewBottomSheet, {
+import OverviewBottomSheet from '@/features/homeInternal/components/OverviewBottomSheet';
+import type {
   OverviewBottomSheetRef,
 } from '@/features/homeInternal/components/OverviewBottomSheet';
-import WorkHourBottomSheet, {
+import WorkHourBottomSheet from '@/features/homeInternal/components/WorkHourBottomSheet';
+import type {
   WorkHourBottomSheetRef,
 } from '@/features/homeInternal/components/WorkHourBottomSheet';
 import { useZustandHomeInternal } from '@/store/newsDetailZustand';
@@ -70,17 +74,17 @@ const InternalScreen = () => {
                   }}
                 />
                 <Box>
-                  <Text fontWeight='bold' color={'black'} fontSize={18}>
+                  <Text fontWeight='bold' color={'black'} fontSize={FontSize.EXTRA_LARGE}>
                     ThaoMy
                   </Text>
-                  <Text color={'gray'} fontSize={18}>
+                  <Text color={'gray'} fontSize={FontSize.MEDIUM}>
                     #thaomy00
                   </Text>
                 </Box>
               </Box>
               <Box
-                backgroundColor={'#FDF9F8'}
-                borderColor={'gray'}
+                backgroundColor={colors.palette.orange[6]}
+                borderColor={colors.border}
                 borderWidth={1}
                 justifyContent='center'
                 alignItems='center'
@@ -92,7 +96,7 @@ const InternalScreen = () => {
                 <Bell />
                 <Box
                   boxSize={8}
-                  backgroundColor={'#DF1C41'}
+                  backgroundColor={colors.palette.error[100]}
                   borderRadius={50}
                   position={'absolute'}
                   top={17}
@@ -108,7 +112,7 @@ const InternalScreen = () => {
               alignItems={'center'}
             >
               <Box>
-                <Text color={'gray'} fontSize={16}>
+                <Text color={colors.textSecondary} fontSize={FontSize.MEDIUM} fontWeight='semibold'>
                   {t('overview')}
                 </Text>
               </Box>
@@ -118,14 +122,14 @@ const InternalScreen = () => {
                   justifyContent='center'
                   alignItems='center'
                   borderRadius={50}
-                  borderColor={'gray'}
+                  borderColor={colors.border}
                   px={12}
                   py={4}
                   borderWidth={1}
                 >
                   <FilterLeft />
                   <Box mr={8}></Box>
-                  <Text color={'black'} fontSize={FontSize.SMALL}>
+                  <Text fontSize={FontSize.SMALL} fontWeight='semibold'>
                     {getLabelByKey(overViewState)}
                   </Text>
                 </Box>
@@ -145,16 +149,16 @@ const InternalScreen = () => {
                 borderRadius={12}
                 backgroundColor={'#D86024'}
                 gap={14}
-                padding={12}
+                padding={16}
               >
                 <Box flex={1}>
-                  <Text></Text>
+                  <Decor />
                 </Box>
-                <Box flex={1}>
-                  <Text color={'white'} fontSize={18}>
+                <Box flex={1} mb={16}>
+                  <Text color={'white'} fontSize={FontSize.MEDIUM} fontWeight='bold'>
                     {t('workingDays')}
                   </Text>
-                  <Text color={'white'} fontSize={30} fontWeight='bold'>
+                  <Text color={'white'} fontSize={40} fontWeight='bold' style={{ lineHeight: 40 * 1.2 }}>
                     21
                   </Text>
                 </Box>
@@ -182,7 +186,7 @@ const InternalScreen = () => {
                     </Text>
                   </Box>
                   <Box flex={1}>
-                    <Text color={'black'} fontSize={18} fontWeight='bold'>
+                    <Text color={'black'} fontSize={FontSize.MEDIUM} fontWeight='bold'>
                       {t('onTime')}
                     </Text>
                   </Box>
@@ -207,7 +211,7 @@ const InternalScreen = () => {
                           02
                         </Text>
                       </Box>
-                      <Text color={'black'} fontSize={18} fontWeight='bold'>
+                      <Text color={'black'} fontSize={FontSize.MEDIUM} fontWeight='bold'>
                         {t('late')}
                       </Text>
                     </Box>
@@ -222,7 +226,7 @@ const InternalScreen = () => {
                       justifyContent='center'
                       alignItems='center'
                     >
-                      <Text color={'black'} fontWeight='medium' fontSize={12}>
+                      <Text color={'black'} fontSize={FontSize.SMALL}>
                         146 {t('minutes')}
                       </Text>
                     </Box>
@@ -246,10 +250,10 @@ const InternalScreen = () => {
                   justifyContent='center'
                   alignItems='center'
                 >
-                  <Text color={'gray'} fontSize={13} fontWeight='semibold'>
+                  <Text fontSize={FontSize.MEDIUM} >
                     {t('absent')}
                   </Text>
-                  <Text color={'black'} fontSize={20} fontWeight='bold'>
+                  <Text color={'black'} fontSize={FontSize.EXTRA_EXTRA_LARGE} fontWeight='bold'>
                     03
                   </Text>
                 </Box>
@@ -265,10 +269,10 @@ const InternalScreen = () => {
                   justifyContent='center'
                   alignItems='center'
                 >
-                  <Text color={'gray'} fontSize={13} fontWeight='semibold'>
+                  <Text fontSize={FontSize.MEDIUM}>
                     {t('onLeave')}
                   </Text>
-                  <Text color={'black'} fontSize={20} fontWeight='bold'>
+                  <Text color={'black'} fontSize={FontSize.EXTRA_EXTRA_LARGE} fontWeight='bold'>
                     11
                   </Text>
                 </Box>
@@ -284,17 +288,22 @@ const InternalScreen = () => {
                 justifyContent='space-between'
               >
                 <Box justifyContent='center' alignItems='center'>
-                  <Text color={'gray'} fontSize={13} fontWeight='semibold'>
+                  <Text color={colors.textSecondary} fontSize={FontSize.MEDIUM} >
                     {t('overtimeWork')}
                   </Text>
                 </Box>
-                <Box flexDirection='row' justifyContent='space-around'>
-                  <Text color={'black'} fontSize={20} fontWeight='bold'>
+                <Box flexDirection='row' justifyContent='space-around' alignItems='flex-end'>
+                  <Text color={'black'} fontSize={FontSize.EXTRA_EXTRA_LARGE} fontWeight='bold'>
                     21
                   </Text>
-                  <Text color={'gray'} fontSize={13} fontWeight='medium'>
+                <Box >
+                  <Text color={colors.textSecondary} fontSize={FontSize.SMALL }>
                     {t('hours')}
                   </Text>
+                  <Box position='absolute' right={-20} bottom={FontSize.SMALL / 2}>
+                  <BlackLines />
+                  </Box>
+                </Box>
                 </Box>
               </Box>
             </Box>
@@ -311,7 +320,7 @@ const InternalScreen = () => {
               }}
               mb={8}
             >
-              <Text color={'#6B6B6B'}>{t('todayTime')}</Text>
+              <Text color={colors.textSecondary} fontSize={FontSize.MEDIUM} fontWeight='semibold'>{t('todayTime')}</Text>
 
               <Box
                 flex={1}
@@ -320,7 +329,7 @@ const InternalScreen = () => {
                 backgroundColor={'#FAE2CE'}
                 borderRadius={24}
               >
-                <Text color={'black'} fontWeight={'bold'}>
+                <Text fontSize={FontSize.MEDIUM} fontWeight={'bold'}>
                   25 March, 2025
                 </Text>
                 <Box
@@ -334,10 +343,10 @@ const InternalScreen = () => {
                   flexDirection='row'
                 >
                   <Box flex={1} justifyContent='center' alignItems='center'>
-                    <Text color={'white'} fontWeight={'semibold'}>
+                    <Text color={'white'} fontWeight={'semibold'} fontSize={FontSize.MEDIUM}>
                       {t('clockIn')}
                     </Text>
-                    <Text color={'white'} fontWeight={'bold'}>
+                    <Text color={'white'} fontSize={FontSize.LARGE} fontWeight={'bold'}>
                       09:29 AM
                     </Text>
                   </Box>
@@ -347,10 +356,10 @@ const InternalScreen = () => {
                     borderColor={'white'}
                   ></Box>
                   <Box flex={1} justifyContent='center' alignItems='center'>
-                    <Text color={'white'} fontWeight={'semibold'}>
+                    <Text color={'white'} fontWeight={'semibold'} fontSize={FontSize.MEDIUM}>
                       {t('clockOut')}
                     </Text>
-                    <Text color={'white'} fontWeight={'bold'}>
+                    <Text color={'white'} fontSize={FontSize.LARGE} fontWeight={'bold'}>
                       --:-- --
                     </Text>
                   </Box>
@@ -366,7 +375,7 @@ const InternalScreen = () => {
               alignItems={'center'}
             >
               <Box>
-                <Text color={'gray'} fontSize={16}>
+                <Text color={colors.textSecondary} fontSize={FontSize.MEDIUM} fontWeight='semibold'>
                   {t('dailyWorkHours')}
                 </Text>
               </Box>
@@ -376,14 +385,14 @@ const InternalScreen = () => {
                   justifyContent='center'
                   alignItems='center'
                   borderRadius={50}
-                  borderColor={'gray'}
+                  borderColor={colors.border}
                   px={12}
                   py={4}
                   borderWidth={1}
                 >
                   <FilterLeft />
                   <Box mr={8}></Box>
-                  <Text color={'black'} fontSize={FontSize.SMALL}>
+                  <Text fontSize={FontSize.SMALL} fontWeight='semibold'>
                     {getLabelByKey(workHourState)}
                   </Text>
                 </Box>
@@ -407,7 +416,7 @@ const InternalScreen = () => {
                 mr={20}
               >
                 <Box boxSize={8} backgroundColor={'#FCE1CE'} mr={5}></Box>
-                <Text color={colors.text} fontSize={FontSize.SMALL}>
+                <Text color={colors.textSecondary} fontSize={FontSize.SMALL}>
                   {t('standardHours')}
                 </Text>
               </Box>
@@ -417,7 +426,7 @@ const InternalScreen = () => {
                 alignItems='center'
               >
                 <Box boxSize={8} backgroundColor={'#E08050'} mr={5}></Box>
-                <Text color={colors.text} fontSize={FontSize.SMALL}>
+                <Text color={colors.textSecondary} fontSize={FontSize.SMALL}>
                   {t('otTime')}
                 </Text>
               </Box>

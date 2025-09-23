@@ -1,3 +1,4 @@
+import React from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
@@ -19,12 +20,11 @@ export const ChartHome = () => {
     { label: '04/09', value: 8 },
   ];
 
-  // 💡 Hàm chuyển barData thành stackData
   const toStackData = (data: MyItem[]) =>
     data.map(item => {
       const topLabel = () => (
-        <Box marginBottom={-10}>
-          <Text color={colors.text} fontSize={FontSize.SMALL}>
+        <Box marginBottom={-25} alignItems='center'>
+          <Text fontSize={FontSize.SMALL}>
             {item.value}
           </Text>
         </Box>
@@ -58,7 +58,7 @@ export const ChartHome = () => {
         maxValue={10}
         noOfSections={5}
         dashGap={3}
-        showYAxisIndices
+        // showYAxisIndices
         showReferenceLine1
         referenceLine1Position={8}
         referenceLine1Config={{
@@ -66,6 +66,8 @@ export const ChartHome = () => {
           dashWidth: 4,
           dashGap: 0,
         }}
+        xAxisColor={colors.textSecondary}
+        yAxisColor="#E08050"
       />
     </Box>
   );
