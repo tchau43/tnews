@@ -127,10 +127,10 @@ export default function OTRequestItem({
           mb={statusConfig.showBadge ? 16 : 8}
         >
           <Box flex={1} gap={2}>
-            <Box flex={1} flexDirection='row'>
+            <Box flex={1} flexDirection='row' gap={8}>
               <Text
                 fontSize={FontSize.MEDIUM}
-                color={colors.textSecondary}
+                color={colors.palette.neutral[3]}
                 style={{ marginBottom: 2, width: 40 }}
               >
                 {t('from') || 'From'}
@@ -138,16 +138,16 @@ export default function OTRequestItem({
               <Text
                 fontSize={FontSize.MEDIUM}
                 fontWeight='medium'
-                color={colors.textSecondary}
+                color={colors.palette.neutral[2]}
               >
                 {formatDateTime(item.startDateTime) || t('noStartTime', { defaultValue: 'No start time' })}
               </Text>
             </Box>
 
-            <Box flex={1} flexDirection='row'>
+            <Box flex={1} flexDirection='row' gap={8}>
               <Text
                 fontSize={FontSize.MEDIUM}
-                color={colors.textSecondary}
+                color={colors.palette.neutral[3]}
                 style={{ marginBottom: 2, width: 40 }}
               >
                 {t('to') || 'To'}
@@ -155,7 +155,7 @@ export default function OTRequestItem({
               <Text
                 fontSize={FontSize.MEDIUM}
                 fontWeight='medium'
-                color={colors.textSecondary}
+                color={colors.palette.neutral[2]}
               >
                 {formatDateTime(item.endDateTime) || t('noEndTime', { defaultValue: 'No end time' })}
               </Text>
