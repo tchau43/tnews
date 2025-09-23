@@ -104,7 +104,7 @@ export const darkColors: ColorType = {
   palette: colors,
   topicHashTagBg: colors.greyscale[800],
   bgWarning: colors.warning[0],
-  iconWarning: colors.warning[100],
+  iconWarning: colors.warning[200],
 
   card: colors.greyscale[800],
   rankPrimary: colors.greyscale[200],
@@ -169,7 +169,7 @@ export const lightColorsInternal: ColorType = {
   palette: colors,
   topicHashTagBg: colors.greyscale[50],
   bgWarning: colors.warning[0],
-  iconWarning: colors.warning[100],
+  iconWarning: colors.warning[200],
 
   card: colors.greyscale[0],
   rankPrimary: colors.greyscale[200],
@@ -233,7 +233,7 @@ export const darkColorsInternal: ColorType = {
   palette: colors,
   topicHashTagBg: colors.greyscale[800],
   bgWarning: colors.warning[0],
-  iconWarning: colors.warning[100],
+  iconWarning: colors.warning[200],
 
   card: colors.greyscale[800],
   rankPrimary: colors.greyscale[200],
