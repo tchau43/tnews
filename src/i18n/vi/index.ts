@@ -18,6 +18,7 @@ export const vi = {
     appName: 'Teaser News',
     ok: 'OK',
     cancel: 'Hủy',
+    required: 'Trường này là bắt buộc',
     yes: 'Có',
     no: 'Không',
     close: 'Đóng',

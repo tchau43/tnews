@@ -22,6 +22,7 @@ export const en = {
     appName: 'Teaser News',
     ok: 'OK',
     cancel: 'Cancel',
+    required: 'This field is required',
     yes: 'Yes',
     no: 'No',
     close: 'Close',

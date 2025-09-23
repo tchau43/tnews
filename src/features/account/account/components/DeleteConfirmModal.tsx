@@ -9,6 +9,7 @@ import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { Modal, Pressable } from 'react-native';
+import ButtonSecondary from '@/components/common/Button/ButtonSecondary';
 
 const DeleteConfirmModal = ({
   visible,
@@ -71,15 +72,17 @@ const DeleteConfirmModal = ({
                 fontWeight: 'semibold',
                 fontSize: FontSize.LARGE,
               }}
+              contentStyle={{height: 48}}
               onPress={onCancel}
             />
           </Box>
 
           <Box width={'100%'} mt={8}>
-            <Button
-              variant={'tertiary'}
+            <ButtonSecondary
+              borderColor={themeColors.error}
+              textColor={themeColors.error}
               contentStyle={{
-                paddingHorizontal: 11.5,
+                height: 48,
                 backgroundColor: themeColors.background,
                 borderWidth: 1,
                 borderColor: themeColors.error,
