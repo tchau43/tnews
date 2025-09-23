@@ -174,7 +174,7 @@ const HomeScreen = () => {
           data={trendingNews?.slice(0, 3) || []}
           title={t('trendingNews')}
           onPressItem={handleNavigatePostDetail}
-          onPressSeeAll={() => router.push('/news/test')}
+          onPressSeeAll={() => router.push('/news/trending')}
         />
       </ScrollView>
     );
