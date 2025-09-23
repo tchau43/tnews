@@ -3,6 +3,7 @@ export type APIGenericResponseData<T> = {
   message: string;
   data?: T;
   pagination?: Pagination;
+  statusCode?: number
 };
 
 export type APIGenericResponse<T> = {
@@ -34,4 +35,5 @@ export interface SearchParams {
   q?: string;
   sortBy?: string;
   order?: string;
+  source?: string;
 }
