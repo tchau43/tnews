@@ -35,6 +35,8 @@ export const vi = {
     select: 'Chọn',
     follow: 'Theo dõi',
     following: 'Đang theo dõi',
+    noResults: 'Không tìm thấy kết quả',
+    clear: 'Xóa',
   },
   screens: {
     save: 'Đã lưu',
@@ -61,7 +63,8 @@ export const vi = {
   termAndConditions,
   getStarted: {
     title: 'Cập nhật tin tức chỉ với một lần chạm trên nền tảng của chúng tôi.',
-    description: 'Từ khắp nơi trên thế giới, bạn sẽ không bao giờ bỏ lỡ nhiều điều.',
+    description:
+      'Tin tức từ khắp nơi trên thế giới, bạn sẽ không bỏ lỡ điều gì.',
   },
   language: {
     title: 'Ngôn ngữ được đề xuất',

@@ -11,7 +11,7 @@ import { useTheme } from '@react-navigation/native';
 import ToggleSwitch from '@/components/common/Toggle/ToggleButton';
 import { LogoutDialog } from '@/features/account/account/components/LogoutDialog';
 import { useThemeStore } from '@/store/themeStore';
-import { useAuth } from '@/features/auth/hooks/useAuth'; // Import useAuth hook
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import Button from '@/components/common/Button';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -38,7 +38,7 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
   const handleConfirmLogout = useCallback(async () => {
     try {
       setShowLogoutDialog(false);
-      await logout(); 
+      await logout();
       console.log('User logged out successfully');
     } catch (error) {
       console.error('Logout failed:', error);
@@ -51,7 +51,14 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
 
   return (
     <Box flex={1} backgroundColor={colors.surface}>
-      <Box position='absolute' top={height / 2} left={0} right={0} bottom={0} backgroundColor={colors.background} />
+      <Box
+        position='absolute'
+        top={height / 2}
+        left={0}
+        right={0}
+        bottom={0}
+        backgroundColor={colors.background}
+      />
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
         <Box flex={1}>
           {user ? (
@@ -107,11 +114,15 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
                         rightExtra={
                           <ToggleSwitch
                             containerStyle={{ width: 44, height: 24 }}
-                            circleStyle={{ width: 20, height: 20, marginRight: 20 }}
+                            circleStyle={{
+                              width: 20,
+                              height: 20,
+                              marginRight: 20,
+                            }}
                             activeColor={colors.primary}
                             inactiveColor={colors.toggleInactive}
                             value={true}
-                            onToggle={() => { }}
+                            onToggle={() => {}}
                           />
                         }
                       />
@@ -121,11 +132,17 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
                         rightExtra={
                           <ToggleSwitch
                             containerStyle={{ width: 44, height: 24 }}
-                            circleStyle={{ width: 20, height: 20, marginRight: 20 }}
+                            circleStyle={{
+                              width: 20,
+                              height: 20,
+                              marginRight: 20,
+                            }}
                             activeColor={colors.primary}
                             inactiveColor={colors.toggleInactive}
                             value={themeMode === 'dark'}
-                            onToggle={(v: boolean) => setThemeMode(v ? 'dark' : 'light')}
+                            onToggle={(v: boolean) =>
+                              setThemeMode(v ? 'dark' : 'light')
+                            }
                           />
                         }
                       />
@@ -169,14 +186,33 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
             </>
           ) : (
             <>
-              <Box alignItems='center' justifyContent='center' pb={32} px={28} marginTop={Math.max(top, 16)}>
-                <Text fontSize={FontSize.EXTRA_LARGE} fontWeight='bold' align='center'>
+              <Box
+                alignItems='center'
+                justifyContent='center'
+                pb={32}
+                px={28}
+                marginTop={Math.max(top, 16)}
+              >
+                <Text
+                  fontSize={FontSize.EXTRA_LARGE}
+                  fontWeight='bold'
+                  align='center'
+                >
                   {t('signInPrompt.title')}
                 </Text>
-                <Text fontSize={FontSize.SMALL} color={colors.textSecondary} align='center' style={{ marginTop: 8 }}>
+                <Text
+                  fontSize={FontSize.SMALL}
+                  color={colors.textSecondary}
+                  align='center'
+                  style={{ marginTop: 8 }}
+                >
                   {t('signInPrompt.description1')}
                 </Text>
-                <Text fontSize={FontSize.SMALL} color={colors.textSecondary} align='center'>
+                <Text
+                  fontSize={FontSize.SMALL}
+                  color={colors.textSecondary}
+                  align='center'
+                >
                   {t('signInPrompt.description2')}
                 </Text>
                 <Box mt={12} width={'50%'}>
@@ -192,7 +228,7 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
                 borderTopLeftRadius={16}
                 borderTopRightRadius={16}
                 flex={1}
-              // minHeight={height/2}
+                // minHeight={height/2}
               >
                 <Box style={styles.card}>
                   <Box flexDirection='column' gap={20}>
