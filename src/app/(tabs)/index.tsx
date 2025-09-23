@@ -7,7 +7,7 @@ import { TrendingNewsSection } from '@/features/home/component/TrendingNewsSecti
 import { useRecentNews } from '@/features/home/hooks/useRecentNews';
 import { useTrendingNews } from '@/features/home/hooks/useTrendingNews';
 import type { INews } from '@/features/news/types/type';
-import { useFirstPost } from '@/features/post/hooks/useGetPosts';
+import { useFirstPost } from '@/features/post/hooks/useGetFirstPosts';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
@@ -33,18 +33,18 @@ const HomeScreen = () => {
   const [query, setQuery] = useState('');
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  const { 
-    data: recentNews, 
-    isLoading: isLoadingRecentNews, 
-    refetch: refetchRecentNews 
+  const {
+    data: recentNews,
+    isLoading: isLoadingRecentNews,
+    refetch: refetchRecentNews,
   } = useRecentNews();
-  
-  const { 
-    data: trendingNews, 
-    isLoading: isLoadingTrendingNews, 
-    refetch: refetchTrendingNews 
+
+  const {
+    data: trendingNews,
+    isLoading: isLoadingTrendingNews,
+    refetch: refetchTrendingNews,
   } = useTrendingNews();
-  
+
   const {
     data: firstPost,
     isLoading: isLoadingFirstPost,
@@ -67,7 +67,6 @@ const HomeScreen = () => {
     });
   }, [query, router]);
 
-  // bên trong component (đảm bảo đã có const { user } = useAuth();)
   const handleNavigatePostDetail = useCallback(
     (item: INews) => {
       if (!item?.id) return;
@@ -103,6 +102,7 @@ const HomeScreen = () => {
       setIsRefreshing(false);
     }
   }, [refetchFirstPost, refetchRecentNews, refetchTrendingNews]);
+
 
   const renderContent = () => {
     if (isLoading && !isRefreshing) {
