@@ -1,8 +1,5 @@
 import React from 'react';
-import {
-  TouchableOpacity,
-  StyleSheet,
-} from 'react-native';
+import { TouchableOpacity, StyleSheet } from 'react-native';
 import type { StyleProp, ViewStyle, TextStyle } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
@@ -13,7 +10,7 @@ import { useTheme } from '@react-navigation/native';
 export interface RadioButtonProps {
   label: string;
   isSelected: boolean;
-  onPress: () => void;
+  onPress?: () => void;
   style?: StyleProp<ViewStyle>;
   circleStyle?: StyleProp<ViewStyle>;
   labelStyle?: StyleProp<TextStyle>;

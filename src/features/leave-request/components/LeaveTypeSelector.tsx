@@ -15,8 +15,14 @@ import { TouchableOpacity } from 'react-native';
 import { LeaveType } from '../types';
 
 interface LeaveTypeSelectorProps {
-  control: Control<any>;
+  control: Control<{ type: LeaveType | null }>;
 }
+
+const LEAVE_TYPE_OPTIONS: ReadonlyArray<LeaveType> = [
+  LeaveType.ALLDAY,
+  LeaveType.MORNING,
+  LeaveType.AFTERNOON,
+];
 
 const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
   const { colors } = useTheme();
@@ -26,12 +32,6 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
   const [tempValue, setTempValue] = useState<LeaveType | null>(
     leaveTypeValue ?? null,
   );
-
-  const LEAVE_TYPE_OPTIONS: ReadonlyArray<LeaveType> = [
-    LeaveType.ALLDAY,
-    LeaveType.MORNING,
-    LeaveType.AFTERNOON,
-  ];
 
   const openSheet = useCallback(() => bottomSheetRef.current?.present(), []);
   const closeSheet = useCallback(() => {
@@ -102,27 +102,25 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
                 borderRadius={16}
                 py={12}
                 px={18}
-                minWidth={220}
+                width={'100%'}
               >
                 {LEAVE_TYPE_OPTIONS.map(option => (
-                  <TouchableOpacity key={option} activeOpacity={0.7}>
-                    <RadioButton
-                      isSelected={option === tempValue}
-                      label={t(`types.${option}`)}
-                      onPress={() => {
-                        handleChangeTempValue(option);
-                      }}
-                      style={{
-                        paddingVertical: 14,
-                        paddingHorizontal: 8,
-                        borderRadius: 8,
-                        marginBottom: 4,
-                        paddingBottom: 16,
-                        borderBottomWidth: 1,
-                        borderColor: colors.border,
-                      }}
-                    />
-                  </TouchableOpacity>
+                  <RadioButton
+                    key={option}
+                    isSelected={option === tempValue}
+                    label={t(`types.${option}`)}
+                    onPress={() => {
+                      handleChangeTempValue(option);
+                    }}
+                    style={{
+                      paddingVertical: 16,
+                      paddingHorizontal: 8,
+                      borderRadius: 8,
+                      marginBottom: 4,
+                      borderBottomWidth: 1,
+                      borderColor: colors.border,
+                    }}
+                  />
                 ))}
 
                 <Box flexDirection='row' gap={16} mt={24} pb={6}>
@@ -150,6 +148,7 @@ const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
                       fontSize: FontSize.LARGE,
                       fontWeight: 'semibold',
                     }}
+                    disabled={tempValue === value}
                     onPress={() => {
                       onChange(tempValue);
                       closeSheet();
