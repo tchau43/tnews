@@ -5,19 +5,26 @@ import type { Post } from '../types';
 import { postApi } from '../apis/getPost';
 
 export function usePosts(params: SearchParams) {
-  const { source, sortBy = 'createdAt', order = 'DESC', limit = 10 } = params;
+  const {
+    source,
+    q,
+    sortBy = 'createdAt',
+    order = 'DESC',
+    limit = 10,
+  } = params;
 
   const queryKey = useMemo(
     () => [
       'posts',
       {
         source,
+        q,
         sortBy,
         order,
         limit,
       },
     ],
-    [source, sortBy, order, limit],
+    [source, q, sortBy, order, limit],
   );
 
   const query = useInfiniteQuery({
@@ -46,13 +53,14 @@ export function usePosts(params: SearchParams) {
       query.data?.pages
         .flatMap(p => p.data || [])
         .filter(item => {
-          const key = (item as any).id; 
+          const key = (item as any).id;
           if (seen.has(key)) return false;
           seen.add(key);
           return true;
         }) || [];
 
-    const lastPage = query.data?.pages[query.data.pages.length - 1];
+    const pages = query.data?.pages ?? [];
+    const lastPage = pages[pages.length - 1];
 
     return {
       posts,
