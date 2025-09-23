@@ -11,15 +11,15 @@ import { BookmarkCardItem, toBookmarkCardItem } from '@/features/saved/types';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
+  FlatList,
   RefreshControl,
   StyleSheet,
   TextInput,
 } from 'react-native';
-import { FlatList } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const SavedScreen = () => {
@@ -30,7 +30,6 @@ const SavedScreen = () => {
   const { colors } = useTheme();
   const { top } = useSafeAreaInsets();
   const [searchText, setSearchText] = useState('');
-  const inputRef = useRef<TextInput>(null);
 
   useEffect(() => {
     if (!user) {
@@ -73,7 +72,7 @@ const SavedScreen = () => {
     );
   }
 
-  const handleSearch = useCallback(() => {
+  const handleSearch = () => {
     const q = searchText.trim();
 
     if (!q) return;
@@ -84,7 +83,7 @@ const SavedScreen = () => {
         searchText: q,
       },
     });
-  }, [searchText, router]);
+  };
 
   if (isLoading) {
     return (
@@ -127,7 +126,6 @@ const SavedScreen = () => {
             <SearchIcon color={colors.textSecondary} size={18} />
           </Box>
           <TextInput
-            ref={inputRef}
             onChangeText={setSearchText}
             placeholder={t('search')}
             placeholderTextColor={colors.textSecondary}

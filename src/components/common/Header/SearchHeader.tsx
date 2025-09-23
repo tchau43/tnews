@@ -3,11 +3,11 @@ import { TextInput, StyleSheet } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Box } from '@/components/common/Layout/Box';
 import { BackButton } from '../Button/BackButton';
-import SearchIcon from '@/assets/icons/IconSearch';
 import { BorderRadius } from '@/theme/borderRadius';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FontSize } from '@/theme/fonts';
 import { useTranslation } from 'react-i18next';
+import SearchIcon from '@/assets/icons/svg/SearchIcon';
 
 interface SearchHeaderProps {
   inputSearchText: string;

@@ -1,4 +1,4 @@
-import React, { useCallback, useTransition } from 'react';
+import React, { useCallback } from 'react';
 import { Box } from '@/components/common/Layout/Box';
 import NewsCard from '@/features/explore/components/NewsCard';
 import { useSearchNewsMutation } from '@/features/explore/hooks/useSearchNewsMutation';
@@ -24,12 +24,13 @@ const SearchNewsScreen = () => {
 
   const handleSearch = useCallback(() => {
     const q = inputSearchText?.toLocaleLowerCase().trim();
+    if (!q) return;
     setSearchText(q);
     mutate({ q });
-  }, [inputSearchText, searchText]);
+  }, [inputSearchText, mutate]);
 
   const filteredNews = (searchedNews ?? []).filter(item =>
-    bookmarkData?.data.some(saved => saved.post.id === item.id),
+    (bookmarkData?.data ?? []).some(saved => saved.post.id === item.id),
   );
 
   useEffect(() => {
@@ -41,7 +42,7 @@ const SearchNewsScreen = () => {
   }, [initSearchText, mutate]);
 
   return (
-    <Box flex={1} bgColor={colors.surface} pt={insets.top}>
+    <Box flex={1} bgColor={colors.surface}>
       <Box flex={1} px={24} paddingTop={10}>
         <SearchHeader
           inputSearchText={inputSearchText}
