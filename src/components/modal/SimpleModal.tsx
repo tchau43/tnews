@@ -1,11 +1,6 @@
 import React from 'react';
-import {
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  useWindowDimensions,
-} from 'react-native';
-import type { ViewStyle } from 'react-native';
+import { TouchableOpacity, useWindowDimensions, StyleSheet } from 'react-native';
+import type { ViewStyle, StyleProp } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import type { ButtonProps } from '../common/Button';
@@ -15,8 +10,7 @@ import type { ButtonVariant } from '../common/Button/types';
 import Button from '../common/Button';
 import { useTheme } from '@react-navigation/native';
 import { FontSize } from '@/theme/fonts';
-import { BlurView } from 'expo-blur';
-import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import CenteredModal from './CenteredModal';
 
 export interface SimpleButtonModalProps {
   header?: string;
@@ -26,17 +20,18 @@ export interface SimpleButtonModalProps {
   buttonText: string;
   buttonVariant?: ButtonVariant;
   secondButtonVariant?: ButtonVariant;
+  secondaryButtonVariant?: ButtonVariant;
   contentText?: string;
   contentComponent?: React.ReactNode;
   secondaryButtonText?: string;
   onPressSecondaryButton?: () => void;
   showCloseButton?: boolean;
   loading?: boolean;
-  modalStyle?: ViewStyle;
-  cardStyle?: ViewStyle;
-  headerStyle?: ViewStyle;
-  bodyStyle?: ViewStyle;
-  footerStyle?: ViewStyle;
+  modalStyle?: StyleProp<ViewStyle>;
+  cardStyle?: StyleProp<ViewStyle>;
+  headerStyle?: StyleProp<ViewStyle>;
+  bodyStyle?: StyleProp<ViewStyle>;
+  footerStyle?: StyleProp<ViewStyle>;
   primaryButtonProps?: Partial<ButtonProps>;
   secondaryButtonProps?: Partial<ButtonProps>;
   headerIcon?: React.ReactNode;
@@ -61,115 +56,96 @@ export default function SimpleModal({
   bodyStyle,
   footerStyle,
   secondButtonVariant = 'text',
+  secondaryButtonVariant,
   primaryButtonProps,
   secondaryButtonProps,
   headerIcon,
 }: SimpleButtonModalProps) {
-  const { width } = useWindowDimensions();
+  const effectiveSecondaryVariant = secondaryButtonVariant ?? secondButtonVariant ?? 'text';
+  const { width, height } = useWindowDimensions();
   const { colors } = useTheme();
 
   const isWideScreen = width > BREAKPOINTS.MD;
   const modalWidth = isWideScreen ? Math.min(500, width - 48) : width - 48;
-  const modalMaxHeight = isWideScreen ? '80%' : undefined;
-
-  // Animated backdrop: dim + blur
-  const progress = useSharedValue(0);
-  React.useEffect(() => {
-    progress.value = withTiming(visible ? 1 : 0, { duration: 220 });
-  }, [visible]);
-
-  const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
-  const animatedBlurProps = useAnimatedProps(() => ({
-    intensity: 3 * progress.value,
-  }));
-
-  const animatedBackdropStyle = useAnimatedStyle(() => ({
-    backgroundColor: `rgba(0,0,0,${0.39 * progress.value})`,
-  }));
+  const modalMaxHeight = isWideScreen ? Math.floor(height * 0.8) : undefined;
 
   return (
-    <Modal
+    <CenteredModal
       visible={visible}
-      transparent
-      animationType='fade'
-      onRequestClose={handleClose}
+      onClose={handleClose}
+      dismissOnBackdropPress={true}
+      containerStyle={modalStyle}
+      contentStyle={[
+        {
+          width: modalWidth,
+          maxWidth: 500,
+          maxHeight: modalMaxHeight,
+          padding: 20,
+        },
+        cardStyle,
+      ]}
     >
-      <Animated.View
-        style={[styles.modalOverlay, animatedBackdropStyle, styles.modalContainer, modalStyle]}
-      >
-        <AnimatedBlurView
-          animatedProps={animatedBlurProps}
-          style={StyleSheet.absoluteFill}
-          pointerEvents='none'
-        />
-        <Box
-          width={modalWidth}
-          maxWidth={500}
-          backgroundColor={colors.background}
-          borderRadius={12}
-          p={20}
-          alignItems='center'
-          style={[{ maxHeight: modalMaxHeight }, cardStyle]}
-        >
-          {showCloseButton && (
-            <TouchableOpacity
-              style={styles.closeButton}
-              onPress={handleClose}
-              hitSlop={10}
-            >
-              <ButtonX size={20} />
-            </TouchableOpacity>
-          )}
+      <Box alignItems='center'>
+        {showCloseButton && (
+          <TouchableOpacity
+            accessibilityRole='button'
+            accessibilityLabel='Close'
+            style={styles.closeButton}
+            onPress={handleClose}
+            hitSlop={10}
+          >
+            <ButtonX size={20} />
+          </TouchableOpacity>
+        )}
 
+        {headerIcon ? (
           <Box alignItems='center' mb={24} style={headerStyle}>
             {headerIcon}
           </Box>
+        ) : null}
+        {header && (
           <Box alignItems='center' mb={12}>
             <Text fontSize={FontSize.EXTRA_LARGE} fontWeight='bold' style={{ textAlign: 'center' }}>
               {header}
             </Text>
           </Box>
+        )}
 
-          <Box alignItems='center' mb={24} style={bodyStyle}>
-            {contentComponent || <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary} style={{ textAlign: 'center' }}>{contentText}</Text>}
-          </Box>
-
-          <Box gap={8} width='100%' style={footerStyle}>
-            <Button
-              text={buttonText}
-              variant={buttonVariant}
-              onPress={handlePressButton}
-              loading={loading}
-              contentStyle={{ height: 40 }}
-              textStyle={{ fontSize: FontSize.MEDIUM, fontWeight: 'semibold' }}
-              {...primaryButtonProps}
-            />
-            {secondaryButtonText && onPressSecondaryButton && (
-              <Button
-                text={secondaryButtonText}
-                variant={secondButtonVariant}
-                onPress={onPressSecondaryButton}
-                contentStyle={{ height: 40 }}
-                {...secondaryButtonProps}
-                textStyle={{ color: colors.text, fontSize: FontSize.MEDIUM, fontWeight: 'semibold' }}
-              />
-            )}
-          </Box>
+        <Box alignItems='center' mb={24} style={bodyStyle}>
+          {contentComponent ?? (contentText ? (
+            <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary} style={{ textAlign: 'center' }}>
+              {contentText}
+            </Text>
+          ) : null)}
         </Box>
-      </Animated.View>
-    </Modal>
+
+        <Box gap={8} width='100%' style={footerStyle}>
+          <Button
+            text={buttonText}
+            variant={buttonVariant}
+            onPress={handlePressButton}
+            loading={loading}
+            contentStyle={[{ height: 40 }, primaryButtonProps?.contentStyle]}
+            textStyle={[{ fontSize: FontSize.MEDIUM, fontWeight: 'semibold' }, primaryButtonProps?.textStyle]}
+            {...primaryButtonProps}
+          />
+          {secondaryButtonText && onPressSecondaryButton && (
+            <Button
+              text={secondaryButtonText}
+              variant={effectiveSecondaryVariant}
+              onPress={onPressSecondaryButton}
+              contentStyle={[{ height: 40 }, secondaryButtonProps?.contentStyle]}
+              textStyle={[{ fontSize: FontSize.MEDIUM, fontWeight: 'semibold' }, secondaryButtonProps?.textStyle]}
+              {...secondaryButtonProps}
+            />
+          )}
+        </Box>
+      </Box>
+    </CenteredModal>
   );
 }
 
 const styles = StyleSheet.create({
-  modalContainer: {
-    padding: 24,
-  },
-  modalOverlay: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   closeButton: {
     position: 'absolute',
     top: 14,

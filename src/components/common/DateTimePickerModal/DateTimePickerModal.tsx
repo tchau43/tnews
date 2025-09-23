@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@react-navigation/native';
 import DatePicker from 'react-native-date-picker';
@@ -10,7 +10,7 @@ import { FontSize } from '@/theme/fonts';
 export interface DateTimePickerModalProps {
   visible: boolean;
   onClose: () => void;
-  onConfirm: (dateTime: Date) => void;
+  onConfirm: (dateTime: Date) => void | Promise<void>;
   initialDateTime?: Date;
   maxDate?: Date;
   minDate?: Date;
@@ -31,19 +31,28 @@ export function DateTimePickerModal({
   const { t, i18n } = useTranslation('common');
   const { colors } = useTheme();
   const [tempDate, setTempDate] = useState<Date>(initialDateTime || new Date());
+  const [submitting, setSubmitting] = useState(false);
+  const locale = useMemo(() => (i18n.language ?? 'en').replace(/_/g, '-'), [i18n.language]);
 
   useEffect(() => {
     if (visible) {
-      setTempDate(initialDateTime || new Date());
+      const base = initialDateTime ?? new Date();
+      const clamped =
+        (minDate && base < minDate) ? minDate :
+        (maxDate && base > maxDate) ? maxDate :
+        base;
+      setTempDate(clamped);
     }
-  }, [visible, initialDateTime]);
+  }, [visible, initialDateTime, minDate, maxDate]);
 
-  const handleOk = () => {
-    const maybePromise = onConfirm(tempDate);
-    if (autoCloseOnConfirm) {
-      Promise.resolve(maybePromise).finally(() => {
-        onClose();
-      });
+  const handleOk = async () => {
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      await onConfirm(tempDate);
+      if (autoCloseOnConfirm) onClose();
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -56,7 +65,7 @@ export function DateTimePickerModal({
           maximumDate={maxDate}
           minimumDate={minDate}
           mode={mode}
-          locale={i18n.language}
+          locale={locale}
           is24hourSource="locale"
           style={{ alignSelf: 'center' }}
         />
@@ -67,6 +76,7 @@ export function DateTimePickerModal({
             text={t('cancel')}
             contentStyle={{ minWidth: 80 }}
             textStyle={{ fontSize: FontSize.EXTRA_LARGE, fontWeight: 'bold' }}
+            disabled={submitting}
             onPress={onClose}
           />
           <Button
@@ -74,6 +84,7 @@ export function DateTimePickerModal({
             text={t('ok')}
             contentStyle={{ minWidth: 80 }}
             textStyle={{ fontSize: FontSize.EXTRA_LARGE, fontWeight: 'bold' }}
+            disabled={submitting}
             onPress={handleOk}
           />
         </Box>

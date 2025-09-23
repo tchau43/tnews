@@ -7,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 import Button from '@/components/common/Button';
 import RedAlert from '@/assets/icons/svg/RedAlert';
 import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
-import ButtonSecondary from '@/components/common/Button/ButtonSecondary';
 import { useBottomSheet } from '@/hooks/useBottomSheet';
 
 export interface LogoutDialogProps {
@@ -70,21 +69,25 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
 
         <Box flexDirection='row' gap={12}>
           <Box flex={1}>
-            <ButtonSecondary
+            <Button
               text={t('logout.confirm')}
+              variant='tertiary-outline'
               onPress={() => {
                 dismiss();
                 onConfirm();
               }}
-              borderColor={colors.error}
-              textColor={colors.error}
               contentStyle={{
-                height: 48,
+                borderWidth: 1,
+                borderColor: colors.error,
+                paddingVertical: 12,
               }}
               textStyle={{
+                color: colors.error,
                 fontWeight: 'bold',
                 fontSize: FontSize.LARGE,
               }}
+              outlineBaseColor={colors.error}
+              outlineAlpha={0.2}
             />
           </Box>
 
@@ -95,7 +98,7 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
               onPress={onClose}
               contentStyle={{
                 backgroundColor: colors.primary,
-                height: 48,
+                paddingVertical: 12,
               }}
               textStyle={{
                 color: colors.background,

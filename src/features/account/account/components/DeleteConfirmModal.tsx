@@ -9,7 +9,6 @@ import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { Modal, Pressable } from 'react-native';
-import ButtonSecondary from '@/components/common/Button/ButtonSecondary';
 
 const DeleteConfirmModal = ({
   visible,
@@ -22,6 +21,10 @@ const DeleteConfirmModal = ({
 }) => {
   const { t } = useTranslation('account');
   const { colors: themeColors } = useTheme();
+  const errorColor =
+    typeof (themeColors as any)?.error === 'string'
+      ? ((themeColors as any).error as string)
+      : undefined;
 
   return (
     <Modal
@@ -72,28 +75,20 @@ const DeleteConfirmModal = ({
                 fontWeight: 'semibold',
                 fontSize: FontSize.LARGE,
               }}
-              contentStyle={{height: 48}}
+              contentStyle={{ minHeight: 48 }}
               onPress={onCancel}
             />
           </Box>
 
           <Box width={'100%'} mt={8}>
-            <ButtonSecondary
-              borderColor={themeColors.error}
-              textColor={themeColors.error}
-              contentStyle={{
-                height: 48,
-                backgroundColor: themeColors.background,
-                borderWidth: 1,
-                borderColor: themeColors.error,
-              }}
-              textStyle={{
-                color: themeColors.error,
-                fontWeight: 'semibold',
-                fontSize: FontSize.LARGE,
-              }}
+          <Button
+              variant='tertiary-outline'
+              contentStyle={{ minHeight: 48, borderColor: errorColor, borderWidth: 1 }}
+              textStyle={{ fontWeight: 'semibold', fontSize: FontSize.LARGE, color: errorColor }}
               text={t('deleteAccount.confirmDelete')}
               onPress={onDelete}
+              outlineBaseColor={errorColor}
+              outlineAlpha={0.2}
             />
           </Box>
         </Box>
