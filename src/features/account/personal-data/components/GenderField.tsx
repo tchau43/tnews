@@ -7,19 +7,31 @@ import { FontSize } from '@/theme/fonts';
 import ChevronDown from '@/assets/icons/svg/ChevronDown';
 import { useTranslation } from 'react-i18next';
 import { Gender } from '../types/gender';
-import BottomSheet, {
-  type AppBottomSheetRef,
-} from '@/components/common/BottomSheet/BottomSheet';
+import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
+import { useBottomSheet } from '@/hooks/useBottomSheet';
 
 export interface GenderFieldProps {
   value?: Gender;
   onChange: (val: Gender) => void;
+  visible?: boolean;
+  onVisibleChange?: (next: boolean) => void;
 }
 
-export function GenderField({ value, onChange }: GenderFieldProps) {
+export function GenderField({
+  value,
+  onChange,
+  visible,
+  onVisibleChange,
+}: GenderFieldProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
-  const sheetRef = React.useRef<AppBottomSheetRef>(null);
+  const { ref: sheetRef, present, dismiss } = useBottomSheet();
+
+  React.useEffect(() => {
+    if (visible === undefined) return;
+    if (visible) present();
+    else dismiss();
+  }, [visible, present, dismiss]);
 
   return (
     <Box gap={6} mb={12}>
@@ -29,13 +41,13 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
       <TouchableOpacity
         accessibilityRole='button'
         accessibilityLabel={t('labels.selectGender')}
-        accessibilityHint={t('labels.gender')}
+        accessibilityState={{ expanded: visible === true }}
         onPress={() => {
-          if (__DEV__) {
-            // eslint-disable-next-line no-console
-            console.log('[GenderField] open pressed. hasRef =', !!sheetRef.current);
+          if (visible === undefined) {
+            present();
+          } else {
+            onVisibleChange?.(true);
           }
-          sheetRef.current?.present();
         }}
       >
         <Box
@@ -61,13 +73,9 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
 
       <BottomSheet
         ref={sheetRef}
-        // initialIndex={-1}
         enableBackdropClose={true}
-        onChange={index => {
-          if (__DEV__) {
-            // eslint-disable-next-line no-console
-            console.log('[GenderField] BottomSheet onChange index =', index);
-          }
+        onDismiss={() => {
+          if (visible !== undefined) onVisibleChange?.(false);
         }}
       >
         <Box px={16} pt={8} pb={12}>
@@ -87,7 +95,11 @@ export function GenderField({ value, onChange }: GenderFieldProps) {
                 accessibilityState={{ selected: value === option }}
                 onPress={() => {
                   onChange(option);
-                  sheetRef.current?.close();
+                  if (visible === undefined) {
+                    dismiss();
+                  } else {
+                    onVisibleChange?.(false);
+                  }
                 }}
                 style={{ paddingVertical: 16 }}
               >
