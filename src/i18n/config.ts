@@ -45,6 +45,7 @@ export const initI18n = () => {
       'publishers',
       'publisherDetail',
       'post',
+      'homeinternal',
     ],
   });
 };

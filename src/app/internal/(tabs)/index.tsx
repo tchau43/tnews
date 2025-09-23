@@ -9,25 +9,44 @@ import OverviewBottomSheet, {
 import WorkHourBottomSheet, {
   WorkHourBottomSheetRef,
 } from '@/features/homeInternal/components/WorkHourBottomSheet';
+import { useZustandHomeInternal } from '@/store/newsDetailZustand';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import dayjs from 'dayjs';
-import React, { useMemo, useRef } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, ScrollView, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
 type Props = {
   overView: boolean;
   workHour: boolean;
 };
 
 const InternalScreen = () => {
+  const { t } = useTranslation('homeinternal');
   const { colors } = useTheme();
   const dateStr = useMemo(() => dayjs().format('DD MMMM, YYYY'), []);
   const { top } = useSafeAreaInsets();
 
   const workHourRef = useRef<WorkHourBottomSheetRef>(null);
   const overviewRef = useRef<OverviewBottomSheetRef>(null);
+  const { overViewState, workHourState } = useZustandHomeInternal();
+  const [overView, setOverView] = useState<'thismonth' | 'lastmonth'>(
+    overViewState,
+  );
+  const [workHour, setWorkHour] = useState<
+    'last7days' | 'thismonth' | 'lastmonth'
+  >(workHourState);
+  const options = [
+    { key: 'last7days', label: 'Last 7 days' },
+    { key: 'thismonth', label: 'This month' },
+    { key: 'lastmonth', label: 'Last month' },
+  ];
+
+  const getLabelByKey = (key: string) => {
+    const found = options.find(item => item.key === key);
+    return found ? found.label : key; // nếu không tìm thấy thì trả về key
+  };
 
   return (
     <>
@@ -90,7 +109,7 @@ const InternalScreen = () => {
             >
               <Box>
                 <Text color={'gray'} fontSize={16}>
-                  Overview
+                  {t('overview')}
                 </Text>
               </Box>
               <TouchableOpacity onPress={() => overviewRef.current?.present()}>
@@ -107,7 +126,7 @@ const InternalScreen = () => {
                   <FilterLeft />
                   <Box mr={8}></Box>
                   <Text color={'black'} fontSize={FontSize.SMALL}>
-                    This month
+                    {getLabelByKey(overViewState)}
                   </Text>
                 </Box>
               </TouchableOpacity>
@@ -133,7 +152,7 @@ const InternalScreen = () => {
                 </Box>
                 <Box flex={1}>
                   <Text color={'white'} fontSize={18}>
-                    Working days
+                    {t('workingDays')}
                   </Text>
                   <Text color={'white'} fontSize={30} fontWeight='bold'>
                     21
@@ -164,7 +183,7 @@ const InternalScreen = () => {
                   </Box>
                   <Box flex={1}>
                     <Text color={'black'} fontSize={18} fontWeight='bold'>
-                      On time
+                      {t('onTime')}
                     </Text>
                   </Box>
                 </Box>
@@ -189,7 +208,7 @@ const InternalScreen = () => {
                         </Text>
                       </Box>
                       <Text color={'black'} fontSize={18} fontWeight='bold'>
-                        Late
+                        {t('late')}
                       </Text>
                     </Box>
                   </Box>
@@ -204,7 +223,7 @@ const InternalScreen = () => {
                       alignItems='center'
                     >
                       <Text color={'black'} fontWeight='medium' fontSize={12}>
-                        146 mins
+                        146 {t('minutes')}
                       </Text>
                     </Box>
                   </Box>
@@ -228,7 +247,7 @@ const InternalScreen = () => {
                   alignItems='center'
                 >
                   <Text color={'gray'} fontSize={13} fontWeight='semibold'>
-                    Absent
+                    {t('absent')}
                   </Text>
                   <Text color={'black'} fontSize={20} fontWeight='bold'>
                     03
@@ -247,7 +266,7 @@ const InternalScreen = () => {
                   alignItems='center'
                 >
                   <Text color={'gray'} fontSize={13} fontWeight='semibold'>
-                    On leave
+                    {t('onLeave')}
                   </Text>
                   <Text color={'black'} fontSize={20} fontWeight='bold'>
                     11
@@ -266,7 +285,7 @@ const InternalScreen = () => {
               >
                 <Box justifyContent='center' alignItems='center'>
                   <Text color={'gray'} fontSize={13} fontWeight='semibold'>
-                    Overtime work
+                    {t('overtimeWork')}
                   </Text>
                 </Box>
                 <Box flexDirection='row' justifyContent='space-around'>
@@ -274,7 +293,7 @@ const InternalScreen = () => {
                     21
                   </Text>
                   <Text color={'gray'} fontSize={13} fontWeight='medium'>
-                    hours
+                    {t('hours')}
                   </Text>
                 </Box>
               </Box>
@@ -292,7 +311,7 @@ const InternalScreen = () => {
               }}
               mb={8}
             >
-              <Text color={'#6B6B6B'}>Today time</Text>
+              <Text color={'#6B6B6B'}>{t('todayTime')}</Text>
 
               <Box
                 flex={1}
@@ -316,7 +335,7 @@ const InternalScreen = () => {
                 >
                   <Box flex={1} justifyContent='center' alignItems='center'>
                     <Text color={'white'} fontWeight={'semibold'}>
-                      Clock in
+                      {t('clockIn')}
                     </Text>
                     <Text color={'white'} fontWeight={'bold'}>
                       09:29 AM
@@ -329,7 +348,7 @@ const InternalScreen = () => {
                   ></Box>
                   <Box flex={1} justifyContent='center' alignItems='center'>
                     <Text color={'white'} fontWeight={'semibold'}>
-                      Clock out
+                      {t('clockOut')}
                     </Text>
                     <Text color={'white'} fontWeight={'bold'}>
                       --:-- --
@@ -348,7 +367,7 @@ const InternalScreen = () => {
             >
               <Box>
                 <Text color={'gray'} fontSize={16}>
-                  Daily Work Hours
+                  {t('dailyWorkHours')}
                 </Text>
               </Box>
               <TouchableOpacity onPress={() => workHourRef.current?.present()}>
@@ -365,7 +384,7 @@ const InternalScreen = () => {
                   <FilterLeft />
                   <Box mr={8}></Box>
                   <Text color={'black'} fontSize={FontSize.SMALL}>
-                    Last 7 days
+                    {getLabelByKey(workHourState)}
                   </Text>
                 </Box>
               </TouchableOpacity>
@@ -389,7 +408,7 @@ const InternalScreen = () => {
               >
                 <Box boxSize={8} backgroundColor={'#FCE1CE'} mr={5}></Box>
                 <Text color={colors.text} fontSize={FontSize.SMALL}>
-                  Standard Hours
+                  {t('standardHours')}
                 </Text>
               </Box>
               <Box
@@ -399,7 +418,7 @@ const InternalScreen = () => {
               >
                 <Box boxSize={8} backgroundColor={'#E08050'} mr={5}></Box>
                 <Text color={colors.text} fontSize={FontSize.SMALL}>
-                  OT Time
+                  {t('otTime')}
                 </Text>
               </Box>
             </Box>
@@ -408,13 +427,13 @@ const InternalScreen = () => {
       </ScrollView>
       <OverviewBottomSheet
         ref={overviewRef}
-        value='thismonth'
+        value={overView}
         onApply={v => {}}
       />
 
       <WorkHourBottomSheet
         ref={workHourRef}
-        value='last7days'
+        value={workHour}
         onApply={v => {
           /* set state biểu đồ */
         }}

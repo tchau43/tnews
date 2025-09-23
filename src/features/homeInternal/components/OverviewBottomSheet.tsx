@@ -4,6 +4,8 @@ import BottomSheet, {
 } from '@/components/common/BottomSheet/BottomSheet';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import type { OverviewKey } from '@/store/newsDetailZustand';
+import { useZustandHomeInternal } from '@/store/newsDetailZustand';
 import { useTheme } from '@react-navigation/native';
 import React, {
   forwardRef,
@@ -12,9 +14,6 @@ import React, {
   useState,
 } from 'react';
 import { Pressable } from 'react-native';
-
-type OverviewKey = 'last7days' | 'thismonth' | 'lastmonth';
-
 export interface OverviewBottomSheetRef extends AppBottomSheetRef {}
 export interface OverviewBottomSheetProps {
   value?: OverviewKey;
@@ -29,7 +28,7 @@ const OverviewBottomSheet = forwardRef<
   const sheetRef = useRef<AppBottomSheetRef>(null);
   const { colors } = useTheme();
   const [selected, setSelected] = useState<OverviewKey>(value);
-
+  const { overViewState, setOverviewState } = useZustandHomeInternal();
   useImperativeHandle(ref, () => ({
     present: () => sheetRef.current?.present(),
     dismiss: () => sheetRef.current?.dismiss(),
@@ -42,18 +41,30 @@ const OverviewBottomSheet = forwardRef<
   ];
 
   const handleReset = () => {
-    setSelected('thismonth');
+    setOverviewState('thismonth');
     onReset?.();
     sheetRef.current?.dismiss();
   };
 
   const handleApply = () => {
     onApply?.(selected);
+    setOverviewState(selected);
     sheetRef.current?.dismiss();
   };
 
+  const handleDismiss = () => {
+    setOverviewState(overViewState);
+    setSelected(overViewState);
+  };
+  console.log(overViewState);
+  console.log(selected);
   return (
-    <BottomSheet ref={sheetRef} initialIndex={0} contentMode='view'>
+    <BottomSheet
+      ref={sheetRef}
+      initialIndex={0}
+      contentMode='view'
+      onDismiss={handleDismiss}
+    >
       <Box px={20} pt={8} pb={16}>
         {items.map((opt, idx) => (
           <Box key={opt.key} mb={idx < items.length - 1 ? 12 : 0}>

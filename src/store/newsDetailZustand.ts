@@ -2,8 +2,9 @@
 import type { FontKey } from '@/types/fonts';
 import { create } from 'zustand';
 import { ExploreThemeBg, ExploreThemeColor } from '../features/news/types/type';
-
-interface NewsDetailState {
+export type OverviewKey = 'thismonth' | 'lastmonth';
+export type WorkhourKey = 'last7days' | 'thismonth' | 'lastmonth';
+export type NewsDetailState = {
   fontScale: number;
   setFontScale: (scale: number) => void;
   fontFamily: FontKey;
@@ -16,7 +17,15 @@ interface NewsDetailState {
   setOveride: (overide: boolean) => void;
   // Reset về mặc định
   reset: () => void;
-}
+};
+
+export type HomeInternalState = {
+  overViewState: OverviewKey;
+  setOverviewState: (state: OverviewKey) => void;
+  workHourState: WorkhourKey;
+  setWorkHourState: (state: WorkhourKey) => void;
+  reset: () => void;
+};
 
 export const useNewsDetailZustand = create<NewsDetailState>(set => ({
   fontScale: 1,
@@ -35,5 +44,17 @@ export const useNewsDetailZustand = create<NewsDetailState>(set => ({
       fontFamily: 'Inter',
       backgroundColor: '#FFFFFF',
       colorScheme: 'light',
+    }),
+}));
+
+export const useZustandHomeInternal = create<HomeInternalState>(set => ({
+  overViewState: 'thismonth',
+  setOverviewState: overViewState => set({ overViewState }),
+  workHourState: 'last7days',
+  setWorkHourState: workHourState => set({ workHourState }),
+  reset: () =>
+    set({
+      workHourState: 'last7days',
+      overViewState: 'thismonth',
     }),
 }));

@@ -4,6 +4,10 @@ import BottomSheet, {
 } from '@/components/common/BottomSheet/BottomSheet';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import {
+  useZustandHomeInternal,
+  type WorkhourKey,
+} from '@/store/newsDetailZustand';
 import { useTheme } from '@react-navigation/native';
 import React, {
   forwardRef,
@@ -13,13 +17,12 @@ import React, {
   useState,
 } from 'react';
 import { Pressable } from 'react-native';
-
 export type PeriodKey = 'last7days' | 'thismonth' | 'lastmonth';
 
 export interface WorkHourBottomSheetRef extends AppBottomSheetRef {}
 export interface WorkHourBottomSheetProps {
-  value?: PeriodKey;
-  onApply?: (v: PeriodKey) => void;
+  value?: WorkhourKey;
+  onApply?: (v: WorkhourKey) => void;
   onReset?: () => void;
 }
 
@@ -29,16 +32,15 @@ const WorkHourBottomSheet = forwardRef<
 >(({ value = 'last7days', onApply, onReset }, ref) => {
   const sheetRef = useRef<AppBottomSheetRef>(null);
   const { colors } = useTheme();
-  const [selected, setSelected] = useState<PeriodKey>(value);
-  const [choose, setChoose] = useState<PeriodKey>(selected);
-
+  const { setWorkHourState, workHourState } = useZustandHomeInternal();
+  const [selected, setSelected] = useState<WorkhourKey>(value);
   useImperativeHandle(ref, () => ({
     present: () => sheetRef.current?.present(),
     dismiss: () => sheetRef.current?.dismiss(),
     close: () => sheetRef.current?.close(),
   }));
 
-  const options: Array<{ key: PeriodKey; label: string }> = useMemo(
+  const options: Array<{ key: WorkhourKey; label: string }> = useMemo(
     () => [
       { key: 'last7days', label: 'Last 7 days' },
       { key: 'thismonth', label: 'This month' },
@@ -48,24 +50,31 @@ const WorkHourBottomSheet = forwardRef<
   );
 
   const handleReset = () => {
-    setSelected('last7days');
+    setWorkHourState('last7days');
     onReset?.();
     sheetRef.current?.dismiss();
   };
 
   const handleApply = () => {
-    onApply?.(choose);
-    setSelected(choose);
+    setWorkHourState(selected);
     sheetRef.current?.dismiss();
   };
-
+  const handleDismiss = () => {
+    setWorkHourState(workHourState);
+    setSelected(workHourState);
+  };
   return (
-    <BottomSheet ref={sheetRef} initialIndex={0} contentMode='view'>
+    <BottomSheet
+      onDismiss={handleDismiss}
+      ref={sheetRef}
+      initialIndex={0}
+      contentMode='view'
+    >
       <Box px={20} pt={8} pb={16}>
         {options.map((opt, idx) => (
           <Box key={opt.key} mb={idx < options.length - 1 ? 12 : 0}>
             <Pressable
-              onPress={() => setChoose(opt.key)}
+              onPress={() => setSelected(opt.key)}
               style={({ pressed }) => [
                 { opacity: pressed ? 0.7 : 1 },
                 { paddingVertical: 10 },
@@ -77,11 +86,11 @@ const WorkHourBottomSheet = forwardRef<
                   height={18}
                   borderRadius={9}
                   borderWidth={2}
-                  borderColor={choose === opt.key ? '#E08050' : colors.border}
+                  borderColor={selected === opt.key ? '#E08050' : colors.border}
                   alignItems='center'
                   justifyContent='center'
                 >
-                  {choose === opt.key ? (
+                  {selected === opt.key ? (
                     <Box
                       width={8}
                       height={8}
