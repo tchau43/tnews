@@ -7,16 +7,14 @@ import UnlockFeaturesModal from '@/components/modal/UnlockFeaturesModal';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import NewsCard from '@/features/saved/components/NewsCard';
 import { useBookmarks } from '@/features/saved/hooks/useBookmarks';
-import { useSearchNewsMutation } from '@/features/saved/hooks/useSearchNewsMutation';
 import { BookmarkCardItem, toBookmarkCardItem } from '@/features/saved/types';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
-  ImageBackground,
   RefreshControl,
   StyleSheet,
   TextInput,
@@ -24,16 +22,15 @@ import {
 import { FlatList } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const SearchNewsScreen = () => {
+const SavedScreen = () => {
   const { t } = useTranslation('saved');
+  const router = useRouter();
   const [showUnlockModal, setShowUnlockModal] = useState(false);
   const { user } = useAuth();
-  const { searchText: initSearchText } = useLocalSearchParams<{
-    searchText?: string;
-  }>();
-  const [searchText, setSearchText] = useState(initSearchText);
-  const [inputSearchText, setInputSearchText] = useState('');
   const { colors } = useTheme();
+  const { top } = useSafeAreaInsets();
+  const [searchText, setSearchText] = useState('');
+  const inputRef = useRef<TextInput>(null);
 
   useEffect(() => {
     if (!user) {
@@ -55,23 +52,9 @@ const SearchNewsScreen = () => {
   const handleCloseModal = () => {
     setShowUnlockModal(false);
   };
-  const { top } = useSafeAreaInsets();
+
   const itemNewsCard: BookmarkCardItem[] =
-    bookmarkData?.data.map((item, index) => toBookmarkCardItem(item)) || [];
-
-  const inputRef = useRef<TextInput>(null);
-  const { mutate, data: searchedNews, isPending } = useSearchNewsMutation();
-  const [query, setQuery] = useState('');
-  const [dataInput, setDataInput] = useState('');
-  const router = useRouter();
-
-  const handleSearch = useCallback(() => {
-    const q = query.trim();
-
-    if (!q) return;
-  }, []);
-
-  // }, [searchText, mutate]);
+    bookmarkData?.data.map(item => toBookmarkCardItem(item)) || [];
 
   if (!user) {
     return (
@@ -89,6 +72,19 @@ const SearchNewsScreen = () => {
       </Box>
     );
   }
+
+  const handleSearch = useCallback(() => {
+    const q = searchText.trim();
+
+    if (!q) return;
+
+    router.push({
+      pathname: '/saved/search',
+      params: {
+        searchText: q,
+      },
+    });
+  }, [searchText, router]);
 
   if (isLoading) {
     return (
@@ -123,17 +119,19 @@ const SearchNewsScreen = () => {
           flexDirection='row'
           alignItems='center'
           backgroundColor={colors.card}
-          borderRadius={24}
-          paddingX={16}
-          marginY={10}
+          borderRadius={40}
+          px={16}
+          h={52}
         >
-          <SearchIcon color={colors.textSecondary} size={18} />
+          <Box marginRight={12} marginLeft={4}>
+            <SearchIcon color={colors.textSecondary} size={18} />
+          </Box>
           <TextInput
-            value={query}
-            onChangeText={setQuery}
+            ref={inputRef}
+            onChangeText={setSearchText}
             placeholder={t('search')}
-            placeholderTextColor={colors.text}
-            style={[styles.searchInput, { height: 52, color: colors.text }]}
+            placeholderTextColor={colors.textSecondary}
+            style={[styles.searchInput]}
             selectionColor={colors.text}
             onSubmitEditing={handleSearch}
           />
@@ -158,7 +156,7 @@ const SearchNewsScreen = () => {
   );
 };
 
-export default SearchNewsScreen;
+export default SavedScreen;
 
 const styles = StyleSheet.create({
   searchInput: {

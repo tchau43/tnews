@@ -8,7 +8,7 @@ export default function SavedLayout() {
         ...defaultStackScreenOptions,
       }}
     >
-      <Stack.Screen name='saved' />
+      <Stack.Screen name='search' />
     </Stack>
   );
 }
