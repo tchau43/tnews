@@ -55,7 +55,7 @@ const TimeFilterRadioButton = ({
           />
         )}
         <Text fontSize={FontSize.LARGE}>
-          {t(`historyScreen.timeFilters.${TimeFilterTranslationKeyMap[time]}`)}
+          {t(`timeFilters.${TimeFilterTranslationKeyMap[time]}`)}
         </Text>
       </Box>
     </TouchableOpacity>
