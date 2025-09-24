@@ -25,7 +25,7 @@ const UpNextItem = (item: UpNextItemType) => {
         flexDirection='row'
         gap={12}
         p={12}
-        rounded={12}
+        rounded={BorderRadius.SEMI_LARGE}
         backgroundColor={colors.background}
         alignItems='center'
       >
@@ -43,7 +43,7 @@ const UpNextItem = (item: UpNextItemType) => {
               fontSize={FontSize.LARGE}
               color={colors.text}
             >
-              {title}
+              {title.trim()}
             </NewsDetailText>
           </Box>
           <NewsDetailText

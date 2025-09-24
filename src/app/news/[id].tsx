@@ -4,7 +4,6 @@ import NewsDetailDisplaySheet from '@/features/news/components/DisplaySetting/Ne
 import NewsDetailMenu from '@/features/news/components/Menu/NewsDetailMenu';
 import ModalAuthentication from '@/features/news/components/Modal/ModalAuthentication';
 import NewsDetailText from '@/features/news/components/Text/NewsDetailText';
-import type { UpNextItemType } from '@/features/news/components/UpNextList/UpNextList';
 import type { ExploreThemeBg, INews } from '@/features/news/types/type';
 import { useNewsDetailZustand } from '@/store/newsDetailZustand';
 import { darkTheme, lightTheme } from '@/theme';
@@ -12,7 +11,7 @@ import type { FontKey } from '@/types/fonts';
 import type { BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
 import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
 import { ThemeProvider, useTheme } from '@react-navigation/native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import React, {
   useCallback,
   useEffect,
@@ -43,9 +42,8 @@ import {
   Pressable,
   ScrollView,
   Share,
-  useWindowDimensions,
 } from 'react-native';
-import RenderHtml from 'react-native-render-html';
+import ContentWebView from '@/features/news/components/ContentWebView';
 
 const NewsDetailsScreen = () => {
   const { id } = useLocalSearchParams<{
@@ -91,18 +89,6 @@ const NewsDetailsContent = ({ id }: Props) => {
   const [bg, setBg] = useState<ExploreThemeBg>(backgroundColor);
   const [font, setFont] = useState<FontKey>(fontFamily);
   const { colors } = useTheme();
-  const { width } = useWindowDimensions();
-
-  // Thay thế dòng 37-40
-  const htmlContent = `
-<p>Lewis Hamilton says he feels "full of life" and "invigorated" as he prepares to start his new <a href="#">Ferrari</a> adventure <a href="#">this season</a>.</p>
-<p>The seven-time world champion made the comments in front of his adoring fans at F1's official launch show in London's O2 Arena on Tuesday.</p>
-<p>Hamilton received a huge cheer as he walked out on stage with teammate Charles Leclerc and Ferrari team principal Frédéric Vasseur. It was also a chance for Ferrari fans to see the new design for this season's car.</p>
-<p>"If I have to choose one word, I was going to say fulfillment – fulfilling my childhood dream of becoming a Formula 1 world champion," Leclerc said when asked to choose one word for the upcoming season.</p>
-<p>"But I think the one that fits better is probably honored – honored to be part of this team.</p>
-<p>"It's been a dream of mine since being a child, growing up with the red dream. I'm living the dream and I'm just super honored to be part of this team. I'm really, really looking forward to hopefully writing history alongside Lewis (Hamilton)."</p>
-<p>Preseason testing is set to begin in Bahrain on February 26, before the new season gets underway with the Australian Grand Prix on March 16.</p>
-`;
 
   const isAuthentication = false;
   const [showMenu, setShowMenu] = useState(false);
@@ -223,21 +209,21 @@ const NewsDetailsContent = ({ id }: Props) => {
   );
 
   const colorToThemeMap = {
-    [colors.palette.greyscale[0]]: 'light', // Trắng → light theme
-    [colors.palette.greyscale[900]]: 'dark', // Đen → dark theme
+    [colors.palette.greyscale[0]]: 'light',
+    [colors.palette.greyscale[900]]: 'dark',
   };
   const themeToColorMap = {
     light: colors.palette.greyscale[0] as ExploreThemeBg,
     dark: colors.palette.greyscale[900] as ExploreThemeBg,
   };
 
-  // hàm setBg yêu cầu type ExploreThemeBg =>  themToColorMap phải trả về ExploreThemBg anh à :<
-
   const handleApply = () => {
     setOveride(true);
     setFontFamily(font);
     setBackgroundColor(bg);
     setValue(currentValue);
+    setFontScale(currentValue / 16);
+
     const selectedTheme = colorToThemeMap[bg];
     if (selectedTheme) {
       setColorScheme(selectedTheme as 'light' | 'dark');
@@ -246,9 +232,9 @@ const NewsDetailsContent = ({ id }: Props) => {
     closeDisplay();
   };
 
-  useEffect(() => {
-    setFontScale(value / 16);
-  }, [value]);
+  // useEffect(() => {
+  //   setFontScale(value / 16);
+  // }, [value]);
 
   const newsData = {
     title: 'News Article',
@@ -286,7 +272,7 @@ const NewsDetailsContent = ({ id }: Props) => {
 
   const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollY = e.nativeEvent.contentOffset.y;
-    scrollRef.current = scrollY; // vị trí hiện tại
+    scrollRef.current = scrollY;
   };
 
   const handleMomentumEnd = () => {
@@ -294,10 +280,8 @@ const NewsDetailsContent = ({ id }: Props) => {
       setShowSocial(true);
     } else {
       if (scrollRef.current > lastScrollY.current) {
-        // user kéo xuống
         setShowSocial(false);
       } else {
-        // user kéo lên
         setShowSocial(true);
       }
     }
@@ -321,7 +305,6 @@ const NewsDetailsContent = ({ id }: Props) => {
   return (
     <Box flex={1}>
       <Box backgroundColor={colors.backgroundNews}>
-        {/* <Box backgroundColor={'red'}> */}
         <Header
           title={t('newsDetails')}
           showBackButton={true}
@@ -331,7 +314,6 @@ const NewsDetailsContent = ({ id }: Props) => {
       </Box>
       {showMenu && (
         <>
-          {/* Backdrop bắt click ra ngoài */}
           <Pressable
             style={{
               position: 'absolute',
@@ -344,7 +326,6 @@ const NewsDetailsContent = ({ id }: Props) => {
             onPress={() => setShowMenu(false)}
           />
 
-          {/* Menu */}
           <Box position='absolute' top={0} right={0} zIndex={1001}>
             <NewsDetailMenu
               visible
@@ -424,36 +405,11 @@ const NewsDetailsContent = ({ id }: Props) => {
             </Box>
           </Box>
 
-          <Box mb={16}>
-            <RenderHtml
-              contentWidth={width}
-              source={{ html: newsDetailsData?.data.content || htmlContent }}
-              defaultTextProps={{ selectable: true }}
-              renderersProps={{
-                text: { selectable: true },
-              }}
-              tagsStyles={{
-                p: {
-                  color: colors.textSecondary,
-                  fontSize: FontSize.LARGE * fontScale,
-                  fontFamily: font,
-                  lineHeight: FontSize.LARGE * fontScale * 1.5,
-                  marginBottom: 16,
-                  marginTop: 0,
-                  padding: 0,
-                },
-                a: {
-                  color: colors.link,
-                  textDecorationLine: 'underline',
-                },
-              }}
-              baseStyle={{
-                fontSize: FontSize.LARGE * fontScale,
-                lineHeight: 16 * fontScale * 1.5,
-                color: colors.textSecondary,
-              }}
-            />
-          </Box>
+          <ContentWebView
+            font={fontFamily}
+            fontScale={fontScale}
+            content={newsDetailsData?.data.content}
+          />
 
           {/* List Post */}
           <Box>

@@ -10,6 +10,7 @@ import { useTheme } from '@react-navigation/native';
 import React, { forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ExploreThemeBg } from '../../types/type';
+import { FontSize } from '@/theme/fonts';
 type Props = {
   min: number;
   max: number;
@@ -59,7 +60,7 @@ const NewsDetailDisplaySheet = forwardRef<BottomSheetModal, Props>(
           <Box padding={24} gap={24}>
             <Box alignItems='center'>
               <NewsDetailText
-                fontSize={25}
+                fontSize={FontSize.TITLE}
                 fontWeight='bold'
                 color={colors.text}
               >
@@ -69,7 +70,7 @@ const NewsDetailDisplaySheet = forwardRef<BottomSheetModal, Props>(
 
             <Box>
               <NewsDetailText
-                fontSize={16}
+                fontSize={FontSize.LARGE}
                 fontWeight='bold'
                 color={colors.text}
               >
@@ -80,7 +81,7 @@ const NewsDetailDisplaySheet = forwardRef<BottomSheetModal, Props>(
 
             <Box>
               <NewsDetailText
-                fontSize={16}
+                fontSize={FontSize.LARGE}
                 fontWeight='bold'
                 color={colors.text}
               >
@@ -101,7 +102,7 @@ const NewsDetailDisplaySheet = forwardRef<BottomSheetModal, Props>(
 
             <Box>
               <NewsDetailText
-                fontSize={16}
+                fontSize={FontSize.LARGE}
                 fontWeight='bold'
                 color={colors.text}
               >

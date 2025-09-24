@@ -90,7 +90,7 @@ const NewsDetailMenu: React.FC<Props> = ({
           py={8}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
-          <Display fontSize={FontSize.LARGE} color={colors.text} />
+          <Display size={FontSize.LARGE} color={colors.text} />
           <NewsDetailText
             fontSize={FontSize.LARGE}
             fontWeight='medium'
