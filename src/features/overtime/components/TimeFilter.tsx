@@ -133,11 +133,12 @@ export default function TimeFilter({
               text={t('reset', { defaultValue: 'Reset' })}
               style={{ flex: 1 }}
               contentStyle={{
+                height: 48,
                 borderWidth: 1,
                 borderColor: colors.primary,
               }}
               outlineBaseColor={colors.primary}
-              textStyle={{ color: colors.primary }}
+              textStyle={{ color: colors.primary, fontSize: FontSize.LARGE, fontWeight: 'semibold' }}
               onPress={() => {
                 setTempPeriod('thisMonth');
               }}
@@ -147,6 +148,7 @@ export default function TimeFilter({
               text={t('apply', { defaultValue: 'Apply' })}
               style={{ flex: 1 }}
               contentStyle={{
+                height: 48,
                 backgroundColor: colors.primary,
               }}
               textStyle={{

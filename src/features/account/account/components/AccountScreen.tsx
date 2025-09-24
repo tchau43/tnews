@@ -61,7 +61,7 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
       />
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
         <Box flex={1}>
-          {user ? (
+          {!user ? (
             <>
               <UserProfile
                 name={user?.name || 'John Doe'}

@@ -3,6 +3,7 @@ import { Stack } from 'expo-router';
 import { ThemeProvider } from '@react-navigation/native';
 import { useColorScheme } from 'react-native';
 import { lightThemeInternal, darkThemeInternal } from '@/theme';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 
 export default function InternalLayout() {
   const colorScheme = useColorScheme();
@@ -11,7 +12,9 @@ export default function InternalLayout() {
     <ThemeProvider
       value={colorScheme === 'dark' ? darkThemeInternal : lightThemeInternal}
     >
-      <Stack screenOptions={{ headerShown: false }}></Stack>
+      <BottomSheetModalProvider>
+        <Stack screenOptions={{ headerShown: false }}></Stack>
+      </BottomSheetModalProvider>
     </ThemeProvider>
   );
 }
