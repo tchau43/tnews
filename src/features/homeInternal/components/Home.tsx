@@ -1,6 +1,7 @@
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import dayjs, { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
+import type { Dayjs } from 'dayjs';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Image } from 'react-native';
 

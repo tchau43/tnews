@@ -6,21 +6,17 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { ChartHome } from '@/features/homeInternal/components/ChartHome';
 import OverviewBottomSheet from '@/features/homeInternal/components/OverviewBottomSheet';
-import type {
-  OverviewBottomSheetRef,
-} from '@/features/homeInternal/components/OverviewBottomSheet';
 import WorkHourBottomSheet from '@/features/homeInternal/components/WorkHourBottomSheet';
-import type {
-  WorkHourBottomSheetRef,
-} from '@/features/homeInternal/components/WorkHourBottomSheet';
 import { useZustandHomeInternal } from '@/store/newsDetailZustand';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
+import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import dayjs from 'dayjs';
 import React, { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, ScrollView, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
 
 const HomeScreen = () => {
   const { t } = useTranslation('homeinternal');
@@ -28,8 +24,8 @@ const HomeScreen = () => {
   const dateStr = useMemo(() => dayjs().format('DD MMMM, YYYY'), []);
   const { top } = useSafeAreaInsets();
 
-  const workHourRef = useRef<WorkHourBottomSheetRef>(null);
-  const overviewRef = useRef<OverviewBottomSheetRef>(null);
+  const overviewRef = useRef<BottomSheetModal>(null);
+  const workHourRef = useRef<BottomSheetModal>(null);
   const { overViewState, workHourState } = useZustandHomeInternal();
   const [overView, setOverView] = useState<'thismonth' | 'lastmonth'>(
     overViewState,
@@ -70,7 +66,11 @@ const HomeScreen = () => {
                   }}
                 />
                 <Box>
-                  <Text fontWeight='bold' color={'black'} fontSize={FontSize.EXTRA_LARGE}>
+                  <Text
+                    fontWeight='bold'
+                    color={'black'}
+                    fontSize={FontSize.EXTRA_LARGE}
+                  >
                     ThaoMy
                   </Text>
                   <Text color={'gray'} fontSize={FontSize.MEDIUM}>
@@ -108,7 +108,11 @@ const HomeScreen = () => {
               alignItems={'center'}
             >
               <Box>
-                <Text color={colors.textSecondary} fontSize={FontSize.MEDIUM} fontWeight='semibold'>
+                <Text
+                  color={colors.textSecondary}
+                  fontSize={FontSize.MEDIUM}
+                  fontWeight='semibold'
+                >
                   {t('overview')}
                 </Text>
               </Box>
@@ -126,7 +130,7 @@ const HomeScreen = () => {
                   <FilterLeft />
                   <Box mr={8}></Box>
                   <Text fontSize={FontSize.SMALL} fontWeight='semibold'>
-                    {getLabelByKey(overViewState)}
+                    {getLabelByKey(overView)}
                   </Text>
                 </Box>
               </TouchableOpacity>
@@ -151,10 +155,19 @@ const HomeScreen = () => {
                   <Decor />
                 </Box>
                 <Box flex={1} mb={16}>
-                  <Text color={'white'} fontSize={FontSize.MEDIUM} fontWeight='bold'>
+                  <Text
+                    color={'white'}
+                    fontSize={FontSize.MEDIUM}
+                    fontWeight='bold'
+                  >
                     {t('workingDays')}
                   </Text>
-                  <Text color={'white'} fontSize={40} fontWeight='bold' style={{ lineHeight: 40 * 1.2 }}>
+                  <Text
+                    color={'white'}
+                    fontSize={40}
+                    fontWeight='bold'
+                    style={{ lineHeight: 40 * 1.2 }}
+                  >
                     21
                   </Text>
                 </Box>
@@ -182,7 +195,11 @@ const HomeScreen = () => {
                     </Text>
                   </Box>
                   <Box flex={1}>
-                    <Text color={'black'} fontSize={FontSize.MEDIUM} fontWeight='bold'>
+                    <Text
+                      color={'black'}
+                      fontSize={FontSize.MEDIUM}
+                      fontWeight='bold'
+                    >
                       {t('onTime')}
                     </Text>
                   </Box>
@@ -207,7 +224,11 @@ const HomeScreen = () => {
                           02
                         </Text>
                       </Box>
-                      <Text color={'black'} fontSize={FontSize.MEDIUM} fontWeight='bold'>
+                      <Text
+                        color={'black'}
+                        fontSize={FontSize.MEDIUM}
+                        fontWeight='bold'
+                      >
                         {t('late')}
                       </Text>
                     </Box>
@@ -246,10 +267,12 @@ const HomeScreen = () => {
                   justifyContent='center'
                   alignItems='center'
                 >
-                  <Text fontSize={FontSize.MEDIUM} >
-                    {t('absent')}
-                  </Text>
-                  <Text color={'black'} fontSize={FontSize.EXTRA_EXTRA_LARGE} fontWeight='bold'>
+                  <Text fontSize={FontSize.MEDIUM}>{t('absent')}</Text>
+                  <Text
+                    color={'black'}
+                    fontSize={FontSize.EXTRA_EXTRA_LARGE}
+                    fontWeight='bold'
+                  >
                     03
                   </Text>
                 </Box>
@@ -265,10 +288,12 @@ const HomeScreen = () => {
                   justifyContent='center'
                   alignItems='center'
                 >
-                  <Text fontSize={FontSize.MEDIUM}>
-                    {t('onLeave')}
-                  </Text>
-                  <Text color={'black'} fontSize={FontSize.EXTRA_EXTRA_LARGE} fontWeight='bold'>
+                  <Text fontSize={FontSize.MEDIUM}>{t('onLeave')}</Text>
+                  <Text
+                    color={'black'}
+                    fontSize={FontSize.EXTRA_EXTRA_LARGE}
+                    fontWeight='bold'
+                  >
                     11
                   </Text>
                 </Box>
@@ -284,22 +309,37 @@ const HomeScreen = () => {
                 justifyContent='space-between'
               >
                 <Box justifyContent='center' alignItems='center'>
-                  <Text color={colors.textSecondary} fontSize={FontSize.MEDIUM} >
+                  <Text color={colors.textSecondary} fontSize={FontSize.MEDIUM}>
                     {t('overtimeWork')}
                   </Text>
                 </Box>
-                <Box flexDirection='row' justifyContent='space-around' alignItems='flex-end'>
-                  <Text color={'black'} fontSize={FontSize.EXTRA_EXTRA_LARGE} fontWeight='bold'>
+                <Box
+                  flexDirection='row'
+                  justifyContent='space-around'
+                  alignItems='flex-end'
+                >
+                  <Text
+                    color={'black'}
+                    fontSize={FontSize.EXTRA_EXTRA_LARGE}
+                    fontWeight='bold'
+                  >
                     21
                   </Text>
-                <Box >
-                  <Text color={colors.textSecondary} fontSize={FontSize.SMALL }>
-                    {t('hours')}
-                  </Text>
-                  <Box position='absolute' right={-20} bottom={FontSize.SMALL / 2}>
-                  <BlackLines />
+                  <Box>
+                    <Text
+                      color={colors.textSecondary}
+                      fontSize={FontSize.SMALL}
+                    >
+                      {t('hours')}
+                    </Text>
+                    <Box
+                      position='absolute'
+                      right={-20}
+                      bottom={FontSize.SMALL / 2}
+                    >
+                      <BlackLines />
+                    </Box>
                   </Box>
-                </Box>
                 </Box>
               </Box>
             </Box>
@@ -316,7 +356,13 @@ const HomeScreen = () => {
               }}
               mb={8}
             >
-              <Text color={colors.textSecondary} fontSize={FontSize.MEDIUM} fontWeight='semibold'>{t('todayTime')}</Text>
+              <Text
+                color={colors.textSecondary}
+                fontSize={FontSize.MEDIUM}
+                fontWeight='semibold'
+              >
+                {t('todayTime')}
+              </Text>
 
               <Box
                 flex={1}
@@ -339,10 +385,18 @@ const HomeScreen = () => {
                   flexDirection='row'
                 >
                   <Box flex={1} justifyContent='center' alignItems='center'>
-                    <Text color={'white'} fontWeight={'semibold'} fontSize={FontSize.MEDIUM}>
+                    <Text
+                      color={'white'}
+                      fontWeight={'semibold'}
+                      fontSize={FontSize.MEDIUM}
+                    >
                       {t('clockIn')}
                     </Text>
-                    <Text color={'white'} fontSize={FontSize.LARGE} fontWeight={'bold'}>
+                    <Text
+                      color={'white'}
+                      fontSize={FontSize.LARGE}
+                      fontWeight={'bold'}
+                    >
                       09:29 AM
                     </Text>
                   </Box>
@@ -352,10 +406,18 @@ const HomeScreen = () => {
                     borderColor={'white'}
                   ></Box>
                   <Box flex={1} justifyContent='center' alignItems='center'>
-                    <Text color={'white'} fontWeight={'semibold'} fontSize={FontSize.MEDIUM}>
+                    <Text
+                      color={'white'}
+                      fontWeight={'semibold'}
+                      fontSize={FontSize.MEDIUM}
+                    >
                       {t('clockOut')}
                     </Text>
-                    <Text color={'white'} fontSize={FontSize.LARGE} fontWeight={'bold'}>
+                    <Text
+                      color={'white'}
+                      fontSize={FontSize.LARGE}
+                      fontWeight={'bold'}
+                    >
                       --:-- --
                     </Text>
                   </Box>
@@ -371,7 +433,11 @@ const HomeScreen = () => {
               alignItems={'center'}
             >
               <Box>
-                <Text color={colors.textSecondary} fontSize={FontSize.MEDIUM} fontWeight='semibold'>
+                <Text
+                  color={colors.textSecondary}
+                  fontSize={FontSize.MEDIUM}
+                  fontWeight='semibold'
+                >
                   {t('dailyWorkHours')}
                 </Text>
               </Box>
@@ -389,7 +455,7 @@ const HomeScreen = () => {
                   <FilterLeft />
                   <Box mr={8}></Box>
                   <Text fontSize={FontSize.SMALL} fontWeight='semibold'>
-                    {getLabelByKey(workHourState)}
+                    {getLabelByKey(workHour)}
                   </Text>
                 </Box>
               </TouchableOpacity>
@@ -430,18 +496,17 @@ const HomeScreen = () => {
           </Box>
         </Box>
       </ScrollView>
+
       <OverviewBottomSheet
         ref={overviewRef}
         value={overView}
-        onApply={v => {}}
+        onApply={v => setOverView(v)}
       />
 
       <WorkHourBottomSheet
         ref={workHourRef}
         value={workHour}
-        onApply={v => {
-          /* set state biểu đồ */
-        }}
+        onApply={v => setWorkHour(v)}
       />
     </>
   );

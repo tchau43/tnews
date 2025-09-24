@@ -1,12 +1,11 @@
 // src/features/homeInternal/components/OverviewBottomSheet.tsx
-import BottomSheet, {
-  type AppBottomSheetRef,
-} from '@/components/common/BottomSheet/BottomSheet';
+import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import type { OverviewKey } from '@/store/newsDetailZustand';
 import { useZustandHomeInternal } from '@/store/newsDetailZustand';
 import { useTheme } from '@react-navigation/native';
+import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import React, {
   forwardRef,
   useImperativeHandle,
@@ -14,7 +13,7 @@ import React, {
   useState,
 } from 'react';
 import { Pressable } from 'react-native';
-export interface OverviewBottomSheetRef extends AppBottomSheetRef {}
+
 export interface OverviewBottomSheetProps {
   value?: OverviewKey;
   onApply?: (v: OverviewKey) => void;
@@ -22,17 +21,23 @@ export interface OverviewBottomSheetProps {
 }
 
 const OverviewBottomSheet = forwardRef<
-  OverviewBottomSheetRef,
+  BottomSheetModal,
   OverviewBottomSheetProps
 >(({ value = 'thismonth', onApply, onReset }, ref) => {
-  const sheetRef = useRef<AppBottomSheetRef>(null);
+  const sheetRef = useRef<BottomSheetModal>(null);
   const { colors } = useTheme();
   const [selected, setSelected] = useState<OverviewKey>(value);
   const { overViewState, setOverviewState } = useZustandHomeInternal();
+
   useImperativeHandle(ref, () => ({
     present: () => sheetRef.current?.present(),
     dismiss: () => sheetRef.current?.dismiss(),
     close: () => sheetRef.current?.close(),
+    snapToIndex: (index: number) => sheetRef.current?.snapToIndex(index),
+    snapToPosition: (position: string | number) => sheetRef.current?.snapToPosition(position),
+    expand: () => sheetRef.current?.expand(),
+    collapse: () => sheetRef.current?.collapse(),
+    forceClose: () => sheetRef.current?.forceClose(),
   }));
 
   const items: Array<{ key: OverviewKey; label: string }> = [
@@ -42,6 +47,7 @@ const OverviewBottomSheet = forwardRef<
 
   const handleReset = () => {
     setOverviewState('thismonth');
+    setSelected('thismonth');
     onReset?.();
     sheetRef.current?.dismiss();
   };
@@ -53,16 +59,12 @@ const OverviewBottomSheet = forwardRef<
   };
 
   const handleDismiss = () => {
-    setOverviewState(overViewState);
     setSelected(overViewState);
   };
-  console.log(overViewState);
-  console.log(selected);
+
   return (
     <BottomSheet
       ref={sheetRef}
-      initialIndex={0}
-      contentMode='view'
       onDismiss={handleDismiss}
     >
       <Box px={20} pt={8} pb={16}>

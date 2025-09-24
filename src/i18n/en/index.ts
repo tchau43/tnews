@@ -136,7 +136,7 @@ export const en = {
   },
   post,
   leaveRequest,
-  attendance
+  attendance,
   homeinternal,
 };
 

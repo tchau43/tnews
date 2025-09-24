@@ -1,7 +1,4 @@
-// src/features/homeInternal/components/WorkHourBottomSheet.tsx
-import BottomSheet, {
-  type AppBottomSheetRef,
-} from '@/components/common/BottomSheet/BottomSheet';
+import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import {
@@ -9,6 +6,7 @@ import {
   type WorkhourKey,
 } from '@/store/newsDetailZustand';
 import { useTheme } from '@react-navigation/native';
+import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import React, {
   forwardRef,
   useImperativeHandle,
@@ -17,9 +15,9 @@ import React, {
   useState,
 } from 'react';
 import { Pressable } from 'react-native';
+
 export type PeriodKey = 'last7days' | 'thismonth' | 'lastmonth';
 
-export interface WorkHourBottomSheetRef extends AppBottomSheetRef {}
 export interface WorkHourBottomSheetProps {
   value?: WorkhourKey;
   onApply?: (v: WorkhourKey) => void;
@@ -27,17 +25,23 @@ export interface WorkHourBottomSheetProps {
 }
 
 const WorkHourBottomSheet = forwardRef<
-  WorkHourBottomSheetRef,
+  BottomSheetModal,
   WorkHourBottomSheetProps
 >(({ value = 'last7days', onApply, onReset }, ref) => {
-  const sheetRef = useRef<AppBottomSheetRef>(null);
+  const sheetRef = useRef<BottomSheetModal>(null);
   const { colors } = useTheme();
   const { setWorkHourState, workHourState } = useZustandHomeInternal();
   const [selected, setSelected] = useState<WorkhourKey>(value);
+
   useImperativeHandle(ref, () => ({
     present: () => sheetRef.current?.present(),
     dismiss: () => sheetRef.current?.dismiss(),
     close: () => sheetRef.current?.close(),
+    snapToIndex: (index: number) => sheetRef.current?.snapToIndex(index),
+    snapToPosition: (position: string | number) => sheetRef.current?.snapToPosition(position),
+    expand: () => sheetRef.current?.expand(),
+    collapse: () => sheetRef.current?.collapse(),
+    forceClose: () => sheetRef.current?.forceClose(),
   }));
 
   const options: Array<{ key: WorkhourKey; label: string }> = useMemo(
@@ -51,24 +55,25 @@ const WorkHourBottomSheet = forwardRef<
 
   const handleReset = () => {
     setWorkHourState('last7days');
+    setSelected('last7days');
     onReset?.();
     sheetRef.current?.dismiss();
   };
 
   const handleApply = () => {
+    onApply?.(selected);
     setWorkHourState(selected);
     sheetRef.current?.dismiss();
   };
+
   const handleDismiss = () => {
-    setWorkHourState(workHourState);
     setSelected(workHourState);
   };
+
   return (
     <BottomSheet
-      onDismiss={handleDismiss}
       ref={sheetRef}
-      initialIndex={0}
-      contentMode='view'
+      onDismiss={handleDismiss}
     >
       <Box px={20} pt={8} pb={16}>
         {options.map((opt, idx) => (
