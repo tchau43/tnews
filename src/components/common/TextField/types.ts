@@ -79,5 +79,6 @@ export interface TextAreaWithCounterProps
   marginTop?: number;
   marginRight?: number;
   marginBottom?: number;
+  isRequired?: boolean;
   marginLeft?: number;
 }

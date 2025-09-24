@@ -71,13 +71,12 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
           <Box flex={1}>
             <Button
               text={t('logout.confirm')}
-              variant='tertiary'
+              variant='tertiary-outline'
               onPress={() => {
                 dismiss();
                 onConfirm();
               }}
               contentStyle={{
-                backgroundColor: colors.background,
                 borderWidth: 1,
                 borderColor: colors.error,
                 paddingVertical: 12,
@@ -87,6 +86,8 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
                 fontWeight: 'bold',
                 fontSize: FontSize.LARGE,
               }}
+              outlineBaseColor={colors.error}
+              outlineAlpha={0.2}
             />
           </Box>
 

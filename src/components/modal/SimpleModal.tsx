@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, useWindowDimensions, StyleSheet } from 'react-native';
-import type { ViewStyle } from 'react-native';
+import type { ViewStyle, StyleProp } from 'react-native';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import type { ButtonProps } from '../common/Button';
@@ -20,17 +20,18 @@ export interface SimpleButtonModalProps {
   buttonText: string;
   buttonVariant?: ButtonVariant;
   secondButtonVariant?: ButtonVariant;
+  secondaryButtonVariant?: ButtonVariant;
   contentText?: string;
   contentComponent?: React.ReactNode;
   secondaryButtonText?: string;
   onPressSecondaryButton?: () => void;
   showCloseButton?: boolean;
   loading?: boolean;
-  modalStyle?: ViewStyle;
-  cardStyle?: ViewStyle;
-  headerStyle?: ViewStyle;
-  bodyStyle?: ViewStyle;
-  footerStyle?: ViewStyle;
+  modalStyle?: StyleProp<ViewStyle>;
+  cardStyle?: StyleProp<ViewStyle>;
+  headerStyle?: StyleProp<ViewStyle>;
+  bodyStyle?: StyleProp<ViewStyle>;
+  footerStyle?: StyleProp<ViewStyle>;
   primaryButtonProps?: Partial<ButtonProps>;
   secondaryButtonProps?: Partial<ButtonProps>;
   headerIcon?: React.ReactNode;
@@ -55,10 +56,12 @@ export default function SimpleModal({
   bodyStyle,
   footerStyle,
   secondButtonVariant = 'text',
+  secondaryButtonVariant,
   primaryButtonProps,
   secondaryButtonProps,
   headerIcon,
 }: SimpleButtonModalProps) {
+  const effectiveSecondaryVariant = secondaryButtonVariant ?? secondButtonVariant ?? 'text';
   const { width, height } = useWindowDimensions();
   const { colors } = useTheme();
 
@@ -95,17 +98,25 @@ export default function SimpleModal({
           </TouchableOpacity>
         )}
 
-        <Box alignItems='center' mb={24} style={headerStyle}>
-          {headerIcon}
-        </Box>
-        <Box alignItems='center' mb={12}>
-          <Text fontSize={FontSize.EXTRA_LARGE} fontWeight='bold' style={{ textAlign: 'center' }}>
-            {header}
-          </Text>
-        </Box>
+        {headerIcon ? (
+          <Box alignItems='center' mb={24} style={headerStyle}>
+            {headerIcon}
+          </Box>
+        ) : null}
+        {header && (
+          <Box alignItems='center' mb={12}>
+            <Text fontSize={FontSize.EXTRA_LARGE} fontWeight='bold' style={{ textAlign: 'center' }}>
+              {header}
+            </Text>
+          </Box>
+        )}
 
         <Box alignItems='center' mb={24} style={bodyStyle}>
-          {contentComponent || <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary} style={{ textAlign: 'center' }}>{contentText}</Text>}
+          {contentComponent ?? (contentText ? (
+            <Text fontSize={FontSize.MEDIUM} color={colors.textSecondary} style={{ textAlign: 'center' }}>
+              {contentText}
+            </Text>
+          ) : null)}
         </Box>
 
         <Box gap={8} width='100%' style={footerStyle}>
@@ -114,18 +125,18 @@ export default function SimpleModal({
             variant={buttonVariant}
             onPress={handlePressButton}
             loading={loading}
-            contentStyle={{ height: 40 }}
-            textStyle={{ fontSize: FontSize.MEDIUM, fontWeight: 'semibold' }}
+            contentStyle={[{ height: 40 }, primaryButtonProps?.contentStyle]}
+            textStyle={[{ fontSize: FontSize.MEDIUM, fontWeight: 'semibold' }, primaryButtonProps?.textStyle]}
             {...primaryButtonProps}
           />
           {secondaryButtonText && onPressSecondaryButton && (
             <Button
               text={secondaryButtonText}
-              variant={secondButtonVariant}
+              variant={effectiveSecondaryVariant}
               onPress={onPressSecondaryButton}
-              contentStyle={{ height: 40 }}
+              contentStyle={[{ height: 40 }, secondaryButtonProps?.contentStyle]}
+              textStyle={[{ fontSize: FontSize.MEDIUM, fontWeight: 'semibold' }, secondaryButtonProps?.textStyle]}
               {...secondaryButtonProps}
-              textStyle={{ color: colors.text, fontSize: FontSize.MEDIUM, fontWeight: 'semibold' }}
             />
           )}
         </Box>

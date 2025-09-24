@@ -191,7 +191,7 @@ export function AccountScreen({ isInternal = false }: AccountScreenProps) {
                 justifyContent='center'
                 pb={32}
                 px={28}
-                marginTop={Math.max(top, 16)}
+                marginTop={Math.max(top, 64)}
               >
                 <Text
                   fontSize={FontSize.EXTRA_LARGE}

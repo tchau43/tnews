@@ -34,7 +34,7 @@ const CenteredModal: React.FC<CenteredModalProps> = ({
     <Modal
       visible={visible}
       transparent
-      animationType='fade'
+      animationType="fade"
       onRequestClose={onClose}
       statusBarTranslucent
     >
@@ -49,10 +49,7 @@ const CenteredModal: React.FC<CenteredModalProps> = ({
         </TouchableWithoutFeedback>
       </Box>
 
-      <Box
-        style={[styles.centerContainer, containerStyle]}
-        pointerEvents='box-none'
-      >
+      <Box style={[styles.centerContainer, containerStyle]} pointerEvents="box-none">
         <TouchableWithoutFeedback>
           <Box
             testID={testID}
@@ -94,3 +91,5 @@ const styles = StyleSheet.create({
 });
 
 export default CenteredModal;
+
+
