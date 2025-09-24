@@ -4,7 +4,13 @@ import React, { useMemo } from 'react';
 import type { ColorValue, TextProps as RNTextProps } from 'react-native';
 import { Text as RNText } from 'react-native';
 
-export type FontWeight = 'light' | 'normal' | 'medium' | 'semibold' | 'bold';
+export type FontWeight =
+  | 'light'
+  | 'normal'
+  | 'medium'
+  | 'semibold'
+  | 'bold'
+  | 'extrabold';
 
 export interface TextProps extends RNTextProps {
   fontSize?: number;
@@ -30,6 +36,8 @@ export const getFontFamily = (
       return italic ? fonts.Inter.SemiBoldItalic : fonts.Inter.SemiBold;
     case 'bold':
       return italic ? fonts.Inter.BoldItalic : fonts.Inter.Bold;
+    case 'extrabold':
+      return italic ? fonts.Inter.ExtraBoldItalic : fonts.Inter.ExtraBold;
     default:
       return italic ? fonts.Inter.Italic : fonts.Inter.Regular;
   }

@@ -47,6 +47,14 @@ export const FontLoader: React.FC = () => {
         src={require('@/assets/fonts/Inter/Inter-BoldItalic.ttf')}
         fontFamily='Inter-BoldItalic'
       />
+      <AsyncFont
+        src={require('@/assets/fonts/Inter/Inter-ExtraBold.ttf')}
+        fontFamily='Inter-ExtraBold'
+      />
+      <AsyncFont
+        src={require('@/assets/fonts/Inter/Inter-ExtraBoldItalic.ttf')}
+        fontFamily='Inter-ExtraBoldItalic'
+      />
       {/* Roboto Fonts */}
       <AsyncFont
         src={require('@/assets/fonts/Roboto/Roboto-Light.ttf')}

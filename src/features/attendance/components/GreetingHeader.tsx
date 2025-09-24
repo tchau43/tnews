@@ -3,6 +3,7 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { TouchableOpacity, Image } from 'react-native';
 import { useTheme } from '@react-navigation/native';
+import { FontSize } from '@/theme/fonts';
 
 type Props = {
   title?: string;
@@ -21,10 +22,21 @@ const GreetingHeader: React.FC<Props> = ({
   return (
     <Box flexDirection='row' alignItems='center'>
       <Box flex={1}>
-        <Text fontWeight='bold'>{title}</Text>
+        <Text
+          fontWeight='semibold'
+          fontSize={FontSize.EXTRA_LARGE}
+          style={{ lineHeight: FontSize.EXTRA_LARGE * 1.55 }}
+        >
+          {title}
+        </Text>
         {!!hashtag && (
-          <Text fontWeight='light' color={colors.textSecondary}>
-            {hashtag}
+          <Text
+            fontWeight='light'
+            fontSize={FontSize.MEDIUM}
+            color={colors.textSecondary}
+            style={{ lineHeight: FontSize.MEDIUM * 1.55 }}
+          >
+            #{hashtag}
           </Text>
         )}
       </Box>

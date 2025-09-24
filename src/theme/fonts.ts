@@ -12,6 +12,8 @@ export const fonts = {
     SemiBoldItalic: 'Inter-SemiBoldItalic',
     Bold: 'Inter-Bold',
     BoldItalic: 'Inter-BoldItalic',
+    ExtraBold: 'Inter-ExtraBold',
+    ExtraBoldItalic: 'Inter-ExtraBoldItalic',
   },
   Roboto: {
     Light: 'Roboto-Light',
@@ -73,5 +75,5 @@ export const FontSize = {
   TITLE: normalize(24),
   HEADING: normalize(28),
   DISPLAY: normalize(32),
-  CLOCK: normalize(40),
+  CLOCK: normalize(48),
 } as const;

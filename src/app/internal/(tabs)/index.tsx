@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Image,
   ImageBackground,
@@ -29,7 +29,12 @@ const IndexScreen = () => {
   const { top } = useSafeAreaInsets();
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
+
+  // State
   const [parentH, setParentH] = useState(0);
+  const [upSectionHeight, setUpSectionHeight] = useState(0);
+  const [downSectionHeight, setDownSectionHeight] = useState(0);
+  const [touchHeight, setTouchHeight] = useState(0);
 
   const {
     now,
@@ -48,48 +53,64 @@ const IndexScreen = () => {
     t,
   } = useAttendance();
 
-  const containerWidth = width - CONTAINER_HORIZONTAL_MARGIN;
-
-  const scale = Math.min(containerWidth / BASE_WIDTH, MAX_SCALE);
-  const scaledHeightUp = BASE_HEIGHT_UP * scale;
-  const scaledHeightDown = BASE_HEIGHT_DOWN * scale;
+  const { containerWidth, scale, scaledHeightUp, scaledHeightDown } =
+    useMemo(() => {
+      const containerWidth = width - CONTAINER_HORIZONTAL_MARGIN;
+      const scale = Math.min(containerWidth / BASE_WIDTH, MAX_SCALE);
+      return {
+        containerWidth,
+        scale,
+        scaledHeightUp: BASE_HEIGHT_UP * scale,
+        scaledHeightDown: BASE_HEIGHT_DOWN * scale,
+      };
+    }, [width]);
 
   return (
     <Box paddingTop={top + 16} paddingX={24}>
       <GreetingHeader title={titleByTime} hashtag={userName} />
+
       <Box
         alignItems='center'
-        onLayout={e => setParentH(e.nativeEvent.layout.height)}
+        onLayout={e => {
+          const h = e.nativeEvent.layout.height;
+          if (h !== parentH) setParentH(h);
+        }}
+        marginTop={24}
       >
+        {/* Section Up */}
         <Box
           borderRadius={16}
           height={scaledHeightUp}
-          width={'100%'}
-          alignItems='center'
-          mt={24}
+          width='100%'
+          onLayout={e => {
+            const h = e.nativeEvent.layout.height;
+            if (h !== upSectionHeight) setUpSectionHeight(h);
+          }}
         >
-          <Box position='absolute' top={0} width={'100%'} alignItems='center'>
+          <Box position='absolute' top={0} width='100%' alignItems='center'>
             <BackGroundUp width={Math.min(containerWidth, 365)} />
           </Box>
 
-          <Box alignItems='center' width={'100%'}>
+          <Box alignItems='center' width='100%' pt={24}>
             <Text
-              fontWeight='bold'
+              fontWeight='extrabold'
               fontSize={FontSize.CLOCK}
               color={colors.background}
+              style={{ lineHeight: 56 }}
             >
               {dayjs(now).format('hh:mm A')}
             </Text>
             <Text
               fontSize={FontSize.LARGE}
               color={colors.background}
-              style={{ lineHeight: FontSize.LARGE }}
+              style={{ lineHeight: FontSize.LARGE * 1.6 }}
             >
               {formatDate}
             </Text>
           </Box>
         </Box>
 
+        {/* Section Down */}
         <Box
           borderRadius={24}
           overflow='hidden'
@@ -98,18 +119,17 @@ const IndexScreen = () => {
           paddingTop={parentH / 7}
           paddingX={16}
           width={Math.min(containerWidth, 365)}
+          onLayout={e => {
+            const h = e.nativeEvent.layout.height;
+            if (h !== downSectionHeight) setDownSectionHeight(h);
+          }}
         >
-          <Box
-            position='absolute'
-            bottom={0}
-            width={'100%'}
-            alignItems='center'
-          >
+          <Box position='absolute' bottom={0} width='100%' alignItems='center'>
             <BackGroundDown width={Math.min(containerWidth, 365)} />
           </Box>
 
           <Box
-            width={'100%'}
+            width='100%'
             flexDirection='row'
             alignItems='center'
             justifyContent='space-between'
@@ -158,7 +178,19 @@ const IndexScreen = () => {
           />
         </Box>
 
-        <Box position='absolute' top={parentH * 0.28}>
+        {/* Touch Button */}
+        <Box
+          position='absolute'
+          top={
+            (parentH - upSectionHeight - downSectionHeight) / 2 +
+            upSectionHeight -
+            0.479 * touchHeight
+          }
+          onLayout={e => {
+            const h = e.nativeEvent.layout.height;
+            if (h !== touchHeight) setTouchHeight(h);
+          }}
+        >
           <TouchableOpacity
             onPress={pressHandler}
             disabled={isSubmitting}
@@ -178,7 +210,7 @@ const IndexScreen = () => {
               >
                 <Text
                   fontWeight='bold'
-                  fontSize={14 * scale}
+                  fontSize={FontSize.EXTRA_LARGE * scale}
                   color={colors.text}
                 >
                   {centerImageSource}
@@ -188,6 +220,8 @@ const IndexScreen = () => {
           </TouchableOpacity>
         </Box>
       </Box>
+
+      {/* Modals */}
       <ErrorPopup
         visible={errorModalContent.visible}
         onClose={errorModalContent.onClose}
