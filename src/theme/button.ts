@@ -42,6 +42,17 @@ export default (colors: ColorType) => ({
       labelHighlight: colors.primary,
       labelDisabled: colors.onPrimary,
     },
+    'tertiary-outline': {
+      border: colors.onPrimary,
+      borderHighlight: colors.onPrimary,
+      borderDisabled: colors.onPrimary,
+      background: colors.palette.whiteTransparent,
+      backgroundHighlight: colors.onPrimary,
+      backgroundDisabled: colors.palette.whiteTransparent,
+      label: colors.text,
+      labelHighlight: colors.primary,
+      labelDisabled: colors.onPrimary,
+    },
     text: {
       border: colors.palette.whiteTransparent,
       borderHighlight: colors.primaryVariant2,

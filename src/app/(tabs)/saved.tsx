@@ -7,32 +7,32 @@ import UnlockFeaturesModal from '@/components/modal/UnlockFeaturesModal';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import NewsCard from '@/features/saved/components/NewsCard';
 import { useBookmarks } from '@/features/saved/hooks/useBookmarks';
-import { useSearchNewsMutation } from '@/features/saved/hooks/useSearchNewsMutation';
 import { BookmarkCardItem, toBookmarkCardItem } from '@/features/saved/types';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useRouter } from 'expo-router';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
-  ImageBackground,
+  FlatList,
+  RefreshControl,
   StyleSheet,
   TextInput,
 } from 'react-native';
-import { FlatList } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useDebounce } from '@/hooks/useDebounce';
+import { BorderRadius } from '@/theme/borderRadius';
 
-const SearchNewsScreen = () => {
+const SavedScreen = () => {
   const { t } = useTranslation('saved');
+  const router = useRouter();
   const [showUnlockModal, setShowUnlockModal] = useState(false);
   const { user } = useAuth();
-  const { searchText: initSearchText } = useLocalSearchParams<{
-    searchText?: string;
-  }>();
-  const [searchText, setSearchText] = useState(initSearchText);
-  const [inputSearchText, setInputSearchText] = useState('');
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  const [inputSearchText, setInputSearchText] = useState('');
+  const inputRef = useRef<TextInput>(null);
 
   useEffect(() => {
     if (!user) {
@@ -46,6 +46,7 @@ const SearchNewsScreen = () => {
     error,
     isError,
     refetch,
+    isRefetching,
   } = useBookmarks({
     limit: 10,
   });
@@ -53,27 +54,25 @@ const SearchNewsScreen = () => {
   const handleCloseModal = () => {
     setShowUnlockModal(false);
   };
-  const { top } = useSafeAreaInsets();
+
   const itemNewsCard: BookmarkCardItem[] =
-    bookmarkData?.data.map((item, index) => toBookmarkCardItem(item)) || [];
+    bookmarkData?.data.map(item => toBookmarkCardItem(item)) || [];
 
-  const inputRef = useRef<TextInput>(null);
-  const { mutate, data: searchedNews, isPending } = useSearchNewsMutation();
-  const [query, setQuery] = useState('');
-  const [dataInput, setDataInput] = useState('');
-  const router = useRouter();
+  const debouncedSearch = useDebounce(inputSearchText, 500);
 
-  const handleSearch = useCallback(() => {
-    const q = query.trim();
-
-    if (!q) return;
-  }, []);
-
-  // }, [searchText, mutate]);
+  const filteredItems = useMemo(() => {
+    if (!debouncedSearch) return itemNewsCard;
+    const q = debouncedSearch.toLowerCase().trim();
+    return itemNewsCard.filter(
+      item =>
+        item.title.toLowerCase().includes(q) ||
+        item.authorName?.toLowerCase().includes(q),
+    );
+  }, [debouncedSearch, itemNewsCard]);
 
   if (!user) {
     return (
-      <Box flex={1} paddingTop={top}>
+      <Box flex={1} paddingTop={insets.top}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />
         <Box alignItems='center'>
           <AlertNoAuth />
@@ -93,7 +92,7 @@ const SearchNewsScreen = () => {
       <Box style={{ flex: 1, backgroundColor: colors.surface }}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />
         <Box flex={1} justifyContent='center' alignItems='center'>
-          <ActivityIndicator size='large' />
+          <ActivityIndicator size='large' color={colors.primary} />
           <Text style={{ marginTop: 16 }}>Loading bookmarks...</Text>
         </Box>
       </Box>
@@ -112,48 +111,56 @@ const SearchNewsScreen = () => {
   }
 
   return (
-    <Box style={{ flex: 1, backgroundColor: colors.surface }}>
+    <Box flex={1} bgColor={colors.surface}>
       <Box style={{ backgroundColor: colors.surface }}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />
       </Box>
-      <Box px={24} paddingTop={10}>
+      <Box px={24} paddingTop={10} flex={1}>
         <Box
           flexDirection='row'
           alignItems='center'
           backgroundColor={colors.card}
-          borderRadius={24}
-          paddingX={16}
-          marginY={10}
+          px={16}
+          h={52}
+          marginTop={20}
+          marginBottom={24}
+          borderRadius={BorderRadius.FULL}
+          onPress={() => inputRef.current?.focus()}
         >
-          <SearchIcon color={colors.textSecondary} size={18} />
+          <Box marginRight={12} marginLeft={4}>
+            <SearchIcon />
+          </Box>
           <TextInput
-            value={query}
-            onChangeText={setQuery}
+            ref={inputRef}
+            value={inputSearchText}
+            onChangeText={setInputSearchText}
             placeholder={t('search')}
-            placeholderTextColor={colors.text}
-            style={[styles.searchInput, { height: 52, color: colors.text }]}
+            placeholderTextColor={colors.textSecondary}
+            style={[styles.searchInput, { color: colors.text }]}
             selectionColor={colors.text}
-            onSubmitEditing={handleSearch}
           />
         </Box>
 
         <FlatList
-          contentContainerStyle={{ marginTop: 24, paddingBottom: 60 }}
-          data={itemNewsCard ?? []}
+          contentContainerStyle={{ paddingBottom: 60 }}
+          data={filteredItems ?? []}
           keyExtractor={item => item.id.toString()}
           showsVerticalScrollIndicator={false}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }) => (
-            <NewsCard data={item} searchText={searchText} />
+            <NewsCard data={item} searchText={debouncedSearch} />
           )}
           ItemSeparatorComponent={() => <Box h={16} />}
+          refreshControl={
+            <RefreshControl refreshing={isRefetching} onRefresh={refetch} />
+          }
         />
       </Box>
     </Box>
   );
 };
 
-export default SearchNewsScreen;
+export default SavedScreen;
 
 const styles = StyleSheet.create({
   searchInput: {

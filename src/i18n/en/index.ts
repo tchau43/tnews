@@ -5,7 +5,6 @@ import { supportCenter } from '@/features/account/support-center/translation/sup
 import { termAndConditions } from '@/features/account/termAndConditions/translation/termAndConditions.en';
 import { auth } from '@/features/auth/translation/auth.en';
 import { post } from '@/features/author/translation/post.en';
-import { publisherDetail } from '@/features/author/translation/publisherDetail.en';
 import { explore } from '@/features/explore/translations/explore.en';
 import { home } from '@/features/home/translation/home.en';
 import { newsdetails } from '@/features/news/translations/newsdetails.en';
@@ -15,6 +14,8 @@ import { setupAccount } from '@/features/setup-account/translations/setup-accoun
 import { topic } from '@/features/topics/translation/topic.en';
 import { leaveRequest } from '@/features/leave-request/translations/leave-request.en';
 import { overtime } from '@/features/overtime/translations/overtime.en';
+import { publisherDetail } from '@/features/author/translation/publisherDetail.en';
+import { attendance } from '@/features/attendance/translation/attendance.en';
 
 export const en = {
   common: {
@@ -22,6 +23,7 @@ export const en = {
     appName: 'Teaser News',
     ok: 'OK',
     cancel: 'Cancel',
+    required: 'This field is required',
     yes: 'Yes',
     no: 'No',
     close: 'Close',
@@ -136,6 +138,7 @@ export const en = {
   post,
   leaveRequest,
   overtime,
+  attendance
 };
 
 export default en;

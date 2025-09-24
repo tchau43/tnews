@@ -1,9 +1,14 @@
-import { MOCK_PUBLISHER_DETAIL } from '../constants';
-import type { PublisherDetail } from '../types/publisher';
+import { SuggestedCreators } from '@/features/explore/constants/suggest-publishers';
+import { SuggestedPublisher } from '@/features/explore/types';
 
 export const getPublisherDetail = async (
   _id: string,
-): Promise<PublisherDetail> => {
+): Promise<SuggestedPublisher> => {
   await new Promise(resolve => setTimeout(resolve, 600));
-  return MOCK_PUBLISHER_DETAIL;
+  const publisher = SuggestedCreators.find(p => p.id === _id);
+  if (!publisher) {
+    throw new Error('Publisher not found');
+  }
+
+  return publisher;
 };

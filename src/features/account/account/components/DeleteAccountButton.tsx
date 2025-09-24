@@ -9,6 +9,10 @@ import { useTranslation } from 'react-i18next';
 const DeleteAccountButton = ({ onDelete }: { onDelete: () => void }) => {
   const { colors: themeColors } = useTheme();
   const { t } = useTranslation('account');
+  const errorColor =
+    typeof (themeColors as any)?.error === 'string'
+      ? ((themeColors as any).error as string)
+      : undefined;
 
   const [confirmModalVisible, setConfirmModalVisible] =
     useState<boolean>(false);
@@ -26,20 +30,22 @@ const DeleteAccountButton = ({ onDelete }: { onDelete: () => void }) => {
     <Box mt={40} paddingBottom={42}>
       <Box width={'100%'}>
         <Button
-          variant={'tertiary'}
+          variant={'tertiary-outline'}
           style={{ height: 52 }}
           contentStyle={{
             borderWidth: 1,
-            borderColor: themeColors.error,
+            borderColor: errorColor,
             height: 52,
           }}
           textStyle={{
-            color: themeColors.error,
+            color: errorColor,
             fontWeight: 'semibold',
             fontSize: FontSize.LARGE,
           }}
           text={t('deleteAccount.delete')}
           onPress={() => setConfirmModalVisible(true)}
+          outlineBaseColor={errorColor}
+          outlineAlpha={0.2}
         />
       </Box>
 

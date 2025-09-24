@@ -24,4 +24,5 @@ export type SuggestedPublisher = {
   avatar: ImageSourcePropType;
   name: string;
   tag: string;
+  storiesCount?: number;
 };

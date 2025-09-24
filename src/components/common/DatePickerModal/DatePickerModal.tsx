@@ -24,6 +24,7 @@ export interface DatePickerModalProps {
   selectedDate?: string;
   onDateSelect: (date: string) => void;
   maxDate?: string; // YYYY-MM-DD format
+  minDate?: string;
 }
 
 export function DatePickerModal({
@@ -32,6 +33,7 @@ export function DatePickerModal({
   selectedDate,
   onDateSelect,
   maxDate,
+  minDate
 }: DatePickerModalProps) {
   const { colors } = useTheme();
   const { width } = Dimensions.get('window');
@@ -291,6 +293,7 @@ export function DatePickerModal({
                   }
                 : {}
             }
+            minDate={minDate}
             maxDate={maxDate}
             firstDay={0} 
             enableSwipeMonths={false} 

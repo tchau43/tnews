@@ -1,12 +1,13 @@
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import { BookmarkCardItem } from '@/features/saved/types';
+import type { BookmarkCardItem } from '@/features/saved/types';
 import { BorderRadius } from '@/theme/borderRadius';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image } from 'react-native';
-import { HighlightedTitle } from './HighlightedTitle';
+import { HighlightedText } from './HighlightedText';
+import { FontSize } from '@/theme/fonts';
 
 const NewsCard = ({
   data,
@@ -51,17 +52,20 @@ const NewsCard = ({
       />
 
       <Box flex={1}>
-        <HighlightedTitle title={title} searchText={searchText} />
+        <HighlightedText
+          text={title}
+          searchText={searchText}
+          fontWeight='medium'
+        />
         <Box flexDirection='row' alignItems='center' marginTop={6}>
-          <Text
-            fontSize={12}
-            color={colors.textSecondary}
+          <HighlightedText
+            text={authorName ? `${t('by')} ${authorName} • ` : ''}
+            searchText={searchText}
             numberOfLines={1}
-            ellipsizeMode='tail'
+            fontSize={FontSize.SMALL}
+            color={colors.textSecondary}
             style={{ flexShrink: 1, marginRight: 4 }}
-          >
-            {`${t('by')} ${authorName} • `}
-          </Text>
+          />
 
           <Text fontSize={12} color={colors.textSecondary}>
             {t('minsRead', { count: readMins })}

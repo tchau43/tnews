@@ -20,7 +20,7 @@ const TimeFilterButton = ({
   value: TimeFilter;
   onChange: (TimeFilter: TimeFilter) => void;
 }) => {
-  const { t } = useTranslation('leaveRequest', { keyPrefix: 'historyScreen' });
+  const { t } = useTranslation('leaveRequest');
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const bottomSheetRef = useRef<BottomSheetModal>(null);
@@ -107,9 +107,6 @@ const TimeFilterButton = ({
               variant={'primary'}
               text={t('apply')}
               style={{ flex: 1 }}
-              contentStyle={{
-                backgroundColor: colors.primary,
-              }}
               textStyle={{
                 fontSize: FontSize.LARGE,
                 fontWeight: 'semibold',

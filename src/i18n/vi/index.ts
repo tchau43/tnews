@@ -3,6 +3,7 @@ import { personalData } from '@/features/account/personal-data/translation/perso
 import { privacyPolicy } from '@/features/account/privacy-policy/translation/privacy-policy.vi';
 import { supportCenter } from '@/features/account/support-center/translation/support-center.vi';
 import { termAndConditions } from '@/features/account/termAndConditions/translation/termAndConditions.vi';
+import { attendance } from '@/features/attendance/translation/attendance.vi';
 import { auth } from '@/features/auth/translation/auth.vi';
 import { post } from '@/features/author/translation/post.vi';
 import { publisherDetail } from '@/features/author/translation/publisherDetail.vi';
@@ -19,6 +20,7 @@ export const vi = {
     appName: 'Teaser News',
     ok: 'OK',
     cancel: 'Hủy',
+    required: 'Trường này là bắt buộc',
     yes: 'Có',
     no: 'Không',
     close: 'Đóng',
@@ -81,6 +83,7 @@ export const vi = {
     },
   },
   explore,
+  attendance,
   publishers,
   publisherDetail,
   post,

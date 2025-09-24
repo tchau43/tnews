@@ -26,7 +26,7 @@ export default function RequestScreen() {
         <GoBackButton />
         <Box flex={1} alignItems='center' mr={40}>
           <Text fontSize={18} fontWeight='semibold' color={colors.text}>
-            {t('request')}
+            {t('title')}
           </Text>
         </Box>
       </Box>
@@ -55,6 +55,9 @@ export default function RequestScreen() {
                 styles.iconButton,
                 { borderColor: colors.border, backgroundColor: colors.card },
               ]}
+              onPress={() =>
+                router.push('/internal/leave-request/create-leave-request')
+              }
             >
               <Pencil />
             </TouchableOpacity>

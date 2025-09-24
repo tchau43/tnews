@@ -1,12 +1,3 @@
-export type GetPostsParams = {
-  afterCursor?: string;
-  beforeCursor?: string;
-  limit?: number;
-  q?: string;
-  sortBy?: string;
-  order?: 'asc' | 'desc';
-  source?: string;
-};
 
 export type Post = {
   id: string;

@@ -1,10 +1,12 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react';
 import type { TextInput } from 'react-native';
 import { useTheme } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import TextField from './TextField';
 import type { TextAreaWithCounterProps } from './types';
+import { FontSize } from '@/theme/fonts';
 
 const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
   (
@@ -36,11 +38,13 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
       marginBottom,
       marginLeft,
       isRequired,
+      error,
       ...props
     },
     ref,
   ) => {
     const { colors } = useTheme();
+    const { t } = useTranslation('common');
     const [hasBlurred, setHasBlurred] = useState<boolean>(false);
     const innerInputRef = useRef<TextInput | null>(null);
 
@@ -78,7 +82,7 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
         onPress={() => {
           innerInputRef.current?.focus?.();
         }}
-        h={160 + ((props.error || shouldShowRequiredError) ? 20 : 0)}
+        minH={160}
         // margin controls
         m={margin}
         mx={marginHorizontal}
@@ -101,14 +105,7 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
             {...props}
             ref={innerInputRef}
             label={label}
-            toolTip={
-              isRequired ? (
-                <Text color={colors.error}>
-                  {' '}
-                  *
-                </Text>
-              ) : props.toolTip
-            }
+            toolTip={isRequired ? <Text color={colors.error}>*</Text> : props.toolTip}
             toolTipStyle={props.toolTipStyle}
             placeholder={placeholder}
             value={value}
@@ -121,11 +118,11 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
               setHasBlurred(true);
               props.onBlur?.();
             }}
-            error={props.error ?? (shouldShowRequiredError ? 'Trường này là bắt buộc' : undefined)}
+            error={error ?? (shouldShowRequiredError ? t('required') : undefined)}
             right={
               showCounter ? (
                 <Text
-                  fontSize={12}
+                  fontSize={FontSize.SMALL}
                   color={counterColor || colors.textSecondary}
                   style={counterStyle}
                 >
