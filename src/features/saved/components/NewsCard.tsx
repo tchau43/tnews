@@ -1,7 +1,6 @@
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
-import { HighlightedTitle } from '@/features/explore/components/HighlightedTitle';
-import { BookmarkCardItem } from '@/features/saved/types';
+import type { BookmarkCardItem } from '@/features/saved/types';
 import { BorderRadius } from '@/theme/borderRadius';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
@@ -60,7 +59,7 @@ const NewsCard = ({
         />
         <Box flexDirection='row' alignItems='center' marginTop={6}>
           <HighlightedText
-            text={`${t('by')} ${authorName} • `}
+            text={authorName ? `${t('by')} ${authorName} • ` : ''}
             searchText={searchText}
             numberOfLines={1}
             fontSize={FontSize.SMALL}

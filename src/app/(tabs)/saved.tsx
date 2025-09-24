@@ -131,6 +131,7 @@ const SavedScreen = () => {
             <SearchIcon />
           </Box>
           <TextInput
+            ref={inputRef}
             value={inputSearchText}
             onChangeText={setInputSearchText}
             placeholder={t('search')}

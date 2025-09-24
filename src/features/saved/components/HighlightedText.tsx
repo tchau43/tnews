@@ -24,7 +24,8 @@ export const HighlightedText = ({
 }: HighlightProps) => {
   const { colors } = useTheme();
 
-  if (!searchText) {
+  const q = searchText?.trim();
+  if (!q) {
     return (
       <Text
         numberOfLines={numberOfLines}
@@ -39,18 +40,19 @@ export const HighlightedText = ({
     );
   }
 
-  const regex = new RegExp(`(${searchText})`, 'gi');
+  const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`(${escapeRegExp(q)})`, 'gi');
   const parts = text.split(regex);
-
   return (
     <Text
       numberOfLines={numberOfLines}
       ellipsizeMode='tail'
       fontSize={fontSize}
       style={style}
+      fontWeight={fontWeight}
     >
       {parts.map((part, index) => {
-        const isMatch = part.toLowerCase() === searchText.toLowerCase();
+        const isMatch = part.toLowerCase() === q.toLowerCase();
         return (
           <Text
             key={index}
