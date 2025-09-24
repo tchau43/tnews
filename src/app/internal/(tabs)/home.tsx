@@ -150,7 +150,46 @@ const HomeScreen = () => {
                 backgroundColor={'#D86024'}
                 gap={14}
                 padding={16}
+                style={{
+                  shadowColor: 'black',
+                  shadowOpacity: 0.2,
+                  shadowRadius: 8,
+                  shadowOffset: { width: 4, height: 6 },
+                  elevation: 6,
+                  position: 'relative',
+                }}
               >
+                {/* Inner light gradients (top and left) using react-native-linear-gradient */}
+                {/* Top fade */}
+                <Box
+                  pointerEvents='none'
+                  style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 18, overflow: 'hidden', borderTopLeftRadius: 12, borderTopRightRadius: 12 }}
+                >
+                  {/* @ts-ignore - type mismatch for children in some setups */}
+                  {require('react-native-linear-gradient').default ? (
+                    React.createElement(require('react-native-linear-gradient').default, {
+                      colors: ['rgba(255,255,255,0.35)', 'rgba(255,255,255,0.0)'],
+                      start: { x: 0, y: 0 },
+                      end: { x: 0, y: 0.5 },
+                      style: { flex: 1 },
+                    })
+                  ) : null}
+                </Box>
+                {/* Left fade */}
+                <Box
+                  pointerEvents='none'
+                  style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: 18, overflow: 'hidden', borderTopLeftRadius: 12, borderBottomLeftRadius: 12 }}
+                >
+                  {/* @ts-ignore */}
+                  {require('react-native-linear-gradient').default ? (
+                    React.createElement(require('react-native-linear-gradient').default, {
+                      colors: ['rgba(255,255,255,0.32)', 'rgba(255,255,255,0.0)'],
+                      start: { x: 0, y: 0 },
+                      end: { x: 0.5, y: 0 },
+                      style: { flex: 1 },
+                    })
+                  ) : null}
+                </Box>
                 <Box flex={1}>
                   <Decor />
                 </Box>
@@ -349,10 +388,10 @@ const HomeScreen = () => {
               height={160}
               style={{
                 shadowColor: 'black',
-                shadowOpacity: 0.12,
+                shadowOpacity: 0.15,
                 shadowRadius: 10,
-                shadowOffset: { width: 0, height: 6 },
-                elevation: 6,
+                shadowOffset: { width: 5, height: 8 },
+                elevation: 8,
               }}
               mb={8}
             >
@@ -368,9 +407,18 @@ const HomeScreen = () => {
                 flex={1}
                 p={16}
                 mt={8}
-                backgroundColor={'#FAE2CE'}
                 borderRadius={24}
+                style={{ position: 'relative', overflow: 'hidden' }}
               >
+                {/* Gradient background: top-right to bottom-left */}
+                {require('react-native-linear-gradient').default ? (
+                  React.createElement(require('react-native-linear-gradient').default, {
+                    colors: ['#FAE2CE', '#FFF7E9'],
+                    start: { x: 1, y: 0 },
+                    end: { x: 0, y: 1 },
+                    style: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+                  })
+                ) : null}
                 <Text fontSize={FontSize.MEDIUM} fontWeight={'bold'}>
                   25 March, 2025
                 </Text>
