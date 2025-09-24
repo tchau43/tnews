@@ -10,7 +10,11 @@ import { FontSize } from '@/theme/fonts';
 import Button from '@/components/common/Button/Button';
 import { useBottomSheet } from '@/hooks/useBottomSheet';
 
-export type TimePeriodKey = 'thisMonth' | 'lastMonth' | 'lastThreeMonths' | 'thisYear';
+export type TimePeriodKey =
+  | 'thisMonth'
+  | 'lastMonth'
+  | 'lastThreeMonths'
+  | 'thisYear';
 
 interface TimeFilterProps {
   selectedPeriod?: TimePeriodKey;
@@ -25,9 +29,11 @@ export default function TimeFilter({
 }: TimeFilterProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('overtime');
-  const [tempPeriod, setTempPeriod] = React.useState<TimePeriodKey>(selectedPeriod);
-  const [currentPeriod, setCurrentPeriod] = React.useState<TimePeriodKey>(selectedPeriod);
-const { ref: sheetRef, present, dismiss, close } = useBottomSheet();
+  const [tempPeriod, setTempPeriod] =
+    React.useState<TimePeriodKey>(selectedPeriod);
+  const [currentPeriod, setCurrentPeriod] =
+    React.useState<TimePeriodKey>(selectedPeriod);
+  const { ref: sheetRef, present, dismiss, close } = useBottomSheet();
 
   React.useEffect(() => {
     setTempPeriod(selectedPeriod);
@@ -57,69 +63,91 @@ const { ref: sheetRef, present, dismiss, close } = useBottomSheet();
           bgColor={colors.card}
           alignSelf='flex-start'
         >
-          <BiFilterLeft size={24} strokeWidth={1} strokeColor={colors.textSecondary} color={colors.textSecondary} />
-          <Text fontSize={FontSize.MEDIUM} fontWeight='medium' color={colors.text}>
+          <BiFilterLeft
+            size={24}
+            strokeWidth={1}
+            strokeColor={colors.textSecondary}
+            color={colors.textSecondary}
+          />
+          <Text
+            fontSize={FontSize.MEDIUM}
+            fontWeight='medium'
+            color={colors.text}
+          >
             {t(currentPeriod)}
           </Text>
         </Box>
       </TouchableOpacity>
 
       <BottomSheet ref={sheetRef} initialIndex={0}>
-          <Box px={16} pt={8} pb={24}>
-            {[
-              { key: 'thisMonth', label: t('thisMonth') },
-              { key: 'lastMonth', label: t('lastMonth') },
-              { key: 'lastThreeMonths', label: t('lastThreeMonths') },
-              { key: 'thisYear', label: t('thisYear') },
-            ].map((opt, idx, arr) => {
-              const selected = tempPeriod === (opt.key as TimePeriodKey);
-              return (
-                <Box key={opt.key}>
-                  <TouchableOpacity 
-                    onPress={() => setTempPeriod(opt.key as TimePeriodKey)} 
-                    style={{ paddingVertical: 14 }}
-                  >
-                    <Box flexDirection='row' alignItems='center' gap={12}>
-                      <Box
-                        width={18}
-                        height={18}
-                        borderRadius={9}
-                        borderWidth={2}
-                        borderColor={selected ? colors.primary : colors.border}
-                        alignItems='center'
-                        justifyContent='center'
-                      >
-                        {selected && <Box width={8} height={8} borderRadius={4} bgColor={colors.primary} />}
-                      </Box>
-                      <Text fontSize={FontSize.MEDIUM} fontWeight={selected ? 'semibold' : 'normal'} color={colors.text}>
-                        {opt.label}
-                      </Text>
+        <Box px={16} pt={8} pb={24}>
+          {[
+            { key: 'thisMonth', label: t('thisMonth') },
+            { key: 'lastMonth', label: t('lastMonth') },
+            { key: 'lastThreeMonths', label: t('lastThreeMonths') },
+            { key: 'thisYear', label: t('thisYear') },
+          ].map((opt, idx, arr) => {
+            const selected = tempPeriod === (opt.key as TimePeriodKey);
+            return (
+              <Box key={opt.key}>
+                <TouchableOpacity
+                  onPress={() => setTempPeriod(opt.key as TimePeriodKey)}
+                  style={{ paddingVertical: 14 }}
+                >
+                  <Box flexDirection='row' alignItems='center' gap={12}>
+                    <Box
+                      width={18}
+                      height={18}
+                      borderRadius={9}
+                      borderWidth={2}
+                      borderColor={selected ? colors.primary : colors.border}
+                      alignItems='center'
+                      justifyContent='center'
+                    >
+                      {selected && (
+                        <Box
+                          width={8}
+                          height={8}
+                          borderRadius={4}
+                          bgColor={colors.primary}
+                        />
+                      )}
                     </Box>
-                  </TouchableOpacity>
-                  <Box height={1} bgColor={colors.border} />
-                </Box>
-              );
-            })}
-            
-            <Box flexDirection='row' gap={16} mt={24}>
+                    <Text
+                      fontSize={FontSize.MEDIUM}
+                      fontWeight={selected ? 'semibold' : 'normal'}
+                      color={colors.text}
+                    >
+                      {opt.label}
+                    </Text>
+                  </Box>
+                </TouchableOpacity>
+                <Box height={1} bgColor={colors.border} />
+              </Box>
+            );
+          })}
+
+          <Box flexDirection='row' gap={16} mt={24}>
             <Button
-              variant='text'
+              variant='tertiary-outline'
               text={t('reset', { defaultValue: 'Reset' })}
               style={{ flex: 1 }}
               contentStyle={{
                 borderWidth: 1,
                 borderColor: colors.primary,
               }}
+              outlineBaseColor={colors.primary}
               textStyle={{ color: colors.primary }}
-              onPress={() => { setTempPeriod('thisMonth'); }}
+              onPress={() => {
+                setTempPeriod('thisMonth');
+              }}
             />
             <Button
-              variant='text'
+              variant='primary'
               text={t('apply', { defaultValue: 'Apply' })}
               style={{ flex: 1 }}
               contentStyle={{
                 backgroundColor: colors.primary,
-                paddingVertical: 11,
               }}
               textStyle={{
                 fontSize: FontSize.LARGE,
@@ -138,5 +166,3 @@ const { ref: sheetRef, present, dismiss, close } = useBottomSheet();
     </Box>
   );
 }
-
-

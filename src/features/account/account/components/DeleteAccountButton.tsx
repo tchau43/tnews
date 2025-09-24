@@ -26,7 +26,7 @@ const DeleteAccountButton = ({ onDelete }: { onDelete: () => void }) => {
     <Box mt={40} paddingBottom={42}>
       <Box width={'100%'}>
         <Button
-          variant={'tertiary'}
+          variant={'tertiary-outline'}
           style={{ height: 52 }}
           contentStyle={{
             borderWidth: 1,
@@ -40,6 +40,8 @@ const DeleteAccountButton = ({ onDelete }: { onDelete: () => void }) => {
           }}
           text={t('deleteAccount.delete')}
           onPress={() => setConfirmModalVisible(true)}
+          outlineBaseColor={themeColors.error}
+          outlineAlpha={0.2}
         />
       </Box>
 

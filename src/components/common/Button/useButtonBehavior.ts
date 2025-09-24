@@ -21,6 +21,8 @@ const useButtonBehavior = ({
   onPressAction,
   onPressInAction,
   onPressOutAction,
+  outlineBaseColor,
+  outlineAlpha,
 }: {
   loading?: boolean;
   elevated?: boolean;
@@ -29,6 +31,8 @@ const useButtonBehavior = ({
   onPressAction?: (event: GestureResponderEvent) => void;
   onPressInAction?: (event: GestureResponderEvent) => void;
   onPressOutAction?: (event: GestureResponderEvent) => void;
+  outlineBaseColor?: string;
+  outlineAlpha?: number;
 }) => {
   const theme = useTheme();
 
@@ -102,12 +106,37 @@ const useButtonBehavior = ({
   };
 
   // animated style
+  // Helper: apply alpha to hex color (fallback: return original)
+  const applyAlphaToHexColor = (color: string, alpha: number) => {
+    const match = /^#([0-9a-fA-F]{6})([0-9a-fA-F]{2})?$/.exec(color.trim());
+    if (!match) return color;
+    const rgbHex = match[1];
+    const a = Math.round(Math.min(1, Math.max(0, alpha)) * 255);
+    const aa = a.toString(16).padStart(2, '0');
+    return `#${rgbHex}${aa}`;
+  };
+
+  // Choose highlight color per-variant
+  const highlightColor = (() => {
+    if (variant === 'tertiary-outline') {
+      const tertiary = theme.components.button.colors.tertiary;
+      const baseCandidate = outlineBaseColor ?? tertiary.border;
+      const base =
+        typeof baseCandidate === 'string' ? baseCandidate : undefined;
+      const alpha = typeof outlineAlpha === 'number' ? outlineAlpha : 0.2;
+      return base
+        ? applyAlphaToHexColor(base, alpha)
+        : colors.backgroundHighlight;
+    }
+    return colors.backgroundHighlight;
+  })();
+
   const buttonAnimatedStyle = useAnimatedStyle(() => {
     return {
       backgroundColor: interpolateColor(
         progress.value,
         [-1, 0, 1],
-        [colors.background, colors.background, colors.backgroundHighlight],
+        [colors.background, colors.background, highlightColor],
       ),
     };
   });

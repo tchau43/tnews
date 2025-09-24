@@ -5,7 +5,6 @@ import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Button from '@/components/common/Button';
-import ButtonSecondary from '@/components/common/Button/ButtonSecondary';
 import RedAlert from '@/assets/icons/svg/RedAlert';
 import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
 import { useBottomSheet } from '@/hooks/useBottomSheet';
@@ -34,11 +33,7 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
   }, [visible, present, dismiss]);
 
   return (
-    <BottomSheet
-      ref={bottomSheetRef}
-      enableBackdropClose
-      onDismiss={onClose}
-    >
+    <BottomSheet ref={bottomSheetRef} enableBackdropClose onDismiss={onClose}>
       <Box p={24} w='100%'>
         <Box alignItems='center' mb={32}>
           <RedAlert size={76} />
@@ -70,19 +65,25 @@ export const LogoutDialog: React.FC<LogoutDialogProps> = ({
 
         <Box flexDirection='row' gap={12}>
           <Box flex={1}>
-            <ButtonSecondary
+            <Button
               text={t('logout.confirm')}
+              variant='tertiary-outline'
               onPress={() => {
                 dismiss();
                 onConfirm();
               }}
               contentStyle={{
+                borderWidth: 1,
+                borderColor: colors.error,
                 paddingVertical: 12,
               }}
               textStyle={{
+                color: colors.error,
                 fontWeight: 'bold',
                 fontSize: FontSize.LARGE,
               }}
+              outlineBaseColor={colors.error}
+              outlineAlpha={0.2}
             />
           </Box>
 

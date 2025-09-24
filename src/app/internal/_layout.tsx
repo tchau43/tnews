@@ -6,11 +6,12 @@ import { lightThemeInternal, darkThemeInternal } from '@/theme';
 
 export default function InternalLayout() {
   const colorScheme = useColorScheme();
-  
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? darkThemeInternal : lightThemeInternal}>
-      <Stack screenOptions={{ headerShown: false }}>
-      </Stack>
+    <ThemeProvider
+      value={colorScheme === 'dark' ? darkThemeInternal : lightThemeInternal}
+    >
+      <Stack screenOptions={{ headerShown: false }}></Stack>
     </ThemeProvider>
   );
 }

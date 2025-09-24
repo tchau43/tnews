@@ -41,6 +41,9 @@ export interface ButtonProps {
   children?:
     | React.ReactElement<unknown>
     | ((color: string) => React.ReactElement<unknown>);
+  // Overrides for tertiary press highlight
+  outlineBaseColor?: string;
+  outlineAlpha?: number;
 }
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -66,6 +69,8 @@ function Button({
   textStyle,
   subtextStyle,
   children,
+  outlineBaseColor,
+  outlineAlpha,
 }: ButtonProps) {
   const {
     onPress,
@@ -82,6 +87,8 @@ function Button({
     onPressAction,
     onPressInAction,
     onPressOutAction,
+    outlineBaseColor,
+    outlineAlpha,
   });
   const noIcon = !icon;
   const hasText = Boolean(text);

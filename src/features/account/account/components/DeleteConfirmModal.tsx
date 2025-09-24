@@ -1,7 +1,6 @@
 import React from 'react';
 import WarningIcon from '@/assets/icons/svg/WarningIcon';
 import Button from '@/components/common/Button';
-import ButtonSecondary from '@/components/common/Button/ButtonSecondary';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { BorderRadius } from '@/theme/borderRadius';
@@ -77,16 +76,22 @@ const DeleteConfirmModal = ({
           </Box>
 
           <Box width={'100%'} mt={8}>
-            <ButtonSecondary
-              text={t('deleteAccount.confirmDelete')}
-              onPress={onDelete}
+            <Button
+              variant='tertiary-outline'
               contentStyle={{
-                paddingHorizontal: 11.5,
+                height: 48,
+                borderColor: themeColors.error,
+                borderWidth: 1,
               }}
               textStyle={{
                 fontWeight: 'semibold',
                 fontSize: FontSize.LARGE,
+                color: themeColors.error,
               }}
+              text={t('deleteAccount.confirmDelete')}
+              onPress={onDelete}
+              outlineBaseColor={themeColors.error}
+              outlineAlpha={0.2}
             />
           </Box>
         </Box>
