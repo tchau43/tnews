@@ -54,6 +54,7 @@
     "react-native-calendars": "^1.1313.0",
     "react-native-country-codes-picker": "^2.3.5",
     "react-native-gesture-handler": "~2.24.0",
+    "react-native-drop-shadow": "^1.0.3",
     "react-native-keyboard-controller": "^1.18.6",
     "react-native-mask-text": "^0.14.2",
     "react-native-mmkv": "^3.3.1",
