@@ -1,4 +1,5 @@
 import { Box } from '@/components/common/Layout/Box';
+import React, { useCallback } from 'react';
 import { FontSize } from '@/theme/fonts';
 import { Text } from '@/components/common/Text/Text';
 import ToggleSwitch from '@/components/common/Toggle/ToggleButton';
@@ -9,6 +10,11 @@ import { useAuth } from '@/features/auth/hooks/useAuth';
 import Button from '@/components/common/Button';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTheme } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { UserProfile } from './UserProfile';
+import { ScrollView, useWindowDimensions, StyleSheet } from 'react-native';
+import { Section } from './Section';
 
 interface AccountScreenProps {
   isInternal?: boolean;
