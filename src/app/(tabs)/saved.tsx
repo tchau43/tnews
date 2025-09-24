@@ -11,7 +11,7 @@ import { BookmarkCardItem, toBookmarkCardItem } from '@/features/saved/types';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
@@ -21,6 +21,8 @@ import {
   TextInput,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useDebounce } from '@/hooks/useDebounce';
+import { BorderRadius } from '@/theme/borderRadius';
 
 const SavedScreen = () => {
   const { t } = useTranslation('saved');
@@ -28,8 +30,9 @@ const SavedScreen = () => {
   const [showUnlockModal, setShowUnlockModal] = useState(false);
   const { user } = useAuth();
   const { colors } = useTheme();
-  const { top } = useSafeAreaInsets();
-  const [searchText, setSearchText] = useState('');
+  const insets = useSafeAreaInsets();
+  const [inputSearchText, setInputSearchText] = useState('');
+  const inputRef = useRef<TextInput>(null);
 
   useEffect(() => {
     if (!user) {
@@ -55,9 +58,21 @@ const SavedScreen = () => {
   const itemNewsCard: BookmarkCardItem[] =
     bookmarkData?.data.map(item => toBookmarkCardItem(item)) || [];
 
+  const debouncedSearch = useDebounce(inputSearchText, 500);
+
+  const filteredItems = useMemo(() => {
+    if (!debouncedSearch) return itemNewsCard;
+    const q = debouncedSearch.toLowerCase().trim();
+    return itemNewsCard.filter(
+      item =>
+        item.title.toLowerCase().includes(q) ||
+        item.authorName?.toLowerCase().includes(q),
+    );
+  }, [debouncedSearch, itemNewsCard]);
+
   if (!user) {
     return (
-      <Box flex={1} paddingTop={top}>
+      <Box flex={1} paddingTop={insets.top}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />
         <Box alignItems='center'>
           <AlertNoAuth />
@@ -71,19 +86,6 @@ const SavedScreen = () => {
       </Box>
     );
   }
-
-  const handleSearch = () => {
-    const q = searchText.trim();
-
-    if (!q) return;
-
-    router.push({
-      pathname: '/saved/search',
-      params: {
-        searchText: q,
-      },
-    });
-  };
 
   if (isLoading) {
     return (
@@ -109,40 +111,43 @@ const SavedScreen = () => {
   }
 
   return (
-    <Box style={{ flex: 1, backgroundColor: colors.surface }}>
+    <Box flex={1} bgColor={colors.surface}>
       <Box style={{ backgroundColor: colors.surface }}>
         <Header showBackButton={false} title={t('saved')} showMore={false} />
       </Box>
-      <Box px={24} paddingTop={10}>
+      <Box px={24} paddingTop={10} flex={1}>
         <Box
           flexDirection='row'
           alignItems='center'
           backgroundColor={colors.card}
-          borderRadius={40}
           px={16}
           h={52}
+          marginTop={20}
+          marginBottom={24}
+          borderRadius={BorderRadius.FULL}
+          onPress={() => inputRef.current?.focus()}
         >
           <Box marginRight={12} marginLeft={4}>
-            <SearchIcon color={colors.textSecondary} size={18} />
+            <SearchIcon />
           </Box>
           <TextInput
-            onChangeText={setSearchText}
+            value={inputSearchText}
+            onChangeText={setInputSearchText}
             placeholder={t('search')}
             placeholderTextColor={colors.textSecondary}
-            style={[styles.searchInput]}
+            style={[styles.searchInput, { color: colors.text }]}
             selectionColor={colors.text}
-            onSubmitEditing={handleSearch}
           />
         </Box>
 
         <FlatList
-          contentContainerStyle={{ marginTop: 24, paddingBottom: 60 }}
-          data={itemNewsCard ?? []}
+          contentContainerStyle={{ paddingBottom: 60 }}
+          data={filteredItems ?? []}
           keyExtractor={item => item.id.toString()}
           showsVerticalScrollIndicator={false}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }) => (
-            <NewsCard data={item} searchText={searchText} />
+            <NewsCard data={item} searchText={debouncedSearch} />
           )}
           ItemSeparatorComponent={() => <Box h={16} />}
           refreshControl={
