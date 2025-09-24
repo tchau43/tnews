@@ -1,0 +1,167 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import ChevronDown from '@/assets/icons/svg/ChevronDown';
+import BottomSheet from '@/components/common/BottomSheet/BottomSheet';
+import Button from '@/components/common/Button';
+import RadioButton from '@/components/common/Button/RadioButton';
+import { Box } from '@/components/common/Layout/Box';
+import { Text } from '@/components/common/Text/Text';
+import { FontSize } from '@/theme/fonts';
+import type { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { useTheme } from '@react-navigation/native';
+import type { Control } from 'react-hook-form';
+import { Controller, useWatch } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import { TouchableOpacity } from 'react-native';
+import { LeaveType } from '../types';
+
+interface LeaveTypeSelectorProps {
+  control: Control<any>;
+}
+
+const LEAVE_TYPE_OPTIONS: ReadonlyArray<LeaveType> = [
+  LeaveType.ALLDAY,
+  LeaveType.MORNING,
+  LeaveType.AFTERNOON,
+];
+
+const LeaveTypeSelector: React.FC<LeaveTypeSelectorProps> = ({ control }) => {
+  const { colors } = useTheme();
+  const { t } = useTranslation('leaveRequest');
+  const bottomSheetRef = useRef<BottomSheetModal>(null);
+  const leaveTypeValue = useWatch({ control, name: 'type' });
+  const [tempValue, setTempValue] = useState<LeaveType | null>(
+    leaveTypeValue ?? null,
+  );
+
+  const openSheet = useCallback(() => bottomSheetRef.current?.present(), []);
+  const closeSheet = useCallback(() => {
+    bottomSheetRef.current?.dismiss();
+  }, []);
+
+  const handleChangeTempValue = useCallback((value: LeaveType) => {
+    setTempValue(value);
+  }, []);
+
+  useEffect(() => {
+    setTempValue(leaveTypeValue ?? null);
+  }, [leaveTypeValue]);
+
+  return (
+    <Box>
+      <Text
+        fontSize={FontSize.MEDIUM}
+        fontWeight='medium'
+        color={colors.text}
+        style={{ marginBottom: 6 }}
+      >
+        {t('createScreen.leaveType')} <Text color={colors.primary}>*</Text>
+      </Text>
+
+      <Controller
+        control={control}
+        name='type'
+        render={({ field: { value, onChange } }) => (
+          <>
+            <TouchableOpacity
+              accessibilityRole='button'
+              accessibilityLabel={t('createScreen.leaveType')}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                height: 48,
+                paddingHorizontal: 12,
+                borderWidth: 1,
+                borderRadius: 6,
+                borderColor: colors.border,
+                backgroundColor: colors.card,
+              }}
+              onPress={openSheet}
+              activeOpacity={0.7}
+            >
+              <Text
+                fontSize={FontSize.LARGE}
+                color={value ? colors.text : colors.placeholder}
+                style={{ flex: 1 }}
+              >
+                {value
+                  ? t(`types.${value as LeaveType}`)
+                  : t('createScreen.placeholderLeaveType')}
+              </Text>
+              <ChevronDown size={20} color={colors.text} />
+            </TouchableOpacity>
+
+            <BottomSheet
+              ref={bottomSheetRef}
+              onDismiss={() => {
+                setTempValue(leaveTypeValue ?? null);
+              }}
+            >
+              <Box
+                backgroundColor={colors.card}
+                borderRadius={16}
+                py={12}
+                px={18}
+                width={'100%'}
+              >
+                {LEAVE_TYPE_OPTIONS.map(option => (
+                  <RadioButton
+                    key={option}
+                    isSelected={option === tempValue}
+                    label={t(`types.${option}`)}
+                    onPress={() => {
+                      handleChangeTempValue(option);
+                    }}
+                    style={{
+                      paddingVertical: 16,
+                      paddingHorizontal: 8,
+                      borderRadius: 8,
+                      marginBottom: 4,
+                      borderBottomWidth: 1,
+                      borderColor: colors.border,
+                    }}
+                  />
+                ))}
+
+                <Box flexDirection='row' gap={16} mt={24} pb={6}>
+                  <Button
+                    variant='secondary'
+                    text={t('reset')}
+                    style={{
+                      flex: 1,
+                    }}
+                    contentStyle={{
+                      borderWidth: 1,
+                      borderColor: colors.primary,
+                    }}
+                    onPress={() => {
+                      onChange(null);
+                      closeSheet();
+                    }}
+                  />
+                  <Button
+                    variant='primary'
+                    text={t('apply')}
+                    rounded
+                    style={{ flex: 1 }}
+                    textStyle={{
+                      fontSize: FontSize.LARGE,
+                      fontWeight: 'semibold',
+                    }}
+                    disabled={tempValue === value}
+                    onPress={() => {
+                      onChange(tempValue);
+                      closeSheet();
+                    }}
+                  />
+                </Box>
+              </Box>
+            </BottomSheet>
+          </>
+        )}
+      />
+    </Box>
+  );
+};
+
+export default LeaveTypeSelector;

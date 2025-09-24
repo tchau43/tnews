@@ -30,7 +30,11 @@ const Country = ({ onNext }: { onNext: () => void }) => {
   return (
     <Box height={'100%'} flex={1} mt={16}>
       <Box flex={1}>
-        <Text fontSize={32} fontWeight='semibold' style={{ lineHeight: 44 }}>
+        <Text
+          fontSize={FontSize.DISPLAY}
+          fontWeight='semibold'
+          style={{ lineHeight: 44 }}
+        >
           {t('country.welcome')}
         </Text>
         <Text
@@ -101,7 +105,7 @@ const Country = ({ onNext }: { onNext: () => void }) => {
           contentStyle={{ paddingHorizontal: 13.5 }}
           textStyle={{
             fontWeight: 'semibold',
-            fontSize: 16,
+            fontSize: FontSize.LARGE,
             lineHeight: 24,
             letterSpacing: -0.3,
           }}

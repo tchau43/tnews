@@ -12,7 +12,7 @@ import { Modal, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
 import { useDeleteLeaveRequestsMutation } from '../hooks/useDeleteLeaveRequest';
 
 const DeleteButton = ({ leaveRequestId }: { leaveRequestId: string }) => {
-  const { t } = useTranslation('leaveRequest', { keyPrefix: 'historyScreen' });
+  const { t } = useTranslation('leaveRequest');
   const { colors } = useTheme();
 
   const [confirmModalVisible, setConfirmModalVisible] = useState(false);
@@ -35,22 +35,20 @@ const DeleteButton = ({ leaveRequestId }: { leaveRequestId: string }) => {
   }, []);
 
   return (
-    <Box>
-      <Box>
-        <TouchableOpacity onPress={() => setConfirmModalVisible(true)}>
-          <Box
-            border={1}
-            borderColor={colors.palette.neutral[8]}
-            borderRadius={BorderRadius.FULL}
-            backgroundColor={colors.palette.orange[6]}
-            padding={4}
-            alignItems='center'
-            justifyContent='center'
-          >
-            <DeleteIcon />
-          </Box>
-        </TouchableOpacity>
-      </Box>
+    <>
+      <TouchableOpacity onPress={() => setConfirmModalVisible(true)}>
+        <Box
+          border={1}
+          borderColor={colors.palette.neutral[8]}
+          borderRadius={BorderRadius.FULL}
+          backgroundColor={colors.palette.orange[6]}
+          padding={4}
+          alignItems='center'
+          justifyContent='center'
+        >
+          <DeleteIcon />
+        </Box>
+      </TouchableOpacity>
 
       <Modal
         transparent
@@ -80,7 +78,7 @@ const DeleteButton = ({ leaveRequestId }: { leaveRequestId: string }) => {
               fontSize={FontSize.EXTRA_LARGE}
               style={{ marginTop: 24 }}
             >
-              {t('cancelThisRequest')}
+              {t('historyScreen.cancelThisRequest')}
             </Text>
 
             <Text
@@ -89,7 +87,7 @@ const DeleteButton = ({ leaveRequestId }: { leaveRequestId: string }) => {
               color={colors.textSecondary}
               align='center'
             >
-              {t('warning')}
+              {t('historyScreen.deleteWarning')}
             </Text>
 
             <Box width={'100%'} mt={24}>
@@ -125,7 +123,7 @@ const DeleteButton = ({ leaveRequestId }: { leaveRequestId: string }) => {
           </Box>
         </Box>
       </Modal>
-    </Box>
+    </>
   );
 };
 

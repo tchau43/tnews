@@ -3,7 +3,7 @@ import { TimeFilter } from '../types';
 
 export const TimeFilterTranslationKeyMap: Record<
   TimeFilter,
-  keyof (typeof leaveRequest)['historyScreen']['timeFilters']
+  keyof (typeof leaveRequest)['timeFilters']
 > = {
   [TimeFilter.THIS_MONTH]: 'thisMonth',
   [TimeFilter.LAST_MONTH]: 'lastMonth',
