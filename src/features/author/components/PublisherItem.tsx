@@ -7,8 +7,9 @@ import type { PublisherDetail } from '../types/publisher';
 import { useRouter } from 'expo-router';
 import { useTheme } from '@react-navigation/native';
 import { FontSize } from '@/theme/fonts';
+import { SuggestedPublisher } from '@/features/explore/types';
 
-export default function PublisherItem(props: PublisherDetail) {
+export default function PublisherItem(props: SuggestedPublisher) {
   const { t } = useTranslation('publisherDetail');
   const router = useRouter();
   const { colors } = useTheme();
@@ -21,15 +22,15 @@ export default function PublisherItem(props: PublisherDetail) {
         justifyContent='space-between'
       >
         <Box
-          disabled={!props.clickable}
-          onPress={() => {
-            if (props.clickable) {
-              router.replace({
-                pathname: '/publisher/[id]',
-                params: { id: props.id },
-              });
-            }
-          }}
+        // disabled={!props.clickable}
+        // onPress={() => {
+        //   if (props.clickable) {
+        //     router.replace({
+        //       pathname: '/publisher/[id]',
+        //       params: { id: props.id },
+        //     });
+        //   }
+        // }}
         >
           <Box
             flexDirection='row'
@@ -49,7 +50,7 @@ export default function PublisherItem(props: PublisherDetail) {
               </Text>
               <Box flexDirection='row' alignItems='center' gap={2}>
                 <Text fontWeight='bold' fontSize={FontSize.MEDIUM}>
-                  {props.storiesCount.toLocaleString()}
+                  {props.storiesCount?.toLocaleString()}
                 </Text>
                 <Text color={colors.textSecondary} fontSize={FontSize.SMALL}>
                   {t('stories', { count: props.storiesCount })}

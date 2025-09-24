@@ -40,7 +40,10 @@ export default function PublisherDetail() {
             renderItem={({ item }) => <PostItem {...item} />}
             showsVerticalScrollIndicator={false}
             ListHeaderComponent={
-              <PublisherItem {...publisherData} clickable={false} />
+              <PublisherItem
+                {...publisherData}
+                storiesCount={postsData?.length ?? 0}
+              />
             }
             ListEmptyComponent={
               isFetchingPosts || isPlaceholderData ? (
