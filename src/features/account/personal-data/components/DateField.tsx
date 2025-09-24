@@ -1,18 +1,21 @@
-import React, { useState } from 'react';
-import { TouchableOpacity } from 'react-native';
-import { useTheme } from '@react-navigation/native';
+import Calendar from '@/assets/icons/svg/Calendar';
+import { DatePickerModal } from '@/components/common/DatePickerModal';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
-import Calendar from '@/assets/icons/svg/Calendar';
+import { useTheme } from '@react-navigation/native';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DatePickerModal } from '@/components/common/DatePickerModal';
+import dayjs from '@/lib/dayjs';
+import { TouchableOpacity } from 'react-native';
+import i18n from '@/i18n/config';
 
 export interface DateFieldProps {
   value?: string;
-  onChange?: (date: string) => void;
+  onChange?: (next: { display: string; iso: string }) => void;
   label?: string;
   placeholder?: string;
+  initializeWithToday?: boolean;
 }
 
 export function DateField({
@@ -20,10 +23,22 @@ export function DateField({
   onChange,
   label,
   placeholder,
+  initializeWithToday = false,
 }: DateFieldProps) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
   const [modalVisible, setModalVisible] = useState(false);
+
+  useEffect(() => {
+    if (!value && onChange && initializeWithToday) {
+      const todayISO = getTodayISO();
+      const isVietnamese = i18n.language === 'vi';
+      const formatted = isVietnamese 
+        ? dayjs(todayISO).format('DD [Tháng] MM, YYYY')
+        : dayjs(todayISO).format('MMMM DD, YYYY');
+      onChange({ display: formatted, iso: todayISO });
+    }
+  }, [value, onChange, i18n.language]);
 
   const getTodayISO = (): string => {
     const now = new Date();
@@ -33,16 +48,26 @@ export function DateField({
     return `${yyyy}-${mm}-${dd}`;
   };
 
+  const formatByLanguage = (iso: string): string => {
+    const isVietnamese = i18n.language.startsWith('vi');
+    return isVietnamese
+      ? dayjs(iso).format('DD [Tháng] MM, YYYY')
+      : dayjs(iso).format('MMMM DD, YYYY');
+  };
+
+  const getTodayFormatted = (): string => {
+    const todayISO = getTodayISO();
+    return formatByLanguage(todayISO);
+  };
+
   const handleDateSelect = (dateString: string) => {
     const todayISO = getTodayISO();
-    const normalizedISO = dateString > todayISO ? todayISO : dateString;
-    const date = new Date(normalizedISO);
-    const formattedDate = date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    });
-    onChange?.(formattedDate);
+    const selected = dayjs(dateString);
+    const normalizedISO = selected.isAfter(dayjs(todayISO), 'day')
+      ? todayISO
+      : selected.format('YYYY-MM-DD');
+    const formatted = formatByLanguage(normalizedISO);
+    onChange?.({ display: formatted, iso: normalizedISO });
   };
 
   const handlePress = () => {
@@ -52,6 +77,13 @@ export function DateField({
   const getCalendarDate = (formattedDate: string): string => {
     if (!formattedDate) return '';
     try {
+      const viMatch = formattedDate.match(/^\s*(\d{1,2})\s*tháng\s*(\d{1,2})\s*,\s*(\d{4})\s*$/i);
+      if (viMatch) {
+        const [, d, m, y] = viMatch;
+        const isoDate = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        return isoDate;
+      }
+
       if (formattedDate.includes(',')) {
         const parts = formattedDate.split(',');
         if (parts.length === 2) {
@@ -81,15 +113,6 @@ export function DateField({
             if (monthNum) {
               const paddedDay = day.padStart(2, '0');
               const isoDate = `${year}-${monthNum}-${paddedDay}`;
-              if (__DEV__) {
-                // eslint-disable-next-line no-console
-                console.log(
-                  '[DateField] Converting:',
-                  formattedDate,
-                  '→',
-                  isoDate,
-                );
-              }
               return isoDate;
             }
           }
@@ -98,28 +121,12 @@ export function DateField({
 
       const date = new Date(formattedDate);
       if (isNaN(date.getTime())) {
-        if (__DEV__) {
-          // eslint-disable-next-line no-console
-          console.log('[DateField] Invalid date:', formattedDate);
-        }
         return '';
       }
       const isoDate = date.toISOString().split('T')[0];
-      if (__DEV__) {
-        // eslint-disable-next-line no-console
-        console.log(
-          '[DateField] Converting (fallback):',
-          formattedDate,
-          '→',
-          isoDate,
-        );
-      }
+      
       return isoDate;
     } catch (error) {
-      if (__DEV__) {
-        // eslint-disable-next-line no-console
-        console.log('[DateField] Error converting date:', formattedDate, error);
-      }
       return '';
     }
   };
@@ -127,7 +134,7 @@ export function DateField({
   return (
     <>
       <Box gap={6} mb={12}>
-        <Text fontSize={FontSize.MEDIUM} color={colors.text}>
+        <Text fontSize={FontSize.MEDIUM} color={colors.text} fontWeight='medium'>
           {label || t('labels.dateOfBirth')}
         </Text>
         <TouchableOpacity
@@ -151,7 +158,7 @@ export function DateField({
               fontSize={FontSize.MEDIUM}
               color={value ? colors.text : colors.textSecondary}
             >
-              {value || placeholder || t('placeholders.dateOfBirth')}
+              {formatByLanguage(getCalendarDate(value || '') || getTodayISO())}
             </Text>
             <Calendar size={16} color={colors.textSecondary} />
           </Box>
@@ -161,7 +168,7 @@ export function DateField({
       <DatePickerModal
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
-        selectedDate={getCalendarDate(value || '') || undefined}
+        selectedDate={getCalendarDate(value || '') || getTodayISO()}
         onDateSelect={handleDateSelect}
         maxDate={getTodayISO()}
       />

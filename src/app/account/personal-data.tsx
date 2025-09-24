@@ -35,7 +35,6 @@ export default function PersonalDataScreen() {
       fullName: 'John Doe',
       phoneNumber: '123 456 789',
       email: 'johndoe@example.com',
-      dateOfBirth: 'December 22, 1987',
       gender: Gender.MALE,
     },
   });
@@ -94,7 +93,7 @@ export default function PersonalDataScreen() {
               }}
             />
 
-            <PhoneField control={control} name='phoneNumber' />
+            <PhoneField control={control} name='phoneNumber'/>
 
             <Input
               as={TextField}
@@ -114,7 +113,7 @@ export default function PersonalDataScreen() {
               value={dateOfBirthValue}
               label={t('labels.dateOfBirth')}
               onChange={date => {
-                setValue('dateOfBirth', date, {
+                setValue('dateOfBirth', date.iso, {
                   shouldDirty: true,
                   shouldTouch: true,
                   shouldValidate: true,
@@ -137,9 +136,10 @@ export default function PersonalDataScreen() {
           <Button
             text={t('actions.saveChanges')}
             onPress={handleSubmit(onSubmit)}
-            style={{
+            contentStyle={{
               backgroundColor: colors.primary,
               borderRadius: 40,
+              height: 52,
               paddingVertical: 4,
               alignItems: 'center',
               justifyContent: 'center',

@@ -1,0 +1,30 @@
+export const leaveRequest = {
+  request: 'Request',
+  leaveRequest: 'Leave Request',
+  otRequest: 'OT Request',
+  historyScreen: {
+    title: 'Leave request history',
+    pending: 'Pending',
+    approved: 'Approved',
+    rejected: 'Rejected',
+    reason: 'Reason',
+    cancelThisRequest: 'Cancel this request?',
+    warning: 'This action cannot be undone.',
+    keep: 'Keep',
+    cancelRequest: 'Cancel Request',
+    reset: 'Reset',
+    apply: 'Apply',
+    loading: 'Loading',
+    timeFilters: {
+      thisMonth: 'This month',
+      lastMonth: 'Last month',
+      lastThreeMonths: 'Last three months',
+      thisYear: 'This year',
+    },
+    types: {
+      all_day: 'All day',
+      morning: 'Morning',
+      afternoon: 'Afternoon',
+    },
+  },
+};

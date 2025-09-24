@@ -1,6 +1,7 @@
 import { ChevronLeft } from '@/assets/icons/svg/ChevronLeft';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
+import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useRouter, type Href } from 'expo-router';
 import React from 'react';
@@ -41,7 +42,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <Box backgroundColor={colors.surface} pt={top + 16} px={24} pb={28}>
+    <Box backgroundColor={colors.surface} pt={top + 20} px={24} pb={16}>
       <Box
         flexDirection='row'
         alignItems='center'
@@ -81,8 +82,8 @@ export const Header: React.FC<HeaderProps> = ({
           pointerEvents='none'
         >
           <Text
-            fontSize={18}
-            fontWeight='semibold'
+            fontSize={FontSize.EXTRA_LARGE}
+            fontWeight='bold'
             color={colors.text}
             align='center'
             accessibilityRole='header'

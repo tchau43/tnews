@@ -4,9 +4,9 @@ import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import { useTheme } from '@react-navigation/native';
 import { withOpacity } from '@/utils/colors';
-import { timeAgo } from '@/utils/date';
 import type { INews } from '@/features/news/types/type';
 import { FontSize } from '@/theme/fonts';
+import { useTimeAgo } from '../hooks/useTimeAgo';
 
 type Props = {
   item: INews;
@@ -18,6 +18,7 @@ type Props = {
 const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
   const { colors } = useTheme();
   let backgroundColor = colors.background;
+  const timeAgo = useTimeAgo();
   if (rank) {
     if (index === 0) {
       backgroundColor = colors.rank1Bg;
@@ -86,7 +87,11 @@ const TrendingCard: React.FC<Props> = ({ item, onPress, rank, index }) => {
             </Box>
 
             <Box marginBottom={8}>
-              <Text numberOfLines={2} fontSize={FontSize.LARGE} fontWeight='bold'>
+              <Text
+                numberOfLines={2}
+                fontSize={FontSize.LARGE}
+                fontWeight='bold'
+              >
                 {item.content.trim()}
               </Text>
             </Box>

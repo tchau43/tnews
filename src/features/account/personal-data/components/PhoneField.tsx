@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { TouchableOpacity, BackHandler } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import Animated, {
@@ -13,44 +13,49 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import Input from '@/components/common/TextField/Input';
 import TextField from '@/components/common/TextField/TextField';
-import CountryPickerSheet, {
-  type CountryPickerSheetRef,
-} from '@/components/common/CountryPickerSheet/CountryPickerSheet';
+import CountryPickerSheet from '@/components/common/CountryPickerSheet/CountryPickerSheet';
 import type { Control, FieldValues, Path } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-// import { Search01 } from '@/assets/icons/svg/Search01';
+import type { Country } from '@/constants/countries';
+import { useBottomSheet } from '@/hooks/useBottomSheet';
 
 export interface PhoneFieldProps<FV extends FieldValues> {
   control: Control<FV>;
   name: Path<FV>;
   onCountryChange?: (dialCode: string) => void;
+  error?: string;
+  hint?: string;
 }
 
 export function PhoneField<FV extends FieldValues>({
   control,
   name,
   onCountryChange,
+  error,
+  hint,
 }: PhoneFieldProps<FV>) {
   const { colors } = useTheme();
   const { t } = useTranslation('personalData');
-  const [country, setCountry] = useState<{ flag: string }>({
-    // dialCode: '+84',
+  const [selectedCountry, setSelectedCountry] = useState<Country | null>({
+    name: 'Vietnam',
+    dial_code: '+84',
+    code: 'VN',
     flag: '🇻🇳',
   });
   const [showCountryPicker, setShowCountryPicker] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const chevronAnimation = useSharedValue(0);
-  const pickerRef = useRef<CountryPickerSheetRef>(null);
+  const { ref: pickerRef, present, dismiss } = useBottomSheet();
 
   useEffect(() => {
     if (!showCountryPicker) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       setShowCountryPicker(false);
-      pickerRef.current?.close();
+      dismiss();
       return true;
     });
     return () => sub.remove();
-  }, [showCountryPicker]);
+  }, [showCountryPicker, dismiss]);
 
   useEffect(() => {
     chevronAnimation.value = withTiming(showCountryPicker ? 1 : 0, {
@@ -70,6 +75,7 @@ export function PhoneField<FV extends FieldValues>({
       <Text
         fontSize={FontSize.MEDIUM}
         color={colors.text}
+        fontWeight='medium'
         style={{ marginBottom: 8 }}
       >
         {t('labels.phoneNumber')}
@@ -78,10 +84,12 @@ export function PhoneField<FV extends FieldValues>({
       <Box
         flexDirection='row'
         alignItems='center'
-        borderWidth={1}
+        borderWidth={0.9}
         borderRadius={12}
         height={52}
-        borderColor={isFocused ? colors.primary : colors.border}
+        borderColor={
+          error ? colors.error : isFocused ? colors.primary : colors.border
+        }
         backgroundColor={colors.background}
       >
         <TouchableOpacity
@@ -91,7 +99,7 @@ export function PhoneField<FV extends FieldValues>({
           onPress={() => {
             setShowCountryPicker(true);
             setIsFocused(true);
-            pickerRef.current?.open();
+            present();
           }}
           activeOpacity={0.8}
           style={[
@@ -109,7 +117,7 @@ export function PhoneField<FV extends FieldValues>({
             color={colors.text}
             style={{ transform: [{ translateY: 0 }] }}
           >
-            {country.flag}
+            {selectedCountry?.flag || '🇻🇳'}
           </Text>
           <Animated.View style={[chevronAnimatedStyle, { marginLeft: 8 }]}>
             <ChevronDown
@@ -142,15 +150,18 @@ export function PhoneField<FV extends FieldValues>({
         </Box>
       </Box>
 
+      {(error || hint) && (
+        <Text color={colors.error} style={{ marginTop: 8 }}>
+          {error || hint}
+        </Text>
+      )}
+
       <CountryPickerSheet
         ref={pickerRef}
-        onClose={() => {
-          setShowCountryPicker(false);
-          setIsFocused(false);
-        }}
-        onSelect={item => {
-          setCountry({ flag: item.flag });
-          onCountryChange?.(item.dial_code);
+        selectedCountry={selectedCountry}
+        onSelectCountry={country => {
+          setSelectedCountry(country);
+          onCountryChange?.(country.dial_code);
           setShowCountryPicker(false);
           setIsFocused(false);
         }}

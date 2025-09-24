@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ScrollView, Pressable } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -7,8 +7,7 @@ import { Text } from '@/components/common/Text/Text';
 import { FontSize } from '@/theme/fonts';
 import Checkbox from '@/assets/icons/svg/Checkbox';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
-type Language = 'en' | 'vi';
+import { languageStorage, type Language } from '@/storage/languageStorage';
 
 interface LanguageOption {
   code: Language;
@@ -19,16 +18,43 @@ const languages: LanguageOption[] = [{ code: 'en' }, { code: 'vi' }] as const;
 export default function LanguageScreen() {
   const { colors } = useTheme();
   const { i18n, t } = useTranslation('language');
-  const resolved = ((i18n.resolvedLanguage ?? i18n.language) || 'en').split('-')[0];
-  const supported = languages.map(l => l.code) as Language[];
-  const initialLang: Language = supported.includes(resolved as Language) ? (resolved as Language) : 'en';
-  const [selectedLanguage, setSelectedLanguage] = useState<Language>(initialLang);
   const insets = useSafeAreaInsets();
+  
+  const getInitialLanguage = (): Language => {
+    const storedLanguage = languageStorage.getLanguage();
+    if (storedLanguage) {
+      return storedLanguage;
+    }
+    
+    const resolved = ((i18n.resolvedLanguage ?? i18n.language) || 'en').split('-')[0];
+    const supported = languages.map(l => l.code) as Language[];
+    return supported.includes(resolved as Language) ? (resolved as Language) : 'en';
+  };
+  
+  const [selectedLanguage, setSelectedLanguage] = useState<Language>(getInitialLanguage);
+
+  useEffect(() => {
+    const storedLanguage = languageStorage.getLanguage();
+    if (storedLanguage && storedLanguage !== selectedLanguage) {
+      setSelectedLanguage(storedLanguage);
+    }
+  }, []);
+
+  useEffect(() => {
+    const handler = (lng: string) => {
+      if (lng === 'en' || lng === 'vi') {
+        setSelectedLanguage(lng as Language);
+      }
+    };
+    i18n.on('languageChanged', handler);
+    return () => i18n.off('languageChanged', handler);
+  }, [i18n]);
 
   const handleLanguageSelect = (languageCode: Language) => {
     if (languageCode === selectedLanguage) return;
-    setSelectedLanguage(languageCode);
+    languageStorage.setLanguage(languageCode);
     i18n.changeLanguage(languageCode);
+    // state will sync via languageChanged listener
   };
 
   return (

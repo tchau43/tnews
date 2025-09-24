@@ -22,7 +22,7 @@ import { useTranslation } from 'react-i18next';
 import { Image, ScrollView, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const InternalScreen = () => {
+const HomeScreen = () => {
   const { t } = useTranslation('homeinternal');
   const { colors } = useTheme();
   const dateStr = useMemo(() => dayjs().format('DD MMMM, YYYY'), []);
@@ -447,4 +447,4 @@ const InternalScreen = () => {
   );
 };
 
-export default InternalScreen;
+export default HomeScreen;

@@ -1,8 +1,14 @@
+import React from 'react';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  TouchableWithoutFeedback,
+  Keyboard,
+} from 'react-native';
 import Button from '@/components/common/Button';
 import { Text } from '@/components/common/Text/Text';
 import { Box } from '@/components/common/Layout/Box';
 import { router } from 'expo-router';
-import React from 'react';
 import { FontSize } from '@/theme/fonts';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -11,21 +17,18 @@ import TextField from '@/components/common/TextField/TextField';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Header } from '@/components/common/Header/Header';
 import { useForgotPassword } from '@/features/auth/hooks/useForgotPassword';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Header } from '@/components/common/Header/HeaderBar';
 import KeyboardView from '@/components/common/KeyboardView';
 
 export default function ForgotPasswordScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation('auth');
-  const { bottom } = useSafeAreaInsets();
-  
-  const {
-    sendForgotPasswordEmail,
-    isSendingEmail,
-    clearError,
-  } = useForgotPassword();
+  const { bottom, top } = useSafeAreaInsets();
+
+  const { sendForgotPasswordEmail, isSendingEmail, clearError } =
+    useForgotPassword();
 
   const schema = z.object({
     email: z.email(t('error.emailError')),
@@ -49,7 +52,7 @@ export default function ForgotPasswordScreen() {
 
     try {
       const result = await sendForgotPasswordEmail(data);
-      
+
       if (result.success) {
         router.push({
           pathname: '/(auth)/OTP',
@@ -75,9 +78,14 @@ export default function ForgotPasswordScreen() {
   };
 
   return (
-    <KeyboardView style={{ flex: 1 }} contentContainerStyle={{ flex: 1 }}>
+    <KeyboardView
+      style={{ flex: 1 }}
+      contentContainerStyle={{ flexGrow: 1 }}
+      disableKeyboardAvoid={true}
+      keyboardOffset={bottom}
+    >
       <Box bgColor={colors.surface} flex={1}>
-        <Box px={24} pt={16}>
+        <Box pt={top + 16}>
           <Header title={t('login.forgotPasswordScreen.title')} />
         </Box>
 
@@ -88,51 +96,52 @@ export default function ForgotPasswordScreen() {
           px={24}
           borderTopLeftRadius={24}
           borderTopRightRadius={24}
-          pb={bottom + 6}
+          justifyContent='space-between'
         >
-          <Box pt={32} p={4}>
-            <Text fontSize={FontSize.EXTRA_EXTRA_LARGE} fontWeight='bold'>
-              {t('login.forgotPasswordScreen.enterEmail')}
-            </Text>
-            <Text
-              fontSize={14}
-              color={colors.textSecondary}
-              style={{ lineHeight: 22 }}
-            >
-              {t('login.forgotPasswordScreen.description')}
-            </Text>
+          <Box>
+            <Box pt={32} p={4}>
+              <Text fontSize={FontSize.EXTRA_EXTRA_LARGE} fontWeight='bold'>
+                {t('login.forgotPasswordScreen.enterEmail')}
+              </Text>
+              <Text
+                fontSize={FontSize.MEDIUM}
+                color={colors.textSecondary}
+                style={{ lineHeight: 22 }}
+              >
+                {t('login.forgotPasswordScreen.description')}
+              </Text>
+            </Box>
+
+            <Box mt={24}>
+              <Input
+                as={TextField}
+                control={control}
+                name='email'
+                label={t('login.forgotPasswordScreen.email')}
+                placeholder='johndoe@example.com'
+                keyboardType='email-address'
+                autoCapitalize='none'
+                autoCorrect={false}
+                autoComplete='email'
+                textContentType='emailAddress'
+                error={errors.email?.message}
+                innerInputWrapper={{ borderRadius: 10, marginTop: 6 }}
+                onFocus={handleEmailFocus}
+                editable={!isSendingEmail}
+              />
+            </Box>
           </Box>
 
-          <Box mt={24} flex={1}>
-            <Input
-              as={TextField}
-              control={control}
-              name='email'
-              label={t('login.forgotPasswordScreen.email')}
-              placeholder='johndoe@example.com'
-              keyboardType='email-address'
-              autoCapitalize='none'
-              autoCorrect={false}
-              autoComplete='email'
-              textContentType='emailAddress'
-              error={errors.email?.message}
-              innerInputWrapper={{ borderRadius: 10, marginTop: 6 }}
-              onFocus={handleEmailFocus}
-              editable={!isSendingEmail}
-            />
-          </Box>
-
-          <Box bgColor={colors.background}>
+          <Box pb={bottom + 6}>
             <Button
               text={t('login.forgotPasswordScreen.continue')}
               variant='primary'
               onPress={handleSubmit(handleContinue)}
               disabled={isSendingEmail}
-              loading={isSendingEmail}
               rounded
               textStyle={{
                 paddingVertical: 4,
-                fontSize: 16,
+                fontSize: FontSize.LARGE,
               }}
             />
           </Box>
