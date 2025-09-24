@@ -15,7 +15,7 @@ import { TouchableOpacity } from 'react-native';
 import { LeaveType } from '../types';
 
 interface LeaveTypeSelectorProps {
-  control: Control<{ type: LeaveType | null }>;
+  control: Control<any>;
 }
 
 const LEAVE_TYPE_OPTIONS: ReadonlyArray<LeaveType> = [

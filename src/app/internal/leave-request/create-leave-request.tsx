@@ -26,6 +26,7 @@ import PaidLeaveToggle from '@/features/leave-request/components/PaidLeaveToggle
 import { BorderRadius } from '@/theme/borderRadius';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useKeyboardAwareScroll } from '@/hooks/useKeyboardAwareScroll';
+import ErrorMessage from '@/features/account/account/components/ErrorMessage';
 
 const CreateLeaveRequestScreen = () => {
   const router = useRouter();
@@ -52,7 +53,7 @@ const CreateLeaveRequestScreen = () => {
   const validFrom = useWatch({ control, name: 'validFrom' });
   const validTo = useWatch({ control, name: 'validTo' });
 
-  const { mutate, isPending } = useCreateLeaveRequestMutation();
+  const { mutate, isPending, isError, error } = useCreateLeaveRequestMutation();
 
   const scrollRef = useRef<ScrollView | null>(null);
   const { scrollProps } = useKeyboardAwareScroll({
@@ -186,6 +187,8 @@ const CreateLeaveRequestScreen = () => {
 
                 <PaidLeaveToggle />
               </Box>
+
+              <ErrorMessage visible={isError} message={error?.message || ''} />
             </Box>
 
             <Button
