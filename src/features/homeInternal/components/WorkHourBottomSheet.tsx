@@ -15,6 +15,7 @@ import React, {
   useState,
 } from 'react';
 import { Pressable } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 export type PeriodKey = 'last7days' | 'thismonth' | 'lastmonth';
 
@@ -32,6 +33,7 @@ const WorkHourBottomSheet = forwardRef<
   const { colors } = useTheme();
   const { setWorkHourState, workHourState } = useZustandHomeInternal();
   const [selected, setSelected] = useState<WorkhourKey>(value);
+  const { t } = useTranslation('homeinternal');
 
   useImperativeHandle(ref, () => ({
     present: () => sheetRef.current?.present(),
@@ -46,9 +48,9 @@ const WorkHourBottomSheet = forwardRef<
 
   const options: Array<{ key: WorkhourKey; label: string }> = useMemo(
     () => [
-      { key: 'last7days', label: 'Last 7 days' },
-      { key: 'thismonth', label: 'This month' },
-      { key: 'lastmonth', label: 'Last month' },
+      { key: 'last7days', label: t('last7days') },
+      { key: 'thismonth', label: t('thismonth') },
+      { key: 'lastmonth', label: t('lastmonth') },
     ],
     [],
   );
@@ -137,7 +139,7 @@ const WorkHourBottomSheet = forwardRef<
             ]}
           >
             <Text fontSize={16} fontWeight='semibold' color='#E08050'>
-              Reset
+              {t('reset')}
             </Text>
           </Pressable>
 
@@ -154,7 +156,7 @@ const WorkHourBottomSheet = forwardRef<
             ]}
           >
             <Text fontSize={16} fontWeight='semibold' color='#FFFFFF'>
-              Apply
+              {t('apply')}
             </Text>
           </Pressable>
         </Box>

@@ -4,7 +4,8 @@ export const homeinternal = {
   lastmonth: 'Last month',
 
   overview: 'Overview',
-
+  reset: 'Reset', 
+  apply: 'Apply',
   workingDays: 'Working days',
   onTime: 'On time',
   late: 'Late',

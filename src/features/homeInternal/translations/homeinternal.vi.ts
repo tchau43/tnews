@@ -4,7 +4,8 @@ export const homeinternal = {
   lastmonth: 'Tháng trước',
 
   overview: 'Tổng quan',
-
+  reset: 'Đặt lại',
+  apply: 'Áp dụng',
   workingDays: 'Ngày làm việc',
   onTime: 'Đúng giờ',
   late: 'Đi trễ',

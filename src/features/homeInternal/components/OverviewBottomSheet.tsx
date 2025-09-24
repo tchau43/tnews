@@ -13,6 +13,7 @@ import React, {
   useState,
 } from 'react';
 import { Pressable } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 export interface OverviewBottomSheetProps {
   value?: OverviewKey;
@@ -28,6 +29,7 @@ const OverviewBottomSheet = forwardRef<
   const { colors } = useTheme();
   const [selected, setSelected] = useState<OverviewKey>(value);
   const { overViewState, setOverviewState } = useZustandHomeInternal();
+  const { t } = useTranslation('homeinternal'); 
 
   useImperativeHandle(ref, () => ({
     present: () => sheetRef.current?.present(),
@@ -41,8 +43,8 @@ const OverviewBottomSheet = forwardRef<
   }));
 
   const items: Array<{ key: OverviewKey; label: string }> = [
-    { key: 'thismonth', label: 'This month' },
-    { key: 'lastmonth', label: 'Last month' },
+    { key: 'thismonth', label: t('thismonth') },
+    { key: 'lastmonth', label: t('lastmonth') },
   ];
 
   const handleReset = () => {
@@ -129,7 +131,7 @@ const OverviewBottomSheet = forwardRef<
             ]}
           >
             <Text fontSize={16} fontWeight='semibold' color='#E08050'>
-              Reset
+              {t('reset')}
             </Text>
           </Pressable>
 
@@ -146,7 +148,7 @@ const OverviewBottomSheet = forwardRef<
             ]}
           >
             <Text fontSize={16} fontWeight='semibold' color='#FFFFFF'>
-              Apply
+              {t('apply')}
             </Text>
           </Pressable>
         </Box>
