@@ -113,7 +113,7 @@ export default function OTRequestItem({
     >
       {/* Status indicator top border */}
       <Box
-        height={8}
+        height={6}
         width='100%'
         backgroundColor={statusConfig.indicatorColor}
       />

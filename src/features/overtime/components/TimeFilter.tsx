@@ -96,22 +96,23 @@ export default function TimeFilter({
                 >
                   <Box flexDirection='row' alignItems='center' gap={12}>
                     <Box
-                      width={18}
-                      height={18}
-                      borderRadius={9}
-                      borderWidth={2}
+                      width={16}
+                      height={16}
+                      borderRadius={10}
+                      borderWidth={!selected ? 1 : 5}
                       borderColor={selected ? colors.primary : colors.border}
                       alignItems='center'
                       justifyContent='center'
+                      // bgColor={selected ? colors.background : 'transparent'}
                     >
-                      {selected && (
+                      {/* {selected && (
                         <Box
-                          width={8}
-                          height={8}
-                          borderRadius={4}
-                          bgColor={colors.primary}
+                          width={10}
+                          height={10}
+                          borderRadius={1}
+                          bgColor={colors.background}
                         />
-                      )}
+                      )} */}
                     </Box>
                     <Text
                       fontSize={FontSize.MEDIUM}

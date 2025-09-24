@@ -46,7 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <Box backgroundColor={colors.surface} pt={Math.max(top, 16)} px={24} pb={16}>
+    <Box backgroundColor={backgroundColor || colors.surface} pt={Math.max(top, 16)} px={24} pb={16}>
       <Box
         flexDirection='row'
         alignItems='center'

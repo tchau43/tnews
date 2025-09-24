@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Box } from '@/components/common/Layout/Box';
 import { Text } from '@/components/common/Text/Text';
 import OTRequestItem from '@/features/overtime/components/OTRequestItem';
-import StatusTabBar from '@/features/overtime/components/StatusTabBar';
+import TopTabBar, { type TabItem } from '@/components/tab/TopTabBar';
 import LoadingPlaceholder from '@/features/overtime/components/LoadingPlaceholder';
 import { useGetOvertimeRequests } from '@/features/overtime/hooks/useGetOvertimeRequests';
 import type { OTRequest, OTStatus } from '@/features/overtime/types';
@@ -48,7 +48,7 @@ export default function OTRequestHistoryScreen() {
     sortBy: 'createdAt',
     order: 'DESC',
   });
-  console.log('>>>>>>>>>>>>data', data);
+  // console.log('>>>>>>>>>>>>data', data);
 
   const requests: OTRequest[] = React.useMemo(() => {
     if (!data) return [];
@@ -56,12 +56,20 @@ export default function OTRequestHistoryScreen() {
     return [];
   }, [data]);
 
-  const handleStatusChange = (s: OTStatus) => setSelectedStatus(s);
+  const statusTabs: TabItem[] = React.useMemo(() => [
+    { key: 'pending', label: t('pending') },
+    { key: 'approved', label: t('approved') },
+    { key: 'rejected', label: t('rejected') },
+  ], [t]);
+
+  const handleTabChange = (key: string) => {
+    setSelectedStatus(key as OTStatus);
+  };
+  
   const handleEditRequest = (_item: OTRequest) => {};
   const handleDeleteRequest = (_item: OTRequest) => {};
 
   const renderOTRequestItem = ({ item }: { item: OTRequest }) => {
-    // console.log('renderOTRequestItem called with item:', item);
     return (
       <OTRequestItem
         item={item}
@@ -128,12 +136,21 @@ export default function OTRequestHistoryScreen() {
       <Header title={t('title.otRequestHistory')} backgroundColor={colors.background} iconSize={28}/>
 
       <Box flex={1}>
-        <StatusTabBar
-          selectedStatus={selectedStatus}
-          onStatusChange={handleStatusChange}
-        />
+        <Box px={16} pb={16}>
+          <TopTabBar
+            tabs={statusTabs}
+            selectedKey={selectedStatus}
+            onChange={handleTabChange}
+            height={40}
+            radius={20}
+            padding={4}
+            animationDuration={300}
+            inactiveTextColor={colors.textSecondary}
+            activeTextColor={colors.palette.greyscale[0]}
+          />
+        </Box>
 
-        {/* Time Period Filter */}
+        {/* Time Filter */}
         <TimeFilter
           selectedPeriod={selectedPeriod}
           onPeriodChange={(p) => setSelectedPeriod(p)}
