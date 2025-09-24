@@ -209,4 +209,4 @@ const IndexScreen = () => {
   );
 };
 
-export default InternalScreen;
+export default IndexScreen;
