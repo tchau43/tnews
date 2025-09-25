@@ -59,7 +59,8 @@ export default function OTRequestScreen() {
 
   const fromDateTime = watch('fromDateTime');
   const toDateTime = watch('toDateTime');
-  const [editingId, setEditingId] = useState<string | undefined>(undefined);
+  // const [editingId, setEditingId] = useState<string | undefined>(undefined);
+  const editingId = params?.id ? String(params.id) : undefined;
   const [backendError, setBackendError] = useState<string | null>(null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
 

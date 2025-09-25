@@ -123,12 +123,18 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
             label={label}
             toolTip={
               isRequired
-                ? (
-                  <Box flexDirection='row' alignItems='center' gap={4}>
-                    <Text color={colors.error}> *</Text>
-                    {props.toolTip && typeof props.toolTip === 'object' ? props.toolTip : null}
-                  </Box>
-                )
+                ? props.toolTip
+                  ? (
+                    <Box flexDirection='row' alignItems='center' gap={4}>
+                      <Text color={colors.error}> *</Text>
+                      {typeof props.toolTip === 'string' ? (
+                        <Text>{props.toolTip}</Text>
+                      ) : (
+                        props.toolTip as React.ReactElement
+                      )}
+                    </Box>
+                  )
+                  : <Text color={colors.error}>*</Text>
                 : props.toolTip
             }
             toolTipStyle={props.toolTipStyle}
@@ -137,7 +143,7 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
             onChangeText={onChangeText}
             maxLength={maxLength}
             multiline
-            numberOfLines={visibleLines}
+            numberOfLines={safeVisibleLines}
             textAlignVertical='top'
             onBlur={() => {
               setHasBlurred(true);

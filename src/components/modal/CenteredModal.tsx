@@ -1,5 +1,5 @@
 import React from 'react';
-import  type { StyleProp, ViewStyle } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
 import { Modal, StyleSheet, TouchableWithoutFeedback } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { BlurView } from 'expo-blur';
