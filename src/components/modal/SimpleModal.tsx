@@ -66,7 +66,7 @@ export default function SimpleModal({
   const { colors } = useTheme();
 
   const isWideScreen = width > BREAKPOINTS.MD;
-  const modalWidth = isWideScreen ? Math.min(500, width - 48) : width - 48;
+  const modalWidth = isWideScreen ? Math.min(500, width - 72) : width - 72;
   const modalMaxHeight = isWideScreen ? Math.floor(height * 0.8) : undefined;
 
   return (
@@ -78,7 +78,8 @@ export default function SimpleModal({
       contentStyle={[
         {
           width: modalWidth,
-          maxWidth: 500,
+          // marginHorizontal: 24,
+          // maxWidth: 500,
           maxHeight: modalMaxHeight,
           padding: 20,
         },
@@ -125,7 +126,7 @@ export default function SimpleModal({
             variant={buttonVariant}
             onPress={handlePressButton}
             loading={loading}
-            contentStyle={[{ height: 40 }, primaryButtonProps?.contentStyle]}
+            contentStyle={[{ height: 40, paddingVertical: 0 }, primaryButtonProps?.contentStyle]}
             textStyle={[{ fontSize: FontSize.MEDIUM, fontWeight: 'semibold' }, primaryButtonProps?.textStyle]}
             {...primaryButtonProps}
           />
@@ -134,7 +135,7 @@ export default function SimpleModal({
               text={secondaryButtonText}
               variant={effectiveSecondaryVariant}
               onPress={onPressSecondaryButton}
-              contentStyle={[{ height: 40 }, secondaryButtonProps?.contentStyle]}
+              contentStyle={[{ height: 40, paddingVertical: 0 }, secondaryButtonProps?.contentStyle]}
               textStyle={[{ fontSize: FontSize.MEDIUM, fontWeight: 'semibold' }, secondaryButtonProps?.textStyle]}
               {...secondaryButtonProps}
             />
