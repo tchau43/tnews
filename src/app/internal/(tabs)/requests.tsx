@@ -100,7 +100,7 @@ export default function RequestScreen() {
                 { borderColor: colors.border, backgroundColor: colors.card },
               ]}
               onPress={() =>
-                router.push('/internal/overtime/otRequest')
+                router.push('/internal/overtime/create')
               }
             >
               <Pencil />
