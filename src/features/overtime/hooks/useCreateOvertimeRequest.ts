@@ -14,7 +14,7 @@ export const useCreateOvertimeRequest = () => {
         // onSuccess: async () => {
         // },
         onError: (error: unknown) => {
-            console.log('>>>>>>>>>>Create Overtime Request Error', error)
+            console.log('>>>>>>>>>>Create Overtime Request Error', error);
         },
     });
 }
