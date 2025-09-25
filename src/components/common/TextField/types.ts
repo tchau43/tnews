@@ -64,7 +64,9 @@ export interface TextAreaWithCounterProps
   counterStyle?: TextStyle;
   counterColor?: string;
   backgroundColor?: string;
-  // Padding controls for the whole block
+  visibleLines?: number;
+  lineHeightPx?: number;
+  counterHeightPx?: number;
   padding?: number;
   paddingHorizontal?: number;
   paddingVertical?: number;
@@ -72,14 +74,12 @@ export interface TextAreaWithCounterProps
   paddingRight?: number;
   paddingBottom?: number;
   paddingLeft?: number;
-  // Margin controls for the whole block
   margin?: number;
   marginHorizontal?: number;
   marginVertical?: number;
   marginTop?: number;
   marginRight?: number;
   marginBottom?: number;
-  isRequired?: boolean;
   marginLeft?: number;
   isRequired?: boolean;
 }

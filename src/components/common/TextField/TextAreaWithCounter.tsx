@@ -1,4 +1,10 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react';
+import React, {
+  forwardRef,
+  memo,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react';
 import type { TextInput } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +22,9 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
       value = '',
       onChangeText,
       maxLength = 200,
+      visibleLines = 4,
+      lineHeightPx,
+      counterHeightPx,
       containerStyle,
       textAreaStyle,
       counterStyle,
@@ -48,10 +57,17 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
     const [hasBlurred, setHasBlurred] = useState<boolean>(false);
     const innerInputRef = useRef<TextInput | null>(null);
 
-    // Expose the inner input ref to parent
+    // Expose the inner input ref to
     useImperativeHandle(ref, () => innerInputRef.current as TextInput);
 
     const characterCount = value?.length || 0;
+
+    const computedLineHeight = lineHeightPx ?? 24;
+    const computedCounterHeight = showCounter ? (counterHeightPx ?? 20) : 0;
+    const computedMinHeight =
+      visibleLines * computedLineHeight +
+      computedCounterHeight +
+      (showCounter ? 8 : 0);
 
     const getCounterPositionStyle = () => {
       const baseStyle = {
@@ -74,7 +90,9 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
     };
 
     const isValueEmpty = !value || value.toString().trim().length === 0;
-    const shouldShowRequiredError = Boolean(isRequired && hasBlurred && isValueEmpty);
+    const shouldShowRequiredError = Boolean(
+      isRequired && hasBlurred && isValueEmpty,
+    );
 
     return (
       <Box
@@ -82,8 +100,6 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
         onPress={() => {
           innerInputRef.current?.focus?.();
         }}
-        minH={160}
-        // margin controls
         m={margin}
         mx={marginHorizontal}
         my={marginVertical}
@@ -91,7 +107,6 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
         mr={marginRight}
         mb={marginBottom}
         ml={marginLeft}
-        // padding controls
         p={padding}
         px={paddingHorizontal}
         py={paddingVertical}
@@ -105,20 +120,24 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
             {...props}
             ref={innerInputRef}
             label={label}
-            toolTip={isRequired ? <Text color={colors.error}>*</Text> : props.toolTip}
+            toolTip={
+              isRequired ? <Text color={colors.error}>*</Text> : props.toolTip
+            }
             toolTipStyle={props.toolTipStyle}
             placeholder={placeholder}
             value={value}
             onChangeText={onChangeText}
             maxLength={maxLength}
             multiline
-            numberOfLines={4}
+            numberOfLines={visibleLines}
             textAlignVertical='top'
             onBlur={() => {
               setHasBlurred(true);
               props.onBlur?.();
             }}
-            error={error ?? (shouldShowRequiredError ? t('required') : undefined)}
+            error={
+              error ?? (shouldShowRequiredError ? t('required') : undefined)
+            }
             right={
               showCounter ? (
                 <Text
@@ -134,10 +153,10 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
             innerInputWrapper={{
               backgroundColor: backgroundColor || colors.card,
               borderRadius: 12,
-              minHeight: 132,
-              paddingTop: 8,
+              minHeight: computedMinHeight,
+              paddingTop: 0,
               alignItems: 'flex-start',
-              paddingBottom: showCounter ? 28 : 18, // Tạo space cho counter
+              // paddingBottom: showCounter ? 28 : 18, // Tạo space cho counter
               ...textAreaStyle,
             }}
           />

@@ -111,7 +111,9 @@ const useButtonBehavior = ({
     if (typeof color !== 'string') return color as any;
     const m = color
       .trim()
-      .match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*(\d*\.?\d+))?\s*\)$/i);
+      .match(
+        /^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*(\d*\.?\d+))?\s*\)$/i,
+      );
     if (m) {
       const r = Math.min(255, parseInt(m[1], 10));
       const g = Math.min(255, parseInt(m[2], 10));
@@ -132,7 +134,8 @@ const useButtonBehavior = ({
         (colors as any)?.border ??
         (colors as any)?.borderHighlight ??
         theme.colors.border;
-      const base = typeof baseCandidate === 'string' ? baseCandidate : undefined;
+      const base =
+        typeof baseCandidate === 'string' ? baseCandidate : undefined;
       const alphaRaw = typeof outlineAlpha === 'number' ? outlineAlpha : 0.2;
       const alpha = Math.max(0, Math.min(1, alphaRaw));
       const tinted = base ? applyAlphaToHexColor(base, alpha) : null;
@@ -141,18 +144,15 @@ const useButtonBehavior = ({
     return colors.backgroundHighlight;
   })();
 
-  const buttonAnimatedStyle = useAnimatedStyle(
-    () => {
-      return {
-        backgroundColor: interpolateColor(
-          progress.value,
-          [-1, 0, 1],
-          [colors.background, colors.background, highlightColor],
-        ),
-      };
-    },
-    [colors.background, highlightColor],
-  );
+  const buttonAnimatedStyle = useAnimatedStyle(() => {
+    return {
+      backgroundColor: interpolateColor(
+        progress.value,
+        [-1, 0, 1],
+        [colors.background, colors.background, highlightColor],
+      ),
+    };
+  }, [colors.background, highlightColor]);
 
   return {
     onPress,

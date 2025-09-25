@@ -81,7 +81,6 @@ const TextField = forwardRef<any, TextFieldProps>(
         ? rnmtMask(value, mask.pattern, mask.type, mask.options)
         : value?.toString();
 
-
     useEffect(() => {
       if (!isFocused) {
         const placeholderProp = props.placeholder;
@@ -90,7 +89,10 @@ const TextField = forwardRef<any, TextFieldProps>(
           if (!value || value.length === 0) {
             setPlaceholder(placeholderProp);
           } else {
-            placeholderTimer.current = setTimeout(() => setPlaceholder(placeholderProp), 50);
+            placeholderTimer.current = setTimeout(
+              () => setPlaceholder(placeholderProp),
+              50,
+            );
           }
         }
       } else {
@@ -139,7 +141,7 @@ const TextField = forwardRef<any, TextFieldProps>(
           alignItems={'center'}
           justifyContent={'space-between'}
           w={'100%'}
-          h={48}
+          minH={48}
           // mb={12}
           paddingX={12}
           gap={8}

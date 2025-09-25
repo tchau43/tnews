@@ -31,7 +31,7 @@ type OTFormValues = {
 };
 
 export default function OTRequestScreen() {
-  // const router = useRouter();
+  const router = useRouter();
   const { colors } = useTheme();
   const { t } = useTranslation('overtime');
   const params = useLocalSearchParams<{ id?: string }>();
@@ -63,7 +63,10 @@ export default function OTRequestScreen() {
   const [backendError, setBackendError] = useState<string | null>(null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
 
-  const { mutateAsync: createOvertimeRequest, isPending: isCreatingOvertimeRequest } = useCreateOvertimeRequest();
+  const {
+    mutateAsync: createOvertimeRequest,
+    isPending: isCreatingOvertimeRequest,
+  } = useCreateOvertimeRequest();
   // const { mutateAsync: updateOvertimeRequest, isPending: isUpdatingOvertimeRequest } = useUpdateOvertimeRequest();
 
   // const prefilledRef = useRef(false);
@@ -86,7 +89,8 @@ export default function OTRequestScreen() {
   const [showFromPicker, setShowFromPicker] = useState(false);
   const [showToPicker, setShowToPicker] = useState(false);
 
-  const formatDateTime = (dt?: Date) => (dt ? dayjs(dt).format('DD/MM/YYYY HH:mm A') : '');
+  const formatDateTime = (dt?: Date) =>
+    dt ? dayjs(dt).format('DD/MM/YYYY HH:mm A') : '';
 
   const handleFromDateTimeConfirm = (date: Date) => {
     setValue('fromDateTime', date, { shouldValidate: true });
@@ -122,7 +126,9 @@ export default function OTRequestScreen() {
     setBackendError(null);
 
     try {
-      const formattedStart = dayjs(values.fromDateTime).format('YYYY-MM-DD HH:mm');
+      const formattedStart = dayjs(values.fromDateTime).format(
+        'YYYY-MM-DD HH:mm',
+      );
       const formattedEnd = dayjs(values.toDateTime).format('YYYY-MM-DD HH:mm');
 
       const payload = {
@@ -155,10 +161,14 @@ export default function OTRequestScreen() {
     >
       <Box style={[{ flex: 1 }, { backgroundColor: colors.background }]}>
         {/* header */}
-        <Header title={editingId
-          ? t('title.editOTRequest', { defaultValue: 'Edit OT Request' })
-          : t('title.createOTRequest', { defaultValue: 'Create OT Request' })
-        }
+        <Header
+          title={
+            editingId
+              ? t('title.editOTRequest', { defaultValue: 'Edit OT Request' })
+              : t('title.createOTRequest', {
+                  defaultValue: 'Create OT Request',
+                })
+          }
           backgroundColor={colors.background}
         />
 
@@ -166,7 +176,12 @@ export default function OTRequestScreen() {
         <Box flex={1} justifyContent='space-between'>
           <Box marginX={24}>
             {/* warning */}
-            <Box bgColor={colors.warning} padding={16} borderRadius={12} mb={12}>
+            <Box
+              bgColor={colors.warning}
+              padding={16}
+              borderRadius={12}
+              mb={12}
+            >
               <Box flexDirection='row' alignItems='center'>
                 <Box mr={8}>
                   <InformationCircle size={24} color={colors.warning[200]} />
@@ -190,7 +205,7 @@ export default function OTRequestScreen() {
               paddingTop={16}
               paddingX={16}
               borderRadius={12}
-              pb={16}
+              pb={4}
             >
               <Box>
                 <Text
@@ -199,12 +214,10 @@ export default function OTRequestScreen() {
                   color={colors.text}
                   style={{ marginBottom: 6 }}
                 >
-                  {t('from', { defaultValue: 'From' })} <Text color={colors.error}>*</Text>
+                  {t('from', { defaultValue: 'From' })}{' '}
+                  <Text color={colors.error}>*</Text>
                 </Text>
-                <TouchableOpacity
-                  onPress={openFromPicker}
-                  activeOpacity={0.7}
-                >
+                <TouchableOpacity onPress={openFromPicker} activeOpacity={0.7}>
                   <Box
                     flexDirection='row'
                     alignItems='center'
@@ -219,7 +232,9 @@ export default function OTRequestScreen() {
                       fontSize={16}
                       color={fromDateTime ? colors.text : colors.placeholder}
                     >
-                      {fromDateTime ? formatDateTime(fromDateTime) : `${t('datePlaceholder')}  ${t('timePlaceholder')}`}
+                      {fromDateTime
+                        ? formatDateTime(fromDateTime)
+                        : `${t('datePlaceholder')}  ${t('timePlaceholder')}`}
                     </Text>
                     <ChevronDown size={20} color={colors.text} />
                   </Box>
@@ -233,12 +248,10 @@ export default function OTRequestScreen() {
                   color={colors.text}
                   style={{ marginBottom: 6 }}
                 >
-                  {t('to', { defaultValue: 'To' })} <Text color={colors.error}>*</Text>
+                  {t('to', { defaultValue: 'To' })}{' '}
+                  <Text color={colors.error}>*</Text>
                 </Text>
-                <TouchableOpacity
-                  onPress={openToPicker}
-                  activeOpacity={0.7}
-                >
+                <TouchableOpacity onPress={openToPicker} activeOpacity={0.7}>
                   <Box
                     flexDirection='row'
                     alignItems='center'
@@ -253,7 +266,9 @@ export default function OTRequestScreen() {
                       fontSize={16}
                       color={toDateTime ? colors.text : colors.placeholder}
                     >
-                      {toDateTime ? formatDateTime(toDateTime) : `${t('datePlaceholder')}  ${t('timePlaceholder')}`}
+                      {toDateTime
+                        ? formatDateTime(toDateTime)
+                        : `${t('datePlaceholder')}  ${t('timePlaceholder')}`}
                     </Text>
                     <ChevronDown size={20} color={colors.text} />
                   </Box>
@@ -263,7 +278,10 @@ export default function OTRequestScreen() {
               <Controller
                 control={control}
                 name='reason'
-                rules={{ required: true, validate: v => !!v?.trim() || t('submitError') }}
+                rules={{
+                  required: true,
+                  validate: v => !!v?.trim() || t('submitError'),
+                }}
                 render={({ field: { value, onChange } }) => (
                   <TextAreaWithCounter
                     backgroundColor={colors.card}
@@ -275,15 +293,21 @@ export default function OTRequestScreen() {
                       setBackendError(null);
                     }}
                     isRequired={true}
-                    textAreaStyle={{ borderWidth: 0, borderColor: 'transparent' }}
+                    textAreaStyle={{
+                      borderWidth: 0,
+                      borderColor: 'transparent',
+                    }}
                   />
                 )}
               />
-
-
             </Box>
             {backendError && (
-              <Box bgColor={colors.palette.error[0]} padding={12} borderRadius={12} mt={8}>
+              <Box
+                bgColor={colors.palette.error[0]}
+                padding={12}
+                borderRadius={12}
+                mt={8}
+              >
                 <Box flexDirection='row' alignItems='center'>
                   <Box mr={8}>
                     <BlockSquare size={24} color={colors.palette.error[100]} />
@@ -310,7 +334,12 @@ export default function OTRequestScreen() {
             // disabled={isSubmitting || isCreatingOvertimeRequest || isUpdatingOvertimeRequest || !isFormValid}
             loading={isSubmitting}
             disabled={isSubmitting || !isFormValid}
-            contentStyle={{ height: 52, backgroundColor: isFormValid ? colors.primary : colors.primaryVariant2}}
+            contentStyle={{
+              height: 52,
+              backgroundColor: isFormValid
+                ? colors.primary
+                : colors.primaryVariant2,
+            }}
             textStyle={{ fontSize: FontSize.LARGE, fontWeight: 'semibold' }}
           />
         </Box>
@@ -320,8 +349,8 @@ export default function OTRequestScreen() {
           onClose={() => setShowFromPicker(false)}
           onConfirm={handleFromDateTimeConfirm}
           initialDateTime={fromDateTime}
-          mode="datetime"
-        // minDate={isEditMode ? undefined : new Date()}
+          mode='datetime'
+          // minDate={isEditMode ? undefined : new Date()}
         />
 
         <DateTimePickerModal
@@ -329,35 +358,48 @@ export default function OTRequestScreen() {
           onClose={() => setShowToPicker(false)}
           onConfirm={handleToDateTimeConfirm}
           initialDateTime={toDateTime}
-          mode="datetime"
+          mode='datetime'
           minDate={fromDateTime || (isEditMode ? undefined : new Date())}
         />
 
         <SimpleModal
-          header={t('submitSuccessHeader', { defaultValue: 'Form Submitted Successfully' })}
+          header={t('submitSuccessHeader', {
+            defaultValue: 'Form Submitted Successfully',
+          })}
           visible={showSuccessModal}
           handleClose={() => setShowSuccessModal(false)}
           handlePressButton={() => {
             setShowSuccessModal(false);
             // router.replace('/internal/overtime/otRequestHistory');
           }}
-          buttonText={t('viewSubmissionHistory', { defaultValue: 'View Submission History' })}
-          secondaryButtonText={t('backToHome', { defaultValue: 'Back to Home' })}
-          onPressSecondaryButton={() => setShowSuccessModal(false)}
-          contentText={t('submitSuccessContent', { defaultValue: 'Your information has been received.' })}
+          buttonText={t('viewSubmissionHistory', {
+            defaultValue: 'View Submission History',
+          })}
+          secondaryButtonText={t('backToHome', {
+            defaultValue: 'Back to Home',
+          })}
+          onPressSecondaryButton={() => {
+            setShowSuccessModal(false);
+            router.replace('/internal/(tabs)/home');
+          }}
+          contentText={t('submitSuccessContent', {
+            defaultValue: 'Your information has been received.',
+          })}
           primaryButtonProps={{}}
-          headerIcon={<Box
-            width={80}
-            height={80}
-            borderRadius={80}
-            alignItems='center'
-            justifyContent='center'
-            borderColor={colors.palette.success[100]}
-            bgColor={colors.palette.success[0]}
-            borderWidth={2}
-          >
-            <GreenSuccess size={33.33} color={colors.palette.success[100]} />
-          </Box>}
+          headerIcon={
+            <Box
+              width={80}
+              height={80}
+              borderRadius={80}
+              alignItems='center'
+              justifyContent='center'
+              borderColor={colors.palette.success[100]}
+              bgColor={colors.palette.success[0]}
+              borderWidth={2}
+            >
+              <GreenSuccess size={33.33} color={colors.palette.success[100]} />
+            </Box>
+          }
         />
       </Box>
     </KeyboardAwareScrollView>
