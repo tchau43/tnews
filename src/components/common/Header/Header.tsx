@@ -6,7 +6,7 @@ import { useTheme } from '@react-navigation/native';
 import { useRouter, type Href } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity } from 'react-native';
+import { TouchableOpacity, type ColorValue } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export interface HeaderProps {
@@ -16,7 +16,7 @@ export interface HeaderProps {
   rightComponent?: React.ReactNode;
   fallbackRoute?: Href;
   showMore?: boolean;
-  backgroundColor?: string;
+  backgroundColor?: ColorValue;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <Box backgroundColor={backgroundColor || colors.surface} pt={Math.max(top, 24)} px={24} pb={28}>
+    <Box backgroundColor={backgroundColor ?? colors.surface} pt={Math.max(top, 24)} px={24} pb={28}>
       <Box
         flexDirection='row'
         alignItems='center'

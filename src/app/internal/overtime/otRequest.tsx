@@ -90,7 +90,7 @@ export default function OTRequestScreen() {
   const [showToPicker, setShowToPicker] = useState(false);
 
   const formatDateTime = (dt?: Date) =>
-    dt ? dayjs(dt).format('DD/MM/YYYY HH:mm A') : '';
+    dt ? dayjs(dt).format('DD/MM/YYYY hh:mm A') : '';
 
   const handleFromDateTimeConfirm = (date: Date) => {
     setValue('fromDateTime', date, { shouldValidate: true });
@@ -177,14 +177,14 @@ export default function OTRequestScreen() {
           <Box marginX={24}>
             {/* warning */}
             <Box
-              bgColor={colors.warning}
+              bgColor={colors.warningBg}
               padding={16}
               borderRadius={12}
               mb={12}
             >
               <Box flexDirection='row' alignItems='center'>
                 <Box mr={8}>
-                  <InformationCircle size={24} color={colors.warning[200]} />
+                  <InformationCircle size={24} color={colors.warningText} />
                 </Box>
                 <Box flex={1}>
                   <Text

@@ -62,10 +62,11 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
 
     const characterCount = value?.length || 0;
 
-    const computedLineHeight = lineHeightPx ?? 24;
-    const computedCounterHeight = showCounter ? (counterHeightPx ?? 20) : 0;
+    const computedLineHeight = Math.max(1, lineHeightPx ?? 24);
+    const safeVisibleLines = Math.max(1, visibleLines ?? 4);
+    const computedCounterHeight = showCounter ? Math.max(0, counterHeightPx ?? 20) : 0;
     const computedMinHeight =
-      visibleLines * computedLineHeight +
+      safeVisibleLines * computedLineHeight +
       computedCounterHeight +
       (showCounter ? 8 : 0);
 
@@ -121,7 +122,14 @@ const TextAreaWithCounter = forwardRef<TextInput, TextAreaWithCounterProps>(
             ref={innerInputRef}
             label={label}
             toolTip={
-              isRequired ? <Text color={colors.error}>*</Text> : props.toolTip
+              isRequired
+                ? (
+                  <Box flexDirection='row' alignItems='center' gap={4}>
+                    <Text color={colors.error}> *</Text>
+                    {props.toolTip && typeof props.toolTip === 'object' ? props.toolTip : null}
+                  </Box>
+                )
+                : props.toolTip
             }
             toolTipStyle={props.toolTipStyle}
             placeholder={placeholder}

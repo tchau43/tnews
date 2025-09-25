@@ -21,10 +21,7 @@ const DeleteConfirmModal = ({
 }) => {
   const { t } = useTranslation('account');
   const { colors: themeColors } = useTheme();
-  const errorColor =
-    typeof (themeColors as any)?.error === 'string'
-      ? ((themeColors as any).error as string)
-      : undefined;
+  const errorColor: string = (themeColors as any)?.error ?? '#FF3B30';
 
   return (
     <Modal

@@ -48,7 +48,7 @@ export const lightColors = {
   rank1: colors.error[50],
   rank2: colors.warning[100],
   // warning
-  warning: colors.warning[0],
+  warningBg: colors.warning[0],
   warningText: colors.warning[200],
   unreadNotification: {
     bgColor: colors.orange[3],
@@ -116,7 +116,7 @@ export const darkColors: ColorType = {
   rank1: colors.error[50],
   rank2: colors.warning[100],
   // warning
-  warning: colors.warning[0],
+  warningBg: colors.warning[0],
   warningText: colors.warning[200],
   unreadNotification: {
     bgColor: colors.orange[3],
@@ -184,7 +184,7 @@ export const lightColorsInternal: ColorType = {
   rank1: colors.error[50],
   rank2: colors.warning[100],
   // warning
-  warning: colors.warning[0],
+  warningBg: colors.warning[0],
   warningText: colors.warning[200],
   unreadNotification: {
     bgColor: colors.orange[3],
@@ -251,7 +251,7 @@ export const darkColorsInternal: ColorType = {
   rank1: colors.error[50],
   rank2: colors.warning[100],
   // warning
-  warning: colors.warning[0],
+  warningBg: colors.warning[0],
   warningText: colors.warning[200],
   unreadNotification: {
     bgColor: colors.orange[3],

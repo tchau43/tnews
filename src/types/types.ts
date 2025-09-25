@@ -37,7 +37,7 @@ export type SortBy<TSortKey extends string> = {
   order?: SortOrder;
 };
 
-export type ListQueryParams<TSortKey extends string, TFilter extends object = {}> =
+export type ListQueryParams<TSortKey extends string, TFilter extends object = Record<string, never>> =
   CursorParams &
   LimitParam &
   SearchParam &

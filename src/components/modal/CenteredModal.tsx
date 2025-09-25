@@ -1,5 +1,6 @@
 import React from 'react';
-import { Modal, StyleSheet, TouchableWithoutFeedback, StyleProp, ViewStyle, Platform } from 'react-native';
+import  type { StyleProp, ViewStyle } from 'react-native';
+import { Modal, StyleSheet, TouchableWithoutFeedback } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { BlurView } from 'expo-blur';
 import { Box } from '@/components/common/Layout/Box';

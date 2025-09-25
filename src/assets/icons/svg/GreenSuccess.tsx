@@ -5,11 +5,13 @@ import type { SvgProps } from 'react-native-svg';
 export interface GreenSuccessProps extends SvgProps {
   size?: number;
   color?: string;
+  accessibilityLabel?: string;
 }
 
 const GreenSuccess: React.FC<GreenSuccessProps> = ({
   size = 35,
   color = '#40C4AA',
+  accessibilityLabel = 'Success',
   ...rest
 }) => (
   <Svg
@@ -18,7 +20,7 @@ const GreenSuccess: React.FC<GreenSuccessProps> = ({
     viewBox="0 0 35 35"
     fill="none"
     accessibilityRole="image"
-    accessibilityLabel={(rest as any).accessibilityLabel ?? 'Success'}
+    accessibilityLabel={accessibilityLabel}
     {...rest}
   >
     <Path

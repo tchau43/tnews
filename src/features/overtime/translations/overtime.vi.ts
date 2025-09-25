@@ -51,7 +51,7 @@ export const overtime = {
   noReasonProvided: 'Không có lý do',
 
   // Character Counter
-  characterCount: '0/200',
+  characterCount: '{{count}}/200',
 
   // Common
   ok: 'OK',

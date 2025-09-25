@@ -1,16 +1,6 @@
-import type { PaginationInfo } from '@/types/types';
+import type { PaginationInfo, User } from '@/types/types';
 
-
-// User/Approver types for OT
-export interface User {
-  id: string;
-  createdAt: string;
-  updatedAt: string;
-  discordId: string;
-  email: string;
-  name: string;
-  phone: string;
-}
+// Use shared User type from '@/types/types'
 
 // OT Request types
 export interface OTRequest {
